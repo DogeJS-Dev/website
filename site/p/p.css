@@ -30,3 +30,4 @@
   body.lk-print-receipt .lk-check{animation:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.ui .lk-by{font-size:14px}.ui .lk-details{margin-top:18px}.ui .lk-details .lk-dl{margin-bottom:10px}

@@ -103,3 +103,39 @@ dialog .ap-notice{margin-bottom:14px;padding:10px 14px;font-size:14px;background
 }
 /* touch size for the dialog close button */
 dialog.u-modal .m-x{width:44px;height:44px}
+
+/* Round V: one primary action, everything else behind a quiet "Advanced" gear (a modal) */
+.ui .ap-one{max-width:640px;margin:0 auto;padding:28px}
+.ui .ap-one .ap-lab{display:block;font:700 15px var(--body);margin:0 0 8px}
+.ui .ap-one .ap-field+.ap-field{margin-top:16px}
+.ui .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+.ui .ap-bar .ap-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ui .ap-gear{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;background:none;border:0;border-radius:10px;font:600 15px var(--body);color:var(--muted);cursor:pointer}
+.ui .ap-gear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ui .ap-gear:hover{color:var(--ink)}
+.ui .ap-gear:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ui .ap-quiet{font-size:15px;color:var(--muted);margin:14px 0 0}
+.ui .ap-quiet .ap-textbtn,.ui .ap-quiet a{color:var(--ink)}
+.ui .ap-result{max-width:640px;margin:20px auto 0;padding:28px}
+.ui .ap-result h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.ui .ap-result .ap-ck{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);flex:none;position:relative}
+.ui .ap-result .ap-ck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ui .ap-where{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.ui .ap-where summary{cursor:pointer;font-weight:600;color:var(--muted);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.ui .ap-where ul{margin:0 0 8px;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.ui .ap-calm{margin:12px 0 0;font-size:15px;color:var(--muted)}
+dialog.u-modal .m-body label{display:block;font-weight:600;margin:14px 0 6px}
+dialog.u-modal .m-body label:first-child{margin-top:0}
+dialog.u-modal .m-body .u-set label{margin:0}
+@media(max-width:560px){.ui .ap-one,.ui .ap-result{padding:20px}}
+
+/* /signin/ stage */
+.ui .ss-one{max-width:720px;margin:0 auto}
+.ui .ss-one .pg-picker.ss-picker{margin-bottom:16px}
+.ui .ss-bar{justify-content:space-between}
+.ui .ss-code .u-code pre{font-size:13px;white-space:pre-wrap}
+.ui .u-doc details.ap-where{margin-top:12px}
+.ui .u-doc details.ap-where>summary{font-weight:700;color:var(--ink)}
+.ui .u-doc .u-steps li,.ui .u-doc .u-steps li>*{min-width:0;max-width:100%}
+.ui .u-doc .u-steps .u-code pre{overflow-x:auto}
+.ui .ss-one .pg-pick{opacity:.9}.ui .ss-one .pg-pick:not([aria-checked="true"]){border-color:var(--line)}

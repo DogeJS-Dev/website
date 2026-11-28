@@ -22,35 +22,62 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/shop/">
-<link rel="icon" href="../images/favicon.png?v=202611281507">
-<link rel="apple-touch-icon" href="app/icons/icon-180.png?v=202611281507">
+<link rel="icon" href="../images/favicon.png?v=202611281603">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png?v=202611281603">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281507">
-<link rel="stylesheet" href="../ui.css?v=202611281507">
-<link rel="stylesheet" href="shop.css?v=202611281507">
-<script src="page.js?v=202611281507"></script>
+<link rel="stylesheet" href="../styles.css?v=202611281603">
+<link rel="stylesheet" href="../ui.css?v=202611281603">
+<link rel="stylesheet" href="shop.css?v=202611281603">
+<script src="page.js?v=202611281603"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DogeJS Shop","applicationCategory":"BusinessApplication","operatingSystem":"iPadOS, iOS, Android, any modern web browser","url":"https://dogejs.com/shop/","installUrl":"https://dogejs.com/shop/app/","softwareVersion":"0.3.0","description":"A point-of-sale app for tablets and phones that takes Dogecoin payments in person. Tap the items, show the QR code, see the green check. Installs to the home screen, works offline; settings and sales stay on the device.","screenshot":"https://dogejs.com/images/shots/shop-tablet.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/shop/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://dogejs.com/shop/"}]}]}</script>
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281507" alt="DogeJS" width="900" height="300"></a>
-    <nav aria-label="Main">
-      <a href="../pay/">Pay</a>
-      <a href="../signin/">Sign-in</a>
-      <a href="../wallet/">Wallet</a>
-      <a href="../tools/">Tools</a>
-      <a href="../cli/">CLI</a>
-      <a href="../core/">Core</a>
-      <a href="../backends/">Backends</a>
-      <a href="../node/">Node</a>
-      <a class="cta" href="../#join">Contribute</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281603" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../shop/" aria-current="page">Shop</a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../shop/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips and donations</span></span></a></li>
+                <li><a href="../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
     </nav>
+    <a class="nav-cta" href="../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
   </div>
 </header>
 
@@ -58,7 +85,7 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281507" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281603" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Shop</p>
       <h1>Shop</h1>
       <p class="u-lead">A till for your counter that takes Dogecoin. Tap what you sell, turn the screen to the customer, see the green check. Install it on your iPad or phone. No account, no fees.</p>
@@ -70,8 +97,8 @@
   <div class="u-stage">
     <div class="u-wrap">
       <div class="sp-hero">
-        <div class="sp-tablet"><img src="../images/shots/shop-tablet.webp?v=202611281507" alt="The till on an iPad held sideways: quick items and a keypad on the left; on the right the current sale, two flat whites and a croissant, and a yellow Charge $12.75 button." width="2360" height="1640"></div>
-        <div class="u-phone sp-heroPhone"><img src="../images/shots/shop-phone-qr.webp?v=202611281507" alt="The customer view on a phone: Demo Cafe, a large QR code, $12.75 and the exact DOGE amount, Scan with your Dogecoin wallet." width="786" height="1704"></div>
+        <div class="sp-tablet"><img src="../images/shots/shop-tablet.webp?v=202611281603" alt="The till on an iPad held sideways: quick items and a keypad on the left; on the right the current sale, two flat whites and a croissant, and a yellow Charge $12.75 button." width="2360" height="1640"></div>
+        <div class="u-phone sp-heroPhone"><img src="../images/shots/shop-phone-qr.webp?v=202611281603" alt="The customer view on a phone: Demo Cafe, a large QR code, $12.75 and the exact DOGE amount, Scan with your Dogecoin wallet." width="786" height="1704"></div>
       </div>
     </div>
   </div>
@@ -101,13 +128,13 @@
         <h2 id="h-screens">Screens</h2>
         <p>Real screens from the demo on the test network.</p>
         <div class="sp-shots">
-          <figure><div class="u-phone"><img src="../images/shots/shop-phone.webp?v=202611281507" alt="The till on a phone: the amount, Keypad and Items tabs, a grid of quick items and a yellow Charge button." width="786" height="1704" loading="lazy"></div><figcaption>The till on a phone</figcaption></figure>
-          <figure><div class="u-phone"><img src="../images/shots/shop-paid.webp?v=202611281507" alt="The customer view after payment: a large green check, Paid, thank you, and the amount." width="786" height="1704" loading="lazy"></div><figcaption>Paid, thank you</figcaption></figure>
-          <figure><div class="u-phone"><img src="../images/shots/shop-receipt.webp?v=202611281507" alt="A receipt: Demo Cafe, two flat whites and a croissant, the total, the DOGE paid, the rate and the transaction, with Share and Print buttons." width="786" height="1704" loading="lazy"></div><figcaption>The receipt</figcaption></figure>
+          <figure><div class="u-phone"><img src="../images/shots/shop-phone.webp?v=202611281603" alt="The till on a phone: the amount, Keypad and Items tabs, a grid of quick items and a yellow Charge button." width="786" height="1704" loading="lazy"></div><figcaption>The till on a phone</figcaption></figure>
+          <figure><div class="u-phone"><img src="../images/shots/shop-paid.webp?v=202611281603" alt="The customer view after payment: a large green check, Paid, thank you, and the amount." width="786" height="1704" loading="lazy"></div><figcaption>Paid, thank you</figcaption></figure>
+          <figure><div class="u-phone"><img src="../images/shots/shop-receipt.webp?v=202611281603" alt="A receipt: Demo Cafe, two flat whites and a croissant, the total, the DOGE paid, the rate and the transaction, with Share and Print buttons." width="786" height="1704" loading="lazy"></div><figcaption>The receipt</figcaption></figure>
         </div>
         <div class="sp-wide">
-          <figure><div class="sp-tablet"><img src="../images/shots/shop-tablet-qr.webp?v=202611281507" alt="On an iPad: the sale's items on the left, the QR code and amount on the right, waiting for payment, with Customer view and Mark as paid." width="2360" height="1640" loading="lazy"></div><figcaption>Waiting for the payment</figcaption></figure>
-          <figure><div class="sp-tablet"><img src="../images/shots/shop-today.webp?v=202611281507" alt="Today on an iPad: the day's total, sales count, total in DOGE and the average, a bar chart by hour, and the list of sales." width="2360" height="1640" loading="lazy"></div><figcaption>Today and close the day</figcaption></figure>
+          <figure><div class="sp-tablet"><img src="../images/shots/shop-tablet-qr.webp?v=202611281603" alt="On an iPad: the sale's items on the left, the QR code and amount on the right, waiting for payment, with Customer view and Mark as paid." width="2360" height="1640" loading="lazy"></div><figcaption>Waiting for the payment</figcaption></figure>
+          <figure><div class="sp-tablet"><img src="../images/shots/shop-today.webp?v=202611281603" alt="Today on an iPad: the day's total, sales count, total in DOGE and the average, a bar chart by hour, and the list of sales." width="2360" height="1640" loading="lazy"></div><figcaption>Today and close the day</figcaption></figure>
         </div>
       </section>
 
@@ -116,19 +143,19 @@
         <p>Shop installs from the web page: no app store. Installed, it opens full screen from its own icon and works without a connection.</p>
         <div class="sp-install">
           <div class="sp-os"><h3>iPad</h3><ol>
-            <li><img src="install/ipad-1.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b> at the top right.</span></li>
-            <li><img src="install/ipad-2.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
-            <li><img src="install/ipad-3.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
+            <li><img src="install/ipad-1.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b> at the top right.</span></li>
+            <li><img src="install/ipad-2.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
+            <li><img src="install/ipad-3.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
           </ol></div>
           <div class="sp-os"><h3>iPhone</h3><ol>
-            <li><img src="install/iphone-1.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b>. On newer iPhones it is under the <b>&middot;&middot;&middot;</b> button.</span></li>
-            <li><img src="install/iphone-2.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
-            <li><img src="install/iphone-3.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
+            <li><img src="install/iphone-1.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b>. On newer iPhones it is under the <b>&middot;&middot;&middot;</b> button.</span></li>
+            <li><img src="install/iphone-2.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
+            <li><img src="install/iphone-3.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
           </ol></div>
           <div class="sp-os"><h3>Android</h3><ol>
-            <li><img src="install/android-1.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Open the till in Chrome and tap the <b>&#8942;</b> menu.</span></li>
-            <li><img src="install/android-2.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</span></li>
-            <li><img src="install/android-3.svg?v=202611281507" alt="" width="240" height="200" loading="lazy"><span>Open <b>Shop</b> from your home screen.</span></li>
+            <li><img src="install/android-1.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Open the till in Chrome and tap the <b>&#8942;</b> menu.</span></li>
+            <li><img src="install/android-2.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</span></li>
+            <li><img src="install/android-3.svg?v=202611281603" alt="" width="240" height="200" loading="lazy"><span>Open <b>Shop</b> from your home screen.</span></li>
           </ol></div>
         </div>
         <p class="u-help">On a computer, Chrome and Edge show an install button in the address bar. The till also has an Install app button when your browser offers one.</p>
@@ -161,17 +188,34 @@
 
 <div class="artband" role="presentation"></div>
 
-<footer id="join">
+<footer id="join" class="site-foot">
   <div class="wrap">
-    <div class="wow">wow.<br>come build.</div>
-    <nav aria-label="Footer"><a href="../">Home</a><a href="../start/">Get started</a><a href="../shop/">Shop mode</a><a href="../link/">Payment links</a><a href="../tip/">Tip jars</a><a href="../watch/">Watch</a><a href="../pay/">Pay with DOGE</a><a href="../signin/">Sign in with Doge</a><a href="../wallet/">Light wallet</a><a href="../tools/">Browser utilities</a><a href="../cli/">Command-line tools</a><a href="../core/">Core SDK</a><a href="../backends/">Backends</a><a href="../node/">Light node</a><a href="../#dogecoin">What is Dogecoin?</a></nav>
-    <div class="fine">
-      <div>Email: <a href="mailto:hello@dogejs.com">hello@dogejs.com</a><br>Code: <a href="https://github.com/DogeJS-Dev">github.com/DogeJS-Dev</a></div>
-      <p>DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
     </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281603" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../shop/" aria-current="page">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../start/">Get started</a></li><li><a href="../pay/">Pay button</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../tools/">Browser utilities</a></li><li><a href="../cli/">Command line</a></li><li><a href="../core/">Core SDK</a></li><li><a href="../backends/">Backends</a></li><li><a href="../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281507" defer></script>
+<script src="../site.js?v=202611281603" defer></script>
 </body>
 </html>

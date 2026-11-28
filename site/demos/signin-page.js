@@ -1,8 +1,8 @@
 // Demo for /signin/. <doge-signin> comes from ../signin.js (a classic script).
 // The "Demo wallet" row exists only on this page: a testnet key made here with ../lib/core.js.
 // The key is never shown, sent or stored.
-import { generatePrivateKey, getPublicKey, p2pkhAddress, encodeWif, getNetwork, signMessage } from '../lib/core.js?v=202611281507';
-import { $, esc } from '../buttons/kit.js?v=202611281507';
+import { generatePrivateKey, getPublicKey, p2pkhAddress, encodeWif, getNetwork, signMessage } from '../lib/core.js?v=202611281603';
+import { $, esc, modal } from '../buttons/kit.js?v=202611281603';
 
 const STYLES = [
   { note: 'Ink, large', attrs: { 'button-style': 'solid', 'button-size': 'lg' } },
@@ -12,7 +12,6 @@ const STYLES = [
   { note: 'Outline, medium', attrs: { 'button-style': 'outline', 'button-size': 'md' } },
   { note: 'Ink, small', attrs: { 'button-style': 'solid', 'button-size': 'sm' } },
 ];
-const FIXED = [['network', 'testnet'], ['statement', 'Sign in to the DogeJS demo.']];
 
 /** A wallet adapter backed by a throwaway testnet key made in this page. */
 function demoWallet() {
@@ -38,6 +37,13 @@ function demoWallet() {
       return signMessage(text, wif);
     },
   };
+}
+
+/** The attributes after the button style: statement, domain and network from Advanced. */
+export function fixedAttrs(statement, domain, network) {
+  const a = [['network', network], ['statement', statement || 'Sign in to the DogeJS demo.']];
+  if (domain) a.push(['domain', domain]);
+  return a;
 }
 
 function snippet(attrs) {
@@ -66,8 +72,25 @@ function stage() {
       b.setAttribute('aria-checked', String(on));
       b.tabIndex = on ? 0 : -1;
     }
-    $('sb-code').textContent = snippet([['mode', 'button'], ...Object.entries(pick.attrs), ...FIXED]);
+    $('sb-code').textContent = snippet([['mode', 'button'], ...Object.entries(pick.attrs), ...fixedAttrs($('sb-statement').value.trim(), $('sb-domain').value.trim(), $('sb-network').value)]);
   };
+  const st = $('sb-statement');
+  const dm = $('sb-domain');
+  st.addEventListener('input', () => { card.setAttribute('statement', st.value.trim() || 'Sign in to the DogeJS demo.'); refresh(); });
+  dm.addEventListener('input', refresh);
+  $('sb-network').addEventListener('change', refresh);
+  modal($('sb-adv'), [$('sb-adv-open')]);
+  const copy = $('sb-copy');
+  let timer;
+  copy.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText($('sb-code').textContent); } catch { ok = false; }
+    clearTimeout(timer);
+    copy.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+    copy.classList.toggle('is-done', ok);
+    $('sb-copied').textContent = ok ? 'Now paste it into your page.' : '';
+    timer = setTimeout(() => { copy.textContent = 'Copy code'; copy.classList.remove('is-done'); $('sb-copied').textContent = ''; }, 2400);
+  });
   STYLES.forEach((spec, i) => {
     const b = document.createElement('div');
     b.className = 'pg-pick';

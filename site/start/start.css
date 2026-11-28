@@ -1,19 +1,20 @@
 /* Get started page. Uses ui.css tokens. */
-.ui .st-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.ui .st-opts label{display:block;font-weight:600;margin-bottom:6px}
-.ui .st-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .ui .st-codecol,.ui .st-prevcol{min-width:0}
 .ui .st-codecol .u-code pre{white-space:pre-wrap;word-break:break-all;margin:0}
 .ui .st-actions{margin-top:16px;align-items:center}
-.ui .st-prevcol .pg-btnstage{min-height:140px;padding:16px;overflow:hidden}
-.ui .st-prevcol .pg-btnstage.dark{background:var(--bg-dark)}
-.ui .st-where{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;color:var(--text);font-size:15px}
-.ui .ap-step .pg-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ui .ap-step .pg-pick[aria-checked="true"]{opacity:1}
+.ui .ap-one .pg-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+
 .ui .st-three p{margin:0 0 12px}
 .ui .st-three p:last-child{margin:0}
 @media(max-width:760px){
-  .ui .st-grid,.ui .st-opts{grid-template-columns:minmax(0,1fr)}
-  .ui .ap-step .pg-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ui .ap-copy,.ui .st-actions .u-btn{width:100%}
+  .ui .ap-one .pg-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui .ap-bar .ap-left{width:100%}.ui .ap-copy{width:100%}
 }
+
+.ui .st-rest{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.ui .st-pick-l{margin:0 0 10px}
+.ui .st-copied{margin:0}
+.ui .st-dl{margin-top:20px}
+.ui .st-codecol .u-code pre{font-size:13px}
+.ui .ap-one .pg-pick{opacity:.9;min-height:72px}
+.ui .ap-one .pg-pick:not([aria-checked="true"]){border-color:var(--line)}

@@ -1,11 +1,11 @@
-// Get started: a three-step wizard that builds a <doge-pay mode="button"> snippet.
+// Get started: paste an address, pick a button, copy the code. Builds a <doge-pay mode="button"> snippet.
 import { decodeAddress, detectAddressNetworks, isValidWif } from '../lib/core.js?v=202611271859';
 import { $, esc, modal } from '../buttons/kit.js?v=202611271859';
 import { BUTTONS } from '../buttons/catalog.js?v=202611271859';
 
-const st = { address: '', network: null, pick: BUTTONS[0], amount: '', label: '', picked: false, copied: false };
-const NET = { mainnet: 'main network', testnet: 'test network' };
-const steps = [$('step-1'), $('step-2'), $('step-3')];
+const st = { address: '', network: null, pick: BUTTONS[0], amount: '' };
+const noAddr = $('no-addr');
+const IDLE = 'Paste the address that should receive your payments. ';
 
 /* Something that looks like a private key or a recovery phrase must never stay in the page. */
 function looksSecret(v) {
@@ -25,6 +25,11 @@ function setState(el, text, kind) {
   el.className = `u-help ap-state${kind ? ` u-${kind}` : ''}`;
 }
 
+function idleState(out) {
+  out.className = 'u-help ap-state';
+  out.replaceChildren(IDLE, noAddr);
+}
+
 function checkAddress() {
   const input = $('addr');
   const out = $('addr-state');
@@ -35,7 +40,7 @@ function checkAddress() {
     setState(out, 'That looks like a private key or recovery phrase, so we cleared it. Paste your receiving address instead. It starts with D.', 'bad');
     return setAddress('', null);
   }
-  if (!v) { setState(out, 'Payments will arrive at this address.'); return setAddress('', null); }
+  if (!v) { idleState(out); return setAddress('', null); }
   let nets = [];
   try { nets = detectAddressNetworks(v).map((n) => n.name); } catch { nets = []; }
   const net = nets.includes('mainnet') ? 'mainnet' : nets.includes('testnet') ? 'testnet' : nets[0] === 'regtest' ? null : null;
@@ -51,7 +56,7 @@ function checkAddress() {
     return setAddress('', null);
   }
   try { decodeAddress(v); } catch { setState(out, 'One character looks wrong. Copy the address again from your wallet.', 'bad'); return setAddress('', null); }
-  setState(out, `Valid address on the ${NET[net]}.`, 'ok');
+  setState(out, 'Looks good.', 'ok');
   setAddress(v, net);
 }
 
@@ -85,35 +90,11 @@ function attrs() {
 const attrText = (a) => a.map(([k, v]) => (v === '' ? k : `${k}="${esc(v)}"`)).join(' ');
 const snippet = () => `<script src="https://dogejs.com/pay.js" defer></script>\n<doge-pay ${attrText(attrs())}></doge-pay>`;
 
-function renderPreview() {
-  const host = $('preview');
-  host.replaceChildren();
-  host.classList.toggle('dark', !!st.pick.dark);
-  if (!st.address) return;
-  const card = document.createElement('doge-pay');
-  for (const [k, v] of attrs()) card.setAttribute(k, v);
-  host.append(card);
-  $('preview-note').textContent = st.network === 'mainnet'
-    ? 'This is your real address: payments made here are real.'
-    : 'Demo on the Dogecoin test network. Click the button to open the payment window.';
-}
-
 let lastSnippet = null;
 let lastPick = null;
 function update() {
   const ok = !!st.address;
-  for (const s of [steps[1], steps[2]]) {
-    s.classList.toggle('is-dim', !ok);
-    s.toggleAttribute('inert', !ok);
-    s.setAttribute('aria-disabled', String(!ok));
-  }
-  const done = [ok, ok && st.picked, ok && st.copied];
-  const cur = done.indexOf(false);
-  document.querySelectorAll('#ap-progress li').forEach((li, i) => {
-    li.classList.toggle('is-done', done[i]);
-    li.classList.toggle('is-current', i === cur || (cur === -1 && i === 2));
-    if (done[i]) li.setAttribute('aria-label', `Step ${i + 1} done`); else li.removeAttribute('aria-label');
-  });
+  $('rest').hidden = !ok;
   const text = ok ? snippet() : '';
   if (text === lastSnippet && st.pick.id === lastPick) return;
   lastSnippet = text; lastPick = st.pick.id;
@@ -127,7 +108,6 @@ function update() {
     dl.href = url;
     dl.dataset.url = url;
   } else { dl.href = '#'; delete dl.dataset.url; }
-  renderPreview();
 }
 
 /* Picker */
@@ -136,7 +116,7 @@ const dl = (file) => new URL(`../buttons/${file}`, import.meta.url).href;
 function applyPick() {
   for (const b of picker.children) { const on = b.dataset.id === st.pick.id; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
 }
-function choose(spec) { st.pick = spec; st.picked = true; applyPick(); update(); }
+function choose(spec) { st.pick = spec; applyPick(); update(); }
 for (const spec of BUTTONS) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -164,7 +144,8 @@ $('addr').addEventListener('input', checkAddress);
 $('addr').addEventListener('paste', () => setTimeout(checkAddress, 0));
 $('amount').addEventListener('input', () => { checkAmount(); update(); });
 $('label').addEventListener('input', update);
-modal($('noaddr-modal'), [$('no-addr')]);
+modal($('noaddr-modal'), [noAddr]);
+modal($('adv-modal'), [$('adv-open')]);
 
 /* Copy */
 let timer;
@@ -182,9 +163,8 @@ $('copy').addEventListener('click', async () => {
   btn.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
   btn.classList.toggle('is-done', ok);
   note.textContent = ok ? 'Now paste it into your page.' : '';
-  if (ok) { st.copied = true; update(); }
   timer = setTimeout(() => { btn.textContent = 'Copy code'; btn.classList.remove('is-done'); note.textContent = ''; }, 2400);
 });
-$('download').addEventListener('click', (e) => { if (!st.address) e.preventDefault(); else { st.copied = true; update(); } });
+$('download').addEventListener('click', (e) => { if (!st.address) e.preventDefault(); });
 
 update();

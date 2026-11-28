@@ -1,0 +1,6 @@
+/* /backends/: the plain-words captions and the Advanced modal's manual steps */
+.ui .b2-cap{margin:0;font:700 18px/1.4 var(--body);color:var(--ink);min-height:26px}
+.ui .b2-manual{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ui .b2-manual .u-help{margin:0}
+.ui #panel-compare .b2-cap{font:500 16px/1.5 var(--body);color:var(--muted)}
+.ui #o-url{flex:1 1 220px;min-width:0}
