@@ -1,0 +1,33 @@
+{
+  "id": "/shop/app/",
+  "name": "DogeJS Shop",
+  "short_name": "Shop",
+  "description": "Take Dogecoin at your counter: type the sale, show the QR code, see the green check. Settings and sales stay on this device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/shop/app/",
+  "scope": "/shop/app/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FFFBEF",
+  "theme_color": "#FFFBEF",
+  "categories": ["business", "finance", "shopping", "productivity"],
+  "icons": [
+    { "src": "/shop/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/shop/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/shop/app/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/shop/app/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/shop/app/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "New sale", "short_name": "New sale", "description": "Open the till ready for a new sale", "url": "/shop/app/?go=new", "icons": [{ "src": "/shop/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Today's sales", "short_name": "Today", "description": "Today's takings and sales", "url": "/shop/app/?go=today", "icons": [{ "src": "/shop/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "/images/shots/shop-phone.webp", "sizes": "786x1704", "type": "image/webp", "form_factor": "narrow", "label": "The till on a phone: amount, keypad and Charge" },
+    { "src": "/images/shots/shop-phone-qr.webp", "sizes": "786x1704", "type": "image/webp", "form_factor": "narrow", "label": "The customer scans the QR code to pay" },
+    { "src": "/images/shots/shop-tablet.webp", "sizes": "2360x1640", "type": "image/webp", "form_factor": "wide", "label": "The till on a tablet: items and keypad beside the current sale" },
+    { "src": "/images/shots/shop-today.webp", "sizes": "2360x1640", "type": "image/webp", "form_factor": "wide", "label": "Today's takings by hour, with every sale" }
+  ]
+}

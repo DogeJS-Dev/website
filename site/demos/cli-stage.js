@@ -1,7 +1,7 @@
 // Example stage for /cli/. Left: a replay of real dogejs output (cli-stage-data.js, captured from runs of
 // dist/cli.mjs in a pseudo-terminal on testnet). Right: the commands, numbered, each with a Copy button.
-import { TABS } from './cli-stage-data.js?v=202611281125';
-import { $, h, clear, esc, initTabs, reducedMotion, verdict, card } from './d2-kit.js?v=202611281125';
+import { TABS } from './cli-stage-data.js?v=202611281507';
+import { $, h, clear, esc, initTabs, reducedMotion, verdict, card } from './d2-kit.js?v=202611281507';
 
 const OUTCOME = {
   keys: 'Key created, address read and checked, message signed and verified. No secret was printed.',

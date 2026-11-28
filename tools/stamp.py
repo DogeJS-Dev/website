@@ -19,4 +19,11 @@ for p in glob.glob(root+"/**/*",recursive=True):
         t=open(p).read(); u=imp.sub(lambda m:f"{m.group(1)}{m.group(2)}{m.group(3)}?v={v}{m.group(2)}",t)
     else: continue
     if u!=t: open(p,"w").write(u); n+=1
+# The shop till is an offline app: its service worker lists the same ?v= links, so keep the two in step.
+sw=os.path.join(root,"shop/app/sw.js")
+if os.path.exists(sw):
+    t=open(sw).read()
+    u=re.sub(r'\?v=\d+','?v='+v,t)
+    u=re.sub(r"(const VERSION = '[0-9a-f]{12})(?:\.\d+)?'",lambda m:m.group(1)+"."+v+"'",u)
+    if u!=t: open(sw,"w").write(u); n+=1
 print("stamped",n,"files with",v)
