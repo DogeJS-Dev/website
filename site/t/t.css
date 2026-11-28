@@ -1,0 +1,27 @@
+/* Hosted tip page /t/. */
+.ui .lk-tipcard{padding:28px;margin-bottom:20px}
+.ui .lk-tip-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ui .lk-badge{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:var(--c-ink);font:800 26px var(--display);text-transform:uppercase}
+.ui .lk-tip-head h1{font-size:clamp(24px,4.6vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.ui .lk-tip-msg{margin-top:8px;color:var(--text);overflow-wrap:anywhere}
+.ui .lk-goal{background:var(--c-soft);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.ui .lk-goal-t{margin-bottom:10px}
+.ui .lk-bar{height:14px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.ui .lk-bar-fill{display:block;height:100%;background:var(--c);border-radius:999px;transition:width .6s ease}
+.ui .lk-goal .u-help{margin-top:8px}
+.ui .lk-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ui .lk-chip{min-height:56px;border-radius:12px;border:2px solid var(--line-strong);background:#fff;font:800 17px var(--display);color:var(--ink);cursor:pointer;padding:0 8px;font-variant-numeric:tabular-nums}
+.ui .lk-chip:hover{border-color:var(--ink)}
+.ui .lk-chip[aria-checked="true"]{background:var(--c);border-color:var(--c);color:var(--c-ink)}
+.ui .lk-other{margin:12px 0 18px}
+.ui .lk-tip-pay{display:flex;justify-content:center}
+.ui .lk-tip-pay doge-pay{width:100%;max-width:none}
+.ui .lk-thanks{margin-top:14px;justify-content:center;display:flex}
+.ui .lk-thanks[hidden]{display:none}
+.ui .lk-note{margin-top:18px;text-align:center}
+.ui .lk-recent{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.ui .lk-recent-list{list-style:none;margin:0;padding:0}
+.ui .lk-recent-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ui .lk-recent-list li:first-child{border-top:0}
+.ui .lk-recent-list .u-help{margin:0}
+.ui .lk-recent .u-help{margin-top:8px}

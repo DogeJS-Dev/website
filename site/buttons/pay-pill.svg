@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="182.7" height="48" viewBox="0 0 182.7 48" role="img" aria-label="Pay 20 DOGE">
+<title>Pay 20 DOGE</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect width="182.7" height="48" rx="24" fill="#2F220C"/><rect width="182.7" height="48" rx="24" fill="url(#g)"/><circle cx="24.0" cy="24.0" r="18.0" fill="#FDC606"/><text x="16.4" y="31" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="21" font-weight="800" fill="#2F220C" textLength="15.2" lengthAdjust="spacingAndGlyphs">&#208;</text><text x="52" y="29.9" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" textLength="108.7" lengthAdjust="spacingAndGlyphs">Pay 20 DOGE</text>
+</svg>

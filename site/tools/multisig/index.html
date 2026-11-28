@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dogecoin multisig coordinator | DogeJS</title>
+<meta name="description" content="Create an m-of-n multisig address, see which keys have signed a transaction, and combine co-signers’ signatures. No private keys accepted.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="Dogecoin multisig coordinator | DogeJS">
+<meta property="og:description" content="Create an m-of-n multisig address, see which keys have signed a transaction, and combine co-signers’ signatures. No private keys accepted.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dogejs.com/tools/multisig/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dogejs.com/tools/multisig/">
+<link rel="icon" href="../../images/favicon.png?v=202611281125">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=202611281125">
+<link rel="stylesheet" href="../../ui.css?v=202611281125">
+<link rel="stylesheet" href="../tools.css?v=202611281125">
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611281125" alt="DogeJS" width="900" height="300"></a>
+    <nav aria-label="Main">
+      <a href="../../pay/">Pay</a>
+      <a href="../../signin/">Sign-in</a>
+      <a href="../../wallet/">Wallet</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../cli/">CLI</a>
+      <a href="../../core/">Core</a>
+      <a href="../../backends/">Backends</a>
+      <a href="../../node/">Node</a>
+      <a class="cta" href="#join">Contribute</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+<div class="u-pagehead">
+  <div class="u-wrap">
+    <p class="u-crumbs"><a href="../../">DogeJS</a> / <a href="../../#toolkit">All tools</a> / <a href="../">Browser utilities</a> / Multisig coordinator</p>
+    <h1>Multisig coordinator</h1>
+    <p class="u-lead">Create an m-of-n address from public keys, track who has signed, and combine everyone’s signatures.</p>
+    <p class="t-quiet">Runs entirely in your browser.</p>
+  </div>
+</div>
+
+<div class="u-wrap t-page">
+  <div class="t-stepper" id="steps" role="tablist" aria-label="Steps of a multisig spend">
+    <button type="button" class="t-step" role="tab" id="step-create" aria-controls="panel-create" aria-selected="true"><span class="n"><span>1</span></span><span>Create<small>the address</small></span></button>
+    <button type="button" class="t-step" role="tab" id="step-share" aria-controls="panel-share" aria-selected="false" tabindex="-1"><span class="n"><span>2</span></span><span>Share<small>descriptor and transaction</small></span></button>
+    <button type="button" class="t-step" role="tab" id="step-sign" aria-controls="panel-sign" aria-selected="false" tabindex="-1"><span class="n"><span>3</span></span><span>Sign<small>see who has signed</small></span></button>
+    <button type="button" class="t-step" role="tab" id="step-combine" aria-controls="panel-combine" aria-selected="false" tabindex="-1"><span class="n"><span>4</span></span><span>Combine<small>then broadcast</small></span></button>
+  </div>
+  <div class="t-work">
+    <div class="u-card flat t-in">
+      <div id="panel-create" role="tabpanel" aria-labelledby="step-create">
+        <form id="form-create" novalidate>
+          <h2 class="t-panel-title">Create the address</h2>
+          <div class="t-field"><label for="keys">Public keys (hex), one per line</label><textarea id="keys" rows="5" autocomplete="off" spellcheck="false" placeholder="02...&#10;03...&#10;02..." aria-describedby="keys-hint"></textarea><p class="u-help" id="keys-hint">Ask each co-signer for their public key (66 hex digits), up to 15 keys. Public keys only: this page never needs a private key or recovery phrase.</p></div>
+          <div class="t-grid2">
+            <div class="t-field"><label for="m">Signatures required (m)</label><input id="m" type="text" inputmode="numeric" autocomplete="off" value="2"></div>
+            <div class="t-field"><fieldset class="t-seggroup"><legend>Network</legend><div class="t-seg"><label><input type="radio" name="net" value="testnet" checked><span>Testnet</span></label><label><input type="radio" name="net" value="mainnet"><span>Mainnet</span></label></div></fieldset></div>
+          </div>
+          <div class="t-check"><input id="sort" type="checkbox"><label for="sort">Sort the keys (BIP 67), so their order does not matter</label></div>
+          <div class="drop t-drop" id="drop-create">
+  <input type="file" id="file-create" accept=".json,.txt,.psbt,application/json,text/plain,application/octet-stream">
+  <label for="file-create"><span class="t-drop-title">Open file</span><span class="t-drop-hint">or drop a multisig descriptor here (.json)</span></label>
+</div>
+          <div id="create-file-status" class="t-status" role="status" aria-live="polite"></div>
+          <div class="t-actions"><button type="submit" class="u-btn">Create address</button></div>
+        </form>
+      </div>
+      <div id="panel-share" role="tabpanel" aria-labelledby="step-share" hidden>
+        <h2 class="t-panel-title">Share with co-signers</h2>
+        <p>Send the descriptor, and the unsigned transaction when you have one, to each co-signer. Everyone opens the descriptor and checks that it gives the same address.</p>
+        <p class="u-help">Each co-signer signs in their own wallet or with the command-line tool and sends back their copy. The descriptor holds public keys only. Keep a backup: without every key in the right order the address cannot be rebuilt.</p>
+        <p class="u-help">The descriptor appears on the right once you have created the address.</p>
+      </div>
+      <div id="panel-sign" role="tabpanel" aria-labelledby="step-sign" hidden>
+        <form id="form-inspect" novalidate>
+          <h2 class="t-panel-title">See who has signed</h2>
+          <div class="drop t-drop" id="drop-inspect">
+  <input type="file" id="file-inspect" accept=".json,.txt,.psbt,application/json,text/plain,application/octet-stream">
+  <label for="file-inspect"><span class="t-drop-title">Open file</span><span class="t-drop-hint">or drop a transaction file or a PSBT here (.json, .psbt)</span></label>
+</div>
+          <div id="inspect-file-status" class="t-status" role="status" aria-live="polite"></div>
+          <div class="t-field"><label for="i-tx">Partly signed transaction (hex) or PSBT</label><textarea id="i-tx" rows="4" autocomplete="off" spellcheck="false" aria-describedby="i-tx-hint"></textarea><p class="u-help" id="i-tx-hint">A PSBT (BIP174) from another wallet, in base64 or hex, shows who has signed it too.</p></div>
+          <details class="t-plain">
+            <summary>Descriptor (optional)</summary>
+            <div class="t-field"><label for="i-desc">Descriptor (JSON) or redeem script (hex)</label><textarea id="i-desc" rows="4" autocomplete="off" spellcheck="false" aria-describedby="i-desc-hint"></textarea><p class="u-help" id="i-desc-hint">Only needed when nobody has signed yet. A transaction file already holds it.</p></div>
+          </details>
+          <div class="t-actions"><button type="submit" class="u-btn">Check signatures</button></div>
+        </form>
+      </div>
+      <div id="panel-combine" role="tabpanel" aria-labelledby="step-combine" hidden>
+        <form id="form-combine" novalidate>
+          <h2 class="t-panel-title">Combine signatures</h2>
+          <div class="drop t-drop" id="drop-combine">
+  <input type="file" id="file-combine" accept=".json,.txt,.psbt,application/json,text/plain,application/octet-stream" multiple>
+  <label for="file-combine"><span class="t-drop-title">Open file</span><span class="t-drop-hint">or drop the files or PSBTs your co-signers sent back (.json, .psbt)</span></label>
+</div>
+          <div id="combine-file-status" class="t-status" role="status" aria-live="polite"></div>
+          <ul id="c-files" class="t-filelist" aria-label="Files to combine"></ul>
+          <div class="t-field"><label for="c-tx">Or paste copies of the same transaction, one hex per line</label><textarea id="c-tx" rows="5" autocomplete="off" spellcheck="false" aria-describedby="c-tx-hint"></textarea><p class="u-help" id="c-tx-hint">PSBTs (base64 or hex) are accepted too, one per line. Files and PSBTs give you a version 2 file and a PSBT back. Plain hex gives hex only.</p></div>
+          <details class="t-plain">
+            <summary>Descriptor (optional)</summary>
+            <div class="t-field"><label for="c-desc">Descriptor (JSON) or redeem script (hex)</label><textarea id="c-desc" rows="3" autocomplete="off" spellcheck="false"></textarea></div>
+          </details>
+          <div class="t-actions"><button type="submit" class="u-btn">Combine</button></div>
+        </form>
+      </div>
+      <div class="t-actions">
+  
+  <button type="button" class="t-textbtn" id="load-example">Load example</button>
+  
+</div>
+<p class="t-status" id="sample-note" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="t-res">
+      <div id="out-create" class="t-res" role="region" aria-label="Created multisig"></div>
+      <div id="out-share" class="t-res" role="region" aria-label="Descriptor to share" hidden></div>
+      <div id="out-inspect" class="t-res" role="region" aria-label="Signature status" hidden></div>
+      <div id="out-combine" class="t-res" role="region" aria-label="Combined transaction" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="u-wrap t-after">
+  <div class="u-prose">
+    <section>
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>m-of-n</strong>: m signatures needed out of n keys. Funds on the address move only when m keys agree.</li>
+        <li><strong>Descriptor</strong>: a small JSON file with the network, m, n, the keys in order, the redeem script and the address. Loading one checks that all of it fits together.</li>
+        <li><strong>Key order</strong> is part of the script. The same keys in another order make another address, unless you sort them (BIP 67).</li>
+        <li><strong>Signature status</strong> is found by checking each signature against the keys in the redeem script. It does not know whether the coins being spent belong to this multisig.</li>
+        <li><strong>PSBT</strong> (BIP174) is the format other wallets and hardware-wallet tools pass around. Open one in Sign or Combine, and export the result as a PSBT again. It must carry the previous transactions; SegWit PSBTs are refused, since Dogecoin has no SegWit.</li>
+        <li>Build the transaction in the <a href="../builder/">builder</a>, sign it elsewhere, then combine the copies here.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="u-wrap"><div class="u-pager">
+  <a href="../address/"><small>Previous</small>Address inspector</a>
+  <a class="next" href="../builder/"><small>Next</small>Transaction builder</a>
+</div></div>
+
+</main>
+
+<footer id="join">
+  <div class="wrap">
+    <div class="wow">wow.<br>come build.</div>
+    <nav aria-label="Footer"><a href="../../">Home</a><a href="../../start/">Get started</a><a href="../../shop/">Shop mode</a><a href="../../link/">Payment links</a><a href="../../tip/">Tip jars</a><a href="../../watch/">Watch</a><a href="../../pay/">Pay with DOGE</a><a href="../../signin/">Sign in with Doge</a><a href="../../wallet/">Light wallet</a><a href="../">Browser utilities</a><a href="../../cli/">Command-line tools</a><a href="../../core/">Core SDK</a><a href="../../backends/">Backends</a><a href="../../node/">Light node</a><a href="../../#dogecoin">What is Dogecoin?</a></nav>
+    <div class="fine">
+      <div class="fine-strong">Email: <a href="mailto:hello@dogejs.com">hello@dogejs.com</a><br>Code: <a href="https://github.com/DogeJS-Dev">github.com/DogeJS-Dev</a></div>
+      <p>DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="../js/multisig.js?v=202611281125" defer></script>
+</body>
+</html>

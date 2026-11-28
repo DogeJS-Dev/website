@@ -1,0 +1,32 @@
+/* Hosted payment page /p/ and its receipt. */
+.ui .lk-invoice{padding:28px;margin-bottom:20px}
+.ui .lk-inv-head h1{font-size:clamp(24px,4.4vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.ui .lk-inv-head .u-eyebrow{margin-bottom:10px}
+.ui .lk-amountbox{margin:22px 0 8px;padding:20px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
+.ui .lk-amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ui .lk-big{font:800 clamp(30px,6vw,40px)/1.1 var(--display);color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.ui .lk-unit{font:700 18px var(--display);color:var(--muted)}
+.ui .lk-eq{color:var(--muted);font-weight:600}
+.ui .lk-rate{margin-top:8px}
+.ui .lk-amountbox .u-row{margin-top:8px}
+.ui .lk-invoice .lk-dl{margin-top:12px}
+.ui .lk-invoice .lk-dl-row:last-child{border-bottom:1px solid var(--line)}
+.ui .lk-addrbox{margin-top:20px}
+.ui .lk-label{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ui .lk-addr{font:600 17px/1.5 var(--mono);color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere;word-break:break-all;margin-bottom:10px;user-select:all}
+.ui .lk-paywrap{display:grid;justify-items:center;gap:6px;margin-bottom:20px}
+.ui .lk-payhost{width:100%;display:flex;justify-content:center}
+.ui .lk-detect{text-align:center;max-width:420px}
+.ui .lk-paywrap .u-row{justify-content:center}
+.ui .lk-receipt{padding:28px;text-align:left}
+.ui .lk-receipt h2{font-size:22px;margin:0 0 14px}
+.ui .lk-check{width:56px;height:56px;border-radius:50%;background:#1E9E5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;margin:0 0 14px;animation:u-check .35s cubic-bezier(.2,1.4,.4,1)}
+@media print{
+  body.lk-print-receipt header.top,body.lk-print-receipt footer,body.lk-print-receipt .artband,body.lk-print-receipt .skip,body.lk-print-receipt .lk-invoice,body.lk-print-receipt .lk-paywrap,body.lk-print-receipt .lk-foot,body.lk-print-receipt .lk-noprint{display:none!important}
+  body.lk-print-receipt .ui,body.lk-print-receipt .lk-host{background:#fff}
+  body.lk-print-receipt .lk-receipt{display:block!important;box-shadow:none;border:0;padding:0}
+  body.lk-print-receipt .lk-narrow{max-width:none;padding:0}
+  body.lk-print-receipt .lk-printonly{display:block;margin-top:24px;color:#555;font-size:13px}
+  body.lk-print-receipt .lk-check{animation:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

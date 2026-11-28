@@ -1,0 +1,57 @@
+/* Shared by pay, signin, core and backends: a slimmer hero so the example stage starts on the first screen. */
+.phero.slim{padding:30px 0 26px}
+.phero.slim .wrap{gap:12px 40px}
+.phero.slim .lead{gap:10px;flex-basis:560px}
+.phero.slim h1{font-size:clamp(34px,5vw,58px)}
+.phero.slim .lead p{font-size:19px}
+.phero.slim .pixel{font-size:18px}
+.phero.slim .install{margin:0}
+.phero code{font-family:var(--mono);font-size:.88em;background:var(--butter);color:var(--ink);padding:.1em .4em;border-radius:6px}
+.stage .warn-line{font-size:15px;font-weight:700;color:var(--ink);margin:12px 0 0}
+.stage .simlabel{display:inline-block;font-family:var(--pixel);font-weight:700;font-size:16px;background:var(--butter);border:2px solid var(--ink);border-radius:8px;padding:4px 12px;margin:0 0 12px}
+.stage .stage-gui label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
+.stage .stage-gui input[type=text],.stage .stage-gui textarea,.stage .stage-gui select{width:100%;font:500 16px var(--body);color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;min-height:44px}
+.stage .stage-gui textarea{font-family:var(--mono);font-size:14px}
+.stage .stage-gui input:focus-visible,.stage .stage-gui select:focus-visible,.stage .stage-gui textarea:focus-visible,.stage .stage-gui button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage .stage-gui .check{display:flex;align-items:center;gap:10px;margin:8px 0}
+.stage .stage-gui .check input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+.stage .stage-gui .check label{margin:0}
+.stage .stage-gui .two{display:flex;flex-wrap:wrap;gap:0 14px}
+.stage .stage-gui .two>div{flex:1 1 140px;min-width:0}
+.stage .stage-gui p{font-size:15px;color:var(--ink-soft)}
+.stage .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.stage .stage-gui .out{font-family:var(--mono);font-size:13.5px;line-height:1.6;background:var(--cream);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;margin-top:12px;min-height:44px}
+.stage .stage-gui .ok{color:#14613A;font-weight:700}
+.stage .stage-gui .bad{color:#8A1F0B;font-weight:700}
+.stage-note{font-size:14px;color:var(--ink-soft)}
+.stage .stlookview{border-radius:16px;padding:10px;margin-top:10px;transition:background-color .2s ease}
+.stage .stlookview.dark{background:#14100a}
+.stage doge-pay{filter:none;width:100%;max-width:400px;margin:12px auto 0;display:block}
+.stage .stage-gui .pill,.stage .stage-gui .tipbtn{min-height:44px;min-width:56px;padding:0 16px;font:700 16px var(--body);border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.stage .stage-gui .pill[aria-pressed="true"]{background:var(--sun)}
+.stage .stage-gui .pill:hover{background:var(--butter)}
+.stage .stage-gui .err{color:#8A1F0B;font-weight:700;font-size:14px;min-height:1.2em;margin:6px 0 0}
+.stage .stw-line{font-family:var(--mono);font-size:13px;margin-top:10px;min-height:2.6em;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+.phero.slim .peek{left:auto;right:-30px;bottom:-60px;rotate:-8deg;width:190px}
+.phero.slim .coin.corner{display:none}
+.stage-gui.demo-box{margin:0}
+.stage .stage-gui .sv-flow{margin:8px 0 12px}
+.stage .stage-gui.demo-box .demo-cols{display:block}
+.stage #read-challenge .rc-lines{flex-basis:100%}
+.stage #read-challenge .rc-explain{flex-basis:100%}
+.stage #signin-loop doge-signin{max-width:none}
+.stage .sv-flow{grid-template-columns:1fr 46px 1fr 46px 1fr}
+.stage .sv-node{padding:10px}
+.stage .sv-node strong{font-size:14px}
+.stage .sv-node span{font-size:13px}
+@media (max-width:700px){.stage .sv-flow{grid-template-columns:1fr}}
+.phero.slim .install{font-size:14px;overflow-x:auto;white-space:nowrap;max-width:100%}
+@media (max-width:600px){
+  .phero.slim{padding:20px 0 18px}
+  .phero.slim .pixel{display:none}
+  .phero.slim h1{font-size:clamp(28px,8vw,36px)}
+  .phero.slim .lead p{font-size:16px}
+  .phero.slim .lead{gap:8px}
+  .stage{padding:18px 0 28px}
+}

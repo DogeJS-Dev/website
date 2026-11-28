@@ -1,0 +1,21 @@
+/* Light wallet landing page (wallet/index.html) only. Small additions to ui.css, using its tokens.
+   The app itself has its own stylesheet in wallet/app/. */
+.ui .wl-actions{margin-top:24px}
+.ui .u-stage-grid[hidden]{display:none}
+.ui .wl-phones{display:flex;gap:20px;justify-content:center;align-items:flex-start;width:100%}
+.ui .wl-phones .u-phone{width:min(47%,220px);border-width:8px;border-radius:32px}
+.ui .wl-info{padding:8px 0}
+.ui .wl-info h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.ui .wl-info>p{color:var(--muted);max-width:52ch}
+.ui .wl-points{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ui .wl-points li{position:relative;padding-left:28px;max-width:52ch}
+.ui .wl-points li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--accent-soft);box-shadow:inset 0 0 0 4px var(--accent)}
+.ui .wl-features .u-card{padding:22px}
+.ui .wl-features h3{font-size:17px;margin:0}
+.ui .wl-features p{font-size:15.5px}
+.ui .u-prose>section>h3+p{margin-top:0}
+.ui .u-prose .wl-features .u-card{margin:0}
+.ui .u-prose .u-steps{padding:0;margin:24px 0 0}
+.ui .u-prose .u-steps>li+li{margin-top:0}
+@media (max-width:620px){.ui .wl-phones{gap:12px}.ui .wl-phones .u-phone{border-width:6px;border-radius:24px}}
+.ui .u-doc>*{min-width:0}

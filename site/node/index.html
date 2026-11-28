@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light node: check Dogecoin headers yourself | DogeJS</title>
+<meta name="description" content="@dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="Light node: check Dogecoin headers yourself | DogeJS">
+<meta property="og:description" content="@dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dogejs.com/node/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dogejs.com/node/">
+<link rel="icon" href="../images/favicon.png?v=202611281125">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202611281125">
+<link rel="stylesheet" href="../ui.css?v=202611281125">
+<link rel="stylesheet" href="../demos/d2-pages.css?v=202611281125">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "@dogejs/node: a light Dogecoin node for Node.js",
+ "description": "Documentation for @dogejs/node 0.2.0: peer-to-peer header sync, proof-of-work, difficulty and AuxPoW verification, txout proof checks and a browser-safe verify entry.",
+ "url": "https://dogejs.com/node/",
+ "inLanguage": "en",
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "name": "@dogejs/node",
+  "programmingLanguage": ["TypeScript", "JavaScript"],
+  "runtimePlatform": "Node.js 20+",
+  "license": "https://opensource.org/license/mit"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "DogeJS",
+  "url": "https://dogejs.com/"
+ }
+}
+</script>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
+<meta name="twitter:title" content="Light node: check Dogecoin headers yourself | DogeJS">
+<meta name="twitter:description" content="@dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.">
+<meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281125">
+<link rel="manifest" href="../site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/node/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Light node", "item": "https://dogejs.com/node/"}]}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281125" alt="DogeJS" width="900" height="300"></a>
+    <nav aria-label="Main">
+      <a href="../pay/">Pay</a>
+      <a href="../signin/">Sign-in</a>
+      <a href="../wallet/">Wallet</a>
+      <a href="../tools/">Tools</a>
+      <a href="../cli/">CLI</a>
+      <a href="../core/">Core</a>
+      <a href="../backends/">Backends</a>
+      <a href="../node/" aria-current="page">Node</a>
+      <a class="cta" href="../#join">Contribute</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+  <div class="u-pagehead">
+    <div class="u-wrap">
+      <img class="u-char free flip" src="../images/doge-glasses.png?v=202611281125" alt="Doge wearing pixel sunglasses" width="228" height="265">
+      <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Light node</p>
+      <h1>Check Dogecoin block headers yourself</h1>
+      <p class="u-lead">A light node downloads headers from peers and verifies the proof of work on your own computer, so a server cannot simply tell you what is on the chain.</p>
+      <div class="u-row d2-actions"><a class="u-btn" href="#quick-start">Quick start</a><a class="u-btn alt" href="#reference">Reference</a></div>
+    </div>
+  </div>
+
+  <div class="u-stage d2-stage" id="example">
+    <div class="u-wrap">
+      <div class="u-tabs" role="tablist" aria-label="Light node examples">
+        <button class="u-tab" role="tab" type="button" id="tab-verify" aria-selected="true" aria-controls="panel-verify">Verify a real block</button>
+        <button class="u-tab" role="tab" type="button" id="tab-merkle" aria-selected="false" aria-controls="panel-merkle" tabindex="-1">Check a merkle proof</button>
+        <button class="u-tab" role="tab" type="button" id="tab-sync" aria-selected="false" aria-controls="panel-sync" tabindex="-1">Follow a sync</button>
+      </div>
+
+      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-verify" aria-labelledby="tab-verify">
+        <div class="u-stage-gui plain">
+          <div class="d2-field"><label for="v-block">Real mainnet block header</label><select id="v-block"></select></div>
+          <div class="d2-gui-row"><button class="u-btn alt sm" type="button" id="v-tamper" aria-pressed="false">Change one bit</button><span class="u-help">Then watch the check fail.</span></div>
+          <div id="v-out" aria-live="polite"></div>
+        </div>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="v-code"></code></pre></div>
+      </div>
+
+      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-merkle" aria-labelledby="tab-merkle" hidden>
+        <div class="u-stage-gui plain">
+          <div class="d2-field"><label for="m-block">Real mainnet block</label><select id="m-block"></select></div>
+          <div class="d2-gui-row"><button class="u-btn alt sm" type="button" id="m-tamper" aria-pressed="false">Change one byte</button><span class="u-help">Choose a transaction in the bottom row.</span></div>
+          <div class="d2-tree" id="m-tree"></div>
+          <div id="m-out" aria-live="polite"></div>
+        </div>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="m-code"></code></pre></div>
+      </div>
+
+      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-sync" aria-labelledby="tab-sync" hidden>
+        <div class="u-stage-gui plain">
+          <p class="d2-gui-title">Simulated sync with one peer</p>
+          <div class="d2-chain" id="s-chain" role="img" aria-label="Headers 0 to 7 and their state"></div>
+          <div>
+            <p class="u-h4" id="s-title"></p>
+            <p class="d2-small" id="s-text" aria-live="polite"></p>
+          </div>
+          <div class="d2-cmdlist d2-wire" id="s-wire"></div>
+          <div class="d2-prog" id="s-prog" role="progressbar" aria-label="Sync progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="d2-meter"><span id="s-bar"></span></div><span id="s-barlabel">0%</span></div>
+          <div id="s-final" aria-live="polite"></div>
+          <div class="d2-gui-row">
+            <button class="u-btn alt sm" type="button" id="s-back">Back</button>
+            <button class="u-btn sm accent" type="button" id="s-next">Next step</button>
+            <button class="u-btn alt sm" type="button" id="s-restart">Restart</button>
+            <button class="u-btn alt sm" type="button" id="s-details">Details</button>
+            <span class="u-help" id="s-count"></span>
+          </div>
+          <label class="d2-opt"><input type="checkbox" id="s-bad"> The peer sends a header with false proof of work</label>
+        </div>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code class="js">import { HeaderChain, HeaderSync, getChainParams } from '@dogejs/node';
+
+const chain = HeaderChain.open(getChainParams('testnet'), '/path/to/datadir');
+const sync = new HeaderSync({ chain, maxPeers: 4 });
+
+sync.on('progress', (p) => console.log(p.height, p.verifiedHeight));
+await sync.start();
+await sync.waitForSync(); // peers agree on the tip
+
+console.log(chain.height);
+sync.stop();
+chain.close();</code></pre></div>
+      </div>
+      <p class="u-cap">Blocks are real Dogecoin mainnet headers (public data). The sync is simulated.</p>
+    </div>
+  </div>
+
+  <div class="u-wrap u-doc">
+    <nav class="u-docnav" aria-label="On this page">
+      <a href="#quick-start">Quick start</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#what-gets-checked">What gets checked</a>
+      <a href="#examples">Examples</a>
+      <a href="#reference">Reference</a>
+    </nav>
+    <div class="u-prose">
+
+      <section id="quick-start">
+        <h2>Quick start</h2>
+        <p>Build the package, then sync headers. Syncing needs Node.js 20 or later, because browsers cannot open the raw TCP connections that Dogecoin peers use.</p>
+        <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>npm run build
+node dist/cli.mjs sync                 # testnet, DNS seeds, until Ctrl-C
+node dist/cli.mjs status
+node dist/cli.mjs verify-proof HEX     # a gettxoutproof result</code></pre></div>
+        <p>To try it with no network, start the bundled fake regtest peer and sync from it. This is the real output of that run.</p>
+        <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>node examples/fake-peer.mjs 28444 300 &amp;
+node dist/cli.mjs sync --network regtest --peer 127.0.0.1:28444 --exit-when-synced
+
+peer 127.0.0.1:28444 connected (/FAKE-regtest-peer:0.1/, height 300)
+height 300 verified 300 1714 headers/s peers 1
+synced: 1 peer(s) agree on the tip
+peer 127.0.0.1:28444 closed: sync stopped</code></pre></div>
+        <p>The pure checks also run in a browser or a worker, with no sockets and no storage:</p>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code class="js">import { verifyHeaderChain, verifyMerkleBlockProof } from '@dogejs/node/verify';
+
+const inclusion = verifyMerkleBlockProof(proofHex, txid); // is the transaction under this header?
+const result = verifyHeaderChain([headerHex, nextHex], {  // lowest first
+  network: 'mainnet',
+  firstHeight: 5_100_000,
+});
+if (!result.ok) console.log(result.code, result.reason);</code></pre></div>
+        <p class="u-help"><code>@dogejs/node/verify</code> is about 40 KB minified and imports nothing.</p>
+      </section>
+
+      <section id="how-it-works">
+        <h2>How it works</h2>
+        <ol class="u-steps">
+          <li><span class="num"></span><h3>Connect</h3><p>The node talks to Dogecoin peers over the peer-to-peer protocol, from DNS seeds or the peers you name.</p></li>
+          <li><span class="num"></span><h3>Download headers</h3><p>Headers are 80 bytes each, so the stored chain is about 470 MB, not the full blocks.</p></li>
+          <li><span class="num"></span><h3>Check each one</h3><p>Proof of work, difficulty, merged-mining proof, checkpoints and timestamps, in the order Dogecoin Core checks them.</p></li>
+          <li><span class="num"></span><h3>Follow the most work</h3><p>The node keeps the chain with the most work, and checks proofs against headers it verified itself.</p></li>
+        </ol>
+        <p>The node reports synced only when enough peers have nothing more to offer. By default, at least two must agree. It follows the most-work header chain and cannot see invalid transactions inside a block, which is the usual light-client assumption.</p>
+      </section>
+
+      <section id="what-gets-checked">
+        <h2>What gets checked</h2>
+        <div class="u-tablewrap"><table>
+          <thead><tr><th>Check</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>Proof of work</td><td>The scrypt hash (N=1024, r=1, p=1) of the 80 header bytes is at or below the target in its <code>bits</code> field.</td></tr>
+            <tr><td>Merged mining</td><td>For merged-mined blocks, the parent block meets the target and the merged-mining proof links it to this header, in 10 steps.</td></tr>
+            <tr><td>Chain ID</td><td>Blocks carry Dogecoin's chain ID, 0x62. Legacy version 1 and 2 blocks are only allowed before merged mining starts.</td></tr>
+            <tr><td>Linkage</td><td>The previous header must be known.</td></tr>
+            <tr><td>Difficulty</td><td><code>bits</code> must equal the value the era's rule computes from earlier headers.</td></tr>
+            <tr><td>Timestamps</td><td>After the median of the last 11 blocks, and at most 2 hours ahead of your clock.</td></tr>
+            <tr><td>Versions</td><td>At least version 3 after the BIP66 height and version 4 after the BIP65 height.</td></tr>
+            <tr><td>Checkpoints</td><td>A header at a checkpoint height must have the checkpoint hash.</td></tr>
+            <tr><td>Merkle proofs</td><td>A transaction proof must lead to the merkle root of a verified header.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="u-help">A proof is accepted only at or below the verified height. The checks do not prove that a stated difficulty is the network's unless the headers come from a synced chain.</p>
+      </section>
+
+      <section id="examples">
+        <h2>Examples</h2>
+        <h3>Three difficulty eras on mainnet</h3>
+        <p>Each era uses a different rule. Choose a real block from each and verify it in the example above.</p>
+        <ol class="d2-hl">
+          <li><span class="d2-range">0 to 144,999</span><h4>Early rules</h4><p>The difficulty retargets every 240 blocks.</p><button class="u-btn alt sm" type="button" data-show-block="0">Verify block 0</button></li>
+          <li><span class="d2-range">145,000 to 371,336</span><h4>DigiShield</h4><p>The difficulty adjusts every block.</p><button class="u-btn alt sm" type="button" data-show-block="145000">Verify block 145,000</button></li>
+          <li><span class="d2-range">371,337 and later</span><h4>Merged mining</h4><p>Blocks must carry a merged-mining proof.</p><button class="u-btn alt sm" type="button" data-show-block="371337">Verify block 371,337</button></li>
+        </ol>
+      </section>
+
+      <section id="reference">
+        <h2>Reference</h2>
+
+        <h3>Command line</h3>
+        <div class="u-tablewrap"><table>
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>sync</code></td><td>Download and verify block headers.</td></tr>
+            <tr><td><code>status</code></td><td>Show the stored chain: height, tip, verified height and chain work.</td></tr>
+            <tr><td><code>verify-proof HEX</code></td><td>Check a <code>gettxoutproof</code> result against the stored headers. Add <code>--tx RAWTX</code> to match a raw transaction.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="u-tablewrap"><table>
+          <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>--network</code></td><td><code>testnet</code> (default), <code>mainnet</code> or <code>regtest</code>.</td></tr>
+            <tr><td><code>--datadir DIR</code></td><td>Where headers are stored. Default <code>~/.dogejs-node</code>.</td></tr>
+            <tr><td><code>--peer host:port</code></td><td>Use only this peer. Repeat for more. No DNS seeds are used.</td></tr>
+            <tr><td><code>--max-peers N</code></td><td>Connections to keep. Default 4.</td></tr>
+            <tr><td><code>--min-agreeing N</code></td><td>Peers that must agree on the tip. Default 2, or 1 with one <code>--peer</code>.</td></tr>
+            <tr><td><code>--trust-checkpoints</code></td><td>Faster: skip the scrypt checks up to the last checkpoint.</td></tr>
+            <tr><td><code>--exit-when-synced</code></td><td>Stop after the peers agree on the tip.</td></tr>
+            <tr><td><code>--timeout SECONDS</code></td><td>Give up after this long.</td></tr>
+            <tr><td><code>--json</code></td><td>Machine-readable output.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>API</h3>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code class="js">import { HeaderChain, HeaderSync, getChainParams, verifyTxOutProof } from '@dogejs/node';
+
+const chain = HeaderChain.open(getChainParams('testnet'), '/path/to/datadir');
+const sync = new HeaderSync({ chain, maxPeers: 4 });
+sync.on('progress', (p) => console.log(p.height, p.verifiedHeight));
+await sync.start();
+await sync.waitForSync();
+const r = verifyTxOutProof(proofHex, chain, { rawTx, minConfirmations: 6 });
+sync.stop();
+chain.close();</code></pre></div>
+        <div class="u-tablewrap"><table>
+          <thead><tr><th>Name</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>HeaderChain</code></td><td>The stored header chain. <code>HeaderChain.open(params, datadir)</code>.</td></tr>
+            <tr><td><code>HeaderSync</code></td><td>Peers, download and verification. Emits <code>progress</code>.</td></tr>
+            <tr><td><code>verifyTxOutProof</code></td><td>Check a transaction proof against a chain.</td></tr>
+            <tr><td><code>verifyHeaderChain</code></td><td>Check a list of headers, with no storage. In <code>@dogejs/node/verify</code>.</td></tr>
+            <tr><td><code>verifyMerkleBlockProof</code></td><td>Check that a transaction is under a header. In <code>@dogejs/node/verify</code>.</td></tr>
+            <tr><td><code>parseBlockHeader</code>, <code>headerHash</code>, <code>checkAuxPowProofOfWork</code></td><td>The header checks, one at a time.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="u-help">Every failure is a <code>NodeError</code> with a <code>code</code>. Header failures also carry Dogecoin Core's reject reason in <code>reason</code>.</p>
+
+        <h3>Network parameters</h3>
+        <div class="u-tablewrap"><table>
+          <thead><tr><th>Network</th><th>Heights</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td>mainnet</td><td>0 to 144,999</td><td>Retarget every 240 blocks, with step limits.</td></tr>
+            <tr><td>mainnet</td><td>145,000 to 371,336</td><td>DigiShield every block, 60 second timespan.</td></tr>
+            <tr><td>mainnet</td><td>371,337 and later</td><td>DigiShield, merged mining required.</td></tr>
+            <tr><td>testnet</td><td>0 to 144,999</td><td>As mainnet, plus minimum-difficulty blocks after a 2-minute gap.</td></tr>
+            <tr><td>testnet</td><td>145,000 to 157,499</td><td>DigiShield, no minimum-difficulty blocks.</td></tr>
+            <tr><td>testnet</td><td>157,500 to 158,099</td><td>DigiShield with minimum-difficulty blocks after a 2-minute gap.</td></tr>
+            <tr><td>testnet</td><td>158,100 and later</td><td>As above, merged mining required. Chain ID not strict.</td></tr>
+            <tr><td>regtest</td><td>0 to 9, 10 to 19, 20 and later</td><td>Before DigiShield, DigiShield, merged mining. Proof-of-work limit 2^255-1.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Headers are stored in <code>&lt;datadir&gt;/&lt;network&gt;/headers.dat</code>, 88 bytes per block. The last hard-coded checkpoints are at mainnet height 5,050,000 and testnet height 5,900,000.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="u-wrap"><div class="u-pager">
+    <a href="../backends/"><small>Previous</small>Backends</a>
+    <a class="next" href="../pay/"><small>Next</small>Pay with DOGE</a>
+  </div></div>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join">
+  <div class="wrap">
+    <div class="wow">wow.<br>come build.</div>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../start/">Get started</a><a href="../shop/">Shop mode</a><a href="../link/">Payment links</a><a href="../tip/">Tip jars</a><a href="../watch/">Watch</a><a href="../pay/">Pay with DOGE</a><a href="../signin/">Sign in with Doge</a><a href="../wallet/">Light wallet</a><a href="../tools/">Browser utilities</a><a href="../cli/">Command-line tools</a><a href="../core/">Core SDK</a><a href="../backends/">Backends</a><a href="../node/">Light node</a><a href="../#dogecoin">What is Dogecoin?</a></nav>
+    <div class="fine">
+      <div>Email: <a href="mailto:hello@dogejs.com">hello@dogejs.com</a><br>Code: <a href="https://github.com/DogeJS-Dev">github.com/DogeJS-Dev</a></div>
+      <p>DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../demos/node-page.js?v=202611281125"></script>
+<script src="../site.js?v=202611281125" defer></script>
+</body>
+</html>

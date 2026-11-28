@@ -1,0 +1,30 @@
+{
+  "name": "@dogejs/website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The source of dogejs.com: plain static HTML, CSS and JavaScript, with a preview server, page checker and CDN upload script.",
+  "homepage": "https://dogejs.com/",
+  "bugs": {
+    "url": "https://github.com/DogeJS-Dev/website/issues",
+    "email": "hello@dogejs.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DogeJS-Dev/website.git"
+  },
+  "author": "DogeJS contributors <hello@dogejs.com> (https://dogejs.com/)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "preview": "python3 tools/strict_server.py site 8080",
+    "check": "python3 tools/check_pages.py 8080",
+    "stamp": "python3 tools/stamp.py site",
+    "refresh-bundles": "node tools/refresh-bundles.mjs",
+    "deploy:dry-run": "node deploy/upload.mjs --dry-run",
+    "deploy": "node deploy/upload.mjs",
+    "test": "python3 -m py_compile tools/strict_server.py tools/check_pages.py tools/stamp.py && node --check deploy/upload.mjs && node --check tools/refresh-bundles.mjs"
+  }
+}

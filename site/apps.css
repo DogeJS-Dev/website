@@ -1,0 +1,105 @@
+/* One look for the DogeJS app pages: /start/ /link/ /tip/ /p/ /t/ /shop/ /watch/. Load after ui.css and before the page's own file.
+   Pages with their own themes (Shop, Watch) set --ap-soft, --ap-line, --ap-line2 and --ap-text on their app container. */
+.ap-sr,.ap-offscreen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ui [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ui *{transition:none!important;animation:none!important}}
+
+/* page frame */
+.ui .ap-wrap{max-width:880px;padding-top:32px;padding-bottom:64px}
+.ui .ap-loading{padding:48px 0;text-align:center;color:var(--muted)}
+.ui .ap-eyebrow{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.ui .ap-opt{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.ui .ap-url{word-break:break-all}
+
+/* the three-step builders: /start/ /link/ /tip/ */
+.ui .ap-progress{list-style:none;display:flex;align-items:center;margin:0 0 24px;padding:0}
+.ui .ap-progress li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--muted)}
+.ui .ap-progress li+li::before{content:"";width:48px;height:2px;background:var(--line);margin:0 12px}
+.ui .ap-progress .dot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);font-size:13px;background:#fff}
+.ui .ap-progress li.is-current{color:var(--ink)}
+.ui .ap-progress li.is-current .dot{border-color:var(--ink);background:var(--accent)}
+.ui .ap-progress li.is-done{color:var(--ok)}
+.ui .ap-progress li.is-done .dot{background:var(--ok);border-color:var(--ok);color:transparent;position:relative}
+.ui .ap-progress li.is-done .dot::after{content:"";position:absolute;left:9px;top:5px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui .ap-step{margin-bottom:20px;transition:opacity .2s}
+.ui .ap-step h2{font-size:20px;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.ui .ap-step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);font:800 15px var(--display);flex:none}
+.ui .ap-step.is-dim{opacity:.55}
+.ui input.ap-big{font-size:18px;min-height:60px;padding:0 18px;font-family:var(--mono);font-weight:600}
+.ui .ap-state{min-height:22px}
+.ui .ap-state.u-ok,.ui .ap-state.u-bad{display:flex}
+.ui .u-help.u-bad{color:var(--bad)}
+.ui .ap-adv{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.ui .ap-adv summary{cursor:pointer;font-weight:700;color:var(--muted);padding:10px 0}
+.ui .ap-adv label{margin-top:12px}
+.ui .ap-more{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.ui .ap-more a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* quiet text buttons and links, the same in every page and theme */
+.ui .ap-textbtn{appearance:none;background:none;border:0;padding:0;min-height:24px;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ui .ap-textbtn{position:relative}
+.ui .ap-textbtn::after,.ui .wa-act-who::after{content:"";position:absolute;inset:-11px -8px}
+.ui .ap-textbtn:hover{color:var(--accent-deep)}
+.ui .ap-textbtn:disabled{opacity:.5;cursor:default}
+.ui .ap-textbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:3px}
+.ui .ap-textbtn.is-done{color:var(--ok);text-decoration:none}
+
+/* copy and share: the button turns green and says Copied */
+.ui .u-btn.is-done{background:var(--ok);border-color:var(--ok);color:#fff}
+.ui .ap-copy{min-width:130px;min-height:48px;flex:none}
+.ui .ap-copied{color:var(--ok);font-weight:700;min-height:24px;margin-top:8px}
+
+/* QR tile */
+.ui .ap-qr{background:#fff;border:1px solid var(--ap-line2,var(--line));border-radius:14px;overflow:hidden;line-height:0}
+.ui .ap-qr svg{display:block;width:100%;height:auto}
+.ui .ap-qr:empty{background:#FBF8EE}
+
+/* "Demo" badge: always this pill, always the word Demo */
+.ui .ap-demo{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--accent);color:#2F220C;font:800 11px var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ui .ap-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+
+/* "name not verified": text that came from whoever made the link */
+.ui .ap-unverified{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:6px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+
+/* notices: demo, offline, server not answering, saved only in memory */
+.ui .ap-notices{display:grid;gap:10px;margin-bottom:14px}
+.ui .ap-notices:empty{display:none}
+.ui .ap-notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:0;padding:12px 16px;border-radius:12px;background:var(--ap-soft,var(--bg-soft));border:1px solid var(--ap-line,var(--line));font-size:15px;color:var(--ap-text,var(--text))}
+.ui .ap-notice.is-warn{background:var(--ap-warn,#FFF3C4);color:var(--ap-warn-ink,#6B4A00);border-color:transparent}
+.ui .ap-notice.is-demo{background:var(--ap-demo-bg,var(--accent-soft));color:var(--ap-demo-ink,#5A3B00);border-color:transparent}
+.ui .ap-notice.is-ok{background:var(--ap-ok-bg,#DDF3E6);color:var(--ap-ok-ink,#0F6B3A);border-color:transparent;font-weight:600}
+dialog .ap-notice{margin-bottom:14px;padding:10px 14px;font-size:14px;background:var(--accent-soft);color:var(--text)}
+
+/* empty state */
+.ui .ap-empty{max-width:620px;margin:8px auto;padding:36px 28px;text-align:center}
+.ui .ap-empty p{max-width:46ch;margin:0 auto}
+.ui .ap-empty .u-row{justify-content:center;margin-top:24px}
+
+/* settings dialogs: Shop and Watch */
+.ui dialog .u-set>div{min-width:0}
+.ui dialog .u-set select{width:auto;min-width:180px;max-width:55%}
+.ui dialog .u-btn{white-space:nowrap}
+.ui dialog .u-set .u-btn{flex:none}
+.ui .ap-sgroup{padding:18px 0;border-bottom:1px solid var(--line)}
+.ui .ap-sgroup:first-child{padding-top:0}
+.ui .ap-sgroup:last-child{border-bottom:0;padding-bottom:0}
+.ui .ap-sgroup h4{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 12px}
+.ui .ap-sgroup label{margin-top:12px}
+.ui .ap-sgroup label:first-of-type{margin-top:0}
+.ui .ap-sgroup .u-row{margin-top:10px}
+.ui .ap-nowrap{flex-wrap:nowrap}
+.ui .ap-nowrap input{flex:1 1 auto;min-width:0}
+.ui dialog .u-ok,.ui dialog .u-bad{font-size:14.5px}
+.ui dialog .u-set small{display:block}
+
+@media(max-width:760px){
+  .ui .ap-step{padding:20px}
+  .ui .ap-progress li+li::before{width:20px;margin:0 8px}
+}
+@media(max-width:560px){
+  .ui .wa-app .u-btn,.ui .wa-app .wa-segbtn{min-height:44px}
+  .ui dialog .u-set{flex-wrap:wrap}
+  .ui dialog .u-set select{max-width:100%;width:100%}
+}
+/* touch size for the dialog close button */
+dialog.u-modal .m-x{width:44px;height:44px}

@@ -1,0 +1,8 @@
+{
+  "storageZone": "dogejs",
+  "accessKey": "YOUR-STORAGE-ZONE-PASSWORD",
+  "endpoint": "https://storage.bunnycdn.com",
+  "remotePath": "",
+  "accountApiKey": "YOUR-ACCOUNT-API-KEY-FOR-CACHE-PURGE-OR-LEAVE-EMPTY",
+  "siteHost": "dogejs.com"
+}

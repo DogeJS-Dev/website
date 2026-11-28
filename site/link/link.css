@@ -1,0 +1,61 @@
+/* Payment links, tip jars and their hosted pages. Uses ui.css tokens. Shared by /link/, /tip/, /p/ and /t/. */
+.ui .lk-narrow{max-width:680px;margin:0 auto;padding:32px 24px 64px}
+.ui h2.lk-h2{font-size:18px;margin:0 0 12px;display:block}
+.ui .lk-h3{font-size:16px;margin:0 0 6px;font-family:var(--display)}
+.ui .lk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px}
+.ui .lk-grid .lk-wide{grid-column:1/-1}
+.ui .lk-grid>div{min-width:0}
+.ui .lk-lab{display:block;font:700 14px var(--body);color:var(--ink);margin:0 0 6px}
+.ui .lk-amtrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+.ui input[type=date]{width:100%;font:500 16px var(--body);color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);min-height:48px;padding:0 14px}
+.ui input[type=date]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.ui .lk-qrcol .ap-qr{width:100%;max-width:220px;aspect-ratio:1}
+.ui .lk-out{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start}
+.ui .lk-outmain{min-width:0}
+.ui .lk-linkrow{display:flex;gap:10px}
+.ui .lk-linkrow input{min-width:0;font-family:var(--mono);font-size:14px}
+.ui .lk-pad{margin-top:12px}
+.ui .lk-more{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.ui .lk-more .u-code{margin-top:12px}
+.ui .lk-more .u-code pre{white-space:pre-wrap;word-break:break-all;font-size:13px}
+.ui .lk-set{border:0;padding:12px 0 0}
+.ui .lk-chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ui .lk-palette{display:flex;flex-wrap:wrap;gap:12px}
+.ui .lk-sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line-strong);cursor:pointer;padding:0;background:var(--c)}
+.ui .lk-sw[aria-checked="true"]{box-shadow:0 0 0 3px var(--ink)}
+.ui .lk-sw[data-color=gold],.ui [data-color=gold]{--c:#FDC606;--c-ink:#2F220C;--c-soft:#FFF3C4}
+.ui .lk-sw[data-color=ink],.ui [data-color=ink]{--c:#2F220C;--c-ink:#fff;--c-soft:#EFE9D8}
+.ui .lk-sw[data-color=green],.ui [data-color=green]{--c:#1E7F4D;--c-ink:#fff;--c-soft:#DDF2E5}
+.ui .lk-sw[data-color=blue],.ui [data-color=blue]{--c:#2A62C9;--c-ink:#fff;--c-soft:#E0EAFB}
+.ui .lk-sw[data-color=rose],.ui [data-color=rose]{--c:#C23B63;--c-ink:#fff;--c-soft:#FBE3EA}
+.ui .lk-sw[data-color=violet],.ui [data-color=violet]{--c:#6B46C1;--c-ink:#fff;--c-soft:#EAE2FA}
+.ui input.lk-initial{max-width:90px;text-align:center;font-weight:800;font-size:20px;text-transform:uppercase}
+.ui .lk-mine{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ui .lk-mine-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.ui .lk-mine-t{min-width:0;display:grid}
+.ui .lk-mine-t strong{overflow-wrap:anywhere}
+.ui .lk-minecard h2{font-size:18px}
+/* hosted pages */
+.ui .lk-host{background:var(--bg-soft);min-height:60vh}
+.ui .lk-foot{text-align:center;margin-top:28px;font-size:14px;color:var(--muted)}
+.ui .lk-foot a{font-weight:600}
+.ui .lk-invalid{text-align:center;padding:40px 28px}
+.ui .lk-invalid h1{font-size:clamp(26px,5vw,34px)}
+.ui .lk-invalid .u-row{justify-content:center}
+.ui .lk-mono{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere;word-break:break-all}
+.ui .lk-dl{margin:0;display:grid;gap:0}
+.ui .lk-dl-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ui .lk-dl-row dt{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.ui .lk-dl-row dd{margin:0;overflow-wrap:anywhere}
+.ui .lk-printonly{display:none}
+@media(max-width:760px){
+  .ui .lk-grid,.ui .lk-out,.ui .lk-more{grid-template-columns:minmax(0,1fr)}
+  .ui .lk-progress li+li::before{width:20px;margin:0 8px}
+  .ui .lk-linkrow{flex-direction:column}
+  .ui .ap-copy{width:100%}
+  .ui .lk-qrcol .ap-qr{max-width:200px}
+  .ui .lk-dl-row{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ui .lk-narrow{padding:20px 16px 48px}
+}
+.ui .lk-by{color:var(--muted);margin-top:6px;overflow-wrap:anywhere;font-size:15px}
+.ui .lk-by strong{color:var(--ink)}

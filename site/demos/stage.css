@@ -1,0 +1,21 @@
+/* Example stage: the working example at the top of a product page.
+   GUI on the left, matching code on the right. Stacks (GUI first) under 900px.
+   Shared by every product page. Page-specific rules go in that page's own CSS. */
+.stage{background:var(--cream);border-bottom:3px solid var(--ink);padding:26px 0 36px}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.stage-tab{min-height:44px;padding:0 18px;font:700 16px var(--body);border-radius:999px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.stage-tab:hover{background:var(--butter)}
+.stage-tab[aria-selected="true"]{background:var(--sun)}
+.stage-tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stage-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage-gui{min-width:0;background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--sun);padding:20px;color:var(--ink);min-height:420px}
+.stage-gui[hidden],.stage-pane[hidden]{display:none}
+.stage-code{min-width:0}
+.stage-code .codebox{margin:0}
+.stage-code .codebox pre{max-height:520px;overflow:auto}
+.stage-cap{font-size:14px;line-height:1.5;color:var(--ink-soft);margin:14px 0 0;max-width:60em}
+.stage-cap strong{color:var(--ink)}
+@media (max-width:900px){
+  .stage-grid{grid-template-columns:minmax(0,1fr)}
+  .stage-gui{min-height:0;box-shadow:5px 5px 0 var(--sun)}
+}

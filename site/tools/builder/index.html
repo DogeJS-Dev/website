@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsigned Dogecoin transaction builder | DogeJS</title>
+<meta name="description" content="Choose coins, add outputs and a change address, see the fee and checks, and export an unsigned Dogecoin transaction to sign elsewhere. No keys.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="Unsigned Dogecoin transaction builder | DogeJS">
+<meta property="og:description" content="Choose coins, add outputs and a change address, see the fee and checks, and export an unsigned Dogecoin transaction to sign elsewhere. No keys.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dogejs.com/tools/builder/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dogejs.com/tools/builder/">
+<link rel="icon" href="../../images/favicon.png?v=202611281125">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=202611281125">
+<link rel="stylesheet" href="../../ui.css?v=202611281125">
+<link rel="stylesheet" href="../tools.css?v=202611281125">
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611281125" alt="DogeJS" width="900" height="300"></a>
+    <nav aria-label="Main">
+      <a href="../../pay/">Pay</a>
+      <a href="../../signin/">Sign-in</a>
+      <a href="../../wallet/">Wallet</a>
+      <a href="../" aria-current="page">Tools</a>
+      <a href="../../cli/">CLI</a>
+      <a href="../../core/">Core</a>
+      <a href="../../backends/">Backends</a>
+      <a href="../../node/">Node</a>
+      <a class="cta" href="#join">Contribute</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+<div class="u-pagehead">
+  <div class="u-wrap">
+    <p class="u-crumbs"><a href="../../">DogeJS</a> / <a href="../../#toolkit">All tools</a> / <a href="../">Browser utilities</a> / Transaction builder</p>
+    <h1>Transaction builder</h1>
+    <p class="u-lead">Choose the coins to spend and where they go. The builder works out the fee and exports an unsigned transaction to sign in your own wallet.</p>
+    <p class="t-quiet">Runs entirely in your browser. The optional coin loader contacts only the endpoint you type, and only when you press its button.</p>
+  </div>
+</div>
+
+<div class="u-wrap t-page">
+  <div class="t-work wide">
+    <div class="u-card flat t-in">
+      <form id="builder-form" novalidate>
+        <div class="t-toolbar">
+          <fieldset class="t-seggroup"><legend>Network</legend><div class="t-seg"><label><input type="radio" name="net" value="testnet" checked><span>Testnet</span></label><label><input type="radio" name="net" value="mainnet"><span>Mainnet</span></label></div></fieldset>
+          <fieldset class="t-seggroup"><legend>What to send</legend><div class="t-seg"><label><input type="radio" name="mode" value="payments" id="mode-payments" checked><span>Amounts I list</span></label><label><input type="radio" name="mode" value="sweep" id="mode-sweep"><span>Everything to one address</span></label></div></fieldset>
+        </div>
+        <p id="mainnet-banner" class="u-help" hidden>Mainnet selected: amounts are real DOGE.</p>
+        <div class="drop t-drop" id="drop-file">
+  <input type="file" id="file-file" accept=".json,.txt,.psbt,application/json,text/plain,application/octet-stream">
+  <label for="file-file"><span class="t-drop-title">Open file</span><span class="t-drop-hint">or drop a DogeJS transaction file to edit it (.json)</span></label>
+</div>
+        <div id="file-status" class="t-status" role="status" aria-live="polite"></div>
+        <div class="t-section-title"><h2>Coins to spend</h2></div>
+        <p class="u-help">Paste each coin&rsquo;s previous transaction when you can. The amount is then read from it and verified; a typed amount cannot be checked.</p>
+        <div id="utxos" class="t-list"></div>
+        <button type="button" class="u-btn alt sm t-add" id="add-utxo">Add a coin</button>
+      </form>
+      <details id="endpoint-details" class="t-plain t-endpoint">
+        <summary>Load coins from an endpoint (optional)</summary>
+        <form id="endpoint-form" novalidate>
+          <p class="u-help">Contacts only the endpoint you type, and only when you press a button. It checks which network the endpoint serves first. There is no default endpoint: use your own node or indexer.</p>
+          <div class="t-grid2">
+            <div class="t-field"><label for="endpoint">Endpoint (https)</label><input id="endpoint" type="text" autocomplete="off" spellcheck="false" placeholder="https://your-indexer.example/api"></div>
+            <div class="t-field"><label for="load-address">Address whose coins to list</label><input id="load-address" type="text" autocomplete="off" spellcheck="false"></div>
+          </div>
+          <div class="t-actions">
+            <button type="button" class="u-btn alt sm" id="check-net">Check network</button>
+            <button type="button" class="u-btn sm" id="load">Load coins</button>
+          </div>
+        </form>
+        <div id="load-status" class="t-status" role="status" aria-live="polite"></div>
+      </details>
+      <form id="builder-form-2" novalidate>
+        <div class="t-section-title"><h2 id="outputs-title">Where the coins go</h2></div>
+        <p id="sweep-note" class="u-help" hidden>Every listed coin is spent. The address receives the total minus the fee, with no change output.</p>
+        <div id="outputs" class="t-list"></div>
+        <button type="button" class="u-btn alt sm t-add" id="add-output">Add a payment</button>
+        <div class="t-section-title"><h2>Options</h2></div>
+        <div class="t-grid2">
+          <div class="t-field"><label for="feerate">Fee rate (DOGE per kB)</label><input id="feerate" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01 (recommended)"></div>
+          <div id="selection-wrap" class="t-field"><label for="selection">Which coins to use</label><select id="selection">
+            <option value="all" selected>Every listed coin</option>
+            <option value="largest-first">Largest first</option>
+            <option value="in-order">In the order listed</option>
+          </select></div>
+        </div>
+        <div class="t-grid2">
+          <div class="t-field"><label for="opreturn">Note on the chain (OP_RETURN)</label><input id="opreturn" type="text" autocomplete="off" spellcheck="false" aria-describedby="opreturn-hint"><p class="u-help" id="opreturn-hint">At most 80 bytes. Public forever. Start with 0x for hex.</p></div>
+          <div id="change-wrap" class="t-field"><label for="change">Change address (yours)</label><input id="change" type="text" autocomplete="off" spellcheck="false" aria-describedby="change-hint"><p class="u-help" id="change-hint">What is left after payments and fee goes here.</p></div>
+        </div>
+        <div class="t-check"><input id="requireprev" type="checkbox"><label for="requireprev">Require previous transactions (refuse coins whose amount cannot be verified)</label></div>
+        <p class="u-help">Nothing here signs. There is no field for a private key or recovery phrase.</p>
+        <div class="t-actions">
+  <button type="submit" class="u-btn">Build transaction</button>
+  <button type="button" class="t-textbtn" id="load-example">Load example</button>
+  <button type="button" class="t-textbtn" id="clear">Clear</button>
+</div>
+<p class="t-status" id="sample-note" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+    <div class="t-res t-sticky">
+      <div id="build-out" class="t-res" role="region" aria-label="Built transaction"></div>
+    </div>
+  </div>
+  <div id="build-detail" class="t-res t-detail"></div>
+</div>
+
+<div class="u-wrap t-after">
+  <div class="u-prose">
+    <section>
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>Unsigned</strong>: nothing here signs. Sign the saved file in your own wallet or with the command-line tool, or collect signatures on the <a href="../multisig/">multisig page</a>.</li>
+        <li><strong>Change</strong>: the rest of a coin goes back to you. Less than 0.01 DOGE of leftover goes to the miners, as Dogecoin Core&rsquo;s wallet does.</li>
+        <li><strong>Fee</strong>: inputs minus outputs, so a wrong amount quietly changes it. The fee guard checks it against the size, the relay minimum and the ceiling.</li>
+        <li><strong>Everything to one address</strong> spends every coin and takes the fee out of the amount. <strong>Fee from this amount</strong> on a payment does the same for that payment, like <code>subtractfeefromamount</code>.</li>
+        <li><strong>Dust</strong>: outputs below 0.01 DOGE are refused. Sizes assume 72-byte signatures, so the signed transaction is never larger than shown.</li>
+        <li>A loaded endpoint can hide coins or list spent ones. The page verifies each coin against its previous transaction, but cannot know it is still unspent.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="u-wrap"><div class="u-pager">
+  <a href="../multisig/"><small>Previous</small>Multisig coordinator</a>
+  <a class="next" href="../units/"><small>Next</small>Units and fees</a>
+</div></div>
+
+</main>
+
+<footer id="join">
+  <div class="wrap">
+    <div class="wow">wow.<br>come build.</div>
+    <nav aria-label="Footer"><a href="../../">Home</a><a href="../../start/">Get started</a><a href="../../shop/">Shop mode</a><a href="../../link/">Payment links</a><a href="../../tip/">Tip jars</a><a href="../../watch/">Watch</a><a href="../../pay/">Pay with DOGE</a><a href="../../signin/">Sign in with Doge</a><a href="../../wallet/">Light wallet</a><a href="../">Browser utilities</a><a href="../../cli/">Command-line tools</a><a href="../../core/">Core SDK</a><a href="../../backends/">Backends</a><a href="../../node/">Light node</a><a href="../../#dogecoin">What is Dogecoin?</a></nav>
+    <div class="fine">
+      <div class="fine-strong">Email: <a href="mailto:hello@dogejs.com">hello@dogejs.com</a><br>Code: <a href="https://github.com/DogeJS-Dev">github.com/DogeJS-Dev</a></div>
+      <p>DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="../js/builder.js?v=202611281125" defer></script>
+</body>
+</html>

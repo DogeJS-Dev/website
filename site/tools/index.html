@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser tools for Dogecoin | DogeJS</title>
+<meta name="description" content="Free Dogecoin utilities that run entirely in your browser: decode a transaction, inspect an address, coordinate a multisig, build an unsigned transaction.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="Browser tools for Dogecoin | DogeJS">
+<meta property="og:description" content="Free Dogecoin utilities that run entirely in your browser: decode a transaction, inspect an address, coordinate a multisig, build an unsigned transaction.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dogejs.com/tools/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dogejs.com/tools/">
+<link rel="icon" href="../images/favicon.png?v=202611281125">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202611281125">
+<link rel="stylesheet" href="../ui.css?v=202611281125">
+<link rel="stylesheet" href="tools.css?v=202611281125">
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281125" alt="DogeJS" width="900" height="300"></a>
+    <nav aria-label="Main">
+      <a href="../pay/">Pay</a>
+      <a href="../signin/">Sign-in</a>
+      <a href="../wallet/">Wallet</a>
+      <a href="./" aria-current="page">Tools</a>
+      <a href="../cli/">CLI</a>
+      <a href="../core/">Core</a>
+      <a href="../backends/">Backends</a>
+      <a href="../node/">Node</a>
+      <a class="cta" href="#join">Contribute</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+<div class="u-pagehead">
+  <div class="u-wrap">
+    <p class="u-crumbs"><a href="../">DogeJS</a> / Browser utilities</p>
+    <h1>Browser utilities</h1>
+    <p class="u-lead">Decode a transaction, check an address, coordinate a multisig or build an unsigned transaction. Five static pages, no server.</p>
+    <p class="t-quiet">Runs entirely in your browser.</p>
+  </div>
+</div>
+
+<div class="u-wrap t-page">
+  <div class="t-grid">
+      <a class="u-card u-product" href="decode/#sample">
+        <div class="shot"><div class="u-browser"><img src="../images/shots/tools-decode-desktop.webp?v=202611281125" alt="The transaction decoder showing a decoded testnet payment: a summary, then one input flowing to three outputs with the fee between them." width="900" height="600" loading="lazy"></div></div>
+        <div class="body"><h2>Transaction decoder</h2><p>Read a raw transaction: inputs, outputs, fee and signatures.</p><span class="u-link">Open with an example</span></div>
+      </a>
+      <a class="u-card u-product" href="address/#sample">
+        <div class="shot"><div class="u-browser"><img src="../images/shots/tools-address-desktop.webp?v=202611281125" alt="The address inspector showing a valid testnet address with its network, type and hash160." width="900" height="550" loading="lazy"></div></div>
+        <div class="body"><h2>Address inspector</h2><p>Check an address, a public key or a signed message.</p><span class="u-link">Open with an example</span></div>
+      </a>
+      <a class="u-card u-product" href="multisig/#sample">
+        <div class="shot"><div class="u-browser"><img src="../images/shots/tools-multisig-desktop.webp?v=202611281125" alt="The multisig coordinator showing a 2-of-3 key board with two keys signed." width="900" height="600" loading="lazy"></div></div>
+        <div class="body"><h2>Multisig coordinator</h2><p>Create an m-of-n address, track signatures, combine copies.</p><span class="u-link">Open with an example</span></div>
+      </a>
+      <a class="u-card u-product" href="builder/#sample">
+        <div class="shot"><div class="u-browser"><img src="../images/shots/tools-builder-desktop.webp?v=202611281125" alt="The transaction builder with one coin and one payment, and a live summary of totals, fee and fee guard." width="900" height="600" loading="lazy"></div></div>
+        <div class="body"><h2>Transaction builder</h2><p>Pick coins, add outputs, see the fee, export it unsigned.</p><span class="u-link">Open with an example</span></div>
+      </a>
+      <a class="u-card u-product" href="units/#sample">
+        <div class="shot"><div class="u-browser"><img src="../images/shots/tools-units-desktop.webp?v=202611281125" alt="The units and fees tool converting 12.5 DOGE to koinu, with a fee calculator and a bar." width="900" height="600" loading="lazy"></div></div>
+        <div class="body"><h2>Units and fees</h2><p>Convert DOGE and koinu, and calculate fees with Core numbers.</p><span class="u-link">Open with an example</span></div>
+      </a>
+  </div>
+</div>
+
+<div class="u-wrap t-after">
+  <div class="u-prose">
+    <section>
+      <h2>One file moves between them</h2>
+      <p>The builder, the multisig page and the decoder read and write the same DogeJS transaction file (version 2). The command-line tool and the wallet open it too, and files from earlier versions open here as well.</p>
+      <ol class="t-flowline">
+        <li><strong>Builder</strong>Build an unsigned file.</li>
+        <li><strong>Multisig</strong>Share it, collect signatures.</li>
+        <li><strong>Your wallet or the CLI</strong>Sign it. These pages never sign.</li>
+        <li><strong>Decoder</strong>Check the result, then broadcast it yourself.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Check it yourself</h2>
+      <p>Open your browser&rsquo;s developer tools, go to the Network tab and use a tool: your data causes no requests. Each page carries a strict Content Security Policy that blocks every connection the page does not need. Only the builder may reach out, and only to an endpoint you type. Save the <code>tools</code> folder and the pages work offline.</p>
+    </section>
+  </div>
+</div>
+
+<div class="u-wrap"><div class="u-pager">
+  <a href="../wallet/"><small>Previous</small>Light wallet</a>
+  <a class="next" href="decode/"><small>Next</small>Transaction decoder</a>
+</div></div>
+
+</main>
+
+<footer id="join">
+  <div class="wrap">
+    <div class="wow">wow.<br>come build.</div>
+    <nav aria-label="Footer"><a href="../">Home</a><a href="../start/">Get started</a><a href="../shop/">Shop mode</a><a href="../link/">Payment links</a><a href="../tip/">Tip jars</a><a href="../watch/">Watch</a><a href="../pay/">Pay with DOGE</a><a href="../signin/">Sign in with Doge</a><a href="../wallet/">Light wallet</a><a href="./">Browser utilities</a><a href="../cli/">Command-line tools</a><a href="../core/">Core SDK</a><a href="../backends/">Backends</a><a href="../node/">Light node</a><a href="../#dogecoin">What is Dogecoin?</a></nav>
+    <div class="fine">
+      <div class="fine-strong">Email: <a href="mailto:hello@dogejs.com">hello@dogejs.com</a><br>Code: <a href="https://github.com/DogeJS-Dev">github.com/DogeJS-Dev</a></div>
+      <p>DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.</p>
+    </div>
+  </div>
+</footer>
+
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+</html>

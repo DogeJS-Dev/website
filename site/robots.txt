@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /wallet/app/
+
+Sitemap: https://dogejs.com/sitemap.xml
