@@ -204,3 +204,6 @@
 .ui .wa-act-head .ap-textbtn{font-size:14px;color:var(--muted)}
 .ui .wa-add-hint{margin:0}
 .ui .wa-app .ap-one{border:0;box-shadow:none;background:none;padding:12px 0}
+.ui .wa-grid>*,.ui .wa-hist{min-width:0}
+.ui .wa-hist .wa-filter,.ui .wa-hist .wa-filters{flex-wrap:wrap}
+@media(min-width:1000px) and (max-width:1500px){.ui .wa-table th,.ui .wa-table td{padding-left:3px;padding-right:3px}.ui .wa-table{font-size:14px}}

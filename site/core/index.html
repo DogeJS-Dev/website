@@ -14,14 +14,15 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/core/">
-<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="icon" href="../images/favicon.png?v=202611291136">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281826">
-<link rel="stylesheet" href="../ui.css?v=202611281826">
-<link rel="stylesheet" href="../docs.css?v=202611281826">
-<link rel="stylesheet" href="../demos/d2-pages.css?v=202611281826">
+<link rel="stylesheet" href="../styles.css?v=202611291136">
+<link rel="stylesheet" href="../ui.css?v=202611291136">
+<link rel="stylesheet" href="../docs.css?v=202611291136">
+<link rel="stylesheet" href="../product.css?v=202611291136">
+<link rel="stylesheet" href="../demos/dev-docs.css?v=202611291136">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -54,7 +55,7 @@
 <meta name="twitter:title" content="Core SDK: keys, wallets and transactions | DogeJS">
 <meta name="twitter:description" content="@dogejs/core 0.4.0 makes Dogecoin keys, HD wallets and addresses, signs messages, and builds, signs and checks transactions.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611291136">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/core/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Core SDK", "item": "https://dogejs.com/core/"}]}]}</script>
 </head>
@@ -63,11 +64,11 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
-        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Doge on X</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
         <li class="nav-dd">
           <details>
             <summary class="nav-top">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -108,87 +109,40 @@
 
 <main id="top" class="ui">
 
-  <div class="u-pagehead">
-    <div class="u-wrap">
-      <img class="u-char badge" src="../images/sticker-cheer.jpg?v=202611281826" alt="Doge cheering" width="460" height="460">
+<section class="pr-hero">
+  <div class="u-wrap pr-hero-in">
+    <div class="pr-hero-text">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Core SDK</p>
       <h1>Keys, coins and signatures in JavaScript</h1>
-      <p class="u-lead">Make Dogecoin wallets, addresses and transactions in the browser or in Node, with no server.</p>
-      <div class="y-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-promise">Make Dogecoin wallets, addresses and transactions in the browser or in Node, with no server.</p>
+      <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-note">npm install @dogejs/core. Browsers and Node 20 or later, plain ES modules, no server.</p>
+    </div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-core-keys.webp?v=202611291136" alt="A run example: keys and an HD wallet, three derived addresses and the output they printed." width="1440" height="1262"></div></div>
+  </div>
+</section>
+
+<section class="pr-sec" id="features" aria-labelledby="h-feat">
+  <div class="u-wrap">
+    <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
+    <div class="pr-feats">
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-validate.webp?v=202611291136" alt="A run example validating addresses: a mainnet address, a testnet address, one with a typo and plain text, with the output." width="1440" height="1262" loading="lazy"></div></div><div class="pr-row-text"><h3>Check an address before you use it</h3><p>Addresses carry a checksum. The library tells you whether one is valid, which network it belongs to and what kind it is.</p><ul class="pr-ticks"><li>One changed character fails the checksum</li><li>Mainnet and testnet addresses are told apart</li><li>Plain functions you can call anywhere</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-message.webp?v=202611291136" alt="A run example signing and verifying a message, with the output: verifies true, other message false." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Sign a message and verify it</h3><p>Prove you control an address by signing a message. Anyone can check the signature, and a changed message fails.</p><ul class="pr-ticks"><li>Signatures are 88 base64 characters</li><li>Recover the signer from the signature</li><li>The same format wallets use</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-payment.webp?v=202611291136" alt="A run example that builds and signs a payment, with the transaction it printed." width="1440" height="1166" loading="lazy"></div></div><div class="pr-row-text"><h3>Build and sign a payment</h3><p>Give the builder your coins, the recipient and a change address. It works out the fee and signs. Amounts are exact whole numbers, never floats.</p><ul class="pr-ticks"><li>Choose who pays the fee, or sweep everything</li><li>Amounts are bigint koinu</li><li>Runs on the test network first</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-multisig.webp?v=202611291136" alt="A run example of a 2-of-3 multisig: signatures added one at a time, with the output." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig and PSBT files</h3><p>Build a 2-of-3 vault, let each cosigner sign their own copy and combine them. PSBT files and transaction files carry the same transactions to other tools.</p><ul class="pr-ticks"><li>Count signatures and see who is still missing</li><li>PSBT version 0, with SegWit fields refused</li><li>Transaction files carry a checksum</li></ul></div></article>
     </div>
   </div>
+</section>
 
-    <section class="y-show" aria-label="Screenshots of the Core stage"><div class="u-wrap"><div class="y-show-row">
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-core-wallet.webp?v=202611281826" alt="The Core stage tab for wallets and addresses." width="1040" height="1214" loading="lazy"></div><figcaption>Wallets and addresses</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-core-address.webp?v=202611281826" alt="The address stage tab." width="1040" height="914" loading="lazy"></div><figcaption>Check an address</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-core-sign.webp?v=202611281826" alt="The signing stage tab." width="1040" height="1100" loading="lazy"></div><figcaption>Sign a message</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-core-pay.webp?v=202611281826" alt="The payments stage tab." width="1040" height="1298" loading="lazy"></div><figcaption>Build and sign a payment</figcaption></figure>
-<figure class="y-fig wide"><div class="u-browser"><img src="../images/shots/y-core-code.webp?v=202611281826" alt="The code for the stage as a screenshot." width="1040" height="938" loading="lazy"></div><figcaption>The code behind it</figcaption></figure>
-</div></div></section>
-
-  <div class="u-stage d2-stage" id="example">
-    <div class="u-wrap">
-      <div class="u-tabs" role="tablist" aria-label="Core examples">
-        <button class="u-tab" role="tab" type="button" id="tab-wallet" aria-selected="true" aria-controls="panel-wallet">Make a wallet</button>
-        <button class="u-tab" role="tab" type="button" id="tab-address" aria-selected="false" aria-controls="panel-address" tabindex="-1">Check an address</button>
-        <button class="u-tab" role="tab" type="button" id="tab-sign" aria-selected="false" aria-controls="panel-sign" tabindex="-1">Sign a message</button>
-        <button class="u-tab" role="tab" type="button" id="tab-pay" aria-selected="false" aria-controls="panel-pay" tabindex="-1">Build a payment</button>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-wallet" aria-labelledby="tab-wallet">
-        <div class="u-stage-gui plain">
-          <div class="d2-gui-head"><p class="d2-gui-title">Demo key</p><span id="w-setbar"></span></div>
-          <div id="w-chips"></div>
-          <div class="d2-gui-row"><button class="u-btn sm accent" type="button" id="w-make">Make a new wallet</button></div>
-          <div id="w-out" aria-live="polite"></div>
-          <p class="u-help">Made in your browser. Nothing is stored or sent.</p>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="w-code"></code></pre></div>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-address" aria-labelledby="tab-address" hidden>
-        <div class="u-stage-gui plain">
-          <div class="d2-field">
-            <label for="a-input">Dogecoin address</label>
-            <input type="text" id="a-input" autocomplete="off" spellcheck="false" placeholder="n...">
-          </div>
-          <div class="d2-gui-row">
-            <button class="u-btn alt sm" type="button" id="a-testnet">Testnet address</button>
-            <button class="u-btn alt sm" type="button" id="a-mainnet">Mainnet address</button>
-            <button class="u-btn alt sm" type="button" id="a-typo">With a typo</button>
-          </div>
-          <div id="a-out" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="a-code"></code></pre></div>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-sign" aria-labelledby="tab-sign" hidden>
-        <div class="u-stage-gui plain">
-          <p class="d2-gui-title">Demo key (testnet)</p>
-          <div class="d2-field">
-            <label for="s-message">Message</label>
-            <input type="text" id="s-message" value="I own this address." autocomplete="off">
-          </div>
-          <div class="d2-gui-row"><button class="u-btn sm accent" type="button" id="s-sign">Sign</button><span class="u-help">Then change one letter of the message.</span></div>
-          <div id="s-out" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="s-code"></code></pre></div>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-pay" aria-labelledby="tab-pay" hidden>
-        <div class="u-stage-gui plain">
-          <div class="d2-gui-head"><p class="d2-gui-title">Two made-up coins: 6 and 4 DOGE</p><span id="p-setbar"></span></div>
-          <div id="p-chips"></div>
-          <div class="d2-field"><label for="p-amount">Amount (DOGE)</label><input type="text" id="p-amount" value="7.5" inputmode="decimal" autocomplete="off"></div>
-          <div id="p-out" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="p-code"></code></pre></div>
-      </div>
-      <p class="u-cap">Demo data on the Dogecoin test network. Keys and coins are made up in this page.</p>
-    </div>
+<section class="pr-band" aria-labelledby="h-band">
+  <div class="u-wrap">
+    <h2 id="h-band">Keys, coins and signatures in JavaScript</h2>
+    <p>Open source, MIT licensed, on GitHub.</p>
+    <div class="pr-cta"><a class="u-btn accent" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
   </div>
+</section>
 
-    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
 <div class="u-wrap u-doc">
     <nav class="u-docnav" aria-label="On this page">
       <a href="#quick-start">Quick start</a>
@@ -238,38 +192,52 @@ root.wipe();</code></pre></div>
 
         <h3>Who pays the fee</h3>
         <p>By default you pay the fee on top. With <code>subtractFeeFrom</code> the recipient pays it, and <code>buildSweep</code> sends everything to one address.</p>
-        <div class="u-card flat d2-demo" id="fee-demo">
-          <div class="d2-field"><label for="fee-amount">Amount to send (DOGE, out of 10)</label><input type="text" id="fee-amount" value="4" inputmode="decimal" autocomplete="off"></div>
-          <div role="radiogroup" aria-label="Who pays the fee" class="d2-gui-row">
-            <label class="d2-opt"><input type="radio" name="fee-mode" value="standard" checked> You pay, on top</label>
-            <label class="d2-opt"><input type="radio" name="fee-mode" value="subtract"> The recipient pays</label>
-            <label class="d2-opt"><input type="radio" name="fee-mode" value="sweep"> Sweep everything</label>
-          </div>
-          <div>
-            <div class="d2-bar" id="fee-bar" aria-hidden="true"><span class="pay"></span><span class="chg"></span><span class="fee"></span></div>
-            <ul class="d2-legend" id="fee-legend" aria-live="polite"></ul>
-          </div>
-          <div id="fee-out" aria-live="polite"></div>
-          <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="fee-code"></code></pre></div>
-        </div>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code><span class="k">import</span> { TransactionBuilder, buildSweep, formatDoge, parseDoge, testnet } <span class="k">from</span> <span class="s">'@dogejs/core'</span>;
+
+<span class="c">// coins: two made-up coins, 6 and 4 DOGE, each with its prevTxHex</span>
+<span class="k">const</span> built = <span class="k">new</span> TransactionBuilder({ network: testnet, requirePrevTx: true })
+  .addUtxo(coins[0]).addUtxo(coins[1])
+  .addOutput(shopAddress, parseDoge(<span class="s">'4'</span>))
+  .setChangeAddress(changeAddress)
+  .build();
+
+built.mode;                                    <span class="c">// 'standard'</span>
+built.tx.outputs.map((o) =&gt; formatDoge(o.value)); <span class="c">// ['4', '1.99774']</span>
+formatDoge(built.fee);                           <span class="c">// '0.00226'</span></code></pre></div>
 
         <h3>2-of-3 multisig</h3>
-        <p>Three people hold keys, any two can spend. Select a key to sign with it. <code>inspectMultisigInput</code> reports who has signed and who is missing.</p>
-        <div class="u-card flat d2-demo" id="ms-demo">
-          <div class="d2-keys" id="ms-keys"></div>
-          <div class="d2-meter" id="ms-meter" role="progressbar" aria-label="Signatures collected" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><span></span></div>
-          <div id="ms-out" aria-live="polite"></div>
-          <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="ms-code"></code></pre></div>
-        </div>
+        <p>Three people hold keys, any two can spend. <code>inspectMultisigInput</code> reports who has signed and who is missing.</p>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code><span class="k">import</span> { multisigScript, p2shAddressFromScript, p2shScriptForRedeemScript, signInputs,
+  combineMultisigInput, inspectMultisigInput, verifyInput, testnet } <span class="k">from</span> <span class="s">'@dogejs/core'</span>;
+
+<span class="k">const</span> redeem = multisigScript(2, [pubA, pubB, pubC]);
+<span class="k">const</span> address = p2shAddressFromScript(redeem, testnet);
+<span class="k">const</span> prevScript = p2shScriptForRedeemScript(redeem);
+<span class="c">// built: an unsigned transaction that spends a coin held by address</span>
+
+<span class="k">const</span> first = signInputs(built.tx, built.prevouts, [wifA]);     <span class="c">// OP_0 &lt;sigA&gt; OP_0 &lt;redeem&gt;</span>
+<span class="k">const</span> other = signInputs(built.tx, built.prevouts, [wifC]);     <span class="c">// same unsigned tx</span>
+<span class="k">const</span> both = combineMultisigInput(first, 0, [other.inputs[0].scriptSig], redeem, prevScript);
+
+<span class="c">// Signed so far in this demo: nobody</span>
+inspectMultisigInput(both, 0, redeem, prevScript);
+<span class="c">// signed keys [], missing [0,1,2], complete false</span></code></pre></div>
 
         <h3>A transaction file</h3>
-        <p>Build on one machine, sign on another. The file is read strictly and carries a checksum. Press Sign, or change one digit and watch it get refused.</p>
-        <div class="u-card flat d2-demo" id="tf-demo">
-          <div class="d2-gui-row"><button class="u-btn sm accent" type="button" id="tf-sign">Sign with the demo key</button><button class="u-btn alt sm" type="button" id="tf-edit">Change one digit</button><button class="u-btn alt sm" type="button" id="tf-reset">Reset</button></div>
-          <div class="d2-field"><label for="tf-text">dogejs-tx file</label><textarea id="tf-text" spellcheck="false" rows="10"></textarea></div>
-          <div id="tf-out" aria-live="polite"></div>
-          <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="tf-code"></code></pre></div>
-        </div>
+        <p>Build on one machine, sign on another. The file is read strictly and carries a checksum. Change one digit and the file is refused.</p>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code><span class="k">import</span> { createTxFile, serializeTxFile, parseTxFile, addTxFileSignatures, signInputs, testnet } <span class="k">from</span> <span class="s">'@dogejs/core/txfile'</span>;
+<span class="c">// signInputs comes from '@dogejs/core'</span>
+
+<span class="c">// online machine: write the file</span>
+<span class="k">const</span> file = createTxFile({ network: testnet, tx: built.tx, prevouts: built.prevouts, changeIndex: built.changeIndex, requirePrevTx: true });
+<span class="k">const</span> text = serializeTxFile(file);
+
+<span class="c">// offline machine: read it strictly, sign, write it back</span>
+<span class="k">const</span> f = parseTxFile(text, { network: testnet, requirePrevTx: true });
+<span class="k">const</span> signed = addTxFileSignatures(f, signInputs(f.tx, f.inputs, [wif]));
+signed.state;   <span class="c">// 'signed'</span>
+
+parseTxFile(editedText); <span class="c">// throws DogeError FILE_CHECKSUM after any edit</span></code></pre></div>
 
         <h3>Share a transaction as a PSBT</h3>
         <p>A PSBT (BIP174) is the file other wallets and hardware-wallet tools pass around. <code>@dogejs/core/psbt</code> reads and writes version 0. Dogecoin has no SegWit, so SegWit fields are refused. The signer only signs with the full previous transaction, and takes the amounts from it alone.</p>
@@ -296,15 +264,7 @@ done.complete;                                     // true
 const tx = extractPsbtTransaction(done.psbt);      // verified, ready to broadcast</code></pre></div>
         <p>For several signers, call <code>signPsbt</code> on each copy and join them with <code>combinePsbts</code> before <code>finalizePsbt</code>. Files convert both ways with <code>psbtToTxFile</code> and <code>txFileToPsbt</code>. The <a href="../tools/decode/">decoder</a> and <a href="../tools/multisig/">multisig page</a> open PSBTs, and <a href="../cli/#psbt"><code>dogejs psbt</code></a> works with them on the command line.</p>
 
-        <h3>Unit converter</h3>
-        <p>DOGE and koinu convert exactly. Extra decimals are refused, not rounded.</p>
-        <div class="u-card flat d2-demo" id="un-demo">
-          <div class="d2-field-row">
-            <div class="d2-field"><label for="un-doge">DOGE</label><input type="text" id="un-doge" inputmode="decimal" autocomplete="off"></div>
-            <div class="d2-field"><label for="un-koinu">Koinu</label><input type="text" id="un-koinu" inputmode="numeric" autocomplete="off"></div>
-          </div>
-          <div id="un-out" aria-live="polite"></div>
-        </div>
+        
       </section>
 
       <section id="how-it-is-tested">
@@ -667,7 +627,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -687,11 +647,10 @@ npm test</code></pre></div>
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
   </div>
 </footer>
 
-<script type="module" src="../demos/core-page.js?v=202611281826"></script>
-<script src="../site.js?v=202611281826" defer></script>
+<script src="../site.js?v=202611291136" defer></script>
 </body>
 </html>

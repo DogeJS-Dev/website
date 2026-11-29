@@ -290,3 +290,27 @@
   .ui .xk-docs td:not(:first-child)::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink)}
   .ui .xk-docs td:empty{display:none}
 }
+
+/* round Z: product pages (/x/<tool>/) use product.css; these are the X-specific bits */
+.ui .xk-hero .xk-title{margin:6px 0 4px}
+.ui .xk-hero .xk-title h1{margin:0}
+.ui .xk-hero .pr-note a{color:inherit;text-underline-offset:3px}
+.ui .xk-hv{position:relative;padding:8px 0 8px}
+.ui .xk-hv .pr-phone{width:min(100%,270px)}
+.ui .xk-hv .pr-browser{max-width:560px}
+.ui .xk-hv .u-char.xk-gear{position:absolute;display:block;width:150px;height:150px;left:calc(50% - 240px);right:auto;top:auto;bottom:70px;transform:none;filter:drop-shadow(0 14px 24px rgba(47,34,12,.28));z-index:2}
+.ui .xk-hv .pr-browser~.u-char.xk-gear{left:-24px;bottom:-34px}
+.ui .pr-row-vis .pr-browser{max-width:520px}
+.ui .pr-row-vis .pr-phone{width:min(100%,250px)}
+.ui .pr-step-vis img{object-fit:cover;object-position:top;width:100%;max-height:none;height:100%}
+.ui .xk-prod .pr-band .u-btn.accent{min-height:52px}
+.ui .xk-prod .xk-docs{margin-top:0}
+@media (max-width:980px){.ui .xk-hv .u-char.xk-gear{width:110px;height:110px;left:calc(50% - 190px);bottom:40px}.ui .xk-hv .pr-browser~.u-char.xk-gear{left:-10px;bottom:-20px}}
+@media (max-width:620px){.ui .xk-hv .u-char.xk-gear{width:84px;height:84px;left:calc(50% + 62px);top:70px;bottom:auto}.ui .xk-hv .pr-browser~.u-char.xk-gear{left:-6px;bottom:-16px}.ui .xk-hero .xk-title{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.ui .xk-hv .xk-gear .ring{animation:none}}
+.ui .xh-card{display:flex;flex-direction:column}
+.ui .xh-card .shot{display:flex}
+.ui .xh-card .body h3 a{color:inherit;text-decoration:none}
+.ui .xh-card .body h3 a:hover{text-decoration:underline}
+.ui .xh-open{margin-top:auto;padding-top:12px;gap:16px;align-items:center}
+.ui .xh-open .u-link{padding-top:0;margin-top:0}

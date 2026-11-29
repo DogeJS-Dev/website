@@ -1,7 +1,7 @@
 // Get started: paste an address, pick a button, copy the code. Builds a <doge-pay mode="button"> snippet.
-import { decodeAddress, detectAddressNetworks, isValidWif } from '../lib/core.js?v=202611271859';
-import { $, esc, modal } from '../buttons/kit.js?v=202611271859';
-import { BUTTONS } from '../buttons/catalog.js?v=202611271859';
+import { decodeAddress, detectAddressNetworks, isValidWif } from '../../lib/core.js?v=202611271859';
+import { $, esc, modal } from '../../buttons/kit.js?v=202611271859';
+import { BUTTONS } from '../../buttons/catalog.js?v=202611271859';
 
 const st = { address: '', network: null, pick: BUTTONS[0], amount: '' };
 const noAddr = $('no-addr');
@@ -112,7 +112,7 @@ function update() {
 
 /* Picker */
 const picker = $('picker');
-const dl = (file) => new URL(`../buttons/${file}`, import.meta.url).href;
+const dl = (file) => new URL(`../../buttons/${file}`, import.meta.url).href;
 function applyPick() {
   for (const b of picker.children) { const on = b.dataset.id === st.pick.id; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
 }

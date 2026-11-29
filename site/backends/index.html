@@ -14,15 +14,15 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/backends/">
-<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="icon" href="../images/favicon.png?v=202611291136">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281826">
-<link rel="stylesheet" href="../ui.css?v=202611281826">
-<link rel="stylesheet" href="../docs.css?v=202611281826">
-<link rel="stylesheet" href="../demos/d2-pages.css?v=202611281826">
-<link rel="stylesheet" href="../demos/backends-page.css?v=202611281826">
+<link rel="stylesheet" href="../styles.css?v=202611291136">
+<link rel="stylesheet" href="../ui.css?v=202611291136">
+<link rel="stylesheet" href="../docs.css?v=202611291136">
+<link rel="stylesheet" href="../product.css?v=202611291136">
+<link rel="stylesheet" href="../demos/dev-docs.css?v=202611291136">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -55,7 +55,7 @@
 <meta name="twitter:title" content="Backends: chain data and payment detection | DogeJS">
 <meta name="twitter:description" content="@dogejs/backends reads Dogecoin data from an indexer or a node you choose, cross-checks servers, and watches an address for payments.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611291136">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/backends/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Backends", "item": "https://dogejs.com/backends/"}]}]}</script>
 </head>
@@ -64,11 +64,11 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
-        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Doge on X</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
         <li class="nav-dd">
           <details>
             <summary class="nav-top">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -109,71 +109,40 @@
 
 <main id="top" class="ui">
 
-  <div class="u-pagehead">
-    <div class="u-wrap">
-      <img class="u-char free flip" src="../images/doge.webp?v=202611281826" alt="Doge" width="333" height="406">
+<section class="pr-hero">
+  <div class="u-wrap pr-hero-in">
+    <div class="pr-hero-text">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Backends</p>
       <h1>Chain data from servers you choose</h1>
-      <p class="u-lead">Read balances, transactions and fees from your own indexer or node, cross-check several servers, and watch an address for payments.</p>
-      <div class="y-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-promise">Read balances, transactions and fees from your own indexer or node, cross-check several servers, and watch an address for payments.</p>
+      <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-note">npm install @dogejs/backends. No runtime dependencies. You choose the servers: there is no default one.</p>
+    </div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-backends-esplora.webp?v=202611291136" alt="A run example: an Esplora backend giving a balance and history, and refusing a server on the wrong network." width="1440" height="1120"></div></div>
+  </div>
+</section>
+
+<section class="pr-sec" id="features" aria-labelledby="h-feat">
+  <div class="u-wrap">
+    <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
+    <div class="pr-feats">
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-watch.webp?v=202611291136" alt="A run example watching an address for a payment, with the events it printed." width="1440" height="1500" loading="lazy"></div></div><div class="pr-row-text"><h3>Watch an address for a payment</h3><p>Say how much you expect and how many confirmations you need. You get events as the payment is seen, confirmed or moved by a reorg.</p><ul class="pr-ticks"><li>detected, confirmation, confirmed and reorged events</li><li>Retries after errors with a delay you can read</li><li>Stops when it is paid enough</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-fallback.webp?v=202611291136" alt="A run example of fallback and quorum across servers, with the output." width="1440" height="1310" loading="lazy"></div></div><div class="pr-row-text"><h3>Ask several servers and compare</h3><p>Fallback tries the next server when one fails. Quorum asks several and only answers when enough of them agree.</p><ul class="pr-ticks"><li>One bad server cannot decide the answer</li><li>Works across indexers and nodes</li><li>A mismatch is reported with the groups of answers</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-rpc.webp?v=202611291136" alt="A run example of the Core JSON-RPC backend, with the output." width="1440" height="1404" loading="lazy"></div></div><div class="pr-row-text"><h3>Your own node</h3><p>Talk to your own Dogecoin Core through its JSON-RPC. Read the tip height, the network and fee estimates with the same calls as the other backends.</p><ul class="pr-ticks"><li>Exact wallet amounts through callExact</li><li>Your server stays yours</li><li>The RPC login stays in your own code</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-budget.webp?v=202611291136" alt="A run example of public services and the request budget, with the output." width="1440" height="1358" loading="lazy"></div></div><div class="pr-row-text"><h3>Free public services, with a budget</h3><p>Clients for BlockCypher and Blockchair count your requests against the free limits, so a busy page does not get blocked.</p><ul class="pr-ticks"><li>Free limits tracked: 3 a second, 100 an hour, 1000 a day</li><li>Read how many requests are left at any time</li><li>Move to your own server when you outgrow them</li></ul></div></article>
     </div>
   </div>
+</section>
 
-    <section class="y-show" aria-label="Screenshots of the Backends stage"><div class="u-wrap"><div class="y-show-row">
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-backends-compare.webp?v=202611281826" alt="Comparison of backends." width="1040" height="1178" loading="lazy"></div><figcaption>Compare backends</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-backends-watch.webp?v=202611281826" alt="A watcher reporting a payment." width="1040" height="1310" loading="lazy"></div><figcaption>Watch an address</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-backends-own.webp?v=202611281826" alt="Bring your own server." width="1040" height="1222" loading="lazy"></div><figcaption>Use your own server</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-backends-code.webp?v=202611281826" alt="The code for the stage." width="1040" height="938" loading="lazy"></div><figcaption>The code</figcaption></figure>
-</div></div></section>
-
-  <div class="u-stage d2-stage" id="example">
-    <div class="u-wrap">
-      <div class="u-tabs" role="tablist" aria-label="Backends examples">
-        <button class="u-tab" role="tab" type="button" id="tab-watch" aria-selected="true" aria-controls="panel-watch">Watch an address</button>
-        <button class="u-tab" role="tab" type="button" id="tab-compare" aria-selected="false" aria-controls="panel-compare" tabindex="-1">Compare servers</button>
-        <button class="u-tab" role="tab" type="button" id="tab-own" aria-selected="false" aria-controls="panel-own" tabindex="-1">Try your own server</button>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-watch" aria-labelledby="tab-watch">
-        <div class="u-stage-gui plain">
-          <div class="d2-gui-head"><p class="d2-gui-title">A pretend payment</p><span id="w-setbar"></span></div>
-          <div class="d2-gui-row"><button class="u-btn accent" type="button" id="w-play">Play a payment</button></div>
-          <p class="b2-cap" id="w-cap" aria-live="polite">Press the button to watch a customer pay.</p>
-          <ol class="u-checklist d2-ck" id="w-tl"></ol>
-          <div id="w-done" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="w-code"></code></pre></div>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
-        <div class="u-stage-gui plain">
-          <div class="d2-gui-head"><p class="d2-gui-title">Three servers, one is lying</p><span id="c-setbar"></span></div>
-          <p class="b2-cap">Servers A and B tell the truth. Server C hides the payment. We ask all three and go with the majority.</p>
-          <div class="d2-gui-row"><button class="u-btn accent" type="button" id="c-go">Run the check</button></div>
-          <div class="d2-field-row" id="c-fields">
-            <div class="d2-field"><label for="c-a">Server A</label><select id="c-a"><option value="honest">Honest</option><option value="hides">Hides the payment</option><option value="offline">Offline</option><option value="wrongnet">Serves mainnet</option></select></div>
-            <div class="d2-field"><label for="c-b">Server B</label><select id="c-b"><option value="honest">Honest</option><option value="hides">Hides the payment</option><option value="offline">Offline</option><option value="wrongnet">Serves mainnet</option></select></div>
-            <div class="d2-field"><label for="c-c">Server C</label><select id="c-c"><option value="honest">Honest</option><option value="hides">Hides the payment</option><option value="offline">Offline</option><option value="wrongnet">Serves mainnet</option></select></div>
-            <div class="d2-field"><label for="c-quorum">Servers that must agree</label><select id="c-quorum"><option value="1">1 (first answer wins)</option><option value="2">2</option><option value="3">3</option></select></div>
-          </div>
-          <div id="c-out" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="c-code"></code></pre></div>
-      </div>
-
-      <div class="u-stage-grid d2-panel" role="tabpanel" id="panel-own" aria-labelledby="tab-own" hidden>
-        <div class="u-stage-gui plain">
-          <div class="d2-gui-head"><p class="d2-gui-title">Your own server</p><span id="o-setbar"></span></div>
-          <div class="d2-field"><label for="o-url">Server address</label><div class="d2-gui-row"><input class="grow" type="url" id="o-url" placeholder="https://your-indexer.example" autocomplete="off" spellcheck="false"><button class="u-btn accent" type="button" id="o-go">Check the server</button></div></div>
-          <div id="o-out" aria-live="polite"></div>
-        </div>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="o-code"></code></pre></div>
-      </div>
-      <p class="u-cap">The first two tabs are simulated. The third talks to the server you type.</p>
-    </div>
+<section class="pr-band" aria-labelledby="h-band">
+  <div class="u-wrap">
+    <h2 id="h-band">Chain data from servers you choose</h2>
+    <p>Open source, MIT licensed, on GitHub.</p>
+    <div class="pr-cta"><a class="u-btn accent" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
   </div>
+</section>
 
-    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
 <div class="u-wrap u-doc">
     <nav class="u-docnav" aria-label="On this page">
       <a href="#quick-start">Quick start</a>
@@ -218,7 +187,7 @@ watcher.on('error', (e) => console.log('retrying in', e.retryInMs, 'ms'));</code
         <h2>Examples</h2>
 
         <h3>A payment, event by event</h3>
-        <p>For one payment to an address with <code>confirmations: 2</code>, <code>watchAddress</code> emits these events in this order. Try it live in the example above.</p>
+        <p>For one payment to an address with <code>confirmations: 2</code>, <code>watchAddress</code> emits these events in this order.</p>
         <div class="u-card flat">
           <ol class="d2-tl">
             <li class="on"><strong>detected</strong><span class="d2-ev">The payment is in the mempool. <code>amountKoinu</code>, <code>totalKoinu</code> and <code>satisfied</code> say whether it is enough.</span></li>
@@ -231,22 +200,23 @@ watcher.on('error', (e) => console.log('retrying in', e.retryInMs, 'ms'));</code
 
         <h3>Wrong-network detection</h3>
         <p><code>assertNetwork</code> reads the genesis block of a server and refuses a server on another network. It catches a mainnet URL in a testnet setup.</p>
-        <div class="u-card flat d2-demo" id="wn-demo">
-          <div class="d2-field-row">
-            <div class="d2-field"><label for="wn-serves">The server serves</label><select id="wn-serves"><option value="mainnet">mainnet</option><option value="testnet" selected>testnet</option><option value="regtest">regtest</option></select></div>
-            <div class="d2-field"><label for="wn-expect">Your page expects</label><select id="wn-expect"><option value="mainnet">mainnet</option><option value="testnet" selected>testnet</option><option value="regtest">regtest</option></select></div>
-          </div>
-          <div id="wn-out" aria-live="polite"></div>
-          <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="wn-code"></code></pre></div>
-        </div>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code><span class="k">import</span> { assertNetwork } <span class="k">from</span> <span class="s">'@dogejs/backends'</span>;
+
+<span class="c">// Simulated: the server's genesis block says testnet</span>
+<span class="k">await</span> assertNetwork(backend, <span class="s">'testnet'</span>);
+<span class="c">// resolves: the genesis block matches</span></code></pre></div>
 
         <h3>Watching a transaction you sent</h3>
-        <p><code>watchTransaction</code> follows one txid until it has enough confirmations. Simulated here.</p>
-        <div class="u-card flat d2-demo" id="wt-demo">
-          <div class="d2-gui-row"><button class="u-btn sm accent" type="button" id="wt-send">Broadcast</button><button class="u-btn alt sm" type="button" id="wt-mine">Mine a block</button><button class="u-btn alt sm" type="button" id="wt-reset">Reset</button></div>
-          <ol class="d2-tl" id="wt-tl" aria-live="polite"></ol>
-          <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code id="wt-code"></code></pre></div>
-        </div>
+        <p><code>watchTransaction</code> follows one txid until it has enough confirmations.</p>
+        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code><span class="k">import</span> { watchTransaction } <span class="k">from</span> <span class="s">'@dogejs/backends'</span>;
+
+<span class="k">const</span> txid = <span class="k">await</span> backend.broadcastTransaction(signedHex);
+<span class="k">const</span> watcher = watchTransaction(backend, { txid, confirmations: 3, pollSeconds: 0.5 });
+
+watcher.on(<span class="s">'seen'</span>,         (s) =&gt; show(s.confirmations));
+watcher.on(<span class="s">'confirmation'</span>, (c) =&gt; show(c.confirmations));
+watcher.on(<span class="s">'confirmed'</span>,    (c) =&gt; show(c.blockHeight));
+watcher.on(<span class="s">'reorged'</span>,      (r) =&gt; show(r.reason));</code></pre></div>
       </section>
 
       <section id="reference">
@@ -595,7 +565,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -615,11 +585,10 @@ npm test</code></pre></div>
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
   </div>
 </footer>
 
-<script type="module" src="../demos/backends-page.js?v=202611281826"></script>
-<script src="../site.js?v=202611281826" defer></script>
+<script src="../site.js?v=202611291136" defer></script>
 </body>
 </html>

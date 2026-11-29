@@ -19,7 +19,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('sp-open');
     var n = document.getElementById('sp-saved');
-    if (b) b.textContent = 'Open your till';
+    if (b) b.textContent = 'Open your shop';
     if (n) n.hidden = false;
   });
 })();

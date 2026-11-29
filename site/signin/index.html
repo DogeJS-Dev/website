@@ -14,15 +14,14 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/signin/">
-<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="icon" href="../images/favicon.png?v=202611291136">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281826">
-<link rel="stylesheet" href="../ui.css?v=202611281826">
-<link rel="stylesheet" href="../docs.css?v=202611281826">
-<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281826">
-<link rel="stylesheet" href="../apps.css?v=202611281826">
+<link rel="stylesheet" href="../styles.css?v=202611291136">
+<link rel="stylesheet" href="../ui.css?v=202611291136">
+<link rel="stylesheet" href="../docs.css?v=202611291136">
+<link rel="stylesheet" href="../product.css?v=202611291136">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -43,7 +42,7 @@
 <meta name="twitter:title" content="Sign in with Doge (@dogejs/signin) | DogeJS">
 <meta name="twitter:description" content="Let visitors prove they control a Dogecoin address by signing a short text. No coins move. Includes the doge-signin component and verify functions.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611291136">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/signin/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign in with Doge", "item": "https://dogejs.com/signin/"}]}]}</script>
 </head>
@@ -52,11 +51,11 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
-        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Doge on X</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
         <li class="nav-dd">
           <details>
             <summary class="nav-top">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -97,64 +96,39 @@
 
 <main id="top" class="ui">
 
-  <div class="u-pagehead">
-    <div class="u-wrap">
-      <img class="u-char free" src="../images/doge-glasses.png?v=202611281826" alt="Doge wearing pixel sunglasses" width="228" height="265">
+<section class="pr-hero">
+  <div class="u-wrap pr-hero-in">
+    <div class="pr-hero-text">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Sign in with Doge</p>
       <h1>Sign in with Doge</h1>
-      <p class="u-lead">One button. The visitor approves in their wallet and is signed in. No passwords, and no coins move.</p>
-      <div class="y-cta"><a class="u-btn" href="#example">Get the code</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-promise">One button. The visitor approves in their wallet and is signed in. No passwords, and no coins move.</p>
+      <div class="pr-cta"><a class="u-btn" href="#add">Add it to your site</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-note">There is no hosted builder for Sign in with Doge. You add it to your own page: the docs show the two lines under "Add it to your site".</p>
+    </div>
+    <div class="pr-hero-vis"><div class="pr-browser"><div class="pr-bar"><i></i><i></i><i></i><span>dogejs.com/signin/</span></div><img src="../images/shots/y-signin-chooser.webp?v=202611291136" alt="The Sign in with Doge window over a shop page, listing MyDoge, the DogeJS Wallet and Use another wallet." width="2000" height="1400"></div></div>
+  </div>
+</section>
+
+<section class="pr-sec" id="features" aria-labelledby="h-feat">
+  <div class="u-wrap">
+    <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
+    <div class="pr-feats">
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-browser"><div class="pr-bar"><i></i><i></i><i></i><span>dogejs.com/signin/</span></div><img src="../images/shots/z-signin-button.webp?v=202611291136" alt="Six styles of the Sign in with Doge button: dark, yellow, outline, compact and a large one." width="1440" height="940" loading="lazy"></div></div><div class="pr-row-text"><h3>One button on your page</h3><p>Place the button where visitors sign in. It comes in six looks, so it fits a light page, a dark page or a tight toolbar.</p><ul class="pr-ticks"><li>A plain HTML tag, no framework needed</li><li>Light, yellow, outline and compact styles</li><li>Tells your page when the visitor has signed</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/y-signin-approval.webp?v=202611291136" alt="The DogeJS Wallet approval sheet: sign-in request from the website, the address shared, the network and a Sign in button." width="800" height="1440" loading="lazy"></div></div><div class="pr-row-text"><h3>The visitor approves in their wallet</h3><p>The wallet shows which site is asking and the text to be signed. Approving shares an address and moves no coins.</p><ul class="pr-ticks"><li>Shows the site, the address and the network</li><li>Plain, readable text instead of a hex blob</li><li>No keys or recovery words are shared</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-browser"><div class="pr-bar"><i></i><i></i><i></i><span>dogejs.com/signin/</span></div><img src="../images/shots/y-signin-success.webp?v=202611291136" alt="The success state: a green check, Signed in, the address." width="2000" height="1400" loading="lazy"></div></div><div class="pr-row-text"><h3>Signed in, and your server checks it</h3><p>The page receives the address and a signature. Your server verifies them before it trusts anyone and starts its own session.</p><ul class="pr-ticks"><li>A one-time challenge with an expiry stops replays</li><li>Checking in the browser is only for display: verify on your server</li><li>Works with MyDoge, the DogeJS Wallet or any wallet that signs messages</li></ul></div></article>
     </div>
   </div>
+</section>
 
-    <section class="y-show" aria-label="Screenshots of Sign in with Doge"><div class="u-wrap"><div class="y-show-row">
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-button.webp?v=202611281826" alt="The Sign in with Doge button." width="1440" height="1266" loading="lazy"></div><figcaption>The button</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-chooser.webp?v=202611281826" alt="The wallet chooser: MyDoge, DogeJS Wallet and Use another wallet." width="2000" height="1400" loading="lazy"></div><figcaption>Choose a wallet</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-approval.webp?v=202611281826" alt="The DogeJS Wallet approval sheet showing the site and the sign-in text." width="800" height="1440" loading="lazy"></div><figcaption>The wallet asks for approval</figcaption></figure>
-<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-success.webp?v=202611281826" alt="The success state: a green check and Signed in with the shortened address." width="2000" height="1400" loading="lazy"></div><figcaption>Signed in</figcaption></figure>
-</div></div></section>
-
-  <div class="u-stage" id="example">
-    <div class="u-wrap">
-      <div class="ss-one">
-        <div class="pg-picker ss-picker" id="sb-picker" role="radiogroup" aria-label="Button"></div>
-        <div class="pg-btnstage"><doge-signin id="sb-card" mode="button" button-style="solid" button-size="lg" network="testnet" statement="Sign in to the DogeJS demo." wallet-url="../wallet/app/"></doge-signin></div>
-        <p class="u-help pg-center">Click it, then choose Demo wallet. Two clicks to the green check.</p>
-        <div class="ap-bar ss-bar">
-          <div class="ap-left"><button type="button" class="u-btn ap-copy" id="sb-copy">Copy code</button><span class="ap-copied" id="sb-copied" role="status" aria-live="polite"></span></div>
-          <button type="button" class="ap-gear" id="sb-adv-open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Advanced</button>
-        </div>
-        <details class="ap-where ss-code"><summary>Show the code</summary>
-          <div class="u-code"><pre><code id="sb-code">&lt;script src=&quot;signin.js&quot; defer&gt;&lt;/script&gt;
-
-&lt;doge-signin
-  mode=&quot;button&quot;
-  button-style=&quot;solid&quot;
-  button-size=&quot;lg&quot;
-  network=&quot;testnet&quot;
-  statement=&quot;Sign in to the DogeJS demo.&quot;&gt;
-&lt;/doge-signin&gt;</code></pre></div>
-        </details>
-      </div>
-    </div>
+<section class="pr-band" aria-labelledby="h-band">
+  <div class="u-wrap">
+    <h2 id="h-band">Sign in with Doge</h2>
+    <p>Open source, MIT licensed, on GitHub.</p>
+    <div class="pr-cta"><a class="u-btn accent" href="#add">Add it to your site</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
   </div>
+</section>
 
-  <dialog class="u-modal" id="sb-adv" aria-labelledby="sb-adv-title">
-    <div class="m-head"><h3 id="sb-adv-title">Advanced</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
-    <div class="m-body">
-      <label for="sb-statement">Text shown to the person signing</label>
-      <input type="text" id="sb-statement" maxlength="120" autocomplete="off" value="Sign in to the DogeJS demo.">
-      <label for="sb-domain">Your domain <span class="ap-opt">optional</span></label>
-      <input type="text" id="sb-domain" autocomplete="off" spellcheck="false" placeholder="example.com">
-      <p class="u-help">Leave blank to use the page's own domain.</p>
-      <label for="sb-network">Network</label>
-      <select id="sb-network"><option value="testnet">Test network</option><option value="mainnet">Main network</option></select>
-      <p class="u-help">The live demo above always uses the test network. This changes the code you copy.</p>
-    </div>
-    <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
-  </dialog>
-
-    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>The challenge format, the flow, and how to verify a sign-in on your server.</p></div></div>
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>The challenge format, the flow, and how to verify a sign-in on your server.</p></div></div>
 <div class="u-wrap u-doc">
     <nav class="u-docnav" aria-label="On this page"><a href="#message">Challenge text</a><a href="#flow">Flow</a><a href="#add">Add it</a><a href="#verify">Verify on your server</a><a href="#reference">Attributes and events</a><a href="#wallets">Wallets</a><a href="#sessions">Sessions</a><a href="#selfhost">Self-hosting</a><a href="#faq">FAQ</a></nav>
     <div class="u-prose">
@@ -182,8 +156,8 @@ Expiration Time: 2026-11-29T01:08:08.953Z</code></pre></div>
 </section>
 <section id="add">
 <h2>Add it to your page</h2>
-<p>Copy <a href="../signin.js?v=202611281826"><code>signin.js</code></a> (112,103 bytes on this site) to your own host. The page asks your server for a nonce, gives it to the element, and posts the proof to your server when the wallet has signed:</p>
-<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="signin.js?v=202611281826" defer&gt;&lt;/script&gt;
+<p>Copy <a href="../signin.js?v=202611291136"><code>signin.js</code></a> (112,103 bytes on this site) to your own host. The page asks your server for a nonce, gives it to the element, and posts the proof to your server when the wallet has signed:</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="signin.js?v=202611291136" defer&gt;&lt;/script&gt;
 
 &lt;doge-signin id="signin" mode="button" network="mainnet"
              statement="Sign in to Example Shop." expires-in="300"&gt;&lt;/doge-signin&gt;
@@ -401,7 +375,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -421,12 +395,10 @@ npm test</code></pre></div>
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281826" defer></script>
-<script src="../signin.js?v=202611281826" defer></script>
-<script type="module" src="../demos/signin-page.js?v=202611281826"></script>
+<script src="../site.js?v=202611291136" defer></script>
 </body>
 </html>

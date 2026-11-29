@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/cli/">
-<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="icon" href="../images/favicon.png?v=202611291136">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281826">
-<link rel="stylesheet" href="../ui.css?v=202611281826">
-<link rel="stylesheet" href="../docs.css?v=202611281826">
-<link rel="stylesheet" href="../demos/d2-pages.css?v=202611281826">
+<link rel="stylesheet" href="../styles.css?v=202611291136">
+<link rel="stylesheet" href="../ui.css?v=202611291136">
+<link rel="stylesheet" href="../docs.css?v=202611291136">
+<link rel="stylesheet" href="../product.css?v=202611291136">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -47,7 +47,7 @@
 <meta name="twitter:title" content="CLI: payouts, sweeps, offline signing | DogeJS">
 <meta name="twitter:description" content="@dogejs/cli is a command-line tool for Dogecoin: batch payouts, sweeps, offline signing and multisig. Testnet by default.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611291136">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/cli/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Command-line tools", "item": "https://dogejs.com/cli/"}]}]}</script>
 </head>
@@ -56,11 +56,11 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
-        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Doge on X</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
         <li class="nav-dd">
           <details>
             <summary class="nav-top">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -101,53 +101,39 @@
 
 <main id="top" class="ui">
 
-  <div class="u-pagehead">
-    <div class="u-wrap">
-      <img class="u-char badge" src="../images/sticker-shout.jpg?v=202611281826" alt="Doge with a megaphone" width="372" height="372">
+<section class="pr-hero">
+  <div class="u-wrap pr-hero-in">
+    <div class="pr-hero-text">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Command line</p>
       <h1>Payouts, sweeps and offline signing from your terminal</h1>
-      <p class="u-lead">Pay many people from a CSV file, sweep a wallet, sign on an offline machine and run multisig. It starts on testnet and does a dry run unless you add <code>--broadcast</code>.</p>
-      <div class="y-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-promise">Pay many people from a CSV file, sweep a wallet, sign on an offline machine and run multisig. It starts on testnet and does a dry run unless you add <code>--broadcast</code>.</p>
+      <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+      <p class="pr-note">Node 20 or later. It starts on testnet, and does a dry run unless you add --broadcast.</p>
+    </div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/y-cli-payout.webp?v=202611291136" alt="A terminal: a new key, a payout CSV with two payments, and dogejs payout showing the payout plan as a dry run." width="1248" height="950"></div></div>
+  </div>
+</section>
+
+<section class="pr-sec" id="features" aria-labelledby="h-feat">
+  <div class="u-wrap">
+    <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
+    <div class="pr-feats">
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-offline.webp?v=202611291136" alt="A terminal: dogejs key new, then dogejs build, writing an unsigned transaction and showing its summary." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Make keys and build on one machine</h3><p>Keep the private key on an offline machine. Build an unsigned transaction where you can see the chain, and carry it over as a file.</p><ul class="pr-ticks"><li>The key goes to a file with restricted access, never to the screen</li><li>Reads unspent coins from your own indexer</li><li>A summary and the fee are shown before anything is signed</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-psbt.webp?v=202611291136" alt="A terminal: dogejs psbt create, inspect and sign, with the summary of outputs and fee." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Share a PSBT with other wallets</h3><p>Turn a transaction file into a PSBT and back, inspect it and sign it with the same rules as the sign command.</p><ul class="pr-ticks"><li>Inspect shows the outputs, change and fee</li><li>Previous transactions are required for signing</li><li>Base64 text, or hex with a flag</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-multisig.webp?v=202611291136" alt="A terminal: dogejs multisig create with three public keys, then dogejs build from the descriptor, showing the unsigned transaction." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig from the terminal</h3><p>Create a 2-of-3 address from three public keys, then build a spend from it that each cosigner signs.</p><ul class="pr-ticks"><li>Every cosigner checks that the address matches</li><li>Reads coins and previous transactions from your backend</li><li>Nothing is sent unless you add --broadcast</li></ul></div></article>
     </div>
   </div>
+</section>
 
-    <section class="y-show" aria-label="Terminal captures of the CLI"><div class="u-wrap"><div class="y-show-row">
-<figure class="y-fig wide"><img src="../images/shots/y-cli-offline.webp?v=202611281826" alt="Offline signing in a terminal." width="1248" height="950" loading="lazy"><figcaption>Sign offline</figcaption></figure>
-<figure class="y-fig wide"><img src="../images/shots/y-cli-payout.webp?v=202611281826" alt="A payout from a CSV." width="1248" height="950" loading="lazy"><figcaption>Pay a CSV</figcaption></figure>
-<figure class="y-fig wide"><img src="../images/shots/y-cli-multisig.webp?v=202611281826" alt="Multisig in a terminal." width="1248" height="950" loading="lazy"><figcaption>Multisig</figcaption></figure>
-<figure class="y-fig wide"><img src="../images/shots/y-cli-psbt.webp?v=202611281826" alt="PSBT commands." width="1248" height="950" loading="lazy"><figcaption>PSBT</figcaption></figure>
-</div></div></section>
-
-  <div class="u-stage d2-stage" id="example">
-    <div class="u-wrap">
-      <div class="u-tabs" role="tablist" aria-label="Command-line examples">
-        <button class="u-tab" role="tab" type="button" id="tab-keys" aria-selected="true" aria-controls="panel-cli">Keys and addresses</button>
-        <button class="u-tab" role="tab" type="button" id="tab-send" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Send</button>
-        <button class="u-tab" role="tab" type="button" id="tab-offline" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Offline signing</button>
-        <button class="u-tab" role="tab" type="button" id="tab-payout" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Payout from CSV</button>
-        <button class="u-tab" role="tab" type="button" id="tab-multisig" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Multisig</button>
-        <button class="u-tab" role="tab" type="button" id="tab-psbt" aria-selected="false" aria-controls="panel-cli" tabindex="-1">PSBT</button>
-      </div>
-      <div class="u-stage-grid d2-cli-grid" role="tabpanel" id="panel-cli">
-        <div>
-          <div class="u-terminal d2-term"><pre id="t-screen" tabindex="0" aria-label="Terminal output"></pre></div>
-          <div class="d2-termbar">
-            <button class="u-btn sm accent" type="button" id="t-play">Play</button>
-            <button class="u-btn alt sm" type="button" id="t-all">Show all</button>
-            <span class="status" id="t-status" aria-live="polite"></span>
-          </div>
-          <div class="d2-result" id="t-result" aria-live="polite"></div>
-        </div>
-        <div>
-          <p class="u-small" id="t-blurb"></p>
-          <ol class="d2-steps" id="t-list"></ol>
-        </div>
-      </div>
-      <p class="u-cap">Real output of dogejs on the Dogecoin test network. The indexer and the coins are simulated.</p>
-    </div>
+<section class="pr-band" aria-labelledby="h-band">
+  <div class="u-wrap">
+    <h2 id="h-band">Payouts, sweeps and offline signing from your terminal</h2>
+    <p>Open source, MIT licensed, on GitHub.</p>
+    <div class="pr-cta"><a class="u-btn accent" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
   </div>
+</section>
 
-    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Modules, run examples, complete reference and FAQ.</p></div></div>
 <div class="u-wrap u-doc">
     <nav class="u-docnav" aria-label="On this page">
       <a href="#quick-start">Quick start</a>
@@ -195,28 +181,9 @@ Hash160:  7b6618327011d05a332b0a30d9acfd2af1e1a4a6</code></pre></div>
       <section id="examples">
         <h2>Examples</h2>
 
-        <h3>Command builder</h3>
-        <p>Three short steps: choose a command, fill in the details, pick the options. The command opens in a window you can copy from. The builder does not accept a key.</p>
-        <div class="u-card flat d2-demo" id="cb-demo">
-          <ol class="d2-wiz" id="cb-steps" aria-label="Steps"></ol>
-          <div class="d2-wizpane" id="cb-p1"><div class="d2-field"><label for="cb-command">Command</label><select id="cb-command"></select><p class="u-help" id="cb-summary"></p></div></div>
-          <div class="d2-wizpane" id="cb-p2" hidden><div class="u-stack" id="cb-fields"></div><p class="u-bad d2-secret" id="cb-secret" role="alert"></p></div>
-          <div class="d2-wizpane" id="cb-p3" hidden><div class="u-stack" id="cb-opts"></div></div>
-          <div class="d2-gui-row d2-wiznav"><button class="u-btn alt sm" type="button" id="cb-back">Back</button><button class="u-btn sm accent" type="button" id="cb-next">Next</button></div>
-        </div>
+        
 
-        <h3>Payout CSV checker</h3>
-        <p>The same rules <code>dogejs payout</code> applies, run in your browser before anything else happens. Every problem is listed with its line number.</p>
-        <div class="u-card flat d2-demo" id="cc-demo">
-          <div class="d2-field"><label for="cc-input">Payout CSV</label><textarea id="cc-input" spellcheck="false" rows="8"></textarea></div>
-          <div class="d2-gui-row">
-            <button class="u-btn alt sm" type="button" id="cc-good">Valid sample</button>
-            <button class="u-btn alt sm" type="button" id="cc-bad">Sample with mistakes</button>
-            <div class="d2-field"><label class="d2-sr" for="cc-network">Network</label><select id="cc-network"><option value="testnet">testnet</option><option value="mainnet">mainnet</option></select></div>
-            <label class="d2-opt"><input type="checkbox" id="cc-dups"> Allow duplicates</label>
-          </div>
-          <div id="cc-out" aria-live="polite"></div>
-        </div>
+        
         <h3 id="psbt">PSBT for other wallets</h3>
         <p>A PSBT (BIP174) is the file that other wallets and hardware-wallet tools pass around. <code>psbt</code> turns a transaction file into one and back, and signs it with the same rules as <code>sign</code>: the previous transactions are required, the summary and fee check come first, and keys are read only from a file, the environment or a hidden prompt. PSBTs are written as base64 text (<code>--hex</code> for hex). A binary <code>.psbt</code> file is refused with a hint: convert it with <code>base64 -w0 FILE</code>.</p>
         <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>dogejs build ... --out unsigned.json --psbt unsigned.psbt.txt   # or: dogejs psbt create unsigned.json
@@ -226,7 +193,7 @@ dogejs psbt combine a.psbt.txt b.psbt.txt --out both.psbt.txt    # multisig copi
 dogejs psbt finalize both.psbt.txt --out final.psbt.txt
 dogejs psbt extract final.psbt.txt                               # prints the signed transaction hex
 dogejs psbt convert final.psbt.txt --out signed.json             # a transaction file for "dogejs broadcast"</code></pre></div>
-        <p>A PSBT from another wallet may not say its network: pass <code>--network</code>. SegWit PSBTs are refused, because Dogecoin has no SegWit. The PSBT tab in the example above shows a real run.</p>
+        <p>A PSBT from another wallet may not say its network: pass <code>--network</code>. SegWit PSBTs are refused, because Dogecoin has no SegWit. The transcripts below show a real run.</p>
       </section>
 
       <section id="reference">
@@ -747,7 +714,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -767,11 +734,10 @@ npm test</code></pre></div>
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
   </div>
 </footer>
 
-<script type="module" src="../demos/cli-page.js?v=202611281826"></script>
-<script src="../site.js?v=202611281826" defer></script>
+<script src="../site.js?v=202611291136" defer></script>
 </body>
 </html>

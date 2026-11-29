@@ -1,0 +1,36 @@
+/* Static styles the developer docs of Core, Backends and Light node still use (cards, event timeline, era list). The live demos are gone. */
+.ui .u-prose .d2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.ui .u-prose .d2-cards>.u-card{margin:0;padding:22px}
+.ui .d2-cards .u-card h3{margin:0 0 6px;font-size:17px}
+.ui .d2-cards .u-card p{font-size:15px;line-height:1.5;color:var(--muted)}
+.ui .d2-cards .u-card code{font-size:12.5px}
+.ui .d2-tl{list-style:none;margin:0;padding:0;position:relative}
+.ui .d2-tl>li{position:relative;padding:0 0 18px 28px;margin:0;color:var(--muted);font-size:14.5px}
+.ui .d2-tl>li::before{content:"";position:absolute;left:5px;top:6px;bottom:-6px;width:2px;background:var(--line-strong)}
+.ui .d2-tl>li:last-child::before{display:none}
+.ui .d2-tl>li::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-strong)}
+.ui .d2-tl>li.on{color:var(--text)}
+.ui .d2-tl>li.on::after{background:var(--accent);border-color:var(--ink)}
+.ui .d2-tl>li.on.done::after{background:var(--ok);border-color:var(--ok)}
+.ui .d2-tl>li.on.warn::after{background:var(--bad);border-color:var(--bad)}
+.ui .d2-tl strong{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font:700 15px var(--body);color:var(--ink)}
+.ui .d2-tl time{font:500 12.5px var(--mono);color:var(--faint)}
+.ui .d2-tl .d2-ev{display:block;margin-top:2px}
+.ui .d2-tl code{background:none;padding:0;font-size:13px}
+.ui .d2-tl li:last-child{padding-bottom:0}
+.ui .d2-hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:20px 0;padding:0;border-top:2px solid var(--line-strong)}
+.ui .d2-hl>li{position:relative;padding:22px 16px 0 0;margin:0}
+.ui .d2-hl>li::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+.ui .d2-hl h4{margin-bottom:4px}
+.ui .d2-hl p{font-size:15px;color:var(--muted)}
+.ui .d2-hl .d2-range{font:600 13px var(--mono);color:var(--accent-deep);display:block;margin-bottom:6px}
+@media (max-width:980px){.ui .u-prose .d2-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){
+  .ui .u-prose .d2-cards{grid-template-columns:1fr}
+  .ui .d2-hl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line-strong);margin-left:6px}
+  .ui .d2-hl>li{padding:0 0 22px 20px}
+  .ui .d2-hl>li::before{left:-8px;top:2px}
+}
+.ui .u-prose :is(.d2-tl,.d2-hl){padding-left:0}
+.ui .u-prose .d2-tl>li,.ui .u-prose .d2-hl>li{margin:0}
+.ui .u-doc>*{min-width:0}
