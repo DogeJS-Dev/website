@@ -22,15 +22,16 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/shop/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
-<link rel="apple-touch-icon" href="app/icons/icon-180.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png?v=202611281826">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="shop.css?v=202611281706">
-<script src="page.js?v=202611281706"></script>
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="shop.css?v=202611281826">
+<script src="page.js?v=202611281826"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DogeJS Shop","applicationCategory":"BusinessApplication","operatingSystem":"iPadOS, iOS, Android, any modern web browser","url":"https://dogejs.com/shop/","installUrl":"https://dogejs.com/shop/app/","softwareVersion":"0.3.0","description":"A point-of-sale app for tablets and phones that takes Dogecoin payments in person. Tap the items, show the QR code, see the green check. Installs to the home screen, works offline; settings and sales stay on the device.","screenshot":"https://dogejs.com/images/shots/shop-tablet.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/shop/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://dogejs.com/shop/"}]}]}</script>
 </head>
@@ -39,7 +40,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/" aria-current="page">Shop</a></li>
@@ -86,99 +87,252 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281706" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281826" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Shop</p>
       <h1>Shop</h1>
       <p class="u-lead">A till for your counter that takes Dogecoin. Tap what you sell, turn the screen to the customer, see the green check. Install it on your iPad or phone. No account, no fees.</p>
-      <div class="u-row sp-actions"><a class="u-btn" id="sp-open" href="app/">Open the till</a><a class="u-btn alt" href="app/#demo">Try the demo</a></div>
+      <div class="y-cta"><a class="u-btn" id="sp-open" href="app/">Open the till</a><a class="u-btn alt" href="app/#demo">Try the demo</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
       <p class="u-help sp-note" id="sp-saved" hidden>Your shop is set up in this browser. Open the till to carry on.</p>
     </div>
   </div>
 
-  <div class="u-stage">
-    <div class="u-wrap">
-      <div class="sp-hero">
-        <div class="sp-tablet"><img src="../images/shots/shop-tablet.webp?v=202611281706" alt="The till on an iPad held sideways: quick items and a keypad on the left; on the right the current sale, two flat whites and a croissant, and a yellow Charge $12.75 button." width="2360" height="1640"></div>
-        <div class="u-phone sp-heroPhone"><img src="../images/shots/shop-phone-qr.webp?v=202611281706" alt="The customer view on a phone: Demo Cafe, a large QR code, $12.75 and the exact DOGE amount, Scan with your Dogecoin wallet." width="786" height="1704"></div>
-      </div>
-    </div>
+<section class="y-show" aria-label="Screens of the Shop till"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig wide"><div class="sp-tablet"><img src="../images/shots/shop-tablet.webp?v=202611281826" alt="The till on an iPad held sideways: quick items and a keypad on the left; on the right the current sale, two flat whites and a croissant, and a yellow Charge $12.75 button." width="2360" height="1640" loading="lazy"></div><figcaption>The till on a tablet</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/shop-phone-qr.webp?v=202611281826" alt="The customer view on a phone: Demo Cafe, a large QR code, $12.75 and the exact DOGE amount, Scan with your Dogecoin wallet." width="786" height="1704" loading="lazy"></div><figcaption>Customer scans the QR code</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/shop-paid.webp?v=202611281826" alt="The customer view after payment: a large green check, Paid, thank you, and the amount." width="786" height="1704" loading="lazy"></div><figcaption>The green check: Paid</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/shop-receipt.webp?v=202611281826" alt="A receipt: Demo Cafe, two flat whites and a croissant, the total, the DOGE paid, the rate and the transaction, with Copy text and Print buttons." width="786" height="1704" loading="lazy"></div><figcaption>Receipt to print or share</figcaption></figure>
+</div></div></section>
+
+<section class="u-sec tight" id="try" aria-labelledby="h-try"><div class="u-wrap">
+  <div class="u-head"><h2 id="h-try">Try it, then put it on your home screen</h2><p class="u-lead">The demo uses the Dogecoin test network and simulated checks, so nothing real moves. Installed, Shop opens full screen from its own icon and works without a connection.</p></div>
+  <div class="sp-install">
+    <div class="sp-os"><h3>iPad</h3><ol>
+      <li><img src="install/ipad-1.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b> at the top right.</span></li>
+      <li><img src="install/ipad-2.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="install/ipad-3.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
+    </ol></div>
+    <div class="sp-os"><h3>iPhone</h3><ol>
+      <li><img src="install/iphone-1.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b>. On newer iPhones it is under the <b>&middot;&middot;&middot;</b> button.</span></li>
+      <li><img src="install/iphone-2.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
+      <li><img src="install/iphone-3.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
+    </ol></div>
+    <div class="sp-os"><h3>Android</h3><ol>
+      <li><img src="install/android-1.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Open the till in Chrome and tap the <b>&#8942;</b> menu.</span></li>
+      <li><img src="install/android-2.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</span></li>
+      <li><img src="install/android-3.svg?v=202611281826" alt="" width="240" height="200" loading="lazy"><span>Open <b>Shop</b> from your home screen.</span></li>
+    </ol></div>
   </div>
+  <p class="u-help">On a computer, Chrome and Edge show an install button in the address bar. The till also has an Install app button when your browser offers one.</p>
+  <div class="y-cta"><a class="u-btn" href="app/">Open the till</a><a class="u-btn alt" href="app/#demo">Try the demo</a></div>
+</div></section>
 
-  <div class="u-wrap u-doc sp-doc">
-    <nav class="u-docnav" aria-label="On this page">
-      <a href="#what">What it does</a>
-      <a href="#screens">Screens</a>
-      <a href="#install">Install it</a>
-      <a href="#faq">Questions</a>
-    </nav>
-    <div class="u-prose">
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>How payments are detected, the data the till keeps, the installable app, and the code behind it.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#how">How it works</a><a href="#detection">Payment detection</a><a href="#link">Payment link</a><a href="#data">Data and backup</a><a href="#pwa">Installable app</a><a href="#urls">URLs</a><a href="#examples">Code examples</a><a href="#reference">API</a><a href="#selfhost">Self-hosting</a><a href="#faq">FAQ</a><a href="#links">Links</a></nav>
+<div class="u-prose">
+<section id="how"><h2>How it works</h2>
+<p>Shop is a static web app. You type or tap a sale; the till turns it into DOGE at a rate it freezes for that sale, adds a tiny tag so the amount is unique, and shows a QR code that carries a standard <code>dogecoin:</code> payment link. The customer pays from their own wallet. The till then looks at your address through a server and turns green when a payment of exactly that amount shows up.</p>
+<div class="y-diagram"><svg viewBox="0 0 890 78" role="img" aria-label="Tap items cart, tax, tip then Freeze rate cents to koinu + tag then QR code dogecoin: link then Customer pays from their wallet then Till checks exact amount, green check"><rect x="2" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="77.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Tap items</text><text x="77.0" y="52" text-anchor="middle" font-size="14" font-weight="500">cart, tax, tip</text><path d="M158 39.0 H178 M172 33.0 L179 39.0 L172 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="186" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="261.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Freeze rate</text><text x="261.0" y="52" text-anchor="middle" font-size="14" font-weight="500">cents to koinu + tag</text><path d="M342 39.0 H362 M356 33.0 L363 39.0 L356 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="370" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="445.0" y="36" text-anchor="middle" font-size="14" font-weight="700">QR code</text><text x="445.0" y="52" text-anchor="middle" font-size="14" font-weight="500">dogecoin: link</text><path d="M526 39.0 H546 M540 33.0 L547 39.0 L540 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="554" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="629.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Customer pays</text><text x="629.0" y="52" text-anchor="middle" font-size="14" font-weight="500">from their wallet</text><path d="M710 39.0 H730 M724 33.0 L731 39.0 L724 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="738" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="813.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Till checks</text><text x="813.0" y="52" text-anchor="middle" font-size="14" font-weight="500">exact amount, green check</text></svg></div>
+<h3>Who sees what</h3>
+<ul>
+<li><strong>Keys never touch the till.</strong> It only knows your public receiving address. If someone pastes a private key or recovery phrase into a field, the till clears it and says no.</li>
+<li><strong>Money goes straight to you.</strong> The customer's wallet sends to your address. There is no DogeJS account, no middleman and no fee on top of the normal network fee, which the customer pays.</li>
+<li><strong>Your data stays in this browser.</strong> Settings and sales are saved in the browser's local storage on the device. Nothing is uploaded.</li>
+<li><strong>Two outside calls, both optional.</strong> The exchange rate comes from CoinGecko (at most once a minute) unless you set a rate by hand or price in DOGE. Payment checks go to a server you choose: the free public service on the main network, or your own. That server learns your address and your IP address. Without a server you confirm payments yourself.</li>
+</ul>
+</section>
+<section id="detection"><h2>How payment detection works</h2>
+<h3>Exact-amount matching</h3>
+<p>A Dogecoin payment does not say which sale it belongs to. So each sale asks for an exact amount: the price in koinu (1 DOGE = 100,000,000 koinu) plus a tag of 1 to 99 koinu, widened up to 9,999 if all of those are taken. No other sale on the same address in the last 24 hours has the same total, so one transaction can only match one sale. A sale for 159.375 DOGE might ask for 159.37500001.</p>
+<p>The till counts a transaction as the payment when it has an output to the sale's address of exactly that amount, no other sale has claimed it, and it is not older than the sale (a confirmed block time more than 5 minutes before the sale started is ignored, to allow for clock differences). If several qualify, the one with the most confirmations wins.</p>
+<p>When the sale is the only open sale on its address, payments in parts also work: everything that arrives after the till first looked counts towards it. The exact sum is Paid, less is Underpaid (the till says how much is missing), more is "More than asked" and waits for you to tap Mark as paid.</p>
+<h3>States</h3>
+<div class="u-tablewrap"><table><thead><tr><th>State</th><th>Means</th></tr></thead><tbody><tr><td>Waiting</td><td>No payment seen yet. The sale times out after 10, 15 (default), 30 or 60 minutes.</td></tr><tr><td>Seen</td><td>A matching payment is on the network but has no confirmation yet.</td></tr><tr><td>Confirming n of m</td><td>The payment has n of the m confirmations you asked for.</td></tr><tr><td>Paid</td><td>The payment has enough confirmations. Settings offer none (as soon as seen), 1 (about a minute, the default) or 3 (a few minutes).</td></tr><tr><td>Underpaid / More than asked</td><td>Payments in parts did not add up exactly.</td></tr><tr><td>Expired</td><td>The time ran out with nothing seen. You can still tap Check now, Mark as paid or cancel.</td></tr><tr><td>Marked paid</td><td>You confirmed it yourself, for example from your wallet. Marked sales made offline are flagged.</td></tr><tr><td>Cancelled</td><td>Closed without payment.</td></tr></tbody></table></div>
+<p>A sale whose payment was seen never expires: it is checked every 30 seconds for confirmations for up to an hour.</p>
+<h3>Where the till looks, and the limits</h3>
+<div class="u-tablewrap"><table><thead><tr><th>Server</th><th>Checks</th><th>Limits</th></tr></thead><tbody><tr><td>Free public service (BlockCypher, main network only, opt-in: Settings, Payment detection, Use this)</td><td>At once, every 15 s for the first 2 minutes, then every 30 s until the sale times out.</td><td>The service allows 100 requests an hour and 1,000 a day per connection, shared by every DogeJS page. The till keeps its own log and never uses more than 80 in any rolling hour or 800 in any day. After 60 in an hour the gap grows to 60 s. Check now may use 10 more an hour, at most one every 5 s. When the allowance is used up it says so and Mark as paid keeps working. Confirmations are "reported by the server": the service sends no block headers.</td></tr><tr><td>Your own Esplora-style server</td><td>At once, every 5 s for 2 minutes, then every 10 s.</td><td>No allowance to respect. The till checks the server is on the same network as your address before using it.</td></tr><tr><td>None</td><td>No checks.</td><td>You see the payment in your wallet and tap Mark as paid.</td></tr></tbody></table></div>
+<p>One check is one request. A sale that nobody pays within 15 minutes costs 35 requests; one paid within a minute costs about 5, and about 7 or 8 with one confirmation. So roughly ten paid sales an hour are detected at full speed on the free service; a busier till slows down and then pauses until the hour frees up. These numbers are enforced in <code>poll-plan.ts</code> and checked by tests that run back-to-back sales for a simulated day.</p>
+</section>
+<section id="link"><h2>The payment link in the QR code</h2>
+<p>The QR code is a <a href="https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki">BIP 21</a> style link that Dogecoin wallets understand:</p>
+<div class="u-code"><div class="bar"><span>Format</span><button type="button">Copy</button></div><pre><code>dogecoin:&lt;address&gt;?amount=&lt;DOGE, exact decimal&gt;&amp;label=&lt;shop name, percent-encoded&gt;</code></pre></div>
+<p><code>amount</code> is the exact decimal text of the koinu total (up to 8 decimals, trailing zeros removed), never a floating-point number. <code>label</code> is your shop name, if you set one. The link is what <code>buildPaymentLink</code> returns; the code example below builds one.</p>
+</section>
+<section id="data"><h2>Data storage and the backup file</h2>
+<p>Everything lives in <code>localStorage</code> for the till's origin. If storage is blocked (some private modes) the till keeps working from memory and says so.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Key</th><th>Holds</th></tr></thead><tbody><tr><td><code>dogejs.shop.config</code></td><td>Settings: address, network, currency, shop name, server, confirmations, manual rates, theme, tax, tips, sale timeout, paper, staff PIN hash. Same key since Shop 0.1.</td></tr><tr><td><code>dogejs.shop.sales</code></td><td>The sales, newest 2,000 kept.</td></tr><tr><td><code>dogejs.shop.items</code></td><td>Quick items (up to 24).</td></tr><tr><td><code>dogejs.shop.rates</code></td><td>The last exchange rates, for offline use.</td></tr><tr><td><code>dogejs.shop.polls</code></td><td>Times of this till's requests to the free service (its allowance log).</td></tr><tr><td><code>dogejs.shop.ui</code></td><td>Small interface flags, such as the install hint being closed.</td></tr></tbody></table></div>
+<h3>A sale</h3>
+<p>Amounts are decimal strings of integers: koinu for DOGE, the currency's minor unit (cents) for fiat. Fields marked optional are absent when they do not apply.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id, createdAt</code></td><td>Id and creation time (ms since epoch).</td></tr><tr><td><code>status</code></td><td><code>waiting | paid | marked | cancelled | expired</code>. The text states of the screen are worked out from these and the fields below.</td></tr><tr><td><code>address, network</code></td><td>Where it is paid; <code>mainnet</code> or <code>testnet</code>.</td></tr><tr><td><code>currency, fiatMinor, rateE8, rateSource, rateTime</code></td><td>The unit the sale was made in, what the customer pays in that currency, and the frozen rate (price of one DOGE times 1e8) with its source.</td></tr><tr><td><code>baseKoinu, tag, koinu</code></td><td>Price in koinu, the identifying tag, and the exact amount asked (base + tag).</td></tr><tr><td><code>needConfirmations, txid, confirmations, paidAt</code></td><td>Confirmations required, and what was seen.</td></tr><tr><td><code>lines, subtotal, tax, taxBp, taxIncluded, tip</code></td><td>Optional: items sold (<code>name, qty, unit</code>), the amounts before tax and tip, the tax (added or included, in basis points) and the tip.</td></tr><tr><td><code>receivedKoinu, txids</code></td><td>Optional: what arrived so far when a payment came in parts.</td></tr><tr><td><code>refund, offline, demo, note, expiresAt</code></td><td>Optional: a refund note you added, marked-paid-offline flag, demo flag, free text note (up to 120 characters) and when the sale stops waiting.</td></tr></tbody></table></div>
+<h3>The backup file</h3>
+<p>Settings, Back up shop data downloads one JSON file; Restore reads it back. It holds your settings, quick items and sales and never a key (the till has none). The staff PIN is left out, so a restored till starts unlocked. Restore refuses files over 8 MiB, files with another <code>format</code>, files from a newer version, and a backup without a valid address. Sales are merged by id (the backup's copy wins), invalid ones are skipped, and at most 2,000 are kept. Run it yourself in the last code example below.</p>
+<h3>The CSV from Today</h3>
+<p>Export CSV writes a UTF-8 file with a byte order mark and CRLF line ends, so Excel reads it correctly. A text cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is prefixed with an apostrophe so a spreadsheet never runs it as a formula. Columns, in order:</p>
+<div class="u-code"><div class="bar"><span>CSV header</span><button type="button">Copy</button></div><pre><code>Date (UTC),Status,Amount,Currency,DOGE (exact),Rate (per DOGE),Rate source,Note,Transaction id,Network,Address,Demo,Items,Subtotal,Tax,Tip,Refund,Local time</code></pre></div>
+<h3>The staff PIN</h3>
+<p>An optional 4-digit PIN guards Settings, deleting sales and refund notes. It is stored in the settings as a salted PBKDF2-SHA-256 hash (100,000 iterations). After 5 wrong tries the till makes you wait 30 seconds, and once entered, Settings stay unlocked for 5 minutes. It is a convenience lock for a shared counter, not protection against someone who has the unlocked device and its developer tools.</p>
+</section>
+<section id="pwa"><h2>The installable app (PWA)</h2>
+<h3>Manifest</h3>
+<p>The till serves <code>/shop/app/manifest.webmanifest</code>:</p>
+<div class="u-tablewrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><code>id, start_url, scope</code></td><td><code>/shop/app/</code></td></tr><tr><td><code>name, short_name</code></td><td>DogeJS Shop, Shop</td></tr><tr><td><code>display, display_override, orientation</code></td><td><code>standalone</code>, <code>["standalone","minimal-ui"]</code>, any</td></tr><tr><td><code>theme_color, background_color</code></td><td><code>#FFFBEF</code> (the till sets the dark colour itself with a <code>prefers-color-scheme</code> meta tag and updates it live)</td></tr><tr><td><code>shortcuts</code></td><td>New sale (<code>/shop/app/?go=new</code>), Today's sales (<code>/shop/app/?go=today</code>)</td></tr><tr><td><code>icons</code></td><td>192 and 512 px, maskable 192 and 512 px, and an SVG; Apple touch icon 180 px and iOS launch images</td></tr><tr><td><code>screenshots</code></td><td>Two narrow and two wide, for the install prompt on Android and desktop</td></tr></tbody></table></div>
+<h3>Service worker</h3>
+<ul>
+<li><strong>Scope:</strong> <code>/shop/app/</code> only. The product page, the wallet and the rest of the site are never controlled by it.</li>
+<li><strong>Cache:</strong> named <code>dogejs-shop-app-&lt;version&gt;</code>, where the version is a hash of the app shell. The shell is cached at install, so after one visit the till opens with no connection.</li>
+<li><strong>Pages</strong> are network first with a 4 second limit, then the cached copy. Files with a <code>?v=</code> in the URL are served from the cache first. Fonts are kept in their own cache. Exchange-rate and payment-server answers are never cached.</li>
+<li><strong>Updates:</strong> a new worker waits instead of replacing the running one. The till shows "Update available" with a Reload button; Reload tells the waiting worker to take over and reloads the page. When the new worker activates it deletes older caches.</li>
+<li><strong>Offline:</strong> the till opens, shows an Offline badge, uses the last known rate (or one you set), takes the sale and lets you mark it paid by hand; those sales are flagged offline. Checking resumes when you are back online.</li>
+<li><strong>Screen wake lock</strong> is requested while a sale or the customer view is open, so the screen does not sleep on the counter.</li>
+<li><strong>Install:</strong> Android and desktop Chrome and Edge offer an Install app button. iOS has no install prompt: the till explains Share, then Add to Home Screen.</li>
+</ul>
+</section>
+<section id="urls"><h2>URLs and parameters</h2>
+<div class="u-tablewrap"><table><thead><tr><th>URL</th><th>What it does</th></tr></thead><tbody><tr><td><code>/shop/</code></td><td>This product page.</td></tr><tr><td><code>/shop/app/</code></td><td>The till.</td></tr><tr><td><code>/shop/app/#demo</code> or <code>/shop/app/?demo</code></td><td>Starts the demo: test network, simulated checks, nothing saved as your shop. <code>/shop/#demo</code> and <code>/shop/?demo</code> redirect there.</td></tr><tr><td><code>/shop/app/?go=today</code></td><td>Opens Today (the home screen shortcut). <code>?go=new</code> just opens the till.</td></tr></tbody></table></div>
+<p>The till has no other routes: its screens are in-app state, so the browser Back button leaves the till. It removes the parameters from the address bar once it has read them. If you installed Shop from <code>/shop/</code> with an early version (0.2), the installed app is sent to <code>/shop/app/</code> and your saved data is read as it was.</p>
+</section>
+<section id="examples"><h2>Code examples</h2>
+<p>The till is built on a small library of plain functions with no DOM. It is not on npm yet: build it from the repository (see Self-hosting) and import <code>@dogejs/shop</code>. All money is <code>bigint</code>: koinu for DOGE, cents for fiat, rates as integers scaled by 1e8. Each example below was run with Node 22 against the built package.</p>
+<h3>1. Cart, tax and tip to DOGE and a payment link</h3>
+<p>Tax is added as basis points (825 = 8.25%), the tip is a percentage of the subtotal, and everything rounds half up in integers.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { totalsOf, tipFromPercent, fiatToKoinu, formatDogeText, buildPaymentLink } from '@dogejs/shop';
 
-      <section id="what" aria-labelledby="h-what">
-        <h2 id="h-what">What it does</h2>
-        <div class="u-grid c2 sp-feats">
-          <div class="u-card flat"><h3>Tap to sell</h3><p>Add up to 24 quick items with prices and colours, or type any amount. Quantities, a running total, an optional tax line.</p></div>
-          <div class="u-card flat"><h3>A screen for the customer</h3><p>Customer view shows only your shop name, the amount and a big QR code. An optional tip question comes first. Staff press and hold to return.</p></div>
-          <div class="u-card flat"><h3>The green check</h3><p>The till checks for the exact amount and turns green when it arrives. Underpaid, seen and confirming are all shown plainly. You can always mark a sale paid yourself.</p></div>
-          <div class="u-card flat"><h3>Receipts and the day</h3><p>Print on an 80&nbsp;mm roll or A4, or share as text. Today shows totals in both currencies, the average sale and sales by hour. Export a CSV and close the day.</p></div>
-          <div class="u-card flat"><h3>Works offline</h3><p>Once installed it opens without a connection. Take the sale with the last known rate and mark it paid when you see it in your wallet.</p></div>
-          <div class="u-card flat"><h3>Yours alone</h3><p>Payments go straight to your Dogecoin address. Settings and sales stay on the device, with a backup file you can keep. An optional staff PIN guards Settings.</p></div>
-        </div>
-      </section>
+// Two flat whites at $4.50 and a croissant at $3.75, in cents.
+const subtotal = 2n * 450n + 375n;                                   // 1275n
+const tip = tipFromPercent(subtotal, 15);                            // 15% of the subtotal, rounded half up
+const t = totalsOf(subtotal, { bp: 825, included: false }, tip);     // 8.25% tax added on top
 
-      <section id="screens" aria-labelledby="h-screens">
-        <h2 id="h-screens">Screens</h2>
-        <p>Real screens from the demo on the test network.</p>
-        <div class="sp-shots">
-          <figure><div class="u-phone"><img src="../images/shots/shop-phone.webp?v=202611281706" alt="The till on a phone: the amount, Keypad and Items tabs, a grid of quick items and a yellow Charge button." width="786" height="1704" loading="lazy"></div><figcaption>The till on a phone</figcaption></figure>
-          <figure><div class="u-phone"><img src="../images/shots/shop-paid.webp?v=202611281706" alt="The customer view after payment: a large green check, Paid, thank you, and the amount." width="786" height="1704" loading="lazy"></div><figcaption>Paid, thank you</figcaption></figure>
-          <figure><div class="u-phone"><img src="../images/shots/shop-receipt.webp?v=202611281706" alt="A receipt: Demo Cafe, two flat whites and a croissant, the total, the DOGE paid, the rate and the transaction, with Share and Print buttons." width="786" height="1704" loading="lazy"></div><figcaption>The receipt</figcaption></figure>
-        </div>
-        <div class="sp-wide">
-          <figure><div class="sp-tablet"><img src="../images/shots/shop-tablet-qr.webp?v=202611281706" alt="On an iPad: the sale's items on the left, the QR code and amount on the right, waiting for payment, with Customer view and Mark as paid." width="2360" height="1640" loading="lazy"></div><figcaption>Waiting for the payment</figcaption></figure>
-          <figure><div class="sp-tablet"><img src="../images/shots/shop-today.webp?v=202611281706" alt="Today on an iPad: the day's total, sales count, total in DOGE and the average, a bar chart by hour, and the list of sales." width="2360" height="1640" loading="lazy"></div><figcaption>Today and close the day</figcaption></figure>
-        </div>
-      </section>
+// One DOGE costs $0.20: a rate is an integer scaled by 1e8.
+const koinu = fiatToKoinu(t.total, 20_000_000n);
 
-      <section id="install" aria-labelledby="h-install">
-        <h2 id="h-install">Install it on your iPad or phone</h2>
-        <p>Shop installs from the web page: no app store. Installed, it opens full screen from its own icon and works without a connection.</p>
-        <div class="sp-install">
-          <div class="sp-os"><h3>iPad</h3><ol>
-            <li><img src="install/ipad-1.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b> at the top right.</span></li>
-            <li><img src="install/ipad-2.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
-            <li><img src="install/ipad-3.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
-          </ol></div>
-          <div class="sp-os"><h3>iPhone</h3><ol>
-            <li><img src="install/iphone-1.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Open the till in Safari and tap <b>Share</b>. On newer iPhones it is under the <b>&middot;&middot;&middot;</b> button.</span></li>
-            <li><img src="install/iphone-2.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Choose <b>Add to Home Screen</b>.</span></li>
-            <li><img src="install/iphone-3.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Add</b>, then open <b>Shop</b> from its icon.</span></li>
-          </ol></div>
-          <div class="sp-os"><h3>Android</h3><ol>
-            <li><img src="install/android-1.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Open the till in Chrome and tap the <b>&#8942;</b> menu.</span></li>
-            <li><img src="install/android-2.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</span></li>
-            <li><img src="install/android-3.svg?v=202611281706" alt="" width="240" height="200" loading="lazy"><span>Open <b>Shop</b> from your home screen.</span></li>
-          </ol></div>
-        </div>
-        <p class="u-help">On a computer, Chrome and Edge show an install button in the address bar. The till also has an Install app button when your browser offers one.</p>
-        <div class="u-row sp-actions"><a class="u-btn" href="app/">Open the till</a></div>
-      </section>
+console.log({ subtotal, tax: t.tax, tip: t.tip, total: t.total });
+console.log('koinu:', koinu, '=', formatDogeText(koinu, true), 'DOGE');
+console.log(buildPaymentLink({ address: 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt', koinu: koinu + 42n, label: 'Demo Cafe' }));</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>{ subtotal: 1275n, tax: 105n, tip: 191n, total: 1571n }
+koinu: 7855000000n = 78.55000000 DOGE
+dogecoin:nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt?amount=78.55000042&amp;label=Demo%20Cafe</code></pre></div>
+<h3>2. Make a sale and match a payment</h3>
+<p><code>createSale</code> freezes the rate and picks the tag; <code>pollSales</code> asks a source for the address's transactions and returns events; <code>transition</code> applies them. Here <code>DemoSource</code> stands in for a server. A real server is anything with <code>getAddressTransactions</code> and <code>getTipHeight</code>, such as the Esplora client in <a href="../backends/">backends</a>.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { createSale, buildPaymentLink, pollSales, transition, saleState, DemoSource, DEMO_ADDRESS, totalsOf, DEFAULT_CONFIG } from '@dogejs/shop';
 
-      <section id="faq" aria-labelledby="h-faq">
-        <h2 id="h-faq">Questions</h2>
-        <div class="sp-faq">
-          <details><summary>What does it cost?</summary><p>Nothing. Shop has no fees and no account. Customers pay the normal Dogecoin network fee from their own wallet, and the full amount arrives at your address.</p></details>
-          <details><summary>What do I need?</summary><p>A Dogecoin address to receive payments (any wallet gives you one) and a tablet, phone or computer with a modern browser. A receipt printer is optional: any printer your device can print to works.</p></details>
-          <details><summary>How are payments confirmed?</summary><p>Each sale asks for an exact amount: a few koinu are added so two sales are never the same. The till looks for that amount at your address through a server: the free public service (main network, up to 80 checks an hour) or your own. It checks as the sale starts, every 15 seconds for two minutes, then every 30 seconds, and shows Seen, Confirming and Paid. Choose how many confirmations to wait for in Settings. Without a server, check your wallet and tap Mark as paid.</p></details>
-          <details><summary>What happens when the connection drops?</summary><p>An installed till opens and keeps working offline. It shows an Offline badge, uses the last known exchange rate (or one you set), and you mark the sale paid when you see it in your wallet. Checking resumes when you are back online.</p></details>
-          <details><summary>Where are my sales kept?</summary><p>In the browser on this device, nowhere else. Back them up to a file from Settings, export a CSV for your books, and restore the file on another device.</p></details>
-          <details><summary>Can staff or customers change my settings?</summary><p>Set a 4-digit staff PIN to guard Settings, deleting sales and refund notes. The customer view needs a press and hold to leave. The PIN is a convenience lock, not protection against someone with the unlocked device and developer tools.</p></details>
-          <details><summary>Can it take refunds?</summary><p>The till never holds money, so it cannot send any back. Refund the customer from your wallet or in cash, then note the refund on the sale: it stays in the list and leaves the day's totals.</p></details>
-          <details><summary>Which prices can I use?</summary><p>US, Canadian and Australian dollars, euros, pounds, or DOGE. The rate comes from CoinGecko at most once a minute, or set it by hand. Every sale keeps the rate it was made with.</p></details>
-        </div>
-      </section>
+// 1. Make a sale: 12.75 US dollars at 0.08 USD per DOGE, then add the identifying tag
+const now = Date.now();
+const made = createSale({
+  config: { address: DEMO_ADDRESS, network: 'testnet', confirmations: 1 },
+  currency: 'USD', entry: '', note: 'Table 4',
+  totals: totalsOf(1275n, { bp: 0, included: false }),
+  rate: { priceE8: '8000000', source: 'Demo' },
+  existing: [], now,
+});
+if (!made.ok) throw new Error(made.reason);
+let sale = made.sale;
+console.log('ask:', sale.koinu, 'koinu (base', sale.baseKoinu, '+ tag', sale.tag + ')');
+console.log(buildPaymentLink({ address: sale.address, koinu: BigInt(sale.koinu), label: 'Demo Cafe' }));
 
-    </div>
-  </div>
+// 2. Pretend a customer pays exactly that amount, and look for it
+const chain = new DemoSource();
+console.log(saleState(sale).label);                       // Waiting
+chain.pay(sale.address, BigInt(sale.koinu));              // confirmed in one block
+const { updates } = await pollSales(chain, [sale], now + 20_000, 'testnet');
+for (const u of updates) sale = transition(sale, u.event);
+console.log(saleState(sale).label, sale.txid.slice(0, 12) + '...');   // Paid</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>ask: 15937500001 koinu (base 15937500000 + tag 1)
+dogecoin:nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt?amount=159.37500001&amp;label=Demo%20Cafe
+Waiting
+Paid de0100001a22...</code></pre></div>
+<h3>3. The free service allowance</h3>
+<p><code>nextCheckAt</code> is the same function the till uses to decide when to ask again.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { PollLedger, FREE_PLAN, nextCheckAt } from '@dogejs/shop';
+
+// The free service allows 100 requests an hour. The till keeps its own log and never uses more than 80.
+const t0 = 1_700_000_000_000;
+const ledger = new PollLedger(undefined, () =&gt; t0);
+for (let i = 0; i &lt; 70; i++) ledger.record(1, t0 - i * 40_000);      // 70 requests in the last hour
+
+// A sale made 10 minutes ago, still waiting. The last check was 20 seconds ago.
+const sale = { id: 'a', createdAt: t0 - 600_000, expiresAt: t0 + 300_000, status: 'waiting' };
+const due = nextCheckAt({ sales: [sale], lastCheckAt: t0 - 20_000, checked: new Set(['a']), now: t0, plan: FREE_PLAN, ledger });
+
+console.log('requests used in the last hour:', ledger.used(3_600_000, t0));
+console.log('next check in', (due - t0) / 1000, 'seconds (60 requests used this hour, so the gap after the last check grows from 30 to 60 seconds)');</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>requests used in the last hour: 70
+next check in 40 seconds (60 requests used this hour, so the gap after the last check grows from 30 to 60 seconds)</code></pre></div>
+<h3>4. Write and read a backup file</h3>
+<p>The file is exactly what Settings, Back up shop data downloads.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { makeBackup, parseBackup, DEFAULT_CONFIG } from '@dogejs/shop';
+
+const config = { ...DEFAULT_CONFIG, address: 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt', network: 'testnet', shopName: 'Demo Cafe' };
+const file = makeBackup({ config, items: [], sales: [] }, Date.UTC(2026, 10, 28, 12, 0, 0));
+console.log(file);
+
+const back = parseBackup(file);
+console.log(back.ok, back.data.config.shopName);
+console.log(parseBackup('{"format":"something-else"}'));</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>{
+ "format": "dogejs-shop-backup",
+ "version": 1,
+ "app": "0.3.0",
+ "exportedAt": "2026-11-28T12:00:00.000Z",
+ "config": {
+  "version": 2,
+  "address": "nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt",
+  "network": "testnet",
+  "currency": "USD",
+  "shopName": "Demo Cafe",
+  "server": "",
+  "confirmations": 1,
+  "manualRates": {},
+  "theme": "auto",
+  "taxBp": 0,
+  "taxIncluded": false,
+  "tips": false,
+  "saleTimeoutMin": 15,
+  "paper": "80mm"
+ },
+ "items": [],
+ "sales": []
+}
+true Demo Cafe
+{ ok: false, reason: 'That file is not a DogeJS Shop backup.' }</code></pre></div>
+</section>
+<section id="reference"><h2>API reference</h2>
+<p>Named exports of <code>@dogejs/shop</code>. Nothing touches the DOM on import. <code>dist/shop.js</code> is the till itself (an IIFE), not an API.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Area</th><th>Main exports</th></tr></thead><tbody><tr><td>Money</td><td><code>KOINU_PER_DOGE, parseScaled, formatScaled, formatFiat, formatDogeText, fiatToKoinu, koinuToFiat, pickTag</code>. Minimum sale 0.01 DOGE.</td></tr><tr><td>Cart</td><td><code>addItem, addCustom, setQty, subtotalOf, taxOf, tipFromPercent, totalsOf, TIP_PERCENTS</code>. Up to 24 quick items, 60 lines, quantity 999.</td></tr><tr><td>Sales</td><td><code>createSale, transition, saleState, isOpen, counts</code>, the <code>Sale</code> type.</td></tr><tr><td>Detection</td><td><code>matchSale, partialFor, pollSales, checkServer, DemoSource</code>.</td></tr><tr><td>Schedule</td><td><code>FREE_PLAN, SERVER_PLAN, DEMO_PLAN, PollLedger, nextCheckAt, checkNowAt, stillChecking</code>.</td></tr><tr><td>Output</td><td><code>buildPaymentLink, salesToCsv, saleRow</code>, receipts and the day report.</td></tr><tr><td>Storage</td><td><code>Store, KEYS, makeBackup, parseBackup, mergeSales, sanitizeConfig</code>.</td></tr><tr><td>PIN</td><td><code>isPin, hashPin, checkPin, PinLock</code>: the staff PIN.</td></tr><tr><td>Reports</td><td><code>dayReport, totalsSince, receiptOf, receiptText, closeDayLines</code>.</td></tr></tbody></table></div>
+</section>
+<section id="selfhost"><h2>Self-hosting</h2>
+<p>Source: <a href="https://github.com/DogeJS-Dev/shop-mode">github.com/DogeJS-Dev/shop-mode</a>. The till is plain static files, so any static host with HTTPS works.</p>
+<ol>
+<li>Build the till script and the helper library:</li>
+</ol>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>git clone https://github.com/DogeJS-Dev/shop-mode.git
+cd shop-mode
+npm install      # also installs core and backends from their git tags
+npm run build    # dist/shop.js (the till) and dist/index.mjs (the helper library)
+npm test         # 91 unit tests</code></pre></div>
+<ol start="2">
+<li>The till's page, stylesheet, manifest, icons and service worker are in the <a href="https://github.com/DogeJS-Dev/website">website</a> repository under <code>site/shop/app/</code>. Copy that folder to your host and put your freshly built <code>dist/shop.js</code> in it as <code>shop.js</code>.</li>
+<li>Serve it at <code>/shop/app/</code>. The manifest and the service worker use that absolute path. To serve it elsewhere, change <code>id</code>, <code>start_url</code> and <code>scope</code> in the manifest and the path checks in <code>sw.js</code>.</li>
+<li>After you change any file of the shell, change the <code>VERSION</code> string at the top of <code>sw.js</code>, so tills that are already installed see "Update available".</li>
+</ol>
+<p>There is nothing to configure in code: the address, currency, name and server are set in the till's Settings and saved in each device's browser. Branding is the name and icons in the manifest and <code>icons/</code>. The CSS is <code>app.css</code>, built on the DogeJS <code>ui.css</code> tokens.</p>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<details class="y-mod"><summary>What does it cost?</summary><div style="padding:0 18px 14px"><p>Nothing. Shop has no fees and no account. Customers pay the normal Dogecoin network fee from their own wallet, and the full amount arrives at your address.</p></div></details>
+<details class="y-mod"><summary>What do I need?</summary><div style="padding:0 18px 14px"><p>A Dogecoin address to receive payments (any wallet gives you one) and a tablet, phone or computer with a modern browser. A receipt printer is optional: any printer your device can print to works.</p></div></details>
+<details class="y-mod"><summary>Can it take refunds?</summary><div style="padding:0 18px 14px"><p>The till never holds money, so it cannot send any back. Refund the customer from your wallet or in cash, then note the refund on the sale: it stays in the list and leaves the day's totals.</p></div></details>
+<details class="y-mod"><summary>Which prices can I use?</summary><div style="padding:0 18px 14px"><p>US, Canadian and Australian dollars, euros, pounds, or DOGE. The rate comes from CoinGecko at most once a minute, or set it by hand. Every sale keeps the rate it was made with.</p></div></details>
+<details class="y-mod"><summary>What if two customers pay at once?</summary><div style="padding:0 18px 14px"><p>Each open sale asks for a different exact amount, so each payment matches one sale. If a customer pays a different amount, the sale shows Underpaid or More than asked, and you decide.</p></div></details>
+<details class="y-mod"><summary>Is a payment from the free service final?</summary><div style="padding:0 18px 14px"><p>The till marks a sale Paid from what the service reports. For goods you cannot take back, choose 3 confirmations, check your wallet, or use your own server. The service is run by a third party and the till cannot verify its confirmations.</p></div></details>
+</section>
+<section id="links"><h2>Links</h2>
+<ul class="y-links"><li><a class="u-link" href="https://github.com/DogeJS-Dev/shop-mode">Source on GitHub</a></li><li><a class="u-link" href="../pay/">Pay button for websites</a></li><li><a class="u-link" href="../link/">Payment links</a></li><li><a class="u-link" href="../backends/">Backends (the server client)</a></li><li><a class="u-link" href="../wallet/">DogeJS Wallet</a></li></ul>
+</section>
+</div>
+</div>
 
   <div class="u-wrap"><div class="u-pager">
     <a href="../start/"><small>Previous</small>Get started</a>
@@ -197,7 +351,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -217,10 +371,10 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
+<script src="../site.js?v=202611281826" defer></script>
 </body>
 </html>

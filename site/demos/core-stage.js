@@ -4,9 +4,9 @@ import {
   HDNode, generateMnemonic, bip44Path, testnet, decodeAddress, isValidAddress,
   signMessage, verifyMessage, TransactionBuilder, signInputs, verifyTransaction, parseDoge, formatDoge,
   mainnet, decodeTransaction, encodeTransactionHex, getTxid, getTransactionSize, classifyScript, scriptToAddress,
-} from '../lib/core.js?v=202611281706';
-import { $, h, clear, kv, setCode, initTabs, short, toHex, modal, copyButton, copyRows, verdict, card, mark, setRow, toggle, choice, settingsButton, chips } from './d2-kit.js?v=202611281706';
-import { demo, makeCoins, describeError } from './core-common.js?v=202611281706';
+} from '../lib/core.js?v=202611281826';
+import { $, h, clear, kv, setCode, initTabs, short, toHex, modal, copyButton, copyRows, verdict, card, mark, setRow, toggle, choice, settingsButton, chips } from './d2-kit.js?v=202611281826';
+import { demo, makeCoins, describeError } from './core-common.js?v=202611281826';
 
 const q = (s) => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 const looksLikeAddress = (v) => v.length >= 20 && v.length <= 36 && /^[1-9A-HJ-NP-Za-km-z]+$/.test(v);

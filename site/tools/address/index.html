@@ -15,18 +15,18 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/tools/address/">
-<link rel="icon" href="../../images/favicon.png?v=202611281706">
+<link rel="icon" href="../../images/favicon.png?v=202611281826">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202611281706">
-<link rel="stylesheet" href="../../ui.css?v=202611281706">
-<link rel="stylesheet" href="../tools.css?v=202611281706">
+<link rel="stylesheet" href="../../styles.css?v=202611281826">
+<link rel="stylesheet" href="../../ui.css?v=202611281826">
+<link rel="stylesheet" href="../tools.css?v=202611281826">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -133,6 +133,26 @@
         <li><strong>Signed messages</strong> use the format of Dogecoin Core&rsquo;s <code>signmessage</code> and work for ordinary (P2PKH) addresses.</li>
       </ul>
     </section>
+    <section id="about">
+      <h2>About this tool</h2>
+      <p>Checks a Dogecoin address, turns a public key into its addresses, and verifies a message signed by an address.</p>
+      <h3>Formats accepted</h3>
+      <ul>
+        <li>An address (<code>D&hellip;</code> on mainnet, <code>n</code> or <code>m</code> on testnet, P2SH too).</li>
+        <li>A public key as hex: compressed (66 digits) or uncompressed (130).</li>
+        <li>An address, a message and a base64 signature in Dogecoin Core <code>signmessage</code> format.</li>
+      </ul>
+      <h3>Checks it performs</h3>
+      <ul>
+        <li>Base58Check checksum and version byte, giving the network and the type.</li>
+        <li>The hash160 inside the address.</li>
+        <li>The signature is recovered and compared with the address. It works for ordinary (P2PKH) addresses.</li>
+      </ul>
+      <h3>Privacy</h3>
+      <p>It runs in your browser. Nothing you enter is sent anywhere, and the page&rsquo;s Content Security Policy blocks connections it does not need. There is no field for a private key or recovery phrase.</p>
+      <h3>Self-hosting</h3>
+      <p>The tools are static files. Save the <code>tools</code> folder and open it from any web server, or build it yourself from <a href="https://github.com/DogeJS-Dev/browser-utilities">github.com/DogeJS-Dev/browser-utilities</a> with <code>npm install</code> and <code>npm run build</code>.</p>
+    </section>
   </div>
 </div>
 
@@ -153,7 +173,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -173,12 +193,12 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
 <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-<script src="../js/address.js?v=202611281706" defer></script>
-<script src="../../site.js?v=202611281706" defer></script>
+<script src="../../site.js?v=202611281826" defer></script>
+<script src="../js/address.js?v=202611281826" defer></script>
 </body>
 </html>

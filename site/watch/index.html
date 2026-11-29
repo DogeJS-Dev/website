@@ -22,16 +22,17 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/watch/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="../apps.css?v=202611281706">
-<link rel="stylesheet" href="watch.css?v=202611281706">
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="../apps.css?v=202611281826">
+<link rel="stylesheet" href="watch.css?v=202611281826">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DogeJS Watch","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","url":"https://dogejs.com/watch/","description":"A free watch-only Dogecoin portfolio. Paste addresses, see balances, history and a clean activity feed, and export a CSV for your records. No account, no keys: your list stays in this browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/watch/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Watch","item":"https://dogejs.com/watch/"}]}]}</script>
 </head>
@@ -40,7 +41,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -87,15 +88,21 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281706" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281826" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Watch</p>
       <h1>Watch</h1>
       <p class="u-lead">Paste any Dogecoin address to see its balance and recent activity. No keys, no account. Your list stays in this browser.</p>
-      <div class="u-row wa-headbtns"><button type="button" class="u-btn alt" data-watch-demo>Try the demo</button></div>
+      <div class="y-cta"><a class="u-btn" href="#make">Watch an address</a><button type="button" class="u-btn alt" data-watch-demo>Try the demo</button><a class="u-btn alt" href="#docs">Read the docs</a></div>
     </div>
   </div>
 
-  <div class="u-wrap wa-wrap">
+<section class="y-show" aria-label="Screens of Watch"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig wide"><div class="u-browser"><img src="../images/shots/watch-dash.webp?v=202611281826" alt="The Watch dashboard: a total balance, one card per address with a small chart, and a combined activity list." width="2160" height="1800" loading="lazy"></div><figcaption>All your addresses at a glance</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/watch-phone.webp?v=202611281826" alt="Watch on a phone: an address with its balance, a chart and recent received and sent transactions." width="780" height="1688" loading="lazy"></div><figcaption>One address, its history</figcaption></figure>
+</div></div></section>
+
+
+  <div class="u-wrap wa-wrap" id="make">
     <div id="watch-app"><p class="ap-loading">Loading&hellip;</p></div>
     <noscript><p class="u-help">Watch needs JavaScript. It has no tracking and stores nothing on a server.</p></noscript>
   </div>
@@ -111,9 +118,176 @@
     </div>
   </section>
 
+  
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>Where the numbers come from, what is stored, the file formats, and the logic as code.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#how">How it works</a><a href="#sources">Data sources</a><a href="#storage">Storage</a><a href="#files">CSV and list files</a><a href="#disagree">Disagreement</a><a href="#code">From code</a><a href="#reference">Reference</a><a href="#selfhost">Self-hosting</a><a href="#faq">FAQ</a><a href="#links">Links</a></nav>
+<div class="u-prose">
+<section id="how"><h2>How it works</h2>
+<p>Watch is a static page that reads public data. You give it addresses; it asks a server for each address's transactions, works out balances and a running balance from them, and draws the result. It never asks for a key: a private key or recovery phrase pasted into the box is cleared and refused.</p>
+<div class="y-diagram"><svg viewBox="0 0 706 78" role="img" aria-label="Your list addresses and names then A server history of each address then Watch balance, history, charts then Export CSV or JSON file"><rect x="2" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="77.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Your list</text><text x="77.0" y="52" text-anchor="middle" font-size="14" font-weight="500">addresses and names</text><path d="M158 39.0 H178 M172 33.0 L179 39.0 L172 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="186" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="261.0" y="36" text-anchor="middle" font-size="14" font-weight="700">A server</text><text x="261.0" y="52" text-anchor="middle" font-size="14" font-weight="500">history of each address</text><path d="M342 39.0 H362 M356 33.0 L363 39.0 L356 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="370" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="445.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Watch</text><text x="445.0" y="52" text-anchor="middle" font-size="14" font-weight="500">balance, history, charts</text><path d="M526 39.0 H546 M540 33.0 L547 39.0 L540 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="554" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="629.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Export</text><text x="629.0" y="52" text-anchor="middle" font-size="14" font-weight="500">CSV or JSON file</text></svg></div>
+<ul>
+<li><strong>Balance is computed, not trusted blindly.</strong> The balance of an address is the sum of its history: outputs to it, minus the earlier outputs of its own that each sending transaction spent. Confirmed and pending (in the mempool) amounts are kept apart.</li>
+<li><strong>History limit.</strong> Up to 500 transactions are read per address. If an address has more, the confirmed balance is anchored to the server's own total of unspent outputs and the page flags that the history is cut. The free public service reads 50 per address (one request), and says so.</li>
+<li><strong>Money is integer koinu.</strong> Currency defaults to DOGE only; no exchange rate is requested unless you choose a fiat currency, and a rate you type by hand overrides the downloaded one.</li>
+<li><strong>A server learns what you look at.</strong> It sees the addresses you ask about and your IP address. The page says this under the dashboard.</li>
+</ul>
+</section>
+<section id="sources"><h2>Where the data comes from</h2>
+<div class="u-tablewrap"><table><thead><tr><th>Source</th><th>Details</th></tr></thead><tbody><tr><td>Free public service (default)</td><td>On by default for main network addresses: BlockCypher, free and public, not run by DogeJS. 50 transactions per address. Its allowance is shared by every DogeJS page in this browser (kept in <code>localStorage</code>), so the automatic refresh slows down: at least every 5 minutes, and for a longer list <code>60 x (addresses + 1)</code> seconds, which keeps it to about 60 requests an hour. When the allowance is used up the page says so and resumes later. Settings shows a quiet "requests left this hour" line and a switch to turn it off.</td></tr><tr><td>Your own server</td><td>Any Esplora-style server (electrs-doge or similar), added under Advanced. Up to 3 servers. The address must be <code>https://</code> (plain <code>http://</code> only for localhost), with no credentials, query or fragment, and its network is checked against your list.</td></tr><tr><td>Community server</td><td>A free server offered in settings (QED demo servers). Offered, never chosen for you; no promise it is up.</td></tr></tbody></table></div>
+<p>The default refresh is every 2 minutes while the tab is visible (Advanced offers other intervals, or "only when I press Refresh"). Servers must be on the same network as your list: a list holds addresses of one network at a time, and a server on the other network is refused. A list holds at most 50 addresses. With several servers the first in your order is shown, and the others are used to compare (see Disagreement).</p>
+</section>
+<section id="storage"><h2>What is stored, and where</h2>
+<p>Everything stays in this browser's <code>localStorage</code> on your device. Nothing is uploaded and there is no account.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Key</th><th>Holds</th></tr></thead><tbody><tr><td><code>dogejs.watch.list</code></td><td>Your addresses and names.</td></tr><tr><td><code>dogejs.watch.config</code></td><td>Servers, refresh interval, currency, explorer link, theme.</td></tr><tr><td><code>dogejs.watch.cache</code></td><td>A saved copy of the last readings so the page can show something offline.</td></tr><tr><td><code>dogejs.watch.rates</code></td><td>The last exchange rate, if you chose a fiat currency.</td></tr></tbody></table></div>
+<p>The free service's request log lives in <code>dogejs.free-service.blockcypher</code>, shared with the other DogeJS pages. "Erase everything" under Advanced deletes the list, settings and saved data of this page from the browser. If the browser blocks storage the page keeps working until you close it and says it is not saving. The demo (three simulated test network addresses and two simulated servers that disagree about one of them) saves nothing.</p>
+</section>
+<section id="files"><h2>CSV and list files</h2>
+<h3>CSV export</h3>
+<p>Export transactions for your records: all addresses or one, optionally within a date range. The file is UTF-8 with a byte order mark so spreadsheets open it correctly, and is named like <code>watch-transactions-start-to-2026-11-25.csv</code>. Columns, in order:</p>
+<div class="u-tablewrap"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody><tr><td>Date and time UTC (ISO 8601)</td><td>Block time, e.g. <code>2026-11-20T12:00:00Z</code>. Unconfirmed transactions have none.</td></tr><tr><td>Date and time (local)</td><td>The same moment in your time zone with its offset.</td></tr><tr><td>Address, Label, Network</td><td>The watched address, your name for it, and <code>mainnet</code> or <code>testnet</code>.</td></tr><tr><td>Direction</td><td><code>Received</code>, <code>Sent</code> or <code>Sent to self</code>.</td></tr><tr><td>Amount (DOGE)</td><td>The amount moved to or from this address (for a sent transaction, without the fee).</td></tr><tr><td>Fee (DOGE)</td><td>The network fee, shown for sent transactions when the server reports it.</td></tr><tr><td>Net change of this address (DOGE)</td><td>Positive for received; negative for sent, including the fee.</td></tr><tr><td>Balance after (DOGE)</td><td>The running balance after this transaction.</td></tr><tr><td>Confirmations</td><td>Blocks on top; 0 for pending.</td></tr><tr><td>Transaction id</td><td>The full 64-character id.</td></tr><tr><td>Value of amount, Rate used, Rate source</td><td>Only when you chose a fiat currency and a rate exists: the value at the export-time rate, the rate and where it came from.</td></tr></tbody></table></div>
+<h3>List file (import and export)</h3>
+<p>The list can be exported to <code>dogejs-watch-list.json</code> and imported again, or you can paste addresses one per line with an optional name after the address (lines starting with <code>#</code> are comments). The file looks like this (example 3 prints it):</p>
+<div class="u-code"><div class="bar"><span>JSON</span><button type="button">Copy</button></div><pre><code>{
+  "format": "dogejs-watch-list",
+  "version": 1,
+  "network": "testnet",
+  "exportedAt": "2026-11-25T00:00:00.000Z",
+  "addresses": [
+    { "address": "nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt", "label": "Savings" }
+  ]
+}</code></pre></div>
+<p>Only <code>address</code> and <code>label</code> are kept; there are no keys to import. Import is checked address by address: invalid lines are reported, and a list of mixed networks is refused.</p>
+</section>
+<section id="disagree"><h2>When servers disagree</h2>
+<p>With two or more servers set, Watch asks each for every address. If they all answer but their <strong>confirmed</strong> balances differ, it shows the numbers side by side in a calm note instead of picking one silently. Pending amounts are not compared, because each server sees a different mempool at any moment. If the servers' block heights differ, the note adds that one may simply be a block behind. Fewer than two answers, or equal answers, show nothing. The first server in your configured order is the one the dashboard uses. This is a sanity check, not proof: two servers can be wrong in the same way.</p>
+</section>
+<section id="code"><h2>Use the logic from code</h2>
+<p>The helper library is <code>@dogejs/watch</code> (not on npm yet: build it from the repository, see Self-hosting). It is plain functions, no DOM. These programs were run with Node 22 against the built package; amounts are <code>bigint</code> koinu and transactions are the decoded shape that <code>@dogejs/backends</code> returns.</p>
+<h3>1. Aggregate a history and get a running balance</h3>
+<p><code>summarize</code> returns the confirmed, pending and total balance and a list of movements, newest first, each with the balance after it.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { summarize } from '@dogejs/watch';
+
+const mine = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
+const other = 'nZ5MPBZfdfXjGDPFxnKEwXRnZgtCCgRCLL';
+const t = (n) =&gt; String(n).repeat(64);
+const day = (d) =&gt; Math.floor(Date.UTC(2026, 10, d, 12) / 1000);   // block time in seconds
+
+// What an Esplora-style server returns for this address (decoded, amounts in koinu as bigint)
+const txs = [
+  { txid: t(1), outputs: [{ address: mine, valueKoinu: 5_000_000_000n }],
+    inputs: [{ prevout: { address: other, valueKoinu: 5_001_000_000n } }], feeKoinu: 1_000_000n,
+    status: { confirmed: true, blockHeight: 100, blockTime: day(20) } },
+  { txid: t(2), outputs: [{ address: other, valueKoinu: 1_000_000_000n }, { address: mine, valueKoinu: 3_998_000_000n }],
+    inputs: [{ prevout: { address: mine, valueKoinu: 5_000_000_000n } }], feeKoinu: 2_000_000n,
+    status: { confirmed: true, blockHeight: 105, blockTime: day(22) } },
+  { txid: t(3), outputs: [{ address: mine, valueKoinu: 250_000_000n }],
+    inputs: [{ prevout: { address: other, valueKoinu: 251_000_000n } }],
+    status: { confirmed: false } },
+];
+
+const s = summarize(mine, txs, { tipHeight: 106 });
+console.log('confirmed', s.confirmedKoinu, 'pending', s.pendingKoinu, 'total', s.totalKoinu);
+for (const m of s.movements) {
+  console.log(m.direction.padEnd(8), String(m.amountKoinu).padStart(11), 'balance after', String(m.runningKoinu).padStart(11), 'confirmations', m.confirmations);
+}</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>confirmed 3998000000n pending 250000000n total 4248000000n
+received   250000000 balance after  4248000000 confirmations 0
+sent      1000000000 balance after  3998000000 confirmations 2
+received  5000000000 balance after  5000000000 confirmations 7</code></pre></div>
+<h3>2. Turn it into a CSV</h3>
+<p><code>toCsv</code> takes one entry per address (with its movements) and the time and zone offset for the local column. The columns are the ones listed above.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { summarize, toCsv } from '@dogejs/watch';
+
+const mine = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
+const other = 'nZ5MPBZfdfXjGDPFxnKEwXRnZgtCCgRCLL';
+const day = (d) =&gt; Math.floor(Date.UTC(2026, 10, d, 12) / 1000);
+const txs = [
+  { txid: 'a'.repeat(64), outputs: [{ address: mine, valueKoinu: 5_000_000_000n }], inputs: [{ prevout: { address: other, valueKoinu: 5_001_000_000n } }], feeKoinu: 1_000_000n, status: { confirmed: true, blockHeight: 100, blockTime: day(20) } },
+  { txid: 'b'.repeat(64), outputs: [{ address: other, valueKoinu: 1_000_000_000n }, { address: mine, valueKoinu: 3_998_000_000n }], inputs: [{ prevout: { address: mine, valueKoinu: 5_000_000_000n } }], feeKoinu: 2_000_000n, status: { confirmed: true, blockHeight: 105, blockTime: day(22) } },
+];
+const s = summarize(mine, txs, { tipHeight: 106 });
+
+const csv = toCsv(
+  [{ address: mine, label: 'Savings', network: 'testnet', movements: s.movements }],
+  { now: Date.UTC(2026, 10, 25), tzOffsetMin: 60 },          // local time column for UTC+01:00
+);
+console.log(csv.replace('﻿', ''));                       // the file starts with a byte order mark for Excel</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>Date and time UTC (ISO 8601),Date and time (local),Address,Label,Network,Direction,Amount (DOGE),Fee (DOGE),Net change of this address (DOGE),Balance after (DOGE),Confirmations,Transaction id
+2026-11-20T12:00:00Z,2026-11-20 13:00:00 +01:00,nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt,Savings,testnet,Received,50,,50,50,7,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+2026-11-22T12:00:00Z,2026-11-22 13:00:00 +01:00,nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt,Savings,testnet,Sent,10,0.02,-10.02,39.98,2,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code></pre></div>
+<h3>3. Compare servers, read an address list, write a list file</h3>
+<p><code>detectDisagreement</code> returns <code>null</code> when the servers agree or fewer than two answered.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { detectDisagreement, parseAddressList, exportListJson, parseListJson } from '@dogejs/watch';
+
+// Two servers answered, one is a block behind: the page shows both numbers side by side.
+const d = detectDisagreement([
+  { server: 'https://a.example', ok: true, confirmedKoinu: 100_000_000n, tipHeight: 500 },
+  { server: 'https://b.example', ok: true, confirmedKoinu: 90_000_000n, tipHeight: 499 },
+]);
+console.log({ maybeBehind: d.maybeBehind, tipSpread: d.tipSpread, servers: d.readings.map((r) =&gt; r.server) });
+
+// A pasted list: one address per line, an optional name after it.
+const mine = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
+const parsed = parseAddressList(`# my addresses\n${mine} Savings\nnot-an-address`);
+console.log(parsed.lines.map((l) =&gt; l.status + (l.label ? ' (' + l.label + ')' : '')));
+
+// The list file you can export and import again
+const file = exportListJson([{ address: mine, label: 'Savings', addedAt: 0 }], 'testnet', Date.UTC(2026, 10, 25));
+console.log(file);
+console.log(parseListJson(file).ok);</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>{
+  maybeBehind: true,
+  tipSpread: 1,
+  servers: [ 'https://a.example', 'https://b.example' ]
+}
+[ 'ok (Savings)', 'invalid' ]
+{
+  "format": "dogejs-watch-list",
+  "version": 1,
+  "network": "testnet",
+  "exportedAt": "2026-11-25T00:00:00.000Z",
+  "addresses": [
+    {
+      "address": "nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt",
+      "label": "Savings"
+    }
+  ]
+}
+
+true</code></pre></div>
+</section>
+<section id="reference"><h2>Reference</h2>
+<div class="u-tablewrap"><table><thead><tr><th>Area</th><th>Exports</th></tr></thead><tbody><tr><td>Addresses</td><td><code>parseAddressList, exportListJson, parseListJson, MAX_ADDRESSES</code> (50).</td></tr><tr><td>History</td><td><code>summarize, movementOf, totalOf, combinedActivity</code>: balances, movements, totals, the combined feed.</td></tr><tr><td>Export</td><td><code>toCsv, csvHeader, csvRow, exportFileName</code>.</td></tr><tr><td>Servers</td><td><code>detectDisagreement, MAX_SERVERS</code> (3), server and explorer URL checks.</td></tr><tr><td>Storage</td><td>The four <code>dogejs.watch.*</code> keys above.</td></tr></tbody></table></div>
+</section>
+<section id="selfhost"><h2>Self-hosting</h2>
+<p>Source: <a href="https://github.com/DogeJS-Dev/watch">github.com/DogeJS-Dev/watch</a>. The page is static files, so any static host with HTTPS works.</p>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>git clone https://github.com/DogeJS-Dev/watch.git
+cd watch
+npm install   # also installs core and backends from their git tags
+npm run build # dist/watch.js (the page) and dist/index.mjs (the helper library)</code></pre></div>
+<p>The page's HTML and CSS are in the <a href="https://github.com/DogeJS-Dev/website">website</a> repository under <code>site/watch/</code>. Copy that folder to your host and put <code>dist/watch.js</code> next to <code>index.html</code>. Nothing needs configuring: servers are set in the page's settings and kept in each visitor's browser.</p>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<details class="y-mod"><summary>Can Watch move my coins?</summary><div style="padding:0 18px 14px"><p>No. It only reads public data. It has no keys and refuses to take one.</p></div></details>
+<details class="y-mod"><summary>Who can see which addresses I watch?</summary><div style="padding:0 18px 14px"><p>The server you ask (the free public service, a community server or your own) sees the addresses and your IP address. Your list itself is saved only in your browser.</p></div></details>
+<details class="y-mod"><summary>Why is the balance different on another site?</summary><div style="padding:0 18px 14px"><p>Servers can disagree, for example when one is a block behind, and pending payments count differently. With two servers set, Watch shows both numbers. Very long histories (over 500 transactions, or over 50 on the free service) are flagged as cut.</p></div></details>
+<details class="y-mod"><summary>Does it work for Bitcoin or other coins?</summary><div style="padding:0 18px 14px"><p>No, Dogecoin only, main network and test network (one network per list).</p></div></details>
+<details class="y-mod"><summary>Can I keep a list on two devices?</summary><div style="padding:0 18px 14px"><p>Export the list file on one and import it on the other. There is no sync, by design.</p></div></details>
+<details class="y-mod"><summary>Is the CSV fit for tax reporting?</summary><div style="padding:0 18px 14px"><p>It is a plain record of what the server reported, with an optional value at the time of export. Check it against your own records; the page is not tax advice.</p></div></details>
+</section>
+<section id="links"><h2>Links</h2>
+<ul class="y-links"><li><a class="u-link" href="../backends/">Backends: read the chain from code</a></li><li><a class="u-link" href="../wallet/">The DogeJS wallet, to hold and send coins</a></li><li><a class="u-link" href="https://github.com/DogeJS-Dev/watch">Source on GitHub</a></li></ul>
+</section>
+</div>
+</div>
+
   <div class="u-wrap"><div class="u-pager">
     <a href="../tip/"><small>Previous</small>Tip jars</a>
-    <a class="next" href="../#apps"><small>Next</small>All apps</a>
+    <a class="next" href="../wallet/"><small>Next</small>Wallet</a>
   </div></div>
 
 </main>
@@ -128,7 +302,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -148,11 +322,11 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
-<script src="watch.js?v=202611281706" defer></script>
+<script src="../site.js?v=202611281826" defer></script>
+<script src="watch.js?v=202611281826" defer></script>
 </body>
 </html>

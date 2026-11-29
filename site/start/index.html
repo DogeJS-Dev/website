@@ -22,17 +22,18 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/start/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="../apps.css?v=202611281706">
-<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281706">
-<link rel="stylesheet" href="start.css?v=202611281706">
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="../apps.css?v=202611281826">
+<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281826">
+<link rel="stylesheet" href="start.css?v=202611281826">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HowTo","name":"Accept Dogecoin on your website","description":"Paste your Dogecoin address, choose a button, copy two lines of code. Your website accepts DOGE. No account, no fees, no developer needed.","totalTime":"PT2M","step":[
 {"@type":"HowToStep","position":1,"name":"Paste your Dogecoin address","text":"Paste the address of the wallet that should receive your payments."},
@@ -46,7 +47,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -93,14 +94,22 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281706" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281826" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Get started</p>
       <h1>Accept Dogecoin on your website</h1>
       <p class="u-lead">Paste your address, pick a button, copy the code. No account, no fees. Payments go straight to your own wallet.</p>
+      <div class="y-cta"><a class="u-btn" href="#make">Get the code</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
     </div>
   </div>
 
-  <div class="u-wrap ap-wrap">
+<section class="y-show" aria-label="Screens of the Get started page"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig wide"><div class="u-browser"><img src="../images/shots/start-builder.webp?v=202611281826" alt="The three steps on this page: paste your address, pick a button style, copy the two lines of code." width="1840" height="1520" loading="lazy"></div><figcaption>Paste, pick, copy the code</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/start-window.webp?v=202611281826" alt="The payment window a customer sees on a phone after pressing the button: amount, QR code and wallet buttons." width="780" height="1400" loading="lazy"></div><figcaption>What your customer sees</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/start-paid.webp?v=202611281826" alt="The same window after the payment arrives: a green check and the word Paid." width="780" height="1400" loading="lazy"></div><figcaption>The green check: Paid</figcaption></figure>
+</div></div></section>
+
+
+  <div class="u-wrap ap-wrap" id="make">
     <section class="u-card ap-one" aria-label="Make your button">
       <label class="ap-lab" for="addr">Your Dogecoin address</label>
       <input type="text" id="addr" class="ap-big" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="D..." aria-describedby="addr-state">
@@ -157,9 +166,81 @@
     <div class="m-foot"><a class="u-btn alt sm" href="../wallet/">Open our wallet</a><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
 
+  
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>What the button does, where it goes, and how to know you were paid.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#how">What the two lines do</a><a href="#paste">Where to paste</a><a href="#paid">Knowing you were paid</a><a href="#examples">Examples</a><a href="#options">Options</a><a href="#faq">FAQ</a><a href="#links">Links</a></nav>
+<div class="u-prose">
+<section id="how"><h2>What the two lines do</h2>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="https://dogejs.com/pay.js" defer&gt;&lt;/script&gt;
+&lt;doge-pay mode="button" address="YOUR ADDRESS"&gt;&lt;/doge-pay&gt;</code></pre></div>
+<p>The first line loads <code>pay.js</code>, one static file that defines a custom element called <code>&lt;doge-pay&gt;</code>. The second line is the element. With <code>mode="button"</code> it draws only a button; pressing it opens a window with a QR code, the amount if you set one, and buttons for wallets that can pay. The buyer pays from their own wallet straight to your address.</p>
+<ul>
+<li>Nothing is sent to DogeJS and there is no account. Without the <code>api</code> option the button makes no network requests at all.</li>
+<li>Only your public address is on the page. Your keys stay in your wallet.</li>
+<li>The address is checked when the page loads. A mistyped address shows an error in place of the QR code. On the main network the address starts with <code>D</code>; the tool above adds <code>network="testnet"</code> for test-network addresses.</li>
+<li>The tool on this page loads <code>pay.js</code> from <code>https://dogejs.com/pay.js</code>. If you would rather not depend on another host at checkout, copy the file to your own server and change the <code>src</code> (see the <a href="../pay/#selfhost">Pay button docs</a>).</li>
+</ul>
+</section>
+<section id="paste"><h2>Where to paste it</h2>
+<p>Anywhere that lets you add your own HTML to a page and does not strip <code>&lt;script&gt;</code> tags.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Where</th><th>How</th></tr></thead><tbody><tr><td>A plain HTML page</td><td>Paste the two lines where you want the button to appear. The script line can also go in the <code>&lt;head&gt;</code>.</td></tr><tr><td>WordPress</td><td>Add a <strong>Custom HTML</strong> block and paste the code. Some security plug-ins and the editor for users without the unfiltered HTML right remove script tags; in that case ask a site administrator.</td></tr><tr><td>Shopify, Squarespace</td><td>Add a code block (or embed) and paste the code, as the tool above suggests. Which blocks accept a script depends on your plan and theme, and these builders change their editors from time to time; check the button appears on the published page, not only in the editor.</td></tr><tr><td>Other site builders</td><td>Look for a block called HTML, code or embed. If it only accepts a link or an iframe, the button cannot run there: use a <a href="../link/">payment link</a> instead.</td></tr></tbody></table></div>
+<p>The snippets below were tested on plain HTML pages only. How individual site builders treat scripts is theirs to decide and is not something this page can promise.</p>
+</section>
+<section id="paid"><h2>How you know you were paid</h2>
+<p>Out of the box the button shows the buyer the payment window and nothing else: it never talks to the network, so it cannot tell you that money arrived. Your wallet (or any block explorer) shows the payment on your address. To have the page itself notice, add <code>api</code>, the base URL of an Esplora-style server you run or trust. The window then polls it, shows the green check by itself and fires a <code>doge-pay:confirmed</code> event.</p>
+<p>That check runs in the buyer's browser and trusts the server's answer, so it is a convenience for the buyer. If you ship goods or unlock content, confirm the payment on your own side first: see <a href="../pay/#paid">Knowing when you are paid</a> and <a href="../backends/">Backends</a>.</p>
+</section>
+<section id="examples"><h2>Examples that were run</h2>
+<p>These three snippets were loaded in Chrome from a test page that serves <code>pay.js</code> from the same folder, with a stand-in Esplora server on the Dogecoin test network. In your page use <code>https://dogejs.com/pay.js</code> and your own address. Test-network addresses start with <code>n</code>; leave out <code>network="testnet"</code> for a real <code>D</code> address.</p>
+<h3>1. The tool's output: a button with just an address</h3>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="pay.js?v=202611281826" defer&gt;&lt;/script&gt;
+&lt;doge-pay mode="button" address="nqmUZf2kiEYGH5ggBuRewS4EpHBg3kXWkH" network="testnet"&gt;&lt;/doge-pay&gt;</code></pre></div>
+<p class="y-run">Result</p>
+<div class="u-code out"><div class="bar"><span>What the page showed</span><button type="button">Copy</button></div><pre><code>Button label: Pay with DOGE
+Payment link in the window: dogecoin:nqmUZf2kiEYGH5ggBuRewS4EpHBg3kXWkH</code></pre></div>
+<p>With no amount the customer chooses how much to send, and any payment counts.</p>
+<h3>2. A fixed amount, a label and the pill style</h3>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="pay.js?v=202611281826" defer&gt;&lt;/script&gt;
+&lt;doge-pay mode="button" address="nbvvdX6itqsmT8sBCFAQwafyYjzZcCnMWK" network="testnet" button-style="pill" amount="25" label="Order 1042"&gt;&lt;/doge-pay&gt;</code></pre></div>
+<p class="y-run">Result</p>
+<div class="u-code out"><div class="bar"><span>What the page showed</span><button type="button">Copy</button></div><pre><code>Button label: Pay 25 DOGE
+Payment link in the window: dogecoin:nbvvdX6itqsmT8sBCFAQwafyYjzZcCnMWK?amount=25&amp;label=Order%201042</code></pre></div>
+<p>The amount is DOGE as plain decimal text (up to 8 decimals). The label is percent-encoded into the link and shown in the window.</p>
+<h3>3. Be told when it is paid</h3>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="pay.js?v=202611281826" defer&gt;&lt;/script&gt;
+&lt;doge-pay mode="button" address="nnd8pQuUHY7AMMVDqocZfrkCGHgppbLnt2" network="testnet" amount="25" label="Order 1042"
+  api="http://127.0.0.1:9077" poll="1" since="1"&gt;&lt;/doge-pay&gt;
+&lt;script&gt;
+document.addEventListener('doge-pay:confirmed', (e) =&gt; {
+  console.log('paid', e.detail.txid.slice(0, 8), String(e.detail.amountKoinu), 'koinu');
+});
+&lt;/script&gt;</code></pre></div>
+<p>The test sent 25 DOGE to the address, then mined a block (<code>poll="1"</code> checks every second; the default is 10 and <code>confirmations</code> defaults to 1). The stand-in chain's blocks carry old time stamps, so the test also sets <code>since="1"</code>; on the real network leave both out.</p>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Browser console</span><button type="button">Copy</button></div><pre><code>paid b25c7c0f 2500000000 koinu</code></pre></div>
+<p><code>amountKoinu</code> is a bigint, so convert it with <code>String()</code> before <code>JSON.stringify</code>. 1 DOGE is 100,000,000 koinu.</p>
+</section>
+<section id="options"><h2>More button options</h2>
+<p>The tool's Advanced dialog sets the amount and label. Everything else is an attribute you add by hand: <code>button-style</code> (solid, yellow, outline, plaque, plaque-dark, pill, coin), <code>button-size</code>, <code>button-label</code>, <code>button-block</code>, <code>theme</code>, <code>confirmations</code>, <code>expires</code>, <code>api</code> and more. They are listed and checked in the <a href="../pay/#reference">Pay button reference</a>; this page does not repeat them. For the buttons themselves, see <a href="../pay/#example">the button styles</a>.</p>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<details class="y-mod"><summary>Do I need an account or to pay anything?</summary><div style="padding:0 18px 14px"><p>No. There is no DogeJS account and no fee. The buyer pays the normal Dogecoin network fee from their wallet and the full amount reaches your address.</p></div></details>
+<details class="y-mod"><summary>I do not have a Dogecoin address yet.</summary><div style="padding:0 18px 14px"><p>Open any Dogecoin wallet, choose Receive and copy the address that starts with D. The tool's "I don't have one yet" link walks through it, and <a href="../wallet/">the DogeJS wallet</a> is one option. Keep your recovery phrase to yourself: the tool refuses a phrase or private key if you paste one.</p></div></details>
+<details class="y-mod"><summary>Can I test it without real money?</summary><div style="padding:0 18px 14px"><p>Yes: use a test-network address (it starts with <code>n</code>) and the tool sets <code>network="testnet"</code>. Test coins have no value.</p></div></details>
+<details class="y-mod"><summary>Does it tell me when someone has paid?</summary><div style="padding:0 18px 14px"><p>Not by itself. Without <code>api</code> the button makes no requests. Check your wallet, or add <code>api</code> and listen for <code>doge-pay:confirmed</code>, as in example 3.</p></div></details>
+<details class="y-mod"><summary>Can I change the button text or colours?</summary><div style="padding:0 18px 14px"><p>Yes: <code>button-label</code>, <code>button-style</code> and the CSS custom properties are described in the <a href="../pay/#reference">Pay button docs</a>.</p></div></details>
+<details class="y-mod"><summary>Can I host pay.js myself?</summary><div style="padding:0 18px 14px"><p>Yes, and for a checkout page it is the better choice. Copy the file, change the <code>src</code>, and update it when you want a new version.</p></div></details>
+</section>
+<section id="links"><h2>Links</h2>
+<ul class="y-links"><li><a class="u-link" href="../pay/">Pay button: full documentation</a></li><li><a class="u-link" href="../shop/">Shop, a till for your counter</a></li><li><a class="u-link" href="../link/">Payment links</a></li><li><a class="u-link" href="https://github.com/DogeJS-Dev/pay-button">Source on GitHub</a></li></ul>
+</section>
+</div>
+</div>
+
   <div class="u-wrap"><div class="u-pager">
     <a href="../"><small>Previous</small>Home</a>
-    <a class="next" href="../shop/"><small>Next</small>Shop mode</a>
+    <a class="next" href="../shop/"><small>Next</small>Shop</a>
   </div></div>
 
 </main>
@@ -174,7 +255,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -194,12 +275,12 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
-<script src="../pay.js?v=202611281706" defer></script>
-<script type="module" src="start.js?v=202611281706"></script>
+<script src="../site.js?v=202611281826" defer></script>
+<script src="../pay.js?v=202611281826" defer></script>
+<script type="module" src="start.js?v=202611281826"></script>
 </body>
 </html>

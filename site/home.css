@@ -65,18 +65,13 @@
   .ui .hm-sub{margin-top:48px}
 }
 
-/* Doge on X: dark band after Shop, the X mark huge and cropped, doges around it (round W) */
+/* Doge on X (round Y): dark band after Shop. Text on the left; on the right the X logo (unmodified shape, solid
+   white) with the Doge gear coin. The coin is two copies of one 450px image: the face stays still and only the
+   gear rim turns (one tooth, 11.25deg, then it loops; the 32 teeth make the loop seamless). Never shown above 225px. */
 .ui .hm-x{position:relative;overflow:hidden;isolation:isolate;padding:104px 0 112px;background:#14100A}
-.ui .hm-x-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ui .hm-x-logo{position:absolute;right:-4%;top:50%;height:165%;width:auto;max-width:none;transform:translateY(-50%);opacity:.14}
-.ui .hm-x-dog{position:absolute;right:0;width:auto;-webkit-mask-composite:source-in;mask-composite:intersect}
-.ui .hm-x-dog.shout{top:0;height:50%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 35%);animation:hm-x-in .9s cubic-bezier(.2,1.2,.4,1) both}
-.ui .hm-x-dog.point{bottom:0;height:58%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%),linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%),linear-gradient(to right,transparent,#000 35%);animation:hm-x-in .9s cubic-bezier(.2,1.2,.4,1) .15s both}
-.ui .hm-x-coin{position:absolute;right:31%;top:40%;width:92px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:hm-x-float 6s ease-in-out infinite}
-@keyframes hm-x-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes hm-x-float{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-10px)}}
-.ui .hm-x-copy{position:relative}
-.ui .hm-x-copy>*{max-width:560px}
+.ui .hm-x-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.ui .hm-x-copy{order:-1}
+.ui .hm-x-copy>*{max-width:540px}
 .ui .hm-x h2{font-size:clamp(44px,6.4vw,84px);font-weight:900;line-height:.98;letter-spacing:-0.045em}
 .ui .hm-x .u-lead{color:#E8DCBD}
 .ui .hm-x-chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
@@ -84,12 +79,30 @@
 .ui .hm-x-chips a:hover{background:#2E2410;border-color:var(--accent)}
 .ui .hm-x-chips a:focus-visible,.ui .hm-x-go:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .ui .hm-x-go svg{width:17px;height:17px;fill:currentColor}
-@media (max-width:980px){.ui .hm-x-dog.point{height:40%}.ui .hm-x-dog.shout{height:34%}.ui .hm-x-coin{right:6%;top:42%}}
-@media (max-width:620px){
-  .ui .hm-x{padding:64px 0 250px}
-  .ui .hm-x-logo{right:-35%;height:110%;top:62%}
-  .ui .hm-x-dog.shout{display:none}
-  .ui .hm-x-dog.point{height:230px}
-  .ui .hm-x-coin{right:auto;left:24px;top:auto;bottom:70px;width:72px}
+.ui .hm-x-art{display:flex;justify-content:center}
+.ui .hm-x-stage{position:relative;width:min(100%,460px);aspect-ratio:1}
+.ui .hm-x-stage>*{position:absolute}
+.ui .hm-x-glow{inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(253,198,6,.20),rgba(253,198,6,.07) 55%,rgba(253,198,6,0))}
+.ui .hm-x-logo{width:auto;max-width:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.ui .hm-x-coin{display:block;width:50%;max-width:225px;aspect-ratio:1;filter:drop-shadow(0 0 34px rgba(253,198,6,.3))}
+.ui .hm-x-coin img{position:absolute;inset:0;width:100%;height:100%}
+.ui .hm-x-coin .face{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 49.84% 50.4%,#000 52.6%,transparent 53.6%);mask-image:radial-gradient(ellipse 50% 50% at 49.84% 50.4%,#000 52.6%,transparent 53.6%)}
+.ui .hm-x-coin .ring{transform-origin:49.84% 50.4%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 49.84% 50.4%,transparent 52.4%,#000 53.4%);mask-image:radial-gradient(ellipse 50% 50% at 49.84% 50.4%,transparent 52.4%,#000 53.4%);animation:hm-x-gear 3.6s linear infinite}
+@keyframes hm-x-gear{to{transform:rotate(11.25deg)}}
+.ui .hm-x-word{font:700 clamp(15px,1.5vw,20px)/1 'Pixelify Sans',var(--body);color:var(--accent);white-space:nowrap;animation:hm-x-bob 6s ease-in-out infinite}
+.ui .hm-x-word.w2{animation-delay:-2s}.ui .hm-x-word.w3{color:#fff;animation-delay:-4s}
+@keyframes hm-x-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* badge: the coin over the X's lower right leg, cut out with a white rim (two other layouts: reports/y1-variants/) */
+.ui .v-badge .hm-x-logo{left:4%;top:2%;width:74%}
+.ui .v-badge .hm-x-coin{left:49%;top:49%}
+.ui .v-badge .hm-x-coin::before{content:"";position:absolute;left:49.84%;top:50.4%;width:89%;height:89%;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 7px #1B150B}
+.ui .v-badge .w1{left:-4%;top:84%;rotate:-5deg}.ui .v-badge .w2{right:-2%;top:8%;rotate:5deg}.ui .v-badge .w3{right:6%;top:30%}
+
+@media (max-width:760px){
+  .ui .hm-x{padding:56px 0 72px}
+  .ui .hm-x-grid{grid-template-columns:1fr;gap:28px}
+  .ui .hm-x-copy{order:0}
+  .ui .hm-x-stage{width:min(100%,320px)}
 }
-@media (prefers-reduced-motion:reduce){.ui .hm-x-dog,.ui .hm-x-coin{animation:none}}
+@media (prefers-reduced-motion:reduce){.ui .hm-x-coin .ring,.ui .hm-x-word{animation:none}}

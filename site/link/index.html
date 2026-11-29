@@ -22,16 +22,17 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/link/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="../apps.css?v=202611281706">
-<link rel="stylesheet" href="link.css?v=202611281706">
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="../apps.css?v=202611281826">
+<link rel="stylesheet" href="link.css?v=202611281826">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DogeJS payment links","url":"https://dogejs.com/link/","description":"Make a Dogecoin payment link or invoice in under a minute. Send it by text or email and get paid straight to your own wallet. No website, no account, no fees.","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/link/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Payment links","item":"https://dogejs.com/link/"}]}]}</script>
 </head>
@@ -40,7 +41,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -87,13 +88,21 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281706" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281826" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Payment links</p>
       <h1>Get paid with a link</h1>
       <p class="u-lead">Make a link, send it to anyone and get paid in Dogecoin. No website, no account, no fees.</p>
+      <div class="y-cta"><a class="u-btn" href="#make">Create a link</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
     </div>
   </div>
-  <div class="u-wrap ap-wrap">
+
+<section class="y-show" aria-label="Screens of Payment links"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig wide"><div class="u-browser"><img src="../images/shots/link-builder.webp?v=202611281826" alt="The link builder: your address, an amount, what it is for, and the finished link with Copy, Share and a QR code." width="1840" height="1280" loading="lazy"></div><figcaption>Fill in a few fields</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/link-pay.webp?v=202611281826" alt="The page a payer opens on a phone: who is asking, the amount, the full address, a QR code and wallet buttons." width="780" height="1688" loading="lazy"></div><figcaption>What the payer sees</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/link-paid.webp?v=202611281826" alt="The same page after a payment is seen: a green check and a receipt." width="780" height="1688" loading="lazy"></div><figcaption>Paid, with a receipt</figcaption></figure>
+</div></div></section>
+
+  <div class="u-wrap ap-wrap" id="make">
     <section class="u-card ap-one" aria-label="Make a payment link">
       <div class="ap-field">
         <label class="ap-lab" for="addr">Your Dogecoin address</label>
@@ -167,8 +176,219 @@
     <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
 
+  
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>The link format, what keeps it safe, and how to make links from code.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#how">How it works</a><a href="#format">Link format</a><a href="#security">Security</a><a href="#amounts">Amounts in dollars</a><a href="#code">From code</a><a href="#reference">Reference</a><a href="#selfhost">Self-hosting</a><a href="#faq">FAQ</a><a href="#links">Links</a></nav>
+<div class="u-prose">
+<section id="how"><h2>How it works</h2>
+<p>The whole request lives in the link. The address, amount, note and settings are packed into the part of the URL after <code>#</code>. A browser never sends that part to a web server, so DogeJS never receives it: there is no account, no database and nothing to lose. The pay page at <code>/p/</code> is a static page that reads the fragment, checks it and draws the payment.</p>
+<div class="y-diagram"><svg viewBox="0 0 706 78" role="img" aria-label="Builder /link/ makes a link then You send it chat, email, QR then Pay page /p/#1.… reads it then Their wallet pays your address"><rect x="2" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="77.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Builder</text><text x="77.0" y="52" text-anchor="middle" font-size="14" font-weight="500">/link/ makes a link</text><path d="M158 39.0 H178 M172 33.0 L179 39.0 L172 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="186" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="261.0" y="36" text-anchor="middle" font-size="14" font-weight="700">You send it</text><text x="261.0" y="52" text-anchor="middle" font-size="14" font-weight="500">chat, email, QR</text><path d="M342 39.0 H362 M356 33.0 L363 39.0 L356 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="370" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="445.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Pay page</text><text x="445.0" y="52" text-anchor="middle" font-size="14" font-weight="500">/p/#1.… reads it</text><path d="M526 39.0 H546 M540 33.0 L547 39.0 L540 45.0" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="554" y="6" width="150" height="66" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><text x="629.0" y="36" text-anchor="middle" font-size="14" font-weight="700">Their wallet</text><text x="629.0" y="52" text-anchor="middle" font-size="14" font-weight="500">pays your address</text></svg></div>
+<ul>
+<li><strong>Keys never touch the page.</strong> Only your public address is in the link. If you paste a private key or recovery phrase into a field, the builder clears it.</li>
+<li><strong>Nothing is stored for you.</strong> "My links" lists links you copied or shared, in this browser only (and says so when the browser blocks storage).</li>
+<li><strong>Anyone who can edit a link can change its address.</strong> The pay page always shows the full address so the payer can check it, and a link damaged on its way is refused (see Security).</li>
+</ul>
+</section>
+<section id="format"><h2>The link format</h2>
+<div class="u-code"><div class="bar"><span>Format</span><button type="button">Copy</button></div><pre><code>https://dogejs.com/p/#1.&lt;base64url( JSON array as UTF-8  +  4-byte CRC-32 )&gt;</code></pre></div>
+<p>Everything before the dot is the <strong>version</strong> (currently <code>1</code>; any other value is refused). After the dot is base64url text (letters, digits, <code>-</code> and <code>_</code>, no padding) of the UTF-8 JSON array followed by a 4-byte CRC-32 of that JSON, most significant byte first. A fragment longer than 1,800 characters is refused, which keeps links within what chat apps and QR codes handle.</p>
+<h3>Fields of a payment link</h3>
+<p>The JSON is an array of exactly ten strings, in this order:</p>
+<div class="u-tablewrap"><table><thead><tr><th>#</th><th>Field</th><th>Value</th><th>Limit</th></tr></thead><tbody><tr><td>0</td><td>network</td><td><code>"m"</code> main network or <code>"t"</code> test network</td><td></td></tr><tr><td>1</td><td>address</td><td>A Base58Check address that belongs to that network. Always shown in full on the pay page.</td><td></td></tr><tr><td>2</td><td>kind</td><td><code>""</code> payer chooses, <code>"d"</code> DOGE, <code>"f"</code> a fiat price</td><td></td></tr><tr><td>3</td><td>amount</td><td>Plain decimal text. DOGE: 0.01 to 1,000,000,000, up to 8 decimals. Fiat: above 0 up to 100,000,000.00, 2 decimals. Empty when kind is empty.</td><td></td></tr><tr><td>4</td><td>currency</td><td><code>USD</code>, <code>CAD</code>, <code>EUR</code>, <code>GBP</code> or <code>AUD</code> when kind is fiat, otherwise empty</td><td></td></tr><tr><td>5</td><td>note</td><td>What the payment is for</td><td>120 characters</td></tr><tr><td>6</td><td>invoice</td><td>An invoice or order reference</td><td>24 characters</td></tr><tr><td>7</td><td>name</td><td>Who is asking. Shown as "Name not verified".</td><td>60 characters</td></tr><tr><td>8</td><td>due</td><td>A date as <code>YYYY-MM-DD</code>, or empty. Shown as Due, with "past due" when it has passed. It does not stop anyone paying.</td><td></td></tr><tr><td>9</td><td>server</td><td>An Esplora-style server for payment checking: <code>https://</code> (<code>http://</code> only for localhost), no credentials, query or fragment; or empty</td><td>200 characters</td></tr></tbody></table></div>
+<p>Text is cleaned when it is made and again when it is read: control, zero-width and direction-changing characters are removed, <code>&lt;</code> and <code>&gt;</code> are dropped, and line breaks become spaces. Limits count characters (code points), not bytes. Decoding returns <code>{ ok: false, reason }</code> for a wrong shape, network, address, amount, text, date or server, never a half-valid link.</p>
+<h3>Worked example, step by step</h3>
+<p>Take the link made in example 1 below. Its fragment is:</p>
+<div class="u-code"><div class="bar"><span>Fragment</span><button type="button">Copy</button></div><pre><code>1.WyJ0IiwiblVDQUdHZ1pFUE4xUXlrbm1RZTFvQWt1ODE3YlFBRktGdCIsImQiLCIyNSIsIiIsIkludm9pY2UgZm9yIGxvZ28gZGVzaWduIiwiSU5WLTAwNDIiLCJTdHVkaW8gV293IiwiMjAyNi0xMi0zMSIsIiJdEGXWlg</code></pre></div>
+<ol>
+<li><strong>Split at the dot.</strong> Version <code>1</code>; the rest is the payload, 166 characters.</li>
+<li><strong>Undo base64url.</strong> That gives 124 bytes: 120 bytes of JSON and, at the end, the 4 check bytes <code>1065d696</code>.</li>
+<li><strong>Check them.</strong> CRC-32 of the 120 JSON bytes is <code>1065d696</code>, the same as the check bytes, so nothing was changed on the way.</li>
+<li><strong>Read the JSON</strong> as UTF-8 text:</li>
+</ol>
+<div class="u-code"><div class="bar"><span>JSON</span><button type="button">Copy</button></div><pre><code>["t","nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt","d","25","","Invoice for logo design","INV-0042","Studio Wow","2026-12-31",""]</code></pre></div>
+<ol start="5">
+<li><strong>Read the fields.</strong> Network <code>t</code> (test), the address, kind <code>d</code> with amount <code>25</code> (25 DOGE, which is 2,500,000,000 koinu), no currency, the note, invoice <code>INV-0042</code>, name <code>Studio Wow</code>, due <code>2026-12-31</code>, no server.</li>
+</ol>
+<p>The last two steps are what example 3 does with no package at all. Its real output for this fragment:</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>version 1 | check bytes 1065d696 | computed 1065d696
+[
+  't',
+  'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt',
+  'd',
+  '25',
+  '',
+  'Invoice for logo design',
+  'INV-0042',
+  'Studio Wow',
+  '2026-12-31',
+  ''
+]</code></pre></div>
+</section>
+<section id="security"><h2>Security</h2>
+<ul>
+<li><strong>Text only.</strong> The pay page puts every field on the page as plain text, never as HTML, so a link cannot inject markup or script. Cleaning also removes hidden and direction-changing characters, which stops lookalike tricks in the note or name.</li>
+<li><strong>"Name not verified".</strong> The name and note are whatever the link maker typed. The page says so next to the name. The one thing the payer should check is the address, which is shown in full.</li>
+<li><strong>The checksum is not a signature.</strong> CRC-32 catches a link that was cut short or garbled, not one that someone edited on purpose and re-encoded. Share links over a channel you trust.</li>
+<li><strong>Not indexed.</strong> <code>/p/</code> (and <code>/t/</code>) carry <code>noindex</code>, and the fragment is never sent to a server, so search engines and our logs never see the request. The link can still end up in your own chat or browser history.</li>
+<li><strong>Secrets refused.</strong> The builder clears anything that looks like a private key, an extended key, a 64-character hex key or a recovery phrase.</li>
+<li><strong>Payment checking is optional.</strong> With a <code>server</code> in the link, or on the main network the free public service (BlockCypher, read every 45 seconds, 50 transactions each time; the limit is shared with other DogeJS pages) or a community server, the page can watch for the payment. A test-network link without a server cannot confirm and says so. In every case the payer sees the payment in their own wallet, and the page labels the "I have paid: show my receipt" button as not checked.</li>
+</ul>
+</section>
+<section id="amounts"><h2>Amounts in dollars, euros and more</h2>
+<p>With kind <code>f</code> the link stores integer minor units (cents) and a currency, never a float. When the pay page opens it asks CoinGecko for the DOGE price (at most once a minute), turns cents into koinu with <code>fiatToKoinu</code> (half up), and fixes that DOGE amount while the payer pays. The page shows the rate, its source and time; "Update price" fetches a new one. If the price cannot be fetched it says so and offers to retry instead of guessing. A link in DOGE has no rate and never needs the network.</p>
+</section>
+<section id="code"><h2>Create links from code</h2>
+<p>The helper library is <code>@dogejs/links</code>. It is not on npm yet: build it from the repository (see Self-hosting) and import it. Money is <code>bigint</code> koinu. These four programs were run with Node 22 against the built package; the output is what they printed.</p>
+<h3>1. Encode and decode a payment link</h3>
+<p>The same fragment is used in the worked example above.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { encodePayLink, decodePayLink } from '@dogejs/links';
+
+const link = {
+  network: 'testnet',
+  address: 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt',
+  amount: { kind: 'doge', koinu: 2_500_000_000n },          // 25 DOGE, always integer koinu
+  note: 'Invoice for logo design',
+  invoice: 'INV-0042',
+  name: 'Studio Wow',
+  due: '2026-12-31',
+  server: '',
+};
+
+const fragment = encodePayLink(link);
+console.log('https://dogejs.com/p/#' + fragment);
+
+const back = decodePayLink(fragment);
+console.log(back.ok, back.link.amount, back.link.note);</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>https://dogejs.com/p/#1.WyJ0IiwiblVDQUdHZ1pFUE4xUXlrbm1RZTFvQWt1ODE3YlFBRktGdCIsImQiLCIyNSIsIiIsIkludm9pY2UgZm9yIGxvZ28gZGVzaWduIiwiSU5WLTAwNDIiLCJTdHVkaW8gV293IiwiMjAyNi0xMi0zMSIsIiJdEGXWlg
+true { kind: 'doge', koinu: 2500000000n } Invoice for logo design</code></pre></div>
+<h3>2. Damaged links are refused, and a tip page</h3>
+<p>One changed character, a cut-off link and an unknown version each come back as <code>ok: false</code> with a reason. <code>encodeTipPage</code> and <code>decodeTipPage</code> do the same for tip jars (see <a href="../tip/#format">Tip jars</a>).</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { encodePayLink, decodePayLink, encodeTipPage, decodeTipPage } from '@dogejs/links';
+
+const address = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
+const fragment = encodePayLink({ network: 'testnet', address, amount: { kind: 'doge', koinu: 2_500_000_000n }, note: 'Logo design', invoice: '', name: '', due: '', server: '' });
+
+// A link damaged on its way through a chat app is refused, not guessed at.
+const flipped = fragment.slice(0, 30) + (fragment[30] === 'A' ? 'B' : 'A') + fragment.slice(31);
+console.log('one character changed:', decodePayLink(flipped));
+console.log('cut short:            ', decodePayLink(fragment.slice(0, -5)));
+console.log('unknown version:      ', decodePayLink('2.' + fragment.slice(2)));
+
+// A tip page is another list in the same format.
+const tip = encodeTipPage({
+  network: 'testnet', address, title: 'Buy me a coffee', message: 'Thank you!',
+  goal: 100_000_000_000n,                                   // 1,000 DOGE
+  chips: [500_000_000n, 1_000_000_000n, 5_000_000_000n],    // 5, 10 and 50 DOGE
+  color: 'gold', initial: 'S', since: 0, server: '',
+});
+console.log('https://dogejs.com/t/#' + tip);
+const page = decodeTipPage(tip);
+console.log(page.ok, page.page.title, page.page.goal, page.page.chips);</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>one character changed: { ok: false, reason: 'damaged' }
+cut short:             { ok: false, reason: 'damaged' }
+unknown version:       { ok: false, reason: 'unknown version' }
+https://dogejs.com/t/#1.WyJ0IiwiblVDQUdHZ1pFUE4xUXlrbm1RZTFvQWt1ODE3YlFBRktGdCIsIkJ1eSBtZSBhIGNvZmZlZSIsIlRoYW5rIHlvdSEiLCIxMDAwIiwiNSIsIjEwIiwiNTAiLCJnb2xkIiwiUyIsMCwiIl2hu4OC
+true Buy me a coffee 100000000000n [ 500000000n, 1000000000n, 5000000000n ]</code></pre></div>
+<h3>3. Decode a link by hand, no package</h3>
+<p>Run it as <code>node decode.mjs 1.WyJ0Ij...</code>. It needs Node 22.2 or later for <code>zlib.crc32</code>; any CRC-32 (IEEE) function does the same job. It checks the checksum and prints the array; it does not apply the address, amount or text rules that the package does.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>// Decode a payment link by hand, with no package. Run: node decode.mjs 1.WyJ0Ij...
+// Needs Node 22.2 or later for zlib.crc32; any CRC-32 (IEEE) function does the same job.
+const fragment = process.argv[2];
+const [version, payload] = fragment.split('.');
+const bytes = Buffer.from(payload, 'base64url');
+const body = bytes.subarray(0, -4);
+const check = bytes.readUInt32BE(bytes.length - 4);
+// CRC-32 (the same one zlib uses)
+import zlib from 'node:zlib';
+console.log('version', version, '| check bytes', check.toString(16), '| computed', zlib.crc32(body).toString(16));
+console.log(JSON.parse(body.toString('utf8')));</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>version 1 | check bytes 1065d696 | computed 1065d696
+[
+  't',
+  'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt',
+  'd',
+  '25',
+  '',
+  'Invoice for logo design',
+  'INV-0042',
+  'Studio Wow',
+  '2026-12-31',
+  ''
+]</code></pre></div>
+<h3>4. A price in dollars, and the checks the builder runs</h3>
+<p>Rates are integers scaled by 10<sup>8</sup> (<code>priceE8</code> is USD per DOGE times 100,000,000).</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { encodePayLink, decodePayLink, fiatToKoinu, parseDogeAmount, parseFiatAmount } from '@dogejs/links';
+
+const address = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
+
+// A price in US dollars: the link stores integer cents, never a floating-point number.
+const fragment = encodePayLink({
+  network: 'testnet', address,
+  amount: { kind: 'fiat', currency: 'USD', minor: 1250n },   // 12.50 USD
+  note: 'Two flat whites', invoice: '', name: '', due: '', server: '',
+});
+const { link } = decodePayLink(fragment);
+console.log('stored:', link.amount);
+
+// The pay page asks for a rate when it opens, then fixes the DOGE amount. priceE8 = USD per DOGE x 1e8.
+const priceE8 = 8_000_000n;                                  // 0.08 USD per DOGE
+console.log('koinu at 0.08 USD:', fiatToKoinu(link.amount.minor, priceE8), '(156.25 DOGE)');
+
+// The same checks the builder runs on what you type:
+console.log(parseDogeAmount('0.001'));
+console.log(parseDogeAmount('12.5'));
+console.log(parseFiatAmount('0'));
+console.log(parseFiatAmount('100000000.01'));
+
+// An address from the other network is refused when a link is decoded.
+const mainnet = 'DH5yaieqoZN36fDVciNyRueRGvGLR3mr7L';
+console.log(decodePayLink(encodePayLink({ network: 'testnet', address: mainnet, amount: { kind: 'none' }, note: '', invoice: '', name: '', due: '', server: '' })));</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre><code>stored: { kind: 'fiat', currency: 'USD', minor: 1250n }
+koinu at 0.08 USD: 15625000000n (156.25 DOGE)
+{ ok: false, reason: 'The smallest amount is 0.01 DOGE.' }
+{ ok: true, koinu: 1250000000n }
+{ ok: false, reason: 'The amount must be above zero.' }
+{ ok: false, reason: 'That amount is too large.' }
+{ ok: false, reason: 'address' }</code></pre></div>
+</section>
+<section id="reference"><h2>Reference</h2>
+<div class="u-tablewrap"><table><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td><code>encodePayLink(link)</code>, <code>decodePayLink(fragment)</code></td><td>Make a fragment; read one into <code>{ ok: true, link }</code> or <code>{ ok: false, reason }</code>. Reasons: empty, too long, malformed, unknown version, damaged, wrong shape, network, address, amount, text, due, server.</td></tr><tr><td><code>encodeTipPage</code>, <code>decodeTipPage</code></td><td>The same for tip jars (twelve fields).</td></tr><tr><td><code>parseDogeAmount</code>, <code>parseFiatAmount</code>, <code>fiatToKoinu</code></td><td>Amount checks and cents to koinu at a rate, half up.</td></tr><tr><td><code>cleanText</code>, <code>LIMITS</code>, <code>MAX_FRAGMENT</code></td><td>Text cleaning, length limits and the 1,800-character cap.</td></tr><tr><td><code>findServer</code>, <code>tipsTo</code>, <code>sumTips</code></td><td>Find a server for a network and total tips to an address.</td></tr></tbody></table></div>
+</section>
+<section id="selfhost"><h2>Self-hosting</h2>
+<p>Source: <a href="https://github.com/DogeJS-Dev/payment-links">github.com/DogeJS-Dev/payment-links</a>. The pages are static files, so any static host with HTTPS works.</p>
+<ol>
+<li>Build the page scripts and the helper library:</li>
+</ol>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>git clone https://github.com/DogeJS-Dev/payment-links.git
+cd payment-links
+npm install   # also installs core and backends from their git tags
+npm run build # dist/link.js, p.js, tip.js, t.js and the helper dist/index.mjs</code></pre></div>
+<ol start="2">
+<li>The HTML and CSS of the four pages (<code>link</code>, <code>p</code>, <code>tip</code>, <code>t</code>) are in the <a href="https://github.com/DogeJS-Dev/website">website</a> repository under <code>site/</code>. Copy each folder to your host and put the matching <code>dist/*.js</code> next to its <code>index.html</code>.</li>
+<li>The builders write links that start with <code>https://dogejs.com/p/#</code> and <code>https://dogejs.com/t/#</code>: the constant <code>SITE</code> in <code>src/common.ts</code>. Change it to your own origin before you build, or the links you make will open the DogeJS pages instead of yours. The pay pages read any fragment, so links made elsewhere still work on your copy.</li>
+</ol>
+</section>
+<section id="faq"><h2>FAQ</h2>
+<details class="y-mod"><summary>What does it cost?</summary><div style="padding:0 18px 14px"><p>Nothing. No account and no fee. The payer pays the normal network fee from their wallet and the full amount reaches your address.</p></div></details>
+<details class="y-mod"><summary>Can I change a link after I sent it?</summary><div style="padding:0 18px 14px"><p>No. The link is the request. Make a new one and send that. "My links" in the builder lists the ones you made in this browser.</p></div></details>
+<details class="y-mod"><summary>How do I know I was paid?</summary><div style="padding:0 18px 14px"><p>Your wallet shows it. If the page can reach a server it also shows the green check, but that runs in the payer's browser and is a convenience, not proof. See <a href="../start/#paid">Get started</a> for how to confirm payments on your side.</p></div></details>
+<details class="y-mod"><summary>Can I send a link in dollars?</summary><div style="padding:0 18px 14px"><p>Yes: choose a currency in the builder. The payer sees the DOGE amount at the rate when they open the page, fixed while they pay.</p></div></details>
+<details class="y-mod"><summary>Is the name on the page checked?</summary><div style="padding:0 18px 14px"><p>No. It says "Name not verified". Only the address is exact, and it is always shown in full.</p></div></details>
+<details class="y-mod"><summary>What if a chat app shortens or breaks the link?</summary><div style="padding:0 18px 14px"><p>A broken link is refused with a message, not guessed at. Links are under 1,800 characters so they usually survive. If one is damaged, ask for it again.</p></div></details>
+</section>
+<section id="links"><h2>Links</h2>
+<ul class="y-links"><li><a class="u-link" href="../tip/">Tip jars: the same format for donations</a></li><li><a class="u-link" href="../start/">Get started: a pay button for a website</a></li><li><a class="u-link" href="https://github.com/DogeJS-Dev/payment-links">Source on GitHub</a></li></ul>
+</section>
+</div>
+</div>
+
   <div class="u-wrap"><div class="u-pager">
-    <a href="../shop/"><small>Previous</small>Shop mode</a>
+    <a href="../shop/"><small>Previous</small>Shop</a>
     <a class="next" href="../tip/"><small>Next</small>Tip jars</a>
   </div></div>
 
@@ -184,7 +404,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -204,11 +424,11 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
-<script src="link.js?v=202611281706" defer></script>
+<script src="../site.js?v=202611281826" defer></script>
+<script src="link.js?v=202611281826" defer></script>
 </body>
 </html>

@@ -1,19 +1,8 @@
-/* /shop/ product page. ui.css does the rest; these are the device frames, the install steps and the questions. */
-.ui .sp-actions{margin-top:24px;gap:12px}
+/* /shop/ product page. ui.css and docs.css do the rest; these are the tablet frame and the install steps. */
 .ui .sp-note{margin-top:12px}
-.ui .sp-hero{position:relative;padding:8px 0 24px;max-width:1040px;margin:0 auto}
-.ui .sp-tablet{border:14px solid var(--ink);border-radius:34px;overflow:hidden;background:#FFFBEF;box-shadow:var(--shadow);line-height:0}
+.ui .sp-tablet{border:12px solid var(--ink);border-radius:30px;overflow:hidden;background:#FFFBEF;box-shadow:var(--shadow);line-height:0}
 .ui .sp-tablet img{width:100%;height:auto;display:block}
-.ui .sp-hero .sp-tablet{width:84%}
-.ui .sp-heroPhone{position:absolute;right:0;bottom:0;width:27%;border-width:8px;border-radius:30px}
-.ui .sp-feats .u-card h3{font-size:18px;margin:0 0 8px}
-.ui .sp-feats .u-card p{margin:0;font-size:16px}
-.ui .sp-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}
-.ui .sp-shots .u-phone{width:100%;max-width:240px;margin:0 auto;border-width:8px;border-radius:30px}
-.ui .sp-wide{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin:8px 0 0}
-.ui .sp-wide .sp-tablet{border-width:10px;border-radius:26px}
-.ui .sp-shots figure,.ui .sp-wide figure{margin:0}
-.ui figcaption{text-align:center;font-size:15px;color:var(--muted);margin-top:10px}
+.ui .y-fig .sp-tablet{width:100%}
 .ui .sp-install{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 12px}
 .ui .sp-os{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff}
 .ui .sp-os h3{font-size:18px;margin:0 0 12px}
@@ -21,24 +10,12 @@
 .ui .sp-os li{counter-increment:st;display:grid;gap:8px;font-size:15px;line-height:1.45}
 .ui .sp-os li img{width:100%;max-width:240px;height:auto;border-radius:12px;border:1px solid var(--line)}
 .ui .sp-os li span::before{content:counter(st) ". ";font-weight:800;color:var(--ink)}
-.ui .sp-faq{display:grid;gap:10px;margin-top:16px}
-.ui .sp-faq details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 18px}
-.ui .sp-faq summary{cursor:pointer;list-style:none;font:700 17px var(--body);color:var(--ink);padding:16px 28px 16px 0;position:relative;min-height:44px}
-.ui .sp-faq summary::-webkit-details-marker{display:none}
-.ui .sp-faq summary::after{content:"+";position:absolute;right:0;top:12px;font:600 24px/1 var(--body);color:var(--muted)}
-.ui .sp-faq details[open] summary::after{content:"\2212"}
-.ui .sp-faq details p{margin:0 0 16px}
 @media(max-width:900px){
   .ui .sp-install{grid-template-columns:minmax(0,1fr)}
   .ui .sp-os ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:620px){
-  .ui .sp-hero .sp-tablet{width:100%;border-width:8px;border-radius:22px}
-  .ui .sp-heroPhone{position:relative;width:46%;margin:-30% 0 0 auto;border-width:6px;border-radius:22px}
-  .ui .sp-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .ui .sp-shots .u-phone{border-width:4px;border-radius:16px}
+  .ui .sp-tablet{border-width:7px;border-radius:18px}
   .ui .sp-os ol{grid-template-columns:minmax(0,1fr)}
   .ui .sp-os li{grid-template-columns:110px minmax(0,1fr);align-items:center}
-  .ui figcaption{font-size:13px}
 }
-.ui .u-prose .sp-feats>.u-card,.ui .u-prose .sp-shots>*,.ui .u-prose .sp-wide>*,.ui .u-prose .sp-install>*{margin:0}

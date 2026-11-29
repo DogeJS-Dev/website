@@ -14,14 +14,15 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/signin/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281706">
-<link rel="stylesheet" href="../apps.css?v=202611281706">
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281826">
+<link rel="stylesheet" href="../apps.css?v=202611281826">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -42,7 +43,7 @@
 <meta name="twitter:title" content="Sign in with Doge (@dogejs/signin) | DogeJS">
 <meta name="twitter:description" content="Let visitors prove they control a Dogecoin address by signing a short text. No coins move. Includes the doge-signin component and verify functions.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281706">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/signin/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign in with Doge", "item": "https://dogejs.com/signin/"}]}]}</script>
 </head>
@@ -51,7 +52,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -98,13 +99,20 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char free" src="../images/doge-glasses.png?v=202611281706" alt="Doge wearing pixel sunglasses" width="228" height="265">
+      <img class="u-char free" src="../images/doge-glasses.png?v=202611281826" alt="Doge wearing pixel sunglasses" width="228" height="265">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Sign in with Doge</p>
       <h1>Sign in with Doge</h1>
       <p class="u-lead">One button. The visitor approves in their wallet and is signed in. No passwords, and no coins move.</p>
-      <div class="u-row" style="margin-top:24px"><a class="u-btn" href="#add-it">Add it to your site</a><a class="u-btn alt" href="#reference">Reference</a></div>
+      <div class="y-cta"><a class="u-btn" href="#example">Get the code</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
     </div>
   </div>
+
+    <section class="y-show" aria-label="Screenshots of Sign in with Doge"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-button.webp?v=202611281826" alt="The Sign in with Doge button." width="1440" height="1266" loading="lazy"></div><figcaption>The button</figcaption></figure>
+<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-chooser.webp?v=202611281826" alt="The wallet chooser: MyDoge, DogeJS Wallet and Use another wallet." width="2000" height="1400" loading="lazy"></div><figcaption>Choose a wallet</figcaption></figure>
+<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-approval.webp?v=202611281826" alt="The DogeJS Wallet approval sheet showing the site and the sign-in text." width="800" height="1440" loading="lazy"></div><figcaption>The wallet asks for approval</figcaption></figure>
+<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-signin-success.webp?v=202611281826" alt="The success state: a green check and Signed in with the shortened address." width="2000" height="1400" loading="lazy"></div><figcaption>Signed in</figcaption></figure>
+</div></div></section>
 
   <div class="u-stage" id="example">
     <div class="u-wrap">
@@ -146,79 +154,235 @@
     <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
 
-  <div class="u-wrap u-doc">
-    <nav class="u-docnav" aria-label="On this page">
-      <a href="#add-it">Add it to your site</a>
-      <a href="#check">Check the sign-in on your server</a>
-      <a href="#reference">Reference</a>
-    </nav>
+    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>The challenge format, the flow, and how to verify a sign-in on your server.</p></div></div>
+<div class="u-wrap u-doc">
+    <nav class="u-docnav" aria-label="On this page"><a href="#message">Challenge text</a><a href="#flow">Flow</a><a href="#add">Add it</a><a href="#verify">Verify on your server</a><a href="#reference">Attributes and events</a><a href="#wallets">Wallets</a><a href="#sessions">Sessions</a><a href="#selfhost">Self-hosting</a><a href="#faq">FAQ</a></nav>
     <div class="u-prose">
-      <section id="add-it">
-        <h2>Add it to your site</h2>
-        <ol class="u-steps">
-          <li><span class="num"></span><h3>Add the button</h3><p>Paste these two lines where the button should appear. It signs in on the main network by default.</p>
-            <div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="https://dogejs.com/signin.js" defer&gt;&lt;/script&gt;
-&lt;doge-signin mode="button" statement="Sign in to Example."&gt;&lt;/doge-signin&gt;</code></pre></div></li>
-          <li><span class="num"></span><h3>Listen for the result</h3><p><code>login</code> is your function: send <code>e.detail.message</code> and <code>e.detail.signature</code> to your server.</p>
-            <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>addEventListener('doge-signin:verified', (e) =&gt; login(e.detail));</code></pre></div></li>
-          <li><span class="num"></span><h3>Check it on your server</h3><p>The button checks the signature in the browser. To protect anything, check it again on your server, as below.</p></li>
-        </ol>
-      </section>
-      <section id="check">
-        <h2>Check the sign-in on your server</h2>
-        <p>Issue a one-time code, put it in the <code>nonce</code> attribute, then verify what comes back. Servers import <code>@dogejs/signin/verify</code>, which has no browser code.</p>
-        <div class="u-code"><div class="bar"><span>server.mjs</span></div><pre><code>import { generateNonce, verifySignIn } from '@dogejs/signin/verify';
+<section id="message">
+<h2>The challenge text</h2>
+<p>The wallet signs a short, readable text (modelled on EIP-4361, adapted for Dogecoin). This one was produced by <code>createSignInMessage</code> in the Node example below:</p>
+<div class="u-code out"><div class="bar"><span>Challenge</span><button type="button">Copy</button></div><pre><code>shop.example wants you to sign in with your Dogecoin address:
+ncKhVJVYFCoFfFpMp8yTPjzwt3yykFcDcC
 
-const nonces = new Map(); // nonce -&gt; time it stops being valid (ms)
+Sign in to Example Shop.
 
-// GET /challenge: put the nonce in &lt;doge-signin nonce="..."&gt;
-export function challenge() {
-  const nonce = generateNonce();
-  nonces.set(nonce, Date.now() + 10 * 60 * 1000);
-  return { nonce };
+URI: https://shop.example/login
+Version: 1
+Network: testnet
+Nonce: e9106b1bf4f051cb357b72bb4330ccc4
+Issued At: 2026-11-29T01:03:08.953Z
+Expiration Time: 2026-11-29T01:08:08.953Z</code></pre></div>
+<div class="u-tablewrap"><table><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody><tr><td>Line 1: domain</td><td>Lowercase host, with port if any, exactly as <code>location.host</code>; then the fixed words "wants you to sign in with your Dogecoin address:". The words say "Dogecoin" on purpose, so a message from another chain cannot be passed off as this one.</td></tr><tr><td>Line 2: address</td><td>Base58Check P2PKH address, checked against the stated network.</td></tr><tr><td>Statement (optional)</td><td>One line, 1 to 1024 characters, no leading or trailing space, no control or invisible characters. Absent: two empty lines in a row.</td></tr><tr><td><code>URI</code></td><td>Where the sign-in happens: an absolute URI of printable ASCII, up to 2048 characters.</td></tr><tr><td><code>Version</code></td><td>Always <code>1</code>.</td></tr><tr><td><code>Network</code></td><td><code>mainnet</code> or <code>testnet</code> (testnet covers regtest).</td></tr><tr><td><code>Nonce</code></td><td>16 to 128 letters or digits. The one your server issued.</td></tr><tr><td><code>Issued At</code></td><td>UTC time, <code>YYYY-MM-DDThh:mm:ss[.mmm]Z</code>.</td></tr><tr><td><code>Expiration Time</code> (optional)</td><td>Must be after Issued At. The element sets it from <code>expires-in</code> (default 600 seconds).</td></tr><tr><td><code>Not Before</code>, <code>Request ID</code>, <code>Resources</code> (optional)</td><td>In that order; up to 32 resource URIs.</td></tr></tbody></table></div>
+<p>Fixed order, one space after each colon, at most 8192 characters, no carriage returns. The parser accepts exactly what <code>createSignInMessage</code> produces and rejects everything else, so a statement such as <code>URI: x</code> cannot be mistaken for the URI line.</p>
+</section>
+<section id="flow">
+<h2>The flow</h2>
+<div class="y-diagram"><svg viewBox="0 0 720 120" role="img" aria-label="Your server: issues a nonce|and remembers it; The page: builds the text,|shows the button; The wallet: shows the text,|the person approves; Your server: verifies, uses the|nonce once, starts a session"><rect x="10.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="26.0" cy="30" r="11" fill="#FDC606"/><text x="26.0" y="35" text-anchor="middle" font-size="13" font-weight="700">1</text><text x="44.0" y="35" font-size="14" font-weight="700">Your server</text><text x="22.0" y="58" font-size="12.5" fill="#6B5C3E">issues a nonce</text><text x="22.0" y="74" font-size="12.5" fill="#6B5C3E">and remembers it</text><path d="M169.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="185.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="201.0" cy="30" r="11" fill="#FDC606"/><text x="201.0" y="35" text-anchor="middle" font-size="13" font-weight="700">2</text><text x="219.0" y="35" font-size="14" font-weight="700">The page</text><text x="197.0" y="58" font-size="12.5" fill="#6B5C3E">builds the text,</text><text x="197.0" y="74" font-size="12.5" fill="#6B5C3E">shows the button</text><path d="M344.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="360.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="376.0" cy="30" r="11" fill="#FDC606"/><text x="376.0" y="35" text-anchor="middle" font-size="13" font-weight="700">3</text><text x="394.0" y="35" font-size="14" font-weight="700">The wallet</text><text x="372.0" y="58" font-size="12.5" fill="#6B5C3E">shows the text,</text><text x="372.0" y="74" font-size="12.5" fill="#6B5C3E">the person approves</text><path d="M519.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="535.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="551.0" cy="30" r="11" fill="#FDC606"/><text x="551.0" y="35" text-anchor="middle" font-size="13" font-weight="700">4</text><text x="569.0" y="35" font-size="14" font-weight="700">Your server</text><text x="547.0" y="58" font-size="12.5" fill="#6B5C3E">verifies, uses the</text><text x="547.0" y="74" font-size="12.5" fill="#6B5C3E">nonce once, starts a session</text></svg></div>
+<p>No coins move, no fee is paid and nothing goes on chain. A signature proves that someone holding the key signed this exact text at that time. It does not prove who they are or that they own any coins.</p>
+</section>
+<section id="add">
+<h2>Add it to your page</h2>
+<p>Copy <a href="../signin.js?v=202611281826"><code>signin.js</code></a> (112,103 bytes on this site) to your own host. The page asks your server for a nonce, gives it to the element, and posts the proof to your server when the wallet has signed:</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="signin.js?v=202611281826" defer&gt;&lt;/script&gt;
+
+&lt;doge-signin id="signin" mode="button" network="mainnet"
+             statement="Sign in to Example Shop." expires-in="300"&gt;&lt;/doge-signin&gt;
+
+&lt;script&gt;
+  const el = document.getElementById('signin');
+
+  // 1. Ask YOUR server for a fresh one-use nonce, and give it to the element.
+  async function newChallenge() {
+    const { nonce } = await (await fetch('/challenge', { method: 'POST' })).json();
+    el.setAttribute('nonce', nonce);
+  }
+  newChallenge();
+
+  // 2. The wallet signed. Send the proof to your server; it decides whether to log the person in.
+  el.addEventListener('doge-signin:verified', async (e) =&gt; {
+    const { message, signature } = e.detail;
+    const res = await fetch('/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ message, signature }),
+    });
+    console.log('server says', res.status, JSON.stringify(await res.json()));
+    if (!res.ok) newChallenge();            // a nonce is used once, so ask for a new one
+  });
+&lt;/script&gt;</code></pre></div>
+<p>Tested in Chrome against the server below, with MyDoge simulated by a stand-in extension: the console showed <code>server says 200 {"address":"DPcyZZYN9Z5fyRBLkEqbqwFkfdf9oQ9nfc"}</code>.</p>
+</section>
+<section id="verify">
+<h2>Verify on your server</h2>
+<p>Never trust the browser's "verified". The server rebuilds what it expects and checks the proof against that, not against what the message says about itself:</p>
+<div class="u-code"><div class="bar"><span>JavaScript (server.mjs)</span><button type="button">Copy</button></div><pre><code>// Node 20+, no framework. POST /challenge issues a nonce; POST /login verifies the signed text and starts a session.
+import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { generateNonce, parseSignInMessage, verifySignIn } from '@dogejs/signin/verify';
+
+const DOMAIN = 'shop.example';                 // exactly what location.host shows in the browser
+const URI_PREFIX = 'https://shop.example/';
+const nonces = new Map();                      // nonce -&gt; expiry (ms). Use Redis or a database if you run several servers.
+const sessions = new Map();                    // session id -&gt; address
+
+const json = (res, status, body, headers = {}) =&gt; {
+  res.writeHead(status, { 'content-type': 'application/json', ...headers });
+  res.end(JSON.stringify(body));
+};
+const readJson = async (req) =&gt; { let s = ''; for await (const c of req) s += c; return JSON.parse(s || '{}'); };
+
+createServer(async (req, res) =&gt; {
+  if (req.method === 'POST' &amp;&amp; req.url === '/challenge') {
+    const nonce = generateNonce();
+    nonces.set(nonce, Date.now() + 5 * 60_000);
+    return json(res, 200, { nonce });
+  }
+  if (req.method === 'POST' &amp;&amp; req.url === '/login') {
+    const { message, signature } = await readJson(req);
+    let nonce;
+    try { nonce = parseSignInMessage(message).nonce; } catch { return json(res, 400, { error: 'malformed' }); }
+
+    const expiry = nonces.get(nonce);
+    nonces.delete(nonce);                      // single use, whatever happens next
+    if (!expiry || expiry &lt; Date.now()) return json(res, 401, { error: 'unknown_or_used_nonce' });
+
+    const r = verifySignIn({ message, signature, expected: { domain: DOMAIN, nonce, network: 'mainnet' } });
+    if (!r.ok) return json(res, 401, { error: r.reason });
+    if (!r.fields.uri.startsWith(URI_PREFIX)) return json(res, 401, { error: 'uri_mismatch' });
+
+    const sid = randomBytes(24).toString('hex');
+    sessions.set(sid, r.address);              // r.address is the proven address
+    return json(res, 200, { address: r.address },
+      { 'set-cookie': `sid=${sid}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=86400` });
+  }
+  json(res, 404, { error: 'not_found' });
+}).listen(3000);</code></pre></div>
+<p class="y-run">Run: issue, sign, verify and replay</p><div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>// The whole Sign in with Doge server flow in one file: challenge, wallet signature, verification.
+import { generatePrivateKey, getPublicKey, encodeWif, p2pkhAddress, signMessage, testnet } from '@dogejs/core';
+import { createSignInMessage, generateNonce, verifySignIn } from '@dogejs/signin/verify';
+
+// ---- Server: a nonce store. One use only; entries expire after 10 minutes.
+const nonces = new Map();
+const issueNonce = () =&gt; { const n = generateNonce(); nonces.set(n, Date.now() + 10 * 60_000); return n; };
+const consumeNonce = (n) =&gt; { const exp = nonces.get(n); nonces.delete(n); return exp !== undefined &amp;&amp; exp &gt; Date.now(); };
+
+// ---- Wallet (stands in for the visitor's wallet): signs whatever text it is shown.
+const key = generatePrivateKey();
+const address = p2pkhAddress(getPublicKey(key), testnet);
+const wallet = (text) =&gt; signMessage(text, encodeWif(key, { network: testnet }));
+
+// 1. GET /challenge: the server picks the nonce and the page builds the text (the &lt;doge-signin&gt; element does this for you).
+const nonce = issueNonce();
+const message = createSignInMessage({
+  domain: 'shop.example', address, uri: 'https://shop.example/login', network: 'testnet',
+  statement: 'Sign in to Example Shop.', nonce, issuedAt: new Date(), expirationTime: new Date(Date.now() + 5 * 60_000),
+});
+console.log(message);
+console.log('---');
+
+// 2. The wallet shows the text, the person approves, the wallet signs.
+const signature = wallet(message);
+
+// 3. POST /login: verify against what YOU expect, never against what the message says about itself.
+function login({ message, signature }, expectedNonce) {
+  const r = verifySignIn({ message, signature, expected: { domain: 'shop.example', nonce: expectedNonce, network: 'testnet', uri: 'https://shop.example/login' } });
+  if (!r.ok) return { ok: false, why: r.reason };
+  if (!consumeNonce(expectedNonce)) return { ok: false, why: 'nonce_reused' };   // YOUR bookkeeping: one use only
+  return { ok: true, address: r.address };
 }
+const first = login({ message, signature }, nonce);
+console.log('first attempt :', first.ok, first.address === address ? '(address proven)' : '');
+console.log('replayed      :', JSON.stringify(login({ message, signature }, nonce)));</code></pre></div><div class="u-code out"><div class="bar"><span>Output</span><button type="button">Copy</button></div><pre><code>shop.example wants you to sign in with your Dogecoin address:
+naLpXpKgcqZXHiVzXLr8Khwr4A73MtYqXn
 
-// POST /login with { message, signature } from the doge-signin:verified event
-export function login({ message, signature }, nonce) {
-  const validUntil = nonces.get(nonce);
-  nonces.delete(nonce); // a nonce works once
-  if (!validUntil || validUntil &lt; Date.now()) return { status: 400 };
-  const result = verifySignIn({ message, signature, expected: { domain: 'example.com', nonce, network: 'mainnet' } });
-  if (!result.ok) return { status: 401, error: result.reason };
-  return { status: 200, address: result.address }; // start your session here
-}</code></pre></div>
-      </section>
-      <section id="reference">
-        <h2>Reference</h2>
-        <details class="ap-where"><summary>How it works and wallets supported</summary>
-        <ol class="u-steps"><li><span class="num"></span><h3>Click the button</h3><p>A small window lists the visitor's wallets.</p></li><li><span class="num"></span><h3>The wallet pops up</h3><p>The DogeJS Wallet opens in a pop-up (or MyDoge, when its extension is installed) and shows your site's name.</p></li><li><span class="num"></span><h3>Approve</h3><p>The wallet signs a short text with your domain, a one-time code and an expiry time. No coins move.</p></li><li><span class="num"></span><h3>Green check</h3><p>The button verifies the signature and fires <code>doge-signin:verified</code>. Your server checks it again.</p></li></ol>
-        <p>The wallet shares one address and a signature, nothing else. The text it signs names your site, so a signature made for your site fails anywhere else.</p>
-        <div class="u-grid c3">
-          <div class="u-card flat"><h3>DogeJS Wallet</h3><p>Opens <a href="../wallet/">our wallet</a> in a window. The visitor unlocks it, checks the site name and presses Sign in. It refuses requests that name another site.</p></div>
-          <div class="u-card flat"><h3>MyDoge</h3><p>Used when its browser extension is installed: the button finds it, and one click connects and signs. Mainnet addresses.</p></div>          <div class="u-card flat"><h3>Any wallet that signs messages</h3><p>Under "Use another wallet": copy the text, sign it in any wallet (Dogecoin Core <code>signmessage</code> works), paste the signature.</p></div>
-        </div>
-        <p>Have your own wallet? Set <code>walletAdapter</code> and it gets a row at the top of the list.</p>
-        <p>Have your own wallet? Set <code>walletAdapter</code> and it gets a row at the top of the list.</p>
-        </details>
-        <details class="ap-where"><summary>Attributes, events and functions</summary>
-        <h3>Attributes</h3>
-<div class="u-tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>mode</code></td><td>card</td><td><code>button</code> draws only the button. A click opens the sign-in window.</td></tr><tr><td><code>network</code></td><td><code>mainnet</code></td><td><code>mainnet</code> or <code>testnet</code>.</td></tr><tr><td><code>statement</code></td><td>none</td><td>One line shown to the person signing.</td></tr><tr><td><code>domain</code></td><td><code>location.host</code></td><td>Domain written into the text. The DogeJS Wallet refuses a domain that is not the page's own.</td></tr><tr><td><code>uri</code></td><td>current URL</td><td>URI written into the text. For the DogeJS Wallet it must be on the page's own site.</td></tr><tr><td><code>nonce</code></td><td>generated</td><td>16 to 128 letters or digits. Pass the one your server issued.</td></tr><tr><td><code>expires-in</code></td><td><code>600</code></td><td>Seconds until the text expires. The DogeJS Wallet needs an expiry of at most a day.</td></tr><tr><td><code>wallet-url</code></td><td><code>https://dogejs.com/wallet/app/</code></td><td>Where the DogeJS Wallet pop-up opens. A relative URL works. The window talks to that exact origin only.</td></tr><tr><td><code>wallets</code></td><td>all</td><td>Which rows to show, for example <code>mydoge,dogejs,manual</code>.</td></tr><tr><td><code>button-style</code></td><td><code>solid</code></td><td><code>solid</code>, <code>outline</code> or <code>yellow</code>.</td></tr><tr><td><code>button-size</code></td><td><code>md</code></td><td><code>sm</code>, <code>md</code> or <code>lg</code>.</td></tr><tr><td><code>button-label</code></td><td>Sign in with Doge</td><td>The button text.</td></tr><tr><td><code>button-block</code></td><td>off</td><td>The button fills the width of its container.</td></tr><tr><td><code>theme</code>, <code>size</code></td><td>auto, regular</td><td><code>dark</code> or <code>light</code>; <code>compact</code>.</td></tr></tbody></table></div>
-        <p>Without <code>mode="button"</code> the same wallet list shows as a card on the page.</p>
-        <h3>Events</h3>
-        <p>All bubble and are composed.</p>
-<div class="u-tablewrap"><table><thead><tr><th>Event</th><th>When</th><th>Detail</th></tr></thead><tbody><tr><td><code>doge-signin:verified</code></td><td>The signature checks out.</td><td><code>address</code>, <code>network</code>, <code>fields</code>, <code>message</code> (the exact signed text), <code>signature</code></td></tr><tr><td><code>doge-signin:failed</code></td><td>A check fails, or a wallet declines or does not answer.</td><td><code>reason</code>, <code>detail</code></td></tr><tr><td><code>doge-signin:open</code>, <code>doge-signin:close</code></td><td>The window opened or closed.</td><td>none</td></tr></tbody></table></div>
-        <h3>Properties and methods</h3>
-<div class="u-tablewrap"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>open()</code>, <code>close()</code></td><td>Show and hide the window.</td></tr><tr><td><code>walletAdapter</code></td><td><code>{ name, description?, getAddress(), signMessage(text) }</code>. Adds a row for your wallet.</td></tr><tr><td><code>signWithWallet()</code></td><td>Runs the adapter: address, sign, verify.</td></tr><tr><td><code>challengeNonce</code></td><td>The nonce in use.</td></tr><tr><td><code>newChallenge()</code></td><td>Starts again with a new nonce and time.</td></tr></tbody></table></div>
-        <h3>Library functions</h3>
-        <p>From <code>@dogejs/signin</code>, or <code>window.DogeSignin</code> in a page that loads <code>signin.js</code>. Servers use <code>@dogejs/signin/verify</code> (the first four).</p>
-<div class="u-tablewrap"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody><tr><td><code>verifySignIn({ message, signature, expected })</code></td><td>Checks a signed text. <code>expected</code> has <code>domain</code> and <code>nonce</code> (required), and optionally <code>address</code>, <code>network</code>, <code>uri</code>. Returns <code>{ ok: true, address, network, fields }</code> or <code>{ ok: false, reason, detail }</code>. Never throws.</td></tr><tr><td><code>generateNonce(bytes = 16)</code></td><td>Random hex for the <code>nonce</code> attribute.</td></tr><tr><td><code>createSignInMessage(input)</code></td><td>Builds the text that is signed.</td></tr><tr><td><code>parseSignInMessage(text)</code></td><td>Reads it back into fields. Strict.</td></tr><tr><td><code>createMyDogeAdapter()</code>, <code>findMyDoge()</code></td><td>The MyDoge extension as a wallet adapter.</td></tr><tr><td><code>openWalletPopup(options)</code></td><td>The DogeJS Wallet request on its own, without the button.</td></tr></tbody></table></div>
-        <h3>Failure reasons</h3>
-<div class="u-tablewrap"><table><thead><tr><th>Reason</th><th>Meaning</th></tr></thead><tbody><tr><td><code>malformed_message</code></td><td>The text is not exactly the sign-in format.</td></tr><tr><td><code>domain_mismatch</code>, <code>uri_mismatch</code></td><td>The text was made for another site or page.</td></tr><tr><td><code>nonce_mismatch</code></td><td>The one-time code is not the one you issued.</td></tr><tr><td><code>wrong_network</code>, <code>address_mismatch</code></td><td>Another network, or another address than expected.</td></tr><tr><td><code>expired</code>, <code>not_yet_valid</code></td><td>Outside the time window (60 seconds of clock difference allowed).</td></tr><tr><td><code>malformed_signature</code>, <code>signature_mismatch</code></td><td>Not a signature, or not one this address made for this text. Wallet errors also use <code>malformed_signature</code>.</td></tr><tr><td><code>unsupported_address_type</code>, <code>invalid_arguments</code></td><td>A script (P2SH) address, which cannot sign; or unusable input.</td></tr></tbody></table></div>
+Sign in to Example Shop.
 
-        </details>
-      </section>
+URI: https://shop.example/login
+Version: 1
+Network: testnet
+Nonce: 4c6c248e35f4acf2a529f06d9ed9c48e
+Issued At: 2026-11-29T01:06:30.012Z
+Expiration Time: 2026-11-29T01:11:30.012Z
+---
+first attempt : true (address proven)
+replayed      : {"ok":false,"why":"nonce_reused"}</code></pre></div>
+<h3>The rules, and what each failure looks like</h3>
+<p class="y-run">Run: every check failing in turn</p><div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { generatePrivateKey, getPublicKey, encodeWif, p2pkhAddress, signMessage, testnet } from '@dogejs/core';
+import { createSignInMessage, generateNonce, verifySignIn, parseSignInMessage } from '@dogejs/signin/verify';
+
+const key = generatePrivateKey();
+const address = p2pkhAddress(getPublicKey(key), testnet);
+const sign = (m) =&gt; signMessage(m, encodeWif(key, { network: testnet }));
+const base = { domain: 'shop.example', address, uri: 'https://shop.example/login', network: 'testnet', nonce: generateNonce(), statement: 'Sign in to Example Shop.' };
+const expected = { domain: 'shop.example', nonce: base.nonce, network: 'testnet' };
+const now = new Date('2026-11-28T12:00:00Z');
+const make = (extra = {}, over = {}) =&gt; { const m = createSignInMessage({ ...base, issuedAt: now, expirationTime: new Date(now.getTime() + 600_000), ...extra }); return { message: m, signature: sign(m), ...over }; };
+const check = (label, input, exp = expected, at = new Date(now.getTime() + 60_000)) =&gt; {
+  const r = verifySignIn({ ...input, expected: exp, now: at });
+  console.log(label.padEnd(34), r.ok ? 'ok' : `${r.reason}`);
+};
+
+check('good, one minute after issue', make());
+check('three minutes past expiry', make(), expected, new Date(now.getTime() + 600_000 + 180_000));
+check('just inside the 60 s skew', make(), expected, new Date(now.getTime() + 600_000 + 30_000));
+check('signed for another domain', make({ domain: 'evil.example' }));
+check('another nonce than the one issued', make(), { ...expected, nonce: generateNonce() });
+check('mainnet expected, testnet message', make(), { ...expected, network: 'mainnet' });
+check('uri differs', make(), { ...expected, uri: 'https://shop.example/admin' });
+check('one character of the text changed', (() =&gt; { const g = make(); return { ...g, message: g.message.replace('Example Shop.', 'Example Shop!') }; })());
+check('signature from another key', (() =&gt; { const g = make(); const other = generatePrivateKey(); return { ...g, signature: signMessage(g.message, encodeWif(other, { network: testnet })) }; })());
+check('not a signature', make({}, { signature: 'AAAA' }));
+check('issued in the future', make({ issuedAt: new Date(now.getTime() + 3_600_000), expirationTime: new Date(now.getTime() + 4_200_000) }));
+check('not even a message', { message: 'hello', signature: 'x' });
+console.log('parse a message back:', Object.keys(parseSignInMessage(make().message)).join(', '));</code></pre></div><div class="u-code out"><div class="bar"><span>Output</span><button type="button">Copy</button></div><pre><code>good, one minute after issue       ok
+three minutes past expiry          expired
+just inside the 60 s skew          ok
+signed for another domain          domain_mismatch
+another nonce than the one issued  nonce_mismatch
+mainnet expected, testnet message  wrong_network
+uri differs                        uri_mismatch
+one character of the text changed  signature_mismatch
+signature from another key         signature_mismatch
+not a signature                    malformed_signature
+issued in the future               not_yet_valid
+not even a message                 malformed_message
+parse a message back: domain, address, uri, version, network, nonce, issuedAt, statement, expirationTime</code></pre></div>
+<div class="u-tablewrap"><table><thead><tr><th>Rule</th><th>What the server must do</th></tr></thead><tbody><tr><td>Domain</td><td>Pass your own domain in <code>expected.domain</code>. Never read it from the message. A signature made for another site fails with <code>domain_mismatch</code>.</td></tr><tr><td>Nonce</td><td>Issue it yourself, store it, accept it once, expire it. <code>verifySignIn</code> checks that it matches; whether it was used already is your bookkeeping (replay protection).</td></tr><tr><td>Expiry</td><td>The message carries <code>Expiration Time</code>; a 60 second clock skew is allowed (<code>clockSkewSeconds</code>). Keep it short.</td></tr><tr><td>Network and URI</td><td>Pass <code>expected.network</code>, and <code>expected.uri</code> when one domain hosts several apps.</td></tr><tr><td>Signature</td><td>Dogecoin Core <code>signmessage</code> format, 65 bytes, base64. Checked last because it is the costly step.</td></tr></tbody></table></div>
+<h3>All reasons returned</h3>
+<div class="u-tablewrap"><table><thead><tr><th><code>reason</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>invalid_arguments</code></td><td>Unusable input (no expected domain or nonce, non-string message). Fails closed.</td></tr><tr><td><code>malformed_message</code></td><td>Not exactly the grammar; <code>detail</code> says which line.</td></tr><tr><td><code>unsupported_address_type</code></td><td>A P2SH address. Script addresses cannot sign messages.</td></tr><tr><td><code>domain_mismatch</code>, <code>nonce_mismatch</code>, <code>uri_mismatch</code>, <code>wrong_network</code>, <code>address_mismatch</code></td><td>The message differs from what you expected.</td></tr><tr><td><code>expired</code>, <code>not_yet_valid</code></td><td>Time checks against <code>now</code> with the skew.</td></tr><tr><td><code>malformed_signature</code>, <code>signature_mismatch</code></td><td>Not a 65-byte base64 signature, or not made by this address over this exact text.</td></tr></tbody></table></div>
+<p><code>verifySignIn</code> never throws.</p>
+</section>
+<section id="reference">
+<h2>Attributes and events</h2>
+<div class="u-tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>domain</code></td><td><code>location.host</code></td><td>Domain in the challenge. Set it on <code>file://</code> pages.</td></tr><tr><td><code>statement</code></td><td>none</td><td>One line shown in the challenge.</td></tr><tr><td><code>network</code></td><td><code>mainnet</code></td><td><code>mainnet</code> or <code>testnet</code>.</td></tr><tr><td><code>nonce</code></td><td>generated</td><td>16 to 128 letters or digits. Supply one from your server when you verify there.</td></tr><tr><td><code>uri</code></td><td>current URL without <code>#fragment</code></td><td>URI in the challenge.</td></tr><tr><td><code>expires-in</code></td><td><code>600</code></td><td>Seconds until the challenge expires. <code>0</code>: no expiry (the DogeJS Wallet refuses those).</td></tr><tr><td><code>wallet-url</code></td><td><code>https://dogejs.com/wallet/app/</code></td><td>Where the DogeJS Wallet pop-up opens.</td></tr><tr><td><code>wallets</code></td><td>all</td><td>Comma list of <code>mydoge</code>, <code>dogejs</code>, <code>manual</code>.</td></tr><tr><td><code>mode</code></td><td>card</td><td><code>button</code> shows a button that opens a dialog.</td></tr><tr><td><code>button-style</code>, <code>button-size</code>, <code>button-label</code>, <code>button-block</code></td><td><code>solid</code>, <code>md</code></td><td><code>solid</code>/<code>outline</code>/<code>yellow</code>; <code>sm</code>/<code>md</code>/<code>lg</code>; text; full width.</td></tr><tr><td><code>size</code>, <code>theme</code></td><td>regular, auto</td><td><code>compact</code>; <code>dark</code> or <code>light</code>.</td></tr></tbody></table></div>
+<div class="u-tablewrap"><table><thead><tr><th>Event</th><th><code>detail</code></th></tr></thead><tbody><tr><td><code>doge-signin:verified</code></td><td><code>{ address, network, fields, message, signature }</code>. Send <code>message</code> and <code>signature</code> to your server.</td></tr><tr><td><code>doge-signin:failed</code></td><td><code>{ reason, detail }</code></td></tr><tr><td><code>doge-signin:open</code>, <code>doge-signin:close</code></td><td>Button mode.</td></tr></tbody></table></div>
+<p>Methods and properties: <code>newChallenge()</code>, <code>open()</code>, <code>close()</code>, <code>challengeNonce</code>, <code>walletAdapter</code>, <code>signWithWallet()</code>. Custom properties: <code>--doge-signin-bg</code>, <code>-ink</code>, <code>-accent</code>, <code>-on-accent</code>, <code>-radius</code>, <code>-border</code>, <code>-button</code>, <code>-muted</code>, <code>-ok</code>, <code>-bad</code>, <code>-warn</code>.</p>
+</section>
+<section id="wallets">
+<h2>Wallets supported</h2>
+<div class="u-tablewrap"><table><thead><tr><th>Wallet</th><th>How it signs</th></tr></thead><tbody><tr><td>MyDoge (browser extension)</td><td><code>connect()</code> then <code>requestSignedMessage</code>. One click.</td></tr><tr><td>DogeJS Wallet</td><td>Pop-up window and <code>postMessage</code>; the wallet shows the site and the text and signs after approval. It needs an https page (or localhost) and a challenge with an expiry of at most one day.</td></tr><tr><td>Any other wallet</td><td>Manual path: copy the challenge, sign it with "sign message" (Dogecoin Core: <code>dogecoin-cli signmessage "D..." "&lt;challenge&gt;"</code>), paste the signature.</td></tr></tbody></table></div>
+<p>Only P2PKH addresses (<code>D…</code> on mainnet) can sign in. Multisig and other script (P2SH) wallets cannot, because a plain message signature has no script to commit to.</p>
+</section>
+<section id="sessions">
+<h2>Session handling</h2>
+<ul><li>After <code>ok</code>, create your own session (random id, <code>HttpOnly; Secure; SameSite=Lax</code> cookie) as the example does. The signature itself is not a session.</li><li>Consume the nonce before anything else, even on failure.</li><li>Use a shared store (Redis or a database) for nonces if you run more than one server.</li><li>A signature proves control of a key, not ownership of coins. For token-gating, check the chain yourself.</li><li>Verification in the browser alone is personalisation, not access control: anything the page can check, the visitor can bypass.</li></ul>
+</section>
+<section id="selfhost">
+<h2>Self-hosting</h2>
+<p>Source: <a href="https://github.com/DogeJS-Dev/sign-in">github.com/DogeJS-Dev/sign-in</a> (package <code>@dogejs/signin</code>).</p><div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>git clone https://github.com/DogeJS-Dev/sign-in
+cd sign-in
+npm install
+npm run build   # dist/signin.js for a script tag; dist/ also has the ESM entries
+npm test</code></pre></div>
+<p>Copy <code>dist/signin.js</code> to your host. The server entry <code>@dogejs/signin/verify</code> needs no DOM and runs in Node 20+ and edge runtimes. The element makes no request of its own to anyone except a wallet window you open.</p>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<h3>Does the person pay anything?</h3><p>No. Nothing goes on chain.</p><h3>Can I skip the server?</h3><p>For showing "signed in as D..." on a static page, yes. For anything that needs protecting, no.</p><h3>Why did my verification return <code>domain_mismatch</code>?</h3><p>The domain in the challenge must equal what you pass in <code>expected.domain</code>, which should match <code>location.host</code> in the browser, port included.</p><h3>Can a multisig wallet sign in?</h3><p>No. Only single-key P2PKH addresses can sign messages.</p><h3>How long is a challenge valid?</h3><p>600 seconds by default (<code>expires-in</code>), plus 60 seconds of clock skew on the server.</p>
+</section>
     </div>
   </div>
+
 
   <div class="u-wrap"><div class="u-pager">
     <a href="../pay/"><small>Previous</small>Pay with DOGE</a>
@@ -237,7 +401,7 @@ export function login({ message, signature }, nonce) {
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -257,12 +421,12 @@ export function login({ message, signature }, nonce) {
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
-<script src="../signin.js?v=202611281706" defer></script>
-<script type="module" src="../demos/signin-page.js?v=202611281706"></script>
+<script src="../site.js?v=202611281826" defer></script>
+<script src="../signin.js?v=202611281826" defer></script>
+<script type="module" src="../demos/signin-page.js?v=202611281826"></script>
 </body>
 </html>

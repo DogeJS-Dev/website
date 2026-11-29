@@ -14,13 +14,14 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/pay/">
-<link rel="icon" href="../images/favicon.png?v=202611281706">
+<link rel="icon" href="../images/favicon.png?v=202611281826">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202611281706">
-<link rel="stylesheet" href="../ui.css?v=202611281706">
-<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281706">
+<link rel="stylesheet" href="../styles.css?v=202611281826">
+<link rel="stylesheet" href="../ui.css?v=202611281826">
+<link rel="stylesheet" href="../docs.css?v=202611281826">
+<link rel="stylesheet" href="../demos/pay-signin.css?v=202611281826">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -41,7 +42,7 @@
 <meta name="twitter:title" content="Pay with DOGE button (@dogejs/pay) | DogeJS">
 <meta name="twitter:description" content="Add a Pay with DOGE card to any page with one script tag. It draws the QR code and wallet link, and can report when a payment arrives.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281706">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202611281826">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/pay/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Pay with DOGE", "item": "https://dogejs.com/pay/"}]}]}</script>
 </head>
@@ -50,7 +51,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281706" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202611281826" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -97,12 +98,20 @@
 
   <div class="u-pagehead">
     <div class="u-wrap">
-      <img class="u-char coin" src="../images/coin.png?v=202611281706" alt="The Dogecoin coin" width="256" height="256">
+      <img class="u-char coin" src="../images/coin.png?v=202611281826" alt="The Dogecoin coin" width="256" height="256">
       <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#toolkit">All tools</a> / Pay with DOGE</p>
       <h1>Pay with DOGE button</h1>
       <p class="u-lead">Add one tag to your page and let people pay you in DOGE. Pick a button, copy the code, done.</p>
+      <div class="y-cta"><a class="u-btn" href="#example">Get the code</a><a class="u-btn alt" href="../start/">Get started in 2 minutes</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
     </div>
   </div>
+
+    <section class="y-show" aria-label="Screenshots of the Pay with DOGE button"><div class="u-wrap"><div class="y-show-row">
+<figure class="y-fig wide"><div class="u-browser"><img src="../images/shots/y-pay-buttons.webp?v=202611281826" alt="The Pay button page: twelve button styles to pick from, a live button, and the HTML to copy." width="2144" height="996" loading="lazy"></div><figcaption>Pick your button style</figcaption></figure>
+<figure class="y-fig "><div class="u-browser"><img src="../images/shots/y-pay-window-desktop.webp?v=202611281826" alt="The payment window on a computer: 20 DOGE, one wallet button, a QR code and the line Waiting for payment." width="2000" height="1400" loading="lazy"></div><figcaption>The window on a computer</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/y-pay-window-phone.webp?v=202611281826" alt="The payment window on a phone: 20 DOGE and a QR code." width="780" height="1328" loading="lazy"></div><figcaption>The window on a phone</figcaption></figure>
+<figure class="y-fig narrow"><div class="u-phone"><img src="../images/shots/y-pay-paid.webp?v=202611281826" alt="The same window after the payment arrived: a green check and Payment received, 20 DOGE." width="780" height="1328" loading="lazy"></div><figcaption>Paid: the green check</figcaption></figure>
+</div></div></section>
 
   <div class="u-stage" id="example">
     <div class="u-wrap">
@@ -122,57 +131,239 @@
     </div>
   </div>
 
-  <div class="u-wrap u-doc">
-    <nav class="u-docnav" aria-label="On this page">
-      <a href="#add">Add it to your site</a>
-      <a href="#paid">Know when you are paid</a>
-      <a href="#options">All options</a>
-      <a href="#download">Buttons to download</a>
-    </nav>
+    <div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>How the button works, every option, and how to be sure you were paid.</p></div></div>
+<div class="u-wrap u-doc">
+    <nav class="u-docnav" aria-label="On this page"><a href="#how">How it works</a><a href="#add">Add it to your site</a><a href="#paid">Know when you are paid</a><a href="#reference">Reference</a><a href="#theming">Theming</a><a href="#wallets">Wallets</a><a href="#frameworks">Frameworks</a><a href="#download">SVG buttons</a><a href="#selfhost">Self-hosting</a><a href="#examples">Examples</a><a href="#faq">FAQ</a><a href="#links">Links</a></nav>
     <div class="u-prose">
-      <section id="add">
-        <h2>Add it to your site</h2>
-        <ol class="u-steps pp-steps3"><li><span class="num"></span><h3>Add the script</h3><p>Load <a href="../pay.js?v=202611281706"><code>pay.js</code></a> once on the page. With a bundler: <code>npm install @dogejs/pay</code>.</p></li><li><span class="num"></span><h3>Add the tag</h3><p>Put your Dogecoin address in it, and an amount if you want. Use a fresh address for each order.</p></li><li><span class="num"></span><h3>That is it</h3><p>Your customers get a button. A click opens a payment window that works on a phone and on a computer.</p></li></ol>
-        <div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="pay.js?v=202611281706" defer&gt;&lt;/script&gt;
-&lt;doge-pay mode="button" address="D..." amount="20" label="Order 1042"&gt;&lt;/doge-pay&gt;</code></pre></div>
-        <p>Take out <code>mode="button"</code> to put the payment window right on the page.</p>
-      </section>
-      <section id="paid">
-        <h2>Know when you are paid</h2>
-        <p>Give the tag an <code>api</code>, the address of a server that can see the Dogecoin network (any Esplora-style server you run or trust). The window then shows a green check when the payment arrives, and your page hears about it.</p>
-        <p>This runs in the customer's browser, so treat it as a convenience for the page. Before you hand over anything of value, check the payment on your own server.</p>
-        <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>document.addEventListener('doge-pay:confirmed', (e) =&gt; {
-  console.log('paid', e.detail.txid);
-});</code></pre></div>
-      </section>
-      <section id="options">
-        <h2>All options</h2>
-        <p>The attributes you can put on the tag. Changing one redraws the window.</p>
-        <div class="u-tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>address</code></td><td>required</td><td>Your Dogecoin address. A bad address shows an error and no QR code.</td></tr><tr><td><code>amount</code></td><td>none</td><td>DOGE to pay. Without it, any payment counts and the one-click wallet buttons are not shown.</td></tr><tr><td><code>label</code></td><td>none</td><td>A short name shown in the window, for example an order number.</td></tr><tr><td><code>network</code></td><td><code>mainnet</code></td><td><code>mainnet</code> or <code>testnet</code>. The Pay with MyDoge button is used on mainnet only, when its extension is installed.</td></tr><tr><td><code>wallet-url</code></td><td><code>https://dogejs.com/wallet/app/</code></td><td>Where <strong>Pay with DogeJS Wallet</strong> opens the wallet in a pop-up. The window sends the address, the amount and the label only after the wallet says it is ready, and the buyer approves on the wallet's own screen. A relative URL works too.</td></tr><tr><td><code>api</code></td><td>none</td><td>Base URL of an Esplora-compatible indexer you run or trust. Without it the window makes no requests and shows no progress.</td></tr><tr><td><code>mode</code></td><td>card</td><td><code>button</code> draws a button; a click opens the window.</td></tr></tbody></table></div>
-        <details class="pp-more"><summary>Everything else: more attributes, events, styling</summary>
-        <h3>More attributes</h3>
-        <div class="u-tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code>message</code></td><td>none</td><td>Shown in the window and put in the payment link.</td></tr><tr><td><code>confirmations</code></td><td><code>1</code></td><td>Confirmations needed before <code>doge-pay:confirmed</code>.</td></tr><tr><td><code>poll</code></td><td><code>10</code></td><td>Seconds between checks. Checks pause while the tab is hidden.</td></tr><tr><td><code>expires</code></td><td>none</td><td>Unix time in seconds. After it, a window with no payment seen says it expired and offers Start again.</td></tr><tr><td><code>since</code></td><td>when watching started</td><td>Unix time in seconds. Confirmed payments from blocks before it are ignored.</td></tr><tr><td><code>button-style</code></td><td><code>solid</code></td><td>Button mode: <code>solid</code>, <code>yellow</code>, <code>outline</code>, <code>plaque</code>, <code>plaque-dark</code>, <code>pill</code> or <code>coin</code>.</td></tr><tr><td><code>button-size</code></td><td><code>md</code></td><td>Button mode: <code>sm</code>, <code>md</code> or <code>lg</code>.</td></tr><tr><td><code>button-label</code></td><td>by style</td><td>Button mode: the button text.</td></tr><tr><td><code>button-block</code></td><td>off</td><td>Button mode: the button fills its container.</td></tr><tr><td><code>options</code></td><td>simple</td><td><code>full</code> shows the whole window expanded: every wallet button, copy buttons, the details, the progress steps and confirmation counts.</td></tr><tr><td><code>size</code></td><td>regular</td><td><code>compact</code> for tight spaces.</td></tr><tr><td><code>theme</code></td><td>auto</td><td><code>dark</code> or <code>light</code>. Without it the card follows the page's <code>color-scheme</code>.</td></tr><tr><td><code>qr-mark</code></td><td>off</td><td>Puts the coin mark in the middle of the QR code.</td></tr></tbody></table></div>
-        <p>Payments to the address add up, so a customer can pay in two parts: the window then asks for what is missing. An overpayment still confirms. In button mode, <code>open()</code> and <code>close()</code> show and hide the window; anything inside the element with <code>slot="modal"</code> appears under the card.</p>
-        <p>To use your own data source, set <code>element.backendFactory = (api) =&gt; backend</code> before the <code>api</code> attribute. The backend needs <code>getTipHeight</code> and <code>getAddressTransactions</code>.</p>
-        <h3>Events</h3>
-        <p>They bubble, so one listener on the page is enough.</p>
-        <div class="u-tablewrap"><table><thead><tr><th>Event</th><th>When</th><th>Detail</th></tr></thead><tbody><tr><td><code>doge-pay:confirmed</code></td><td>Payments with enough confirmations add up to the amount. Fires once, then watching stops.</td><td><code>txid</code>, <code>txids</code>, <code>amountKoinu</code> (total, a <code>bigint</code>), <code>confirmations</code>, <code>receivedKoinu</code>, <code>requiredKoinu</code>, <code>satisfied</code></td></tr><tr><td><code>doge-pay:detected</code></td><td>A payment transaction is seen. A second part-payment fires it again.</td><td>The same fields, plus <code>shortfallKoinu</code> and <code>overpaidKoinu</code>. <code>amountKoinu</code> is this transaction.</td></tr><tr><td><code>doge-pay:sent</code></td><td>The DogeJS Wallet (or MyDoge, when installed) sent the payment. The window keeps watching until it arrives.</td><td><code>txid</code>, <code>amountKoinu</code></td></tr><tr><td><code>doge-pay:expired</code></td><td><code>expires</code> passed with no payment seen.</td><td><code>expiresAt</code> (Unix seconds)</td></tr><tr><td><code>doge-pay:restart</code></td><td>The buyer pressed Start again. Cancelable: if you do not cancel it, the window drops <code>expires</code> and starts over.</td><td>none</td></tr><tr><td><code>doge-pay:reorged</code></td><td>A payment already seen vanished or moved to another block.</td><td><code>txid</code>, <code>reason</code>, <code>amountKoinu</code>, <code>previousConfirmations</code>, <code>confirmations</code></td></tr><tr><td><code>doge-pay:open</code>, <code>doge-pay:close</code></td><td>Button mode: the window opened or closed.</td><td>none</td></tr></tbody></table></div>
-        <h3>CSS custom properties</h3>
-        <p>Set them on <code>doge-pay</code> or any parent. Where two values are shown, the second is the dark default.</p>
-        <div class="u-tablewrap"><table><thead><tr><th>Property</th><th>Default</th><th>Used for</th></tr></thead><tbody><tr><td><code>--doge-pay-bg</code></td><td><code>#fff</code> / <code>#1D1709</code></td><td>Window background</td></tr><tr><td><code>--doge-pay-ink</code></td><td><code>#2F220C</code> / <code>#F6EEDB</code></td><td>Text, and the buttons unless <code>--doge-pay-button</code> is set</td></tr><tr><td><code>--doge-pay-accent</code></td><td><code>#FDC606</code></td><td>Primary wallet button, steps, progress bar</td></tr><tr><td><code>--doge-pay-radius</code></td><td><code>16px</code></td><td>Corner radius</td></tr><tr><td><code>--doge-pay-border</code></td><td><code>#ECE5D0</code> / <code>#3A2E15</code></td><td>Borders</td></tr><tr><td><code>--doge-pay-button</code></td><td>the ink colour</td><td>Button background</td></tr><tr><td><code>--doge-pay-muted</code></td><td><code>#6b5c3e</code> / <code>#B9A97F</code></td><td>Secondary text</td></tr><tr><td><code>--doge-pay-ok</code></td><td><code>#146C43</code> / <code>#62D493</code></td><td>Paid state</td></tr><tr><td><code>--doge-pay-bad</code></td><td><code>#A12B12</code> / <code>#FF9B85</code></td><td>Errors</td></tr><tr><td><code>--doge-pay-warn</code></td><td><code>#8A5A00</code> / <code>#F2B84B</code></td><td>Offline</td></tr><tr><td><code>--doge-pay-on-accent</code></td><td><code>#2F220C</code></td><td>Text on the accent colour</td></tr></tbody></table></div>
-        </details>
-      </section>
-      <section id="download">
-        <h2>Buttons to download</h2>
-        <p>Every button is also a plain SVG file, so it works anywhere an image does: a page that cannot run scripts, an email, a README. Link it to your own payment page.</p>
-        <div class="pp-dl" id="bt-grid"></div>
-        <div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;a href="https://example.com/donate"&gt;
-  &lt;img src="https://dogejs.com/buttons/accepted-light.svg"
-       alt="Dogecoin accepted here" width="300" height="104"&gt;
+<section id="how">
+<h2>How it works</h2>
+<p><code>&lt;doge-pay&gt;</code> is one custom element in one static file. It builds a <code>dogecoin:</code> payment link from your address, amount and label, draws it as a QR code, and offers the buyer the wallets that can pay it. Nothing is sent to DogeJS: there is no account, no server and no fee.</p>
+<div class="y-diagram"><svg viewBox="0 0 720 120" role="img" aria-label="Your page: one tag with|address and amount; The window: amount, one button,|QR code; The wallet: the buyer approves|and pays; The network: your address|receives the coins"><rect x="10.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="26.0" cy="30" r="11" fill="#FDC606"/><text x="26.0" y="35" text-anchor="middle" font-size="13" font-weight="700">1</text><text x="44.0" y="35" font-size="14" font-weight="700">Your page</text><text x="22.0" y="58" font-size="12.5" fill="#6B5C3E">one tag with</text><text x="22.0" y="74" font-size="12.5" fill="#6B5C3E">address and amount</text><path d="M169.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="185.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="201.0" cy="30" r="11" fill="#FDC606"/><text x="201.0" y="35" text-anchor="middle" font-size="13" font-weight="700">2</text><text x="219.0" y="35" font-size="14" font-weight="700">The window</text><text x="197.0" y="58" font-size="12.5" fill="#6B5C3E">amount, one button,</text><text x="197.0" y="74" font-size="12.5" fill="#6B5C3E">QR code</text><path d="M344.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="360.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="376.0" cy="30" r="11" fill="#FDC606"/><text x="376.0" y="35" text-anchor="middle" font-size="13" font-weight="700">3</text><text x="394.0" y="35" font-size="14" font-weight="700">The wallet</text><text x="372.0" y="58" font-size="12.5" fill="#6B5C3E">the buyer approves</text><text x="372.0" y="74" font-size="12.5" fill="#6B5C3E">and pays</text><path d="M519.0 57 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#8A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="535.0" y="14" width="157.0" height="86" rx="12" fill="#FFFBEF" stroke="#D9CFAF" stroke-width="1.5"/><circle cx="551.0" cy="30" r="11" fill="#FDC606"/><text x="551.0" y="35" text-anchor="middle" font-size="13" font-weight="700">4</text><text x="569.0" y="35" font-size="14" font-weight="700">The network</text><text x="547.0" y="58" font-size="12.5" fill="#6B5C3E">your address</text><text x="547.0" y="74" font-size="12.5" fill="#6B5C3E">receives the coins</text></svg></div>
+<p>Optional fifth step, only when you set <code>api</code>: the element asks the server you named whether the address has received the amount, and shows a green check and fires <code>doge-pay:confirmed</code>.</p>
+<h3>Who sees what</h3>
+<ul><li><strong>Keys never touch the page.</strong> The element only knows your public address. The buyer's wallet holds the buyer's keys and shows its own approval screen.</li>
+<li><strong>The window talks to one host</strong>: the <code>api</code> server you chose, and only when you set it. Without <code>api</code> it makes no requests at all.</li>
+<li><strong>Detection is a convenience, not proof.</strong> It runs in the buyer's browser and trusts the server's answer. See <a href="#paid">Knowing when you are paid</a>.</li></ul>
+</section>
+<section id="add">
+<h2>Add it to your site</h2>
+<ol class="u-steps pp-steps3"><li><span class="num"></span><h3>Get the file</h3><p>Copy <a href="../pay.js?v=202611281826"><code>pay.js</code></a> (102,819 bytes, about 37 KB gzipped) to your own host and load it once with <code>defer</code>. With a bundler: <code>import '@dogejs/pay/element'</code>.</p></li><li><span class="num"></span><h3>Add the tag</h3><p>Put your Dogecoin address in <code>address</code>. Add <code>amount</code> and <code>label</code> if you know them. Use a fresh address for each order when you can.</p></li><li><span class="num"></span><h3>Optional: add <code>api</code></h3><p>Point it at an Esplora-style server you run or trust and the window shows the green check by itself.</p></li></ol>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;script src="pay.js?v=202611281826" defer&gt;&lt;/script&gt;
+
+&lt;doge-pay
+  mode="button"
+  address="YOUR_DOGE_ADDRESS"
+  amount="20"
+  label="Order 1042"
+  api="https://your-indexer.example"&gt;
+&lt;/doge-pay&gt;
+
+&lt;script&gt;
+  document.addEventListener('doge-pay:confirmed', (e) =&gt; {
+    console.log('paid', e.detail.txid, String(e.detail.amountKoinu), 'koinu');
+  });
+&lt;/script&gt;</code></pre></div>
+<p>Take out <code>mode="button"</code> to put the payment window straight on the page instead of behind a button. Your site can be plain HTML, a static generator or a framework: see <a href="#frameworks">frameworks</a>. Loading <code>pay.js</code> from a host you do not control puts someone else's code on your checkout page: host it yourself (see <a href="#selfhost">self-hosting</a>).</p>
+<p>The same snippet, run in a test page against a stand-in Esplora server on the test network (only the address, <code>network="testnet"</code>, a 1-second <code>poll</code> and the <code>api</code> URL were swapped in), opened the window and, after a payment and a block, logged:</p>
+<div class="u-code out"><div class="bar"><span>Console output</span><button type="button">Copy</button></div><pre><code>paid fa82a0ad…df7152 2000000000 koinu</code></pre></div>
+</section>
+<section id="paid">
+<h2>Knowing when you are paid</h2>
+<p>Set <code>api</code> to the base URL of an Esplora-style server (electrs-doge or similar). The element then reads the address history, adds up payments, and fires events on the element. They bubble and are composed, so one listener on <code>document</code> is enough. Every amount is also given as a decimal string of koinu (1 DOGE = 100,000,000 koinu); the <code>bigint</code> fields are kept for compatibility, and <code>JSON.stringify</code> throws on a <code>bigint</code>, so convert with <code>String()</code>.</p>
+<h3>Events and their details</h3>
+<div class="u-tablewrap"><table><thead><tr><th>Event</th><th>Fires when</th><th><code>detail</code></th></tr></thead><tbody><tr><td><code>doge-pay:detected</code></td><td>A new payment transaction is seen (also unconfirmed). A second part-payment fires it again.</td><td><code>{ txid, amountKoinu: bigint (this transaction), confirmations, txids: [txid], receivedKoinu, requiredKoinu, shortfallKoinu, overpaidKoinu, satisfied }</code> (strings except where noted)</td></tr><tr><td><code>doge-pay:confirmed</code></td><td>Payments with enough confirmations add up to the amount. Once; watching then stops.</td><td><code>{ txid (counted payment with fewest confirmations), amountKoinu: bigint (total), confirmations, txids, receivedKoinu, requiredKoinu, shortfallKoinu: "0", overpaidKoinu, satisfied: true }</code></td></tr><tr><td><code>doge-pay:sent</code></td><td>The DogeJS Wallet or MyDoge reports the payment was sent. The window keeps watching until it arrives.</td><td><code>{ txid, amountKoinu }</code></td></tr><tr><td><code>doge-pay:reorged</code></td><td>A payment already seen vanished, went back to unconfirmed or moved to another block.</td><td><code>{ txid, reason: "disappeared" | "unconfirmed" | "block-changed", amountKoinu (string), previousConfirmations, confirmations }</code></td></tr><tr><td><code>doge-pay:expired</code></td><td><code>expires</code> passed with no payment seen.</td><td><code>{ expiresAt }</code> (Unix seconds)</td></tr><tr><td><code>doge-pay:restart</code></td><td>The buyer pressed Start again on an expired window. Cancelable: if you do not call <code>preventDefault()</code> the window drops <code>expires</code> and starts over.</td><td>none</td></tr><tr><td><code>doge-pay:open</code>, <code>doge-pay:close</code></td><td>Button mode: the window opened or closed.</td><td>none</td></tr></tbody></table></div>
+<p>The shapes above are the ones the element produced when this was run (<code>amountKoinu</code> converted with a replacer):</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>&lt;doge-pay id="pay" mode="button" address="YOUR_DOGE_ADDRESS" amount="20" label="Order 1042"
+          api="https://your-indexer.example" confirmations="2" expires="1796000000"&gt;&lt;/doge-pay&gt;
+
+&lt;script&gt;
+  const pay = document.getElementById('pay');
+  const show = (e) =&gt; console.log(e.type.replace('doge-pay:', ''), JSON.stringify(e.detail, (k, v) =&gt; typeof v === 'bigint' ? v.toString() : v));
+  for (const name of ['detected', 'confirmed', 'expired', 'reorged', 'sent', 'open', 'close']) {
+    pay.addEventListener('doge-pay:' + name, show);
+  }
+&lt;/script&gt;</code></pre></div>
+<div class="u-code out"><div class="bar"><span>Console output (the test paid 12 then 9 DOGE for a 20 DOGE order with 2 confirmations, then a second page waited past expires)</span><button type="button">Copy</button></div><pre><code>open {}
+detected {"txid":"7ef0703e…","amountKoinu":"1200000000","confirmations":0,"txids":["7ef0703e…"],"receivedKoinu":"1200000000","requiredKoinu":"2000000000","shortfallKoinu":"800000000","overpaidKoinu":"0","satisfied":false}
+detected {"txid":"59e84e69…","amountKoinu":"900000000","confirmations":0,"txids":["59e84e69…"],"receivedKoinu":"2100000000","requiredKoinu":"2000000000","shortfallKoinu":"0","overpaidKoinu":"100000000","satisfied":true}
+confirmed {"txid":"7ef0703e…","amountKoinu":"2100000000","confirmations":2,"txids":["7ef0703e…","59e84e69…"],"receivedKoinu":"2100000000","requiredKoinu":"2000000000","shortfallKoinu":"0","overpaidKoinu":"100000000","satisfied":true}
+expired {"expiresAt":1795913166}</code></pre></div>
+<h3>Payments add up</h3>
+<p>All payments to the address after <code>since</code> are summed across transactions. <code>confirmed</code> fires once, when payments with at least <code>confirmations</code> confirmations total at least <code>amount</code>. A customer can pay in two parts; an overpayment still confirms and the excess is in <code>overpaidKoinu</code>. Without <code>amount</code>, any positive payment counts. The element never refunds or decides about excess or shortfall. Two unrelated payers to the same address are added together, so use a fresh address per order.</p>
+<p>Only payments first seen after the element started watching count. If the buyer may have paid before the element appeared, pass <code>since</code> (Unix seconds, for example the order creation time from your server's clock). Confirmed transactions in blocks older than <code>since</code> are ignored; unconfirmed ones are always considered.</p>
+<h3>Confirm on your own server</h3>
+<div class="y-note"><p>Client-side detection runs in the buyer&#39;s browser, trusts whatever the server says and can be bypassed. Show the green check with it, but release goods only after your own server has checked the payment.</p></div>
+<p>A server check that asks your indexer about the order address, after the order was created, and requires three confirmations. It is run here against the same stand-in indexer:</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>// Node 20+. Server-side confirmation: never fulfil an order because the browser said "paid".
+// Ask your own indexer (or node) about the address, after the order was created, using the txid(s) the page sends.
+const INDEXER = process.env.INDEXER_URL;   // an Esplora-style API you run or trust
+
+export async function isPaid({ address, requiredKoinu, since }) {
+  const txs = await (await fetch(`${INDEXER}/address/${address}/txs`)).json();
+  const tip = Number(await (await fetch(`${INDEXER}/blocks/tip/height`)).text());
+  let received = 0n;
+  for (const tx of txs) {
+    if (!tx.status.confirmed || tip - tx.status.block_height + 1 &lt; 3) continue;   // 3 confirmations
+    if (tx.status.block_time &lt; since) continue;                                   // not older than the order
+    for (const out of tx.vout) if (out.scriptpubkey_address === address) received += BigInt(out.value);
+  }
+  return received &gt;= BigInt(requiredKoinu);
+}</code></pre></div>
+<div class="u-code out"><div class="bar"><span>Output of the check against a stand-in indexer (nothing paid; paid, in no block; 2 confirmations; 3 confirmations; order made after the payment)</span><button type="button">Copy</button></div><pre><code>nothing paid yet     : false
+paid, not in a block : false
+2 confirmations      : false
+3 confirmations      : true
+order made after pay : false</code></pre></div>
+<p>An Esplora address history lists the newest 25 confirmed transactions per page. For a busy address, follow <code>/address/:a/txs/chain/:last_seen_txid</code>, or use a fresh address per order.</p>
+</section>
+<section id="reference">
+<h2>Reference</h2>
+<h3>Attributes</h3>
+<p>Changing any attribute except <code>size</code>, <code>theme</code>, <code>qr-mark</code> and <code>wallet-url</code> re-renders the element and restarts detection (and resets the start time).</p>
+<div class="u-tablewrap"><table><thead><tr><th>Attribute</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>address</code></td><td>required</td><td>Dogecoin address, validated with Base58Check. A bad address shows an inline error and no QR code.</td></tr><tr><td><code>amount</code></td><td>none</td><td>Positive decimal DOGE, at most 8 decimals; handled as BigInt koinu, never a float. Without it any payment counts and the one-click wallet buttons are hidden.</td></tr><tr><td><code>label</code>, <code>message</code></td><td>none</td><td>Put in the payment link (percent-encoded) and shown in the window.</td></tr><tr><td><code>network</code></td><td><code>mainnet</code></td><td><code>mainnet</code> (P2PKH <code>D…</code>, P2SH <code>9…</code>/<code>A…</code>) or <code>testnet</code>. An address of the other network is rejected. MyDoge is offered on mainnet only.</td></tr><tr><td><code>mode</code></td><td>card</td><td><code>button</code> draws only a button; a click opens the window in a modal dialog (focus trapped, Escape and backdrop close, scrolling locked, focus returns).</td></tr><tr><td><code>button-style</code></td><td><code>solid</code></td><td>Button mode: <code>solid</code>, <code>yellow</code>, <code>outline</code>, <code>plaque</code>, <code>plaque-dark</code>, <code>pill</code> or <code>coin</code>.</td></tr><tr><td><code>button-size</code></td><td><code>md</code></td><td>Button mode: <code>sm</code>, <code>md</code> or <code>lg</code>.</td></tr><tr><td><code>button-label</code></td><td>by style</td><td>Button mode: replaces the text ("Pay with DOGE"; the pill shows "Pay 20 DOGE" when <code>amount</code> is set; on plaques it replaces "Accepted here").</td></tr><tr><td><code>button-block</code></td><td>off</td><td>Button mode: the button fills its container.</td></tr><tr><td><code>options</code></td><td>simple</td><td><code>full</code> shows everything expanded: every wallet button, copy buttons, details, the three-step indicator and confirmation counts (the 0.7 layout and wording).</td></tr><tr><td><code>wallet-url</code></td><td><code>https://dogejs.com/wallet/app/</code></td><td>Where Pay with DogeJS Wallet opens the wallet pop-up. Relative URLs resolve against the page. Read when the button is pressed.</td></tr><tr><td><code>api</code></td><td>none</td><td>Base URL of an Esplora-compatible REST API. Without it nothing is fetched and no status detection runs. A relative value resolves against <code>document.baseURI</code>; the result must be an http(s) URL without query or credentials.</td></tr><tr><td><code>confirmations</code></td><td><code>1</code></td><td>Confirmations needed for <code>doge-pay:confirmed</code> (0 = as soon as seen: unsafe for anything of value).</td></tr><tr><td><code>poll</code></td><td><code>10</code></td><td>Seconds between checks. Checks pause while the tab is hidden; failures back off with jitter up to 5 minutes.</td></tr><tr><td><code>since</code></td><td>when watching started</td><td>Unix seconds. Confirmed transactions in earlier blocks are ignored.</td></tr><tr><td><code>expires</code></td><td>none</td><td>Unix seconds. Shows "Valid until"; if it passes with no payment seen the window shows the expired state, stops watching and fires <code>doge-pay:expired</code>.</td></tr><tr><td><code>size</code></td><td>regular</td><td><code>compact</code> for tight spaces.</td></tr><tr><td><code>theme</code></td><td>auto</td><td><code>dark</code> or <code>light</code>. Without it the window follows the page&#39;s <code>color-scheme</code>.</td></tr><tr><td><code>qr-mark</code></td><td>off</td><td>The coin mark in the middle of the QR code (error correction H; about 4% of the area).</td></tr></tbody></table></div>
+<h3>Properties, methods and slots</h3>
+<div class="u-tablewrap"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody><tr><td><code>element.open()</code>, <code>element.close()</code></td><td>Button mode: show or hide the window.</td></tr><tr><td><code>element.backendFactory = (api) =&gt; backend</code></td><td>Use your own data source. Set it before the <code>api</code> attribute. The backend is a <code>ChainBackend</code> from <code>@dogejs/backends</code> and needs <code>getAddressTransactions</code> (and <code>getTipHeight</code>); for example a <code>FallbackBackend</code> of several servers. You receive the raw attribute value.</td></tr><tr><td><code>&lt;div slot="modal"&gt;</code></td><td>Anything with <code>slot="modal"</code> is shown under the window inside the dialog (this site uses it for simulated-payment buttons).</td></tr></tbody></table></div>
+<h3>CSS custom properties</h3>
+<p>Set them on <code>doge-pay</code> or any parent. Where two values are shown the second is the dark default. If you set <code>--doge-pay-bg</code> or <code>--doge-pay-ink</code>, set both.</p>
+<div class="u-tablewrap"><table><thead><tr><th>Property</th><th>Default (light / dark)</th><th>Used for</th></tr></thead><tbody><tr><td><code>--doge-pay-bg</code></td><td><code>#fff</code> / <code>#1D1709</code></td><td>Window background</td></tr><tr><td><code>--doge-pay-ink</code></td><td><code>#2F220C</code> / <code>#F6EEDB</code></td><td>Text, and buttons unless <code>--doge-pay-button</code> is set</td></tr><tr><td><code>--doge-pay-accent</code></td><td><code>#FDC606</code></td><td>Primary wallet button, steps, progress bar</td></tr><tr><td><code>--doge-pay-on-accent</code></td><td><code>#2F220C</code></td><td>Text on the accent colour</td></tr><tr><td><code>--doge-pay-radius</code></td><td><code>16px</code></td><td>Corner radius</td></tr><tr><td><code>--doge-pay-border</code></td><td><code>#ECE5D0</code> / <code>#3A2E15</code></td><td>Window and QR tile borders</td></tr><tr><td><code>--doge-pay-button</code></td><td>the ink colour</td><td>Button background</td></tr><tr><td><code>--doge-pay-muted</code></td><td><code>#6b5c3e</code> / <code>#B9A97F</code></td><td>Secondary text</td></tr><tr><td><code>--doge-pay-ok</code></td><td><code>#146C43</code> / <code>#62D493</code></td><td>Paid state</td></tr><tr><td><code>--doge-pay-bad</code></td><td><code>#A12B12</code> / <code>#FF9B85</code></td><td>Errors</td></tr><tr><td><code>--doge-pay-warn</code></td><td><code>#8A5A00</code> / <code>#F2B84B</code></td><td>Offline</td></tr></tbody></table></div>
+<h3>Detection settings in one place</h3>
+<p><code>api</code> (where), <code>confirmations</code> (how deep), <code>poll</code> (how often), <code>since</code> (how far back), <code>expires</code> (until when), <code>network</code> (checked against the server's genesis block hash: a server on another network shows the wrong-network state and nothing is watched), and <code>backendFactory</code> (your own source). Only the newest 50 transactions of the address are read per poll; vanished ones are verified one by one.</p>
+</section>
+<section id="theming">
+<h2>Theming</h2>
+<p>Everything is shadow DOM, styled through the custom properties above. Dark mode uses <code>light-dark()</code>: put <code>color-scheme: light dark</code> on your page, or set <code>theme="dark"</code>.</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;style&gt;
+  doge-pay {
+    --doge-pay-accent: #7C3AED;      /* the main wallet button, steps and progress bar */
+    --doge-pay-on-accent: #fff;      /* text on that colour */
+    --doge-pay-radius: 6px;          /* corners of the window */
+    --doge-pay-button: #4C1D95;      /* background of the other buttons */
+  }
+&lt;/style&gt;
+&lt;doge-pay mode="button" button-style="outline" button-label="Pay in DOGE" address="YOUR_DOGE_ADDRESS" amount="20"&gt;&lt;/doge-pay&gt;</code></pre></div>
+<p>Tested: the page above loaded in Chrome and <code>getComputedStyle(doge-pay).getPropertyValue('--doge-pay-accent')</code> returned <code>#7C3AED</code>. Dark card for a dark site:</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;doge-pay theme="dark" mode="button" button-style="yellow" address="YOUR_DOGE_ADDRESS" amount="20"&gt;&lt;/doge-pay&gt;</code></pre></div>
+</section>
+<section id="wallets">
+<h2>The DogeJS Wallet pop-up and MyDoge</h2>
+<p>When the request has an <code>amount</code>, the window offers one primary button chosen by device. Phones and tablets get <strong>Open wallet app</strong> (a <code>dogecoin:</code> link). Computers get <strong>Pay with MyDoge</strong> when the extension is installed and the network is mainnet, otherwise <strong>Pay with DogeJS Wallet</strong>. The other buttons sit under <strong>More options</strong>.</p>
+<h3>DogeJS Wallet</h3>
+<p>A click opens the wallet at <code>wallet-url</code> in a 420 × 720 pop-up, with nothing added to the URL (it must run from the click, because browsers allow pop-ups only then). The window waits for <code>{ type: "dogejs-wallet:ready", v: 1 }</code> from that window and that origin, and only then posts the request to that origin:</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>{ type: 'dogejs-pay:request', v: 1, id, payment: { address, amount: '700000000' /* koinu, string */, network: 'testnet', label: 'Order 1001' } }</code></pre></div>
+<p>The wallet shows its own approval sheet (site, amount, full address, fee, total, balance after; on mainnet the PIN or password again) and pays through its normal send path. It answers <code>{ ok: true, txid }</code>; the window then says "Payment sent, waiting for it to arrive", fires <code>doge-pay:sent</code>, and reaches the green check only when its own detection (<code>api</code>) sees the payment. Anything else returns to the options with a plain message: cancelled, refused with a reason, busy, rejected by the network, unsure, window closed, no answer within 30 s, or pop-up blocked. A <code>Cross-Origin-Opener-Policy: same-origin</code> header on your page stops the pop-up from answering.</p>
+<h3>MyDoge</h3>
+<p>If <code>window.doge.requestTransaction</code> exists, the request has an amount and the network is mainnet, the window calls <code>getConnectionStatus()</code>, <code>connect()</code> if needed, then <code>requestTransaction({ recipientAddress, dogeAmount })</code>. On success it says "Payment sent, waiting for it to arrive", fires <code>doge-pay:sent</code> and carries on through normal detection. Failures are explained in words (cancelled, not enough DOGE, different network) with Try again. The extension's error shape is undocumented, so errors are recognised by message text.</p>
+<h3>Any other wallet</h3>
+<p>The QR code and the <code>dogecoin:</code> link work with every wallet that reads them. After a part payment the button, the link and the QR ask for the missing amount.</p>
+</section>
+<section id="frameworks">
+<h2>Frameworks</h2>
+<p><code>&lt;doge-pay&gt;</code> is a standard custom element, so it works anywhere HTML does. Register it once (<code>import '@dogejs/pay/element'</code>, or the script tag) and listen with <code>addEventListener</code>: it is the one pattern that works the same in every framework.</p>
+<h3>Plain HTML</h3>
+<p>The snippet in <a href="#add">Add it to your site</a>. Tested in Chrome: the button opened the window and the <code>confirmed</code> listener logged the payment.</p>
+<h3>React</h3>
+<div class="u-code"><div class="bar"><span>JSX (pay-button.jsx)</span><button type="button">Copy</button></div><pre><code>import { useEffect, useRef } from 'react';
+import '@dogejs/pay/element'; // registers &lt;doge-pay&gt; once
+
+export function PayButton({ address, amount, orderId, onPaid }) {
+  const ref = useRef(null);
+
+  useEffect(() =&gt; {
+    const el = ref.current;
+    const handler = (e) =&gt; onPaid(e.detail.txid);
+    el.addEventListener('doge-pay:confirmed', handler);
+    return () =&gt; el.removeEventListener('doge-pay:confirmed', handler);
+  }, [onPaid]);
+
+  return (
+    &lt;doge-pay
+      ref={ref}
+      mode="button"
+      address={address}
+      amount={amount}
+      label={`Order ${orderId}`}
+      api="https://your-indexer.example"
+    /&gt;
+  );
+}</code></pre></div>
+<p>Tested with React 18.3 in a browser test page (the component body compiled with Babel, <code>pay.js</code> loaded by script tag in place of the import line): the button rendered, the window opened, and <code>onPaid</code> received the txid after a payment and a block. In TypeScript, declare the tag once so JSX accepts it: <code>declare namespace JSX { interface IntrinsicElements { 'doge-pay': any } }</code>.</p>
+<h3>Vue 3</h3>
+<div class="u-code"><div class="bar"><span>Vue (PayButton.vue)</span><button type="button">Copy</button></div><pre><code>&lt;script setup&gt;
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import '@dogejs/pay/element'; // registers &lt;doge-pay&gt; once
+
+defineProps({ address: String, amount: String, orderId: String });
+const emit = defineEmits(['paid']);
+
+const el = ref(null);
+const onConfirmed = (e) =&gt; emit('paid', e.detail.txid);
+onMounted(() =&gt; el.value.addEventListener('doge-pay:confirmed', onConfirmed));
+onBeforeUnmount(() =&gt; el.value?.removeEventListener('doge-pay:confirmed', onConfirmed));
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;doge-pay ref="el" mode="button" :address="address" :amount="amount"
+            :label="`Order ${orderId}`" api="https://your-indexer.example" /&gt;
+&lt;/template&gt;</code></pre></div>
+<div class="u-code"><div class="bar"><span>JavaScript (vite.config.js)</span><button type="button">Copy</button></div><pre><code>// vite.config.js: tell Vue that &lt;doge-pay&gt; is a custom element, not a component to resolve.
+import vue from '@vitejs/plugin-vue';
+export default {
+  plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) =&gt; tag === 'doge-pay' } } })],
+};</code></pre></div>
+<p>Tested with Vue 3.5 (global build): the same template and handlers, registered as a component with <code>isCustomElement</code> set, rendered the button, opened the window and emitted <code>paid</code> with the txid. The single-file-component wrapper itself was not compiled in this test.</p>
+<h3>Server-rendered pages and static generators</h3>
+<p>Put the two lines (script and tag) in the template. The tag is inert HTML until the script runs, so there is nothing to hydrate. Do not render the address from user input without validating it on your server.</p>
+</section>
+<section id="download">
+<h2>Buttons to download</h2>
+<p>Every button is also a plain SVG file, so it works anywhere an image does: a page that cannot run scripts, an email, a README. Link it to your own payment page. They live under <code>/buttons/</code> on this site; copy them to your own host.</p>
+<div class="pp-dl" id="bt-grid"></div>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre><code>&lt;a href="https://example.com/donate"&gt;
+  &lt;img src="/buttons/accepted-light.svg?v=202611281826" alt="Dogecoin accepted here" width="300" height="104"&gt;
 &lt;/a&gt;</code></pre></div>
-      </section>
+<p>SVG files do not detect payments. To show a green check, use the element.</p>
+</section>
+<section id="selfhost">
+<h2>Self-hosting</h2>
+<p>The source is <a href="https://github.com/DogeJS-Dev/pay-button">github.com/DogeJS-Dev/pay-button</a> (package <code>@dogejs/pay</code> 0.8.0). To run your own copy:</p>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre><code>git clone https://github.com/DogeJS-Dev/pay-button
+cd pay-button
+npm install
+npm run build      # dist/pay.js (script tag), dist/element.mjs, dist/index.mjs, types
+npm test</code></pre></div>
+<p>Copy <code>dist/pay.js</code> to any static host and load it with a script tag. Open <code>demo/index.html</code> after building to try it. What to change: nothing in the code. Set <code>wallet-url</code> if you host your own wallet, and <code>api</code> to your own indexer. The package makes no request to any host you did not name. This site's <code>pay.js</code> is the same file as <code>dist/pay.js</code>.</p>
+<p>Helpers that run in Node 20+ without a DOM (<code>validateAddress</code>, <code>encodeAddress</code>, <code>parseAmount</code>, <code>formatKoinu</code>, <code>buildPaymentUri</code>, <code>EsploraLiteBackend</code>) are in the main entry, <code>@dogejs/pay</code>. Only <code>@dogejs/pay/element</code> touches the DOM at import.</p>
+</section>
+<section id="examples">
+<h2>Code examples</h2>
+<p>Every example on this page was run. Browser examples ran in Chrome on a test page against a stand-in indexer on the test network; Node examples ran against the same stand-in.</p>
+<ul><li><a href="#add">A button with a listener</a> (plain HTML) and the <a href="#frameworks">React and Vue</a> versions.</li><li><a href="#paid">Every event with its payload</a>, including part payments, confirmation and expiry.</li><li><a href="#paid">A server-side payment check</a> in Node.</li><li><a href="#theming">A themed button</a>.</li></ul>
+<p>Helper functions in Node (run against the built package):</p>
+<p class="y-run">Run: validate an address and build a link</p><div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre><code>import { validateAddress, buildPaymentUri, parseAmount, formatKoinu } from '@dogejs/pay';
+
+for (const a of ['DU9umLs2Ze8eNRo69wbSj5HeufphJawFPh', 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt', 'D-not-an-address']) {
+  const r = validateAddress(a);
+  console.log(a.slice(0, 10).padEnd(11), r.ok ? `valid, ${r.network}` : `invalid: ${r.reason ?? r.error ?? JSON.stringify(r)}`);
+}
+console.log(buildPaymentUri({ address: 'DU9umLs2Ze8eNRo69wbSj5HeufphJawFPh', amount: '12.5', label: 'Order 1042', message: 'Thanks!' }));
+console.log(parseAmount('12.5'), formatKoinu(1250000000n));
+try { parseAmount('1.123456789'); } catch (e) { console.log('9 decimals -&gt;', e.message); }</code></pre></div><div class="u-code out"><div class="bar"><span>Output</span><button type="button">Copy</button></div><pre><code>DU9umLs2Ze  valid, mainnet
+nUCAGGgZEP  valid, testnet
+D-not-an-a  invalid: Address contains invalid characters.
+dogecoin:DU9umLs2Ze8eNRo69wbSj5HeufphJawFPh?amount=12.5&amp;label=Order%201042&amp;message=Thanks!
+{ ok: true, koinu: 1250000000n } 12.5</code></pre></div>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<h3>Do I need a server?</h3><p>No, for showing the payment window. Yes, to be sure you were paid: check the payment on your own server before you ship anything.</p><h3>Which server can I put in <code>api</code>?</h3><p>Any Esplora-compatible REST API (electrs-doge) that you run or trust. The package ships no default and makes no claim that a public one exists. The server must be on the same network as <code>network</code>; the window checks the genesis block first.</p><h3>Can a buyer pay in two parts?</h3><p>Yes. Payments to the address after <code>since</code> add up, and the window asks for what is missing.</p><h3>Does it work with testnet?</h3><p>Yes: <code>network="testnet"</code> with a test address. MyDoge is only offered on mainnet.</p><h3>Why does the window show a different button on a phone?</h3><p>Phones and tablets get Open wallet app (a <code>dogecoin:</code> link). Computers get the wallet that is present: MyDoge when installed, else the DogeJS Wallet pop-up.</p><h3>How big is it?</h3><p><code>pay.js</code> is 102,819 bytes (37,500 gzipped) and includes the QR encoder and the detection code.</p>
+</section>
+<section id="links">
+<h2>Links</h2>
+<ul class="y-links"><li><a href="https://github.com/DogeJS-Dev/pay-button">Source: pay-button</a></li><li><a href="../start/">Get started in 2 minutes</a></li><li><a href="../backends/">Backends: servers and watchers</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../wallet/">The DogeJS Wallet</a></li></ul>
+</section>
     </div>
   </div>
+
 
   <dialog class="u-modal" id="settings-modal" aria-labelledby="settings-title">
     <div class="m-head"><h3 id="settings-title">Advanced</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
@@ -205,7 +396,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281706" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202611281826" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -225,12 +416,12 @@
         <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
       </div>
     </nav>
-    <p class="foot-fine">DogeJS is an independent community project. It is not affiliated with the Dogecoin Foundation or any other Dogecoin organisation.<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy<span class="foot-x">Independent project. Not affiliated with X Corp.</span></p>
   </div>
 </footer>
 
-<script src="../site.js?v=202611281706" defer></script>
-<script src="../pay.js?v=202611281706" defer></script>
-<script type="module" src="../demos/pay-page.js?v=202611281706"></script>
+<script src="../site.js?v=202611281826" defer></script>
+<script src="../pay.js?v=202611281826" defer></script>
+<script type="module" src="../demos/pay-page.js?v=202611281826"></script>
 </body>
 </html>
