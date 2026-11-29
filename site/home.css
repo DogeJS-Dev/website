@@ -64,3 +64,32 @@
   .ui .hm-cards.c3>:last-child{width:auto}
   .ui .hm-sub{margin-top:48px}
 }
+
+/* Doge on X: dark band after Shop, the X mark huge and cropped, doges around it (round W) */
+.ui .hm-x{position:relative;overflow:hidden;isolation:isolate;padding:104px 0 112px;background:#14100A}
+.ui .hm-x-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ui .hm-x-logo{position:absolute;right:-4%;top:50%;height:165%;width:auto;max-width:none;transform:translateY(-50%);opacity:.14}
+.ui .hm-x-dog{position:absolute;right:0;width:auto;-webkit-mask-composite:source-in;mask-composite:intersect}
+.ui .hm-x-dog.shout{top:0;height:50%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 35%);animation:hm-x-in .9s cubic-bezier(.2,1.2,.4,1) both}
+.ui .hm-x-dog.point{bottom:0;height:58%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%),linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%),linear-gradient(to right,transparent,#000 35%);animation:hm-x-in .9s cubic-bezier(.2,1.2,.4,1) .15s both}
+.ui .hm-x-coin{position:absolute;right:31%;top:40%;width:92px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:hm-x-float 6s ease-in-out infinite}
+@keyframes hm-x-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes hm-x-float{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-10px)}}
+.ui .hm-x-copy{position:relative}
+.ui .hm-x-copy>*{max-width:560px}
+.ui .hm-x h2{font-size:clamp(44px,6.4vw,84px);font-weight:900;line-height:.98;letter-spacing:-0.045em}
+.ui .hm-x .u-lead{color:#E8DCBD}
+.ui .hm-x-chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ui .hm-x-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #5C4A2A;color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;transition:background .15s,border-color .15s}
+.ui .hm-x-chips a:hover{background:#2E2410;border-color:var(--accent)}
+.ui .hm-x-chips a:focus-visible,.ui .hm-x-go:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ui .hm-x-go svg{width:17px;height:17px;fill:currentColor}
+@media (max-width:980px){.ui .hm-x-dog.point{height:40%}.ui .hm-x-dog.shout{height:34%}.ui .hm-x-coin{right:6%;top:42%}}
+@media (max-width:620px){
+  .ui .hm-x{padding:64px 0 250px}
+  .ui .hm-x-logo{right:-35%;height:110%;top:62%}
+  .ui .hm-x-dog.shout{display:none}
+  .ui .hm-x-dog.point{height:230px}
+  .ui .hm-x-coin{right:auto;left:24px;top:auto;bottom:70px;width:72px}
+}
+@media (prefers-reduced-motion:reduce){.ui .hm-x-dog,.ui .hm-x-coin{animation:none}}

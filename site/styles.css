@@ -272,7 +272,7 @@ th{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02e
 .sticker,.artpanel,.shots img{height:auto}
 
 
-/* ---------- site header and footer (round V). Markup: /home/claude/tools/chrome/*.html, applied by tools/apply-chrome.py ---------- */
+/* ---------- site header and footer (round V). Markup: tools/chrome/*.html, applied by tools/apply-chrome.py ---------- */
 :root{--hdr-h:72px}
 html{scroll-padding-top:calc(var(--hdr-h) + 8px)}
 header.top{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line);font-family:var(--body)}
@@ -382,4 +382,16 @@ body .ui .t-sticky{top:calc(var(--hdr-h) + 16px)}
 }
 @media (max-width:420px){
   .site-foot li a{min-height:44px}
+}
+
+/* ---------- Doge on X in the site header and footer (round W). The X mark is the unmodified logo path, coloured by CSS only. ---------- */
+header.top .nav-x svg{width:15px;height:15px;fill:currentColor;stroke:none;flex:none}
+.site-foot .foot-map{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:32px 32px}
+.site-foot .foot-x{display:block;margin-top:6px}
+@media (max-width:1180px){.site-foot .foot-map{grid-template-columns:repeat(4,minmax(0,1fr))}.site-foot .foot-about{grid-column:1/-1}}
+@media (max-width:1040px){.nav-x{gap:5px}}
+@media (max-width:899.98px){
+  .site-foot .foot-map{grid-template-columns:1fr 1fr}
+  header.top.is-open .nav-xli{display:block}
+  header.top.is-open .nav-x svg{width:18px;height:18px}
 }
