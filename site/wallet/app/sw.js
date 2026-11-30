@@ -11,6 +11,12 @@
  *   new version and build hash and only on the user's "Install update" does it send ACCEPT_UPDATE,
  *   which moves the pin and removes the old cache.
  *
+ * - 0.13.0: translation files (locales/<code>-<hash>.json) are listed separately (LAZY). They are not
+ *   downloaded at install; the first time the app asks for one it is fetched, its SHA-256 checked against
+ *   the hash below, and cached with the build, so the chosen language then works offline. At install, a
+ *   new build also fetches the languages the old build had cached (same check), so an update keeps the
+ *   chosen language offline. The app checks each file's SHA-256 again itself before using it.
+ *
  * Limits (stated honestly): the browser always fetches sw.js itself from the network to look for
  * updates, and runs whatever it gets. A compromised server can therefore ship a malicious worker
  * that ignores this model. Pinning protects against silent honest updates and makes updates
@@ -19,9 +25,10 @@
  */
 'use strict';
 
-const BUILD_HASH = "ca9ae7dde26033fe6bca96e6f3d2d6e0f2d211091153982f0d9c739e6ca1b4a4";
-const APP_VERSION = "0.12.0";
-const FILES = [{"path":"app-9421fe165ae5.css","sha256":"9421fe165ae57c28e1d89e969c9a2be9aa384e703f542fd06127a507180d89d4"},{"path":"app-fbeadd12f678.js","sha256":"fbeadd12f678752265954b34de053152de8c0806f3f9aa36ca7fd662ce6b0ddf"},{"path":"icons/coin-128.png","sha256":"5233325a157d0a0c156a085900b099cf5cd8e0772ad7545d37a49dd91b8962d2"},{"path":"icons/coin-96.png","sha256":"28f8ef90ffd194b6d413437ae95dafc812af93393906eff767eb316f6e466068"},{"path":"icons/icon-180.png","sha256":"cde8a7f35b6ca7942d77ec5c9bead1361157bcc66a4b9a07835cd92fac07f5f5"},{"path":"icons/icon-192.png","sha256":"1a99ddb0e85b505a027cffb7840283916283fa3855901d3781774f296b4d1178"},{"path":"icons/icon-32.png","sha256":"4da88ea35285d74e59df99f0b8ab18142d8b146364f3cf78cd6735d74f97c5b5"},{"path":"icons/icon-512.png","sha256":"356d3857c298c582c4022d1e005967a796db67bda64fa18260cd1a255813bcb2"},{"path":"icons/icon-maskable-512.png","sha256":"876e093bff198c5e1c7744a75a233a0b55ebaba00913b40e952aa6a5a1698bba"},{"path":"icons/icon.svg","sha256":"fca4df734ffd5f5d1338a1d8fe3ae8a121b1f57f96219190e91219f4c00ba85e"},{"path":"index.html","sha256":"5eb5125c19b0a715f03431369e1dbe30365a3f3c1ca90feb330b1933c28c06d2"},{"path":"manifest.webmanifest","sha256":"1d701577c6eed0de4efa13140615912846e051e2870fe9735f3835ab29b6f4bf"},{"path":"verify-worker-bc4ef4794f39.js","sha256":"bc4ef4794f395be77d9177af12c99118017e88a21c7f8751977de2190fe5980e"}];
+const BUILD_HASH = "11635d87d6b0d0cb7a4c3f7377b3c7d2894f0cfd5279539745f4c4ff4718da52";
+const APP_VERSION = "0.13.0";
+const FILES = [{"path":"app-340673f43c88.js","sha256":"340673f43c88b21af991f6112697928f6ac7a49537800e3d79f19ea999ed3d51"},{"path":"app-7c36d11c5ada.css","sha256":"7c36d11c5ada63fcfd33b6ec56391c861528f7850c3f8dd25afe021dad1784df"},{"path":"icons/coin-128.png","sha256":"5233325a157d0a0c156a085900b099cf5cd8e0772ad7545d37a49dd91b8962d2"},{"path":"icons/coin-96.png","sha256":"28f8ef90ffd194b6d413437ae95dafc812af93393906eff767eb316f6e466068"},{"path":"icons/icon-180.png","sha256":"cde8a7f35b6ca7942d77ec5c9bead1361157bcc66a4b9a07835cd92fac07f5f5"},{"path":"icons/icon-192.png","sha256":"1a99ddb0e85b505a027cffb7840283916283fa3855901d3781774f296b4d1178"},{"path":"icons/icon-32.png","sha256":"4da88ea35285d74e59df99f0b8ab18142d8b146364f3cf78cd6735d74f97c5b5"},{"path":"icons/icon-512.png","sha256":"356d3857c298c582c4022d1e005967a796db67bda64fa18260cd1a255813bcb2"},{"path":"icons/icon-maskable-512.png","sha256":"876e093bff198c5e1c7744a75a233a0b55ebaba00913b40e952aa6a5a1698bba"},{"path":"icons/icon.svg","sha256":"fca4df734ffd5f5d1338a1d8fe3ae8a121b1f57f96219190e91219f4c00ba85e"},{"path":"index.html","sha256":"03e07e4841c04f2d1c1fa4ac41af5000ab6aad2422fced61a50c9fe960d1b461"},{"path":"manifest.webmanifest","sha256":"1d701577c6eed0de4efa13140615912846e051e2870fe9735f3835ab29b6f4bf"},{"path":"verify-worker-bc4ef4794f39.js","sha256":"bc4ef4794f395be77d9177af12c99118017e88a21c7f8751977de2190fe5980e"}];
+const LAZY = [];
 const PREFIX = 'dogejs-wallet-';
 const PIN_CACHE = 'dogejs-wallet-pin';
 const PIN_KEY = new URL('./__pinned-build', self.registration.scope).href;
@@ -61,6 +68,23 @@ self.addEventListener('install', (event) => {
         }
         await cache.put(fileUrl(f.path), res);
       }
+      // 0.13.0: languages already used with an older build come along (best effort: never fails the install).
+      try {
+        const used = new Set();
+        for (const k of await caches.keys()) {
+          if (!k.startsWith(PREFIX) || k === PIN_CACHE || k === cacheName(BUILD_HASH)) continue;
+          for (const req of await (await caches.open(k)).keys()) {
+            const m = /\/locales\/([A-Za-z0-9-]+?)-[0-9a-f]{12}\.json$/.exec(new URL(req.url).pathname);
+            if (m) used.add(m[1]);
+          }
+        }
+        for (const f of LAZY) {
+          const code = /^locales\/([A-Za-z0-9-]+?)-[0-9a-f]{12}\.json$/.exec(f.path);
+          if (code && used.has(code[1])) await fetchLazy(f, cache);
+        }
+      } catch (e) {
+        /* the language is fetched again when it is next used */
+      }
       // Deliberately no skipWaiting(): an update waits for the user.
     })(),
   );
@@ -75,6 +99,16 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/** 0.13.0: fetches one translation file, checks its SHA-256, caches it. Resolves the response or null. */
+async function fetchLazy(f, cache) {
+  const res = await fetch(new Request(fileUrl(f.path), { cache: 'reload', credentials: 'omit' }));
+  if (!res.ok) return null;
+  const buf = await res.clone().arrayBuffer();
+  if (toHex(await crypto.subtle.digest('SHA-256', buf)) !== f.sha256) return null;
+  await cache.put(fileUrl(f.path), res.clone());
+  return res;
+}
+
 async function serve(request) {
   const url = new URL(request.url);
   const scopePath = new URL(self.registration.scope).pathname;
@@ -85,6 +119,13 @@ async function serve(request) {
     if (!(await caches.has(name))) continue;
     const hit = await (await caches.open(name)).match(fileUrl(rel));
     if (hit) return hit;
+  }
+  const lazy = LAZY.find((f) => f.path === rel);
+  if (lazy) {
+    // Cached with the build this worker belongs to (removed with it when an update is accepted).
+    const got = await fetchLazy(lazy, await caches.open(cacheName(BUILD_HASH))).catch(() => null);
+    if (got) return got;
+    return new Response('', { status: 404, statusText: 'translation unavailable' });
   }
   return fetch(request);
 }

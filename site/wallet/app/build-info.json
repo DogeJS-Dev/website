@@ -1,7 +1,7 @@
 {
   "name": "@dogejs/wallet",
-  "version": "0.12.0",
-  "buildHash": "ca9ae7dde26033fe6bca96e6f3d2d6e0f2d211091153982f0d9c739e6ca1b4a4",
+  "version": "0.13.0",
+  "buildHash": "11635d87d6b0d0cb7a4c3f7377b3c7d2894f0cfd5279539745f4c4ff4718da52",
   "buildHashRule": "SHA-256 of the sorted lines \"<sha256>  <path>\\n\" (sha256sum format) for every file listed in \"files\". sw.js, SHA256SUMS and build-info.json are not included; sw.js embeds buildHash.",
   "verify": "cd wallet/app && sha256sum -c SHA256SUMS   (then compare buildHash with the value published in the DogeJS repository)",
   "files": {
@@ -9,13 +9,13 @@
       "bytes": 17003,
       "sha256": "1d382e944912e92d5e89181ad44fb7306700de36f3c48ce7123f4ca24a0c5482"
     },
-    "app-9421fe165ae5.css": {
-      "bytes": 49979,
-      "sha256": "9421fe165ae57c28e1d89e969c9a2be9aa384e703f542fd06127a507180d89d4"
+    "app-340673f43c88.js": {
+      "bytes": 719060,
+      "sha256": "340673f43c88b21af991f6112697928f6ac7a49537800e3d79f19ea999ed3d51"
     },
-    "app-fbeadd12f678.js": {
-      "bytes": 615637,
-      "sha256": "fbeadd12f678752265954b34de053152de8c0806f3f9aa36ca7fd662ce6b0ddf"
+    "app-7c36d11c5ada.css": {
+      "bytes": 52948,
+      "sha256": "7c36d11c5ada63fcfd33b6ec56391c861528f7850c3f8dd25afe021dad1784df"
     },
     "icons/coin-128.png": {
       "bytes": 19428,
@@ -50,8 +50,8 @@
       "sha256": "fca4df734ffd5f5d1338a1d8fe3ae8a121b1f57f96219190e91219f4c00ba85e"
     },
     "index.html": {
-      "bytes": 4024,
-      "sha256": "5eb5125c19b0a715f03431369e1dbe30365a3f3c1ca90feb330b1933c28c06d2"
+      "bytes": 4039,
+      "sha256": "03e07e4841c04f2d1c1fa4ac41af5000ab6aad2422fced61a50c9fe960d1b461"
     },
     "manifest.webmanifest": {
       "bytes": 817,
@@ -63,17 +63,19 @@
     }
   },
   "sw.js": {
-    "bytes": 6318,
-    "sha256": "c79b5c9b9ed63672f51b59d85a418bba45c761204fb49b3dbff335849627ad8b"
+    "bytes": 8510,
+    "sha256": "a22e891726ba3c92b2dc467ebb08a27543e693445f80d4544840bd0abd01dd6b"
   },
   "subresourceIntegrity": {
-    "app-fbeadd12f678.js": "sha384-MOJzHbhsApu4il02LVoH9Css9n8lu4lvExK58LdfMqzNdbyLaAga0myJH3DgpOe0",
-    "app-9421fe165ae5.css": "sha384-h2vg3RQE9CSAEKloaAerhhOUQoHn7QgRmj4sgh40FHgl+M5dXTTTZFQlu/Je16nA"
+    "app-340673f43c88.js": "sha384-O6m4riv+FbZFUEqD2halCYU1KZ0/ku9Z/6CEHjZQEWU+9IhEKAfMqP6pfNR8Fltk",
+    "app-7c36d11c5ada.css": "sha384-/VAY2BWBWVatD3BTaQqlYR+16cz/Tn+E2EWqPLdrtBPygx/hsUITFg6dlSvcU9CD"
   },
   "verifyWorker": {
     "path": "verify-worker-bc4ef4794f39.js",
     "sha256": "bc4ef4794f395be77d9177af12c99118017e88a21c7f8751977de2190fe5980e",
     "note": "Started with new Worker() only after the app checked this SHA-256 (no SRI attribute exists for workers); also pinned by sw.js."
   },
-  "contentSecurityPolicy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+  "contentSecurityPolicy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+  "locales": {},
+  "localesNote": "Translations (0.13.0): fetched only when chosen, from this site; the app accepts a file only if its SHA-256 matches the value compiled into app-*.js, and the service worker caches it on first use."
 }
