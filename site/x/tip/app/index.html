@@ -23,16 +23,16 @@
 <meta name="twitter:image:alt" content="X tip jar: the X logo with the Doge gear coin. A tip link for your bio.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/x/tip/app/">
-<link rel="icon" href="../../../images/favicon.png?v=202611291136">
-<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202611291136">
+<link rel="icon" href="../../../images/favicon.png?v=202611301014">
+<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202611301014">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../../styles.css?v=202611291136">
-<link rel="stylesheet" href="../../../ui.css?v=202611291136">
-<link rel="stylesheet" href="../../../apps.css?v=202611291136">
-<link rel="stylesheet" href="../../../x/x.css?v=202611291136">
+<link rel="stylesheet" href="../../../styles.css?v=202611301014">
+<link rel="stylesheet" href="../../../ui.css?v=202611301014">
+<link rel="stylesheet" href="../../../apps.css?v=202611301014">
+<link rel="stylesheet" href="../../../x/x.css?v=202611301014">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/x/tip/app/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Doge on X","item":"https://dogejs.com/x/"},{"@type":"ListItem","position":3,"name":"X tip jar","item":"https://dogejs.com/x/tip/"},{"@type":"ListItem","position":4,"name":"Open the tool","item":"https://dogejs.com/x/tip/app/"}]},{"@type":"WebApplication","name":"DogeJS X tip jar","url":"https://dogejs.com/x/tip/app/","description":"Put a tip link in your X profile. Fans pick an amount and pay from any Dogecoin wallet, straight to you.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202611301014" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../../shop/">Shop</a></li>
@@ -83,10 +83,10 @@
   </div>
 </header>
 
-<main id="top" class="ui xk">
+<main id="top" class="ui xk xk-app">
   <div class="u-pagehead xk-head">
     <div class="u-wrap">
-      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202611291136" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202611291136" alt="" width="450" height="450"></span>
+      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202611301014" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202611301014" alt="" width="450" height="450"></span>
       <p class="u-crumbs"><a href="../../../">DogeJS</a> / <a href="../../">Doge on X</a> / <a href="../">X tip jar</a> / Tool</p>
       <div class="xk-title"><span class="xk-tile"><svg viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></span><h1>Get tipped in Dogecoin on X</h1></div>
       <p class="u-lead">Put a tip link in your X profile. Fans pick an amount and pay from any Dogecoin wallet, straight to you.</p>
@@ -95,11 +95,12 @@
   </div>
 
   <div class="u-wrap ap-wrap" id="tool">
-    <section class="u-card ap-one" aria-label="Make your X tip link">
+    <ol class="ap-progress xk-prog" id="prog" aria-label="Progress"><li class="is-current"><span class="dot">1</span>Your details</li><li><span class="dot">2</span>Bio line</li><li><span class="dot">3</span>Pin a post</li></ol>
+    <section class="u-card ap-one" id="form-card" aria-label="Make your X tip link">
       <div class="ap-field">
         <label class="ap-lab" for="handle">Your X username</label>
-        <div class="xk-at"><span aria-hidden="true">@</span><input type="text" id="handle" class="ap-big" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dogejs_demo" aria-describedby="handle-state"></div>
-        <p class="u-help ap-state" id="handle-state" role="status" aria-live="polite">The name after @ on your profile.</p>
+        <div class="xk-at"><span aria-hidden="true">@</span><input type="text" id="handle" class="ap-big" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="dogejs_demo" aria-describedby="handle-state"></div>
+        <p class="u-help ap-state" id="handle-state" role="status" aria-live="polite">The name after @ on your profile. Pasting a profile link works too.</p>
       </div>
       <div class="ap-field">
         <label class="ap-lab" for="addr">Your Dogecoin address</label>
@@ -112,6 +113,11 @@
       </div>
     </section>
 
+    <section class="u-card xk-sum" id="summary" aria-label="Your details" hidden>
+      <div class="xk-sum-t"><span class="xk-sum-h" id="sum-h"></span><span class="xk-sum-a" id="sum-a"></span></div>
+      <button type="button" class="ap-textbtn" id="edit">Edit</button>
+    </section>
+
     <section class="u-card ap-result" id="result" aria-labelledby="h-res" hidden>
       <h2 id="h-res" tabindex="-1"><span class="ap-ck" aria-hidden="true"></span>Your tip link is ready <span class="xk-proofpill" id="proven" hidden>Proof</span></h2>
       <ol class="xk-do">
@@ -120,14 +126,27 @@
           <label class="ap-sr" for="bio-out">Bio line</label>
           <input type="text" id="bio-out" class="xk-out" readonly spellcheck="false">
           <p class="u-row xk-pad"><button type="button" class="u-btn ap-copy" id="copy-bio">Copy bio line</button><button type="button" class="ap-textbtn" id="copy-link">Copy just the link</button></p>
+          <p class="u-help" id="bio-count"></p>
           <p class="u-help">On X: Edit profile, then paste it into Bio (or the link into Website).</p>
         </li>
         <li>
           <h3 class="u-h4">Pin a tip post</h3>
-          <p class="u-row xk-pad"><a class="u-btn xk-post" id="post" aria-disabled="true"><svg class="xk-mark" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg><span>Post on X</span></a><a class="ap-textbtn" id="preview" target="_blank" rel="noopener">Preview my tip page</a></p>
+          <p class="u-row xk-pad"><a class="u-btn xk-post" id="post" aria-disabled="true"><svg class="xk-mark" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg><span>Post on X</span></a></p>
           <p class="u-help">X opens with the post written for you. Post it, then choose Pin to your profile.</p>
         </li>
       </ol>
+      <div class="xk-prev">
+        <div class="xk-prev-h"><b>What fans will see</b><a class="ap-textbtn" id="preview" target="_blank" rel="noopener">Open my tip page</a></div>
+        <div class="xk-mini" aria-hidden="true">
+          <div class="xk-mini-who"><span class="xk-mini-x"><svg class="xk-mark" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></span><span class="xk-mini-n" id="mini-n"></span><span class="xk-mini-b">Claimed</span></div>
+          <div class="xk-mini-chips"><span>10 DOGE</span><span class="on">25 DOGE</span><span>50 DOGE</span><span>100 DOGE</span></div>
+          <div class="xk-mini-btn">Tip 25 DOGE</div>
+        </div>
+      </div>
+      <div class="xk-qr">
+        <canvas id="qr" width="200" height="200" role="img" aria-label="QR code of your tip page"></canvas>
+        <div><b>QR code</b><p class="u-help">For a poster, a stream overlay or a business card. It opens your tip page.</p><p class="u-row xk-pad"><button type="button" class="u-btn alt sm" id="dl-qr">Download QR</button></p></div>
+      </div>
       <p class="ap-calm">Want a green Proof badge on your tip page? <a class="ap-textbtn" id="nudge" href="../../proof/">Prove the address is yours</a></p>
     </section>
     <details class="ap-where xk-how">
@@ -167,7 +186,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202611301014" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -191,7 +210,7 @@
   </div>
 </footer>
 
-<script src="../../../site.js?v=202611291136" defer></script>
-<script src="../../x-tip.js?v=202611291136" defer></script>
+<script src="../../../site.js?v=202611301014" defer></script>
+<script src="../../x-tip.js?v=202611301014" defer></script>
 </body>
 </html>

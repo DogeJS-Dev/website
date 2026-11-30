@@ -25,3 +25,5 @@
 .ui .lk-recent-list li:first-child{border-top:0}
 .ui .lk-recent-list .u-help{margin:0}
 .ui .lk-recent .u-help{margin-top:8px}
+.ui .lk-thanks{flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px;border-radius:14px;background:#E6F4EA}
+.ui .lk-thanks-t{font:800 20px var(--display,inherit);margin:0}

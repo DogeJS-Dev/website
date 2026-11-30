@@ -8,26 +8,26 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/tip/">
-<link rel="icon" href="../../images/favicon.png?v=202611291136">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202611291136">
+<link rel="icon" href="../../images/favicon.png?v=202611301014">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202611301014">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202611291136">
-<link rel="stylesheet" href="../../ui.css?v=202611291136">
-<link rel="stylesheet" href="../../docs.css?v=202611291136">
-<link rel="stylesheet" href="../../apps.css?v=202611291136">
-<link rel="stylesheet" href="../../product.css?v=202611291136">
-<link rel="stylesheet" href="../../link/link.css?v=202611291136">
-<link rel="stylesheet" href="tip.css?v=202611291136">
+<link rel="stylesheet" href="../../styles.css?v=202611301014">
+<link rel="stylesheet" href="../../ui.css?v=202611301014">
+<link rel="stylesheet" href="../../docs.css?v=202611301014">
+<link rel="stylesheet" href="../../apps.css?v=202611301014">
+<link rel="stylesheet" href="../../product.css?v=202611301014">
+<link rel="stylesheet" href="../../link/link.css?v=202611301014">
+<link rel="stylesheet" href="tip.css?v=202611301014">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202611301014" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -109,8 +109,9 @@
           <div class="u-row lk-pad">
             <button type="button" class="u-btn ap-copy" id="copy">Copy link</button>
             <button type="button" class="u-btn alt" id="share" hidden>Share</button>
-            <a class="ap-textbtn" id="preview" target="_blank" rel="noopener" aria-disabled="true">Preview</a>
+            <a class="ap-textbtn" id="preview" target="_blank" rel="noopener" aria-disabled="true">Open the page</a>
           </div>
+          <p class="ap-sendrow"><a class="ap-textbtn" id="send-email" href="#">Email it</a><a class="ap-textbtn" id="send-sms" href="#">Text it</a><button type="button" class="ap-textbtn" id="qr-png">Download QR</button></p>
           <p class="ap-copied" id="copied" role="status" aria-live="polite"></p>
           <p class="u-help" id="keep-note"></p>
           <p class="ap-calm" id="server-note"><span id="server-note-t"></span> <button type="button" class="ap-textbtn" id="server-change">Change</button></p>
@@ -118,7 +119,7 @@
         <div class="lk-qrcol"><div class="ap-qr" id="qr" role="img" aria-label="QR code of your page"></div></div>
       </div>
       <details class="ap-where">
-        <summary>Embed on your site or print a poster</summary>
+        <summary>Embed on your site or print a table tent</summary>
         <div class="lk-more">
           <div>
             <h3 class="lk-h3">Embed on your site</h3>
@@ -128,9 +129,10 @@
             <p class="u-row lk-pad"><button type="button" class="u-btn alt" id="copy-embed">Copy code</button></p>
           </div>
           <div>
-            <h3 class="lk-h3">Poster</h3>
-            <p class="u-help">A printable page with a large QR code.</p>
-            <p class="u-row lk-pad"><button type="button" class="u-btn alt" id="print-poster">Print poster</button></p>
+            <h3 class="lk-h3">Print a sign</h3>
+            <p class="u-help">A sign with a large QR code that opens your tip page. Pick the paper.</p>
+            <p class="lk-pad"><label class="ap-sr" for="sheet-size">Paper size</label><select id="sheet-size"><option value="a6">A6 table tent</option><option value="a5">A5 sign</option><option value="a4">A4 poster</option></select></p>
+            <p class="u-row lk-pad"><button type="button" class="u-btn alt" id="print-poster">Print sign</button></p>
           </div>
         </div>
       </details>
@@ -167,8 +169,7 @@
     <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
 
-  <div class="lk-poster" id="poster" aria-hidden="true"></div>
-</main>
+  </main>
 
 <div class="artband" role="presentation"></div>
 
@@ -180,7 +181,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202611301014" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -204,7 +205,7 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202611291136" defer></script>
-<script src="tip.js?v=202611291136" defer></script>
+<script src="../../site.js?v=202611301014" defer></script>
+<script src="tip.js?v=202611301014" defer></script>
 </body>
 </html>

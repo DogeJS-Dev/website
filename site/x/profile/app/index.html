@@ -23,16 +23,16 @@
 <meta name="twitter:image:alt" content="Header and avatar: the X logo with the Doge gear coin.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/x/profile/app/">
-<link rel="icon" href="../../../images/favicon.png?v=202611291136">
-<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202611291136">
+<link rel="icon" href="../../../images/favicon.png?v=202611301014">
+<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202611301014">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../../styles.css?v=202611291136">
-<link rel="stylesheet" href="../../../ui.css?v=202611291136">
-<link rel="stylesheet" href="../../../apps.css?v=202611291136">
-<link rel="stylesheet" href="../../../x/x.css?v=202611291136">
+<link rel="stylesheet" href="../../../styles.css?v=202611301014">
+<link rel="stylesheet" href="../../../ui.css?v=202611301014">
+<link rel="stylesheet" href="../../../apps.css?v=202611301014">
+<link rel="stylesheet" href="../../../x/x.css?v=202611301014">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/x/profile/app/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Doge on X","item":"https://dogejs.com/x/"},{"@type":"ListItem","position":3,"name":"Header and avatar","item":"https://dogejs.com/x/profile/"},{"@type":"ListItem","position":4,"name":"Open the tool","item":"https://dogejs.com/x/profile/app/"}]},{"@type":"WebApplication","name":"DogeJS Header and avatar","url":"https://dogejs.com/x/profile/app/","description":"A header image that says Dogecoin accepted or Tips in DOGE, and your photo with a Dogecoin ring.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202611291136" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202611301014" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../../shop/">Shop</a></li>
@@ -83,10 +83,10 @@
   </div>
 </header>
 
-<main id="top" class="ui xk">
+<main id="top" class="ui xk xk-app">
   <div class="u-pagehead xk-head">
     <div class="u-wrap">
-      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202611291136" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202611291136" alt="" width="450" height="450"></span>
+      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202611301014" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202611301014" alt="" width="450" height="450"></span>
       <p class="u-crumbs"><a href="../../../">DogeJS</a> / <a href="../../">Doge on X</a> / <a href="../">Header and avatar</a> / Tool</p>
       <div class="xk-title"><span class="xk-tile"><svg viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></span><h1>Dogecoin header and avatar for X</h1></div>
       <p class="u-lead">A header image that says Dogecoin accepted or Tips in DOGE, and your photo with a Dogecoin ring.</p>
@@ -97,7 +97,8 @@
   <div class="u-wrap ap-wrap" id="tool">
     <section class="u-card ap-one xk-wide" aria-labelledby="h-header">
       <h2 class="xp-h" id="h-header">Header image</h2>
-      <div class="xk-canvas"><canvas id="header-card" width="1500" height="500" role="img" aria-label="Your header image"></canvas></div>
+      <div class="xk-canvas xk-hwrap" id="hwrap"><canvas id="header-card" width="1500" height="500" role="img" aria-label="Your header image"></canvas><div class="xk-guide" id="guide" aria-hidden="true"><i class="g-top">Phones may crop here</i><i class="g-bot">Phones may crop here</i><i class="g-av">Your photo covers this</i></div></div>
+      <div class="u-set xk-set"><div><b>Show where X covers the header</b><small>A guide on this preview only. It is not in the download.</small></div><input type="checkbox" class="u-switch" id="guide-on" checked aria-label="Show where X covers the header"></div>
       <div class="xk-grid">
         <div class="ap-field">
           <label class="ap-lab" for="handle">Your X username <span class="ap-opt">optional</span></label>
@@ -107,8 +108,11 @@
         <div class="ap-field">
           <span class="ap-lab" id="styles-l">Words</span>
           <div class="u-tabs xk-seg" id="styles" role="group" aria-labelledby="styles-l"><button type="button" class="u-tab" data-v="accepted" aria-pressed="true">Dogecoin accepted</button><button type="button" class="u-tab" data-v="tips" aria-pressed="false">Tips in DOGE</button></div>
+          <label class="ap-lab" for="words">Your own words <span class="ap-opt">optional</span></label>
+          <input type="text" id="words" maxlength="40" autocomplete="off" placeholder="Dogecoin accepted here" class="xk-plain">
           <span class="ap-lab" id="themes-l">Colours</span>
-          <div class="u-tabs xk-seg" id="themes" role="group" aria-labelledby="themes-l"><button type="button" class="u-tab" data-v="gold" aria-pressed="true"><span class="xk-sw gold" aria-hidden="true"></span>Gold</button><button type="button" class="u-tab" data-v="night" aria-pressed="false"><span class="xk-sw night" aria-hidden="true"></span>Night</button><button type="button" class="u-tab" data-v="cream" aria-pressed="false"><span class="xk-sw cream" aria-hidden="true"></span>Cream</button></div>
+          <div class="u-tabs xk-seg" id="themes" role="group" aria-labelledby="themes-l"><button type="button" class="u-tab" data-v="gold" aria-pressed="true"><span class="xk-sw gold" aria-hidden="true"></span>Gold</button><button type="button" class="u-tab" data-v="night" aria-pressed="false"><span class="xk-sw night" aria-hidden="true"></span>Night</button><button type="button" class="u-tab" data-v="cream" aria-pressed="false"><span class="xk-sw cream" aria-hidden="true"></span>Cream</button><button type="button" class="u-tab" data-v="custom" aria-pressed="false"><span class="xk-sw custom" id="sw-custom" aria-hidden="true"></span>Mine</button></div>
+          <div class="xk-colour" id="colour-box" hidden><label for="accent" class="ap-sr">Your colour</label><input type="color" id="accent" value="#fdc606" aria-label="Pick your colour"><input type="text" id="accent-hex" maxlength="7" value="#FDC606" autocomplete="off" spellcheck="false" aria-label="Colour as hex, like #FDC606" class="xk-mono"></div>
         </div>
       </div>
       <div class="u-set xk-set"><div><b>Add a QR code to my tip page</b><small>Needs your Dogecoin address</small></div><input type="checkbox" class="u-switch" id="qr-on" aria-label="Add a QR code to my tip page"></div>
@@ -118,7 +122,7 @@
         <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite">The QR opens your tip page with this address.</p>
       </div>
       <div class="ap-bar">
-        <div class="ap-left"><button type="button" class="u-btn" id="dl-header">Download header</button></div>
+        <div class="ap-left"><button type="button" class="u-btn" id="dl-header">Download header (1500 x 500)</button></div>
       </div>
       <p class="u-help">On X: Edit profile, then the camera on the header. X shows 1500 x 500 and crops a little on phones, so the words stay in the middle.</p>
     </section>
@@ -126,12 +130,13 @@
     <section class="u-card ap-result xk-wide xk-avatar" aria-labelledby="h-avatar">
       <h2 class="xp-h" id="h-avatar">Avatar with a Dogecoin ring</h2>
       <div class="xk-avrow">
-        <canvas id="avatar-card" width="400" height="400" role="img" aria-label="Your avatar with a Dogecoin ring"></canvas>
+        <canvas id="avatar-card" width="400" height="400" tabindex="0" role="img" aria-label="Your avatar with a Dogecoin ring. Drag to move your photo, arrow keys to move, plus and minus to zoom."></canvas>
         <div>
           <label class="u-btn alt xk-file" for="photo">Choose a photo</label>
           <input type="file" id="photo" class="ap-offscreen" accept="image/*" aria-describedby="photo-state">
           <p class="u-help ap-state" id="photo-state" role="status" aria-live="polite">Your photo is made into the image right here in your browser. It is never uploaded.</p>
-          <p class="u-row xk-pad"><button type="button" class="u-btn alt" id="dl-avatar">Download avatar</button></p>
+          <div class="xk-zoom" id="zoom-box" hidden><label for="zoom" class="ap-lab">Zoom</label><input type="range" id="zoom" min="100" max="400" value="100" step="5" aria-label="Zoom your photo"><p class="u-help">Drag the picture to move your photo.</p></div>
+          <p class="u-row xk-pad"><button type="button" class="u-btn alt" id="dl-avatar">Download avatar (400 x 400)</button></p>
           <p class="u-row xk-pad"><a class="u-btn xk-post" id="post" aria-disabled="true"><svg class="xk-mark" viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg><span>Show it off on X</span></a></p>
         </div>
       </div>
@@ -155,7 +160,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202611291136" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202611301014" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -179,7 +184,7 @@
   </div>
 </footer>
 
-<script src="../../../site.js?v=202611291136" defer></script>
-<script src="../../x-profile.js?v=202611291136" defer></script>
+<script src="../../../site.js?v=202611301014" defer></script>
+<script src="../../x-profile.js?v=202611301014" defer></script>
 </body>
 </html>

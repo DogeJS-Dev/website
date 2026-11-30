@@ -148,7 +148,7 @@ modal($('noaddr-modal'), [noAddr]);
 modal($('adv-modal'), [$('adv-open')]);
 
 /* Copy */
-let timer;
+let timer, noteTimer;
 $('copy').addEventListener('click', async () => {
   const btn = $('copy');
   const note = $('copied');
@@ -162,8 +162,9 @@ $('copy').addEventListener('click', async () => {
   clearTimeout(timer);
   btn.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
   btn.classList.toggle('is-done', ok);
-  note.textContent = ok ? 'Now paste it into your page.' : '';
-  timer = setTimeout(() => { btn.textContent = 'Copy code'; btn.classList.remove('is-done'); note.textContent = ''; }, 2400);
+  note.textContent = ok ? 'Paste it into your page, then open the page and press the button to test it.' : '';
+  timer = setTimeout(() => { btn.textContent = 'Copy code'; btn.classList.remove('is-done'); }, 2400);
+  clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.textContent = ''; }, 9000);
 });
 $('download').addEventListener('click', (e) => { if (!st.address) e.preventDefault(); });
 

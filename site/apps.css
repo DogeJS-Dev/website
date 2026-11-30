@@ -139,3 +139,34 @@ dialog.u-modal .m-body .u-set label{margin:0}
 .ui .u-doc .u-steps li,.ui .u-doc .u-steps li>*{min-width:0;max-width:100%}
 .ui .u-doc .u-steps .u-code pre{overflow-x:auto}
 .ui .ss-one .pg-pick{opacity:.9}.ui .ss-one .pg-pick:not([aria-checked="true"]){border-color:var(--line)}
+
+/* ---- Printable sheets: invoice, table tent, poster (built by the page, shown only while printing) ---- */
+.ap-sheet{display:none}
+@page a4{size:A4;margin:14mm}
+@page a5{size:A5;margin:9mm}
+@page a6{size:A6;margin:6mm}
+@media print{
+  body.ap-printing>*:not(.ap-sheet){display:none!important}
+  body.ap-printing{background:#fff!important}
+  body.ap-printing .ap-sheet{display:flex;flex-direction:column;align-items:center;text-align:center;color:#000;background:#fff;font-family:var(--body,system-ui,sans-serif);break-inside:avoid;overflow-wrap:anywhere}
+  .ap-sheet.sz-a4{page:a4;gap:5mm;font-size:13pt}
+  .ap-sheet.sz-a5{page:a5;gap:3.5mm;font-size:11pt}
+  .ap-sheet.sz-a6{page:a6;gap:2mm;font-size:8.5pt}
+  .ap-sheet h2{margin:0;line-height:1.1;font-family:var(--display,inherit);font-size:2.6em;max-width:14em}
+  .ap-sheet p{margin:0}
+  .ap-sheet-kicker{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8A5A00;font-size:1.1em}
+  .ap-sheet-line{font-size:1.15em;color:#222;max-width:30em}
+  .ap-sheet-amount{font-weight:800;font-size:2.4em;line-height:1.1}
+  .ap-sheet-note{font-size:.85em;color:#555;max-width:30em}
+  .ap-sheet-qr{line-height:0}
+  .sz-a4 .ap-sheet-qr{width:11cm;height:11cm}
+  .sz-a5 .ap-sheet-qr{width:7.5cm;height:7.5cm}
+  .sz-a6 .ap-sheet-qr{width:4.6cm;height:4.6cm}
+  .ap-sheet-qr svg{width:100%;height:100%;display:block}
+  .ap-sheet-how{font-weight:700;font-size:1.2em}
+  .ap-sheet-mono{font-family:ui-monospace,monospace;font-size:.85em;color:#333;word-break:break-all}
+  .ap-sheet-foot{font-size:.8em;color:#666;margin-top:2mm}
+}
+.ui .ap-sendrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px}
+.ui .ap-sendrow a.ap-textbtn{display:inline-block;line-height:24px}
+.ui .ap-sendrow [aria-disabled=true]{opacity:.5;pointer-events:none}

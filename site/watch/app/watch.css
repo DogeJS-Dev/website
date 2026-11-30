@@ -207,3 +207,6 @@
 .ui .wa-grid>*,.ui .wa-hist{min-width:0}
 .ui .wa-hist .wa-filter,.ui .wa-hist .wa-filters{flex-wrap:wrap}
 @media(min-width:1000px) and (max-width:1500px){.ui .wa-table th,.ui .wa-table td{padding-left:3px;padding-right:3px}.ui .wa-table{font-size:14px}}
+.ui .wa-dayhead{list-style:none;font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ap-mute,#6b5a2a);padding:16px 0 4px;border-top:0}
+.ui .wa-actlist .wa-dayhead:first-child{padding-top:2px}
+.ui .wa-dayhead+.wa-act{border-top:0}

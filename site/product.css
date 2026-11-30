@@ -246,3 +246,95 @@
 .ui .pr-gallery.pr-dl li.dark a{background:var(--bg-dark)}
 .ui .pr-gallery.pr-dl span{display:block;width:100%;padding:8px;border-top:1px solid var(--line);font:500 12px var(--mono)}
 .ui .pr-gallery.pr-dl img{max-height:52px}
+
+/* "Doge says" helper (round AA1): a small round guide with a speech bubble, shared by all product pages.
+   Markup (the avatar is decorative, the bubble is plain text; give the image width/height and use the page's ?v= number):
+     <aside class="pr-says" aria-label="Doge says">
+       <img class="pr-says-av" src="../images/doge-helper.webp?v=NUMBER" alt="" width="56" height="56" loading="lazy" decoding="async">
+       <div class="pr-says-b"><p>One or two short sentences.</p><a class="pr-says-go" href="...">Optional link</a></div>
+     </aside>
+   Variants (add to .pr-says): .r = avatar on the right (default is left); .top = larger avatar, once under the hero
+   (wrap it in <div class="u-wrap pr-says-wrap"> because it sits between sections); .in = compact, for inside a text column or the docs.
+   The photo's megaphone points left, so the left variant mirrors it and both megaphones aim at the bubble.
+   Where: 1 .top bubble right under the hero (invite to try the real thing, link to the app), then 3 to 5 more, never two within
+   one screen, never inside a table, code block or FAQ list. Put them at the end of a feature row's text, after a section's first
+   paragraph in the docs, or between sections.
+   Tone: one friendly voice, one or two short sentences, a real tip, a common mistake, a reassurance or a pointer; at most one doge
+   word ("such", "very", "much", "wow") per bubble, plain meaning always clear; no hype, no claims about testing or security
+   status, no names of real people, only facts true of the product as built; vary the openings, never repeat a hint across pages. */
+.ui .pr-says{display:flex;align-items:flex-start;gap:16px;max-width:620px;margin:32px 0 0}
+.ui .pr-says.r{flex-direction:row-reverse;margin-left:auto}
+.ui .pr-says-av{flex:none;width:56px;height:56px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 3px rgba(47,34,12,.12),0 8px 20px rgba(47,34,12,.14);background:var(--accent-soft);transform:scaleX(-1);object-fit:cover}
+.ui .pr-says.r .pr-says-av{transform:none}
+.ui .pr-says-b{position:relative;min-width:0;max-width:46ch;background:#fff;border:1px solid var(--line-strong);border-radius:6px 18px 18px 18px;padding:14px 18px;box-shadow:0 1px 2px rgba(47,34,12,.04)}
+.ui .pr-says.r .pr-says-b{border-radius:18px 6px 18px 18px}
+.ui .pr-says-b::before{content:"";position:absolute;top:18px;left:-7px;width:12px;height:12px;background:#fff;border-left:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);transform:rotate(45deg)}
+.ui .pr-says.r .pr-says-b::before{left:auto;right:-7px;transform:rotate(225deg)}
+.ui .pr-says-b p{margin:0;font:500 16px/1.55 var(--body);color:var(--text)}
+.ui .pr-says-b p+.pr-says-go{margin-top:10px}
+.ui .pr-says-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);border:1.5px solid var(--accent);color:var(--ink);font:700 15px var(--body);text-decoration:none}
+.ui .pr-says-go:hover{background:#FFD43B;border-color:#FFD43B}
+.ui .pr-says-go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ui .pr-says.in{margin-top:24px;gap:12px}
+.ui .pr-says.in .pr-says-av{width:44px;height:44px;border-width:2px}
+.ui .pr-says.in .pr-says-b{padding:12px 16px}
+.ui .pr-says.in .pr-says-b p{font-size:15px}
+.ui .pr-says.in .pr-says-b::before{top:14px}
+.ui .pr-says.top{margin:0 auto;max-width:640px;gap:20px;align-items:center}
+.ui .pr-says.top .pr-says-av{width:72px;height:72px;border-width:4px}
+.ui .pr-says.top .pr-says-b::before{top:50%;margin-top:-6px}
+.ui .pr-says-wrap{padding-top:36px;padding-bottom:0}
+.ui .pr-says.sect{margin:44px auto 0}
+.ui .pr-says-wrap+.pr-sec{padding-top:72px}
+@media(max-width:760px){
+  .ui .pr-says-av{width:44px;height:44px;border-width:2px}
+  .ui .pr-says{gap:12px;margin-top:24px}
+  .ui .pr-says-b{padding:12px 14px}
+  .ui .pr-says-b p{font-size:15px}
+  .ui .pr-says.top{gap:14px;margin-top:0}
+  .ui .pr-says.top .pr-says-av{width:56px;height:56px;border-width:3px}
+  .ui .pr-says-wrap{padding-top:28px}
+}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    @keyframes pr-says-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .ui .pr-says{animation:pr-says-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@media print{.ui .pr-says{display:none}}
+
+/* round AA1: the docs block (.u-wrap.u-doc) lost its side padding to ui.css's .u-doc shorthand, so on screens narrower than the 1120px wrap the docs text touched the screen edge */
+.ui .u-wrap.u-doc{padding-left:24px;padding-right:24px}
+.ui .u-prose .pr-says.in{margin:24px 0 20px}
+
+/* Owner request (2026-11-30): the "Doge says" bubbles are a loud feature: text three times larger, avatar twice as large. */
+.ui .pr-says{max-width:820px;gap:28px;margin-top:48px}
+.ui .pr-says-av{width:112px;height:112px;border-width:5px}
+.ui .pr-says-b{max-width:none;padding:26px 34px;border-radius:10px 30px 30px 30px}
+.ui .pr-says.r .pr-says-b{border-radius:30px 10px 30px 30px}
+.ui .pr-says-b::before{top:44px;left:-10px;width:18px;height:18px}
+.ui .pr-says.r .pr-says-b::before{right:-10px}
+.ui .pr-says-b p{font:600 clamp(20px,2.1vw,28px)/1.35 var(--body)}
+.ui .pr-says-b p+.pr-says-go{margin-top:20px}
+.ui .pr-says-go{min-height:52px;padding:0 22px;border-radius:12px;font-size:clamp(16px,1.4vw,19px)}
+.ui .pr-says.in{gap:22px;margin-top:36px}
+.ui .pr-says.in .pr-says-av{width:88px;height:88px;border-width:4px}
+.ui .pr-says.in .pr-says-b{padding:22px 28px}
+.ui .pr-says.in .pr-says-b p{font-size:clamp(19px,1.8vw,24px)}
+.ui .pr-says.in .pr-says-b::before{top:34px}
+.ui .pr-says.top{max-width:860px;gap:36px}
+.ui .pr-says.top .pr-says-av{width:144px;height:144px;border-width:6px}
+.ui .pr-says.top .pr-says-b::before{top:50%;margin-top:-9px}
+.ui .u-prose .pr-says.in{margin:36px 0 32px}
+@media(max-width:760px){
+  .ui .pr-says{gap:16px;margin-top:36px;flex-direction:column;align-items:flex-start}
+  .ui .pr-says.r{flex-direction:column;align-items:flex-end}
+  .ui .pr-says-av,.ui .pr-says.in .pr-says-av{width:88px;height:88px;border-width:4px}
+  .ui .pr-says.top{flex-direction:column;align-items:center;gap:18px}
+  .ui .pr-says.top .pr-says-av{width:112px;height:112px;border-width:5px}
+  .ui .pr-says-b,.ui .pr-says.in .pr-says-b{padding:20px 22px}
+  .ui .pr-says-b::before,.ui .pr-says.in .pr-says-b::before{top:-10px;left:32px;right:auto;transform:rotate(135deg)}
+  .ui .pr-says.r .pr-says-b::before{left:auto;right:32px;transform:rotate(135deg)}
+  .ui .pr-says.top .pr-says-b::before{top:-10px;left:50%;margin:0 0 0 -9px;transform:rotate(135deg)}
+  .ui .pr-says-b p,.ui .pr-says.in .pr-says-b p{font-size:clamp(19px,5.2vw,23px)}
+}

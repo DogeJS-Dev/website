@@ -33,3 +33,6 @@ Rules:
 - Speech bubbles are for fun lines only. Instructions and safety text stay in normal prose.
 - Use the coin where money is the subject (payments, amounts, fees, balances), at least once per page that deals with money, and not as a generic bullet.
 - Never stretch, recolour or draw over the artwork.
+
+## "Doge says" helper (product pages)
+`images/doge-helper.webp` (160px crop of the megaphone sticker) is the avatar of the `.pr-says` speech bubble. Markup, variants (`.top`, `.in`, `.r`, `.sect`) and the tone rules are written in the comment block in `product.css`. Alt is always empty; one top bubble under the hero, 3 to 5 more, a screen apart, never in tables, code or FAQs.

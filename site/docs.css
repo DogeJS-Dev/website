@@ -39,7 +39,10 @@
 .ui .u-prose details.y-mod[open]>summary::after{content:"\2212"}
 .ui .u-prose details.y-mod>summary small{font:500 14px var(--body);color:var(--muted);margin-left:auto;margin-right:8px}
 .ui .u-prose details.y-mod .u-tablewrap{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
-.ui .u-prose .u-tablewrap table td:first-child{white-space:nowrap}
+.ui .u-prose .u-tablewrap table td:first-child{white-space:normal;min-width:12ch;max-width:34ch}
+.ui .u-prose .u-tablewrap table td code{white-space:normal;overflow-wrap:anywhere}
+.ui .u-prose .u-tablewrap table td{min-width:14ch}
+.ui .u-prose .u-tablewrap table td:last-child{min-width:22ch}
 .ui .u-prose .u-tablewrap table td.sig code{white-space:normal;word-break:break-word}
 .ui .y-diagram{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 18px 10px;margin:18px 0;overflow-x:auto}
 .ui .y-diagram svg{display:block;min-width:560px;width:100%;height:auto}

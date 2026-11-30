@@ -1,7 +1,7 @@
 // A tiny pretend blockchain for the demos. No network, no real coins.
 // It speaks the ChainBackend shape from @dogejs/backends so the real watchAddress,
 // FallbackBackend and <doge-pay> can run against it.
-import { BackendError } from '../lib/backends.js?v=202611291136';
+import { BackendError } from '../lib/backends.js?v=202611301014';
 
 const KOINU = 100000000n;
 export const koinuFromDoge = (doge) => BigInt(Math.round(doge * 100)) * (KOINU / 100n);
