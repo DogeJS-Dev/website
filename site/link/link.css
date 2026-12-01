@@ -80,3 +80,15 @@
 .ui .lk-outmain #keep-note:empty{display:none}
 /* Round AD3: hosted pages keep room for the content the script draws, so the footer does not jump up and back on load. */
 .ui .lk-narrow #lk-view:empty{min-height:70vh}
+/* AF2: My links / My pages list (name, amount, when; actions; QR on demand; undo) */
+.ui .lk-mine-item{display:grid;grid-template-columns:1fr;align-items:start;gap:10px}
+.ui .lk-mine-meta{font-size:14px;color:var(--muted)}
+.ui .lk-mine-acts{gap:6px;flex-wrap:wrap}
+.ui .lk-mine-acts .lk-del{margin-inline-start:auto}
+.ui .lk-mine-qr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ui .lk-mine-qr[hidden]{display:none}
+.ui .lk-mine-qr .ap-qr{width:148px;height:148px;padding:8px}
+.ui .lk-undo:empty{display:none}
+.ui .lk-undo{margin:10px 0 0}
+.ui #mine-modal .m-foot{gap:10px}
+.ui .lk-reuse{margin-top:6px}

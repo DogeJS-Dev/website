@@ -156,7 +156,6 @@ body{-webkit-tap-highlight-color:transparent}
 .ui .sh-item-wrap .sh-item{flex:1}
 .ui .sh-item-pen{position:absolute;top:6px;right:8px;font-size:16px;color:var(--sh-muted)}
 .ui .is-editing .sh-item{outline:2px dashed var(--sh-line2);outline-offset:-2px}
-.ui .sh-item-move{display:flex;gap:4px}
 .ui .sh-item-mv{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--sh-line2);background:var(--sh-card);color:var(--sh-ink);font:700 20px var(--body);cursor:pointer}
 .ui .sh-item-mv:disabled{opacity:.3;cursor:default}
 /* the till's one-line note above Charge: whether payments are checked by themselves */
@@ -898,7 +897,7 @@ html.sh-cust-open .ui .sh-app>:not(.sh-customer):not(dialog){visibility:hidden}
 .ui .sh-bulk select{min-height:44px}
 .ui .sh-tick{width:24px;height:24px;flex:none;accent-color:var(--sh-ink)}
 .ui .sh-catlist{list-style:none;margin:0;padding:0}
-.ui .sh-catrow{display:grid;grid-template-columns:28px 10px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--sh-line)}
+.ui .sh-catrow{display:grid;grid-template-columns:44px 28px 10px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--sh-line)}
 .ui .sh-catrow.is-hidden .sh-catname{opacity:.6}
 .ui .sh-catdot{width:10px;height:34px;border-radius:4px;background:var(--sh-line2)}
 .ui .sh-catdot.c-yellow{background:var(--c-yellow-s)}.ui .sh-catdot.c-green{background:var(--c-green-s)}.ui .sh-catdot.c-blue{background:var(--c-blue-s)}.ui .sh-catdot.c-red{background:var(--c-red-s)}.ui .sh-catdot.c-purple{background:var(--c-purple-s)}.ui .sh-catdot.c-grey{background:var(--c-grey-s)}
@@ -908,7 +907,7 @@ html.sh-cust-open .ui .sh-app>:not(.sh-customer):not(dialog){visibility:hidden}
 .ui .sh-catprice{font:700 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ui .sh-catmove{display:inline-flex;gap:4px}
 .ui .sh-catmove .sh-item-mv{min-width:44px;min-height:44px}
-@media (max-width:560px){.ui .sh-catrow{grid-template-columns:28px 8px minmax(0,1fr) auto;row-gap:0}.ui .sh-catmove{grid-column:3/-1;justify-content:flex-end;padding-bottom:6px}.ui .sh-cat-title{font-size:18px}.ui .sh-cat-csv .u-btn{padding:0 10px}}
+@media (max-width:560px){.ui .sh-catrow{grid-template-columns:44px 28px 8px minmax(0,1fr) auto;row-gap:0}.ui .sh-catmove{grid-column:4/-1;justify-content:flex-end;padding-bottom:6px}.ui .sh-cat-title{font-size:18px}.ui .sh-cat-csv .u-btn{padding:0 10px}}
 /* Data */
 .ui .sh-s-sub{font:800 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--sh-muted);margin:18px 0 6px}
 .ui .sh-storage-line{font-weight:700;margin:6px 0 2px}
@@ -1103,3 +1102,164 @@ html.sh-cust-open .ui .sh-app>:not(.sh-customer):not(dialog){visibility:hidden}
 .rc-items .rc-n{padding-left:6px}
 @media (max-width:560px){.ui .sh-c-brand{min-width:0;flex:1 1 auto}
 .ui .sh-c-shop{white-space:normal;overflow:visible;text-overflow:clip;font-size:18px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* ---------- 0.8: photos, sold out and stock, drag to reorder, options, tabs, refunds ---------- */
+/* Photo tiles: the picture fills the tile, the name and price sit on a soft shade at the bottom. */
+.ui .sh-item.has-photo{justify-content:flex-end;color:#fff;background:#3a2f1c;isolation:isolate}
+.ui .sh-item.has-photo .sh-item-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;border-radius:inherit;pointer-events:none;-webkit-user-drag:none}
+.ui .sh-item.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.ui .sh-item.has-photo{gap:2px}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.has-photo{justify-content:flex-end;gap:4px}
+.ui .sh-item.has-photo .sh-item-n{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ui .sh-item.has-photo .sh-item-p,.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.has-photo .sh-item-p{color:#fff;opacity:.92}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.has-photo{background:#3a2f1c}
+.ui .sh-it-preview.has-photo{min-height:120px}
+/* Sold out: grey, a label, not addable. A few left: a small amber label. */
+.ui .sh-item-stock{position:absolute;bottom:9px;right:9px;max-width:calc(100% - 70px);padding:3px 9px;border-radius:999px;font:800 12px/1.3 var(--body);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--sh-warnbg);color:var(--sh-warn);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--sh-warn) 30%,transparent)}
+.ui .sh-item.is-out{cursor:not-allowed;filter:grayscale(1);opacity:.6}
+.ui .sh-item.is-out .sh-item-stock{background:var(--sh-ink);color:var(--sh-bg);box-shadow:none}
+.ui .sh-item.is-out .sh-item-n{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--sh-ink) 45%,transparent)}
+.ui .sh-item.is-out:active{transform:none}
+.ui .sh-item.has-photo .sh-item-stock{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ui .is-editing .sh-item.is-out{filter:grayscale(.85)}
+.ui .sh-vbtn.is-out,.ui .sh-optbtn:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(1)}
+.ui .sh-vbtn small,.ui .sh-optbtn small{font:800 12px var(--body);color:var(--sh-warn)}
+.ui .sh-soldout{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:0 0 6px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--sh-line2);background:var(--sh-aux);color:var(--sh-ink);text-align:left;cursor:pointer;font:inherit}
+.ui .sh-soldout:hover{background:var(--sh-keyh)}
+.ui .sh-soldout b{display:block;font:800 17px var(--body)}
+.ui .sh-soldout small{display:block;color:var(--sh-muted);font-size:13.5px}
+.ui .sh-soldout-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sh-ink);color:var(--sh-bg);font:800 22px/1 var(--body)}
+.ui .sh-soldout.is-on{background:var(--sh-okbg);border-color:color-mix(in srgb,var(--sh-ok) 40%,transparent)}
+.ui .sh-soldout.is-on .sh-soldout-i{background:var(--sh-ok);color:#fff}
+.ui .sh-vrow.has-stock{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) 44px}
+.ui .sh-s-sub{margin:-4px 0 6px 14px;padding-left:12px;border-left:3px solid var(--sh-line)}
+.ui .sh-s-sub[hidden]{display:none}
+/* Drag to reorder: a grip on each tile and row; the lifted item follows the finger, a placeholder shows where it lands. */
+.ui .sh-item-grip{position:absolute;left:6px;bottom:6px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:color-mix(in srgb,var(--sh-card) 82%,transparent);color:var(--sh-muted);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 0 0 1px var(--sh-line2)}
+.ui .sh-item-grip:hover{color:var(--sh-ink);background:var(--sh-card)}
+.ui .sh-gripic,.ui .sh-gripic svg,.ui .sh-grip svg{width:22px;height:22px;display:block}
+.ui .is-editing .sh-item{padding-bottom:12px}
+.ui .is-editing .sh-item .sh-item-p{margin-left:46px}
+.ui .sh-grip{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--sh-muted);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.ui .sh-grip:hover:not(:disabled){background:var(--sh-aux);color:var(--sh-ink)}
+.ui .sh-grip:disabled{opacity:.25;cursor:default}
+.ui .is-dragging{box-shadow:0 18px 40px rgba(47,34,12,.28),0 2px 6px rgba(47,34,12,.18)!important;cursor:grabbing!important;opacity:.96;transition:none!important;background-color:var(--sh-card)}
+.ui .sh-catrow.is-dragging{border-radius:12px;border:1px solid var(--sh-line2);padding:0 8px}
+.ui .sh-drag-ph{border:2px dashed var(--sh-line2);border-radius:14px;background:color-mix(in srgb,var(--sh-accent) 12%,transparent);box-sizing:border-box;list-style:none}
+.ui .sh-catchips .sh-drag-ph{border-radius:999px;display:inline-block}
+html.sh-dragging,html.sh-dragging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
+.ui .sh-catchip.is-sortable{touch-action:pan-x pan-y}
+.ui .sh-drag-hint{margin:0 0 4px}
+.ui .sh-catside{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:900px){.ui .sh-catside{position:sticky;top:0}.ui .sh-catside .sh-catbox{position:static}}
+.ui .sh-catrow.is-out .sh-catname b{text-decoration:line-through;opacity:.7}
+/* Option groups in the Catalogue, and the chooser on the till */
+.ui .sh-grouplist{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ui .sh-grouprow{width:100%;min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--sh-line2);background:var(--sh-key);color:var(--sh-ink);text-align:left;cursor:pointer;font:inherit}
+.ui .sh-grouprow:hover{background:var(--sh-keyh)}
+.ui .sh-grouprow b{font-size:16px}
+.ui .sh-grouprow small{color:var(--sh-muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ui .sh-optgroup{border:0;margin:0 0 14px;padding:0;min-width:0}
+.ui .sh-optgroup legend{display:flex;align-items:baseline;gap:10px;padding:0;margin:0 0 8px}
+.ui .sh-optgroup legend b{font:800 17px var(--body)}
+.ui .sh-optgroup legend small{font:700 12.5px var(--body);color:var(--sh-muted);letter-spacing:.02em}
+.ui .sh-optgroup.is-req legend small{color:var(--sh-warn)}
+.ui .sh-opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.ui .sh-optbtn{position:relative;min-height:64px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--sh-line2);background:var(--sh-key);color:var(--sh-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 16px var(--body);cursor:pointer;touch-action:manipulation;text-align:center;transition:background .1s,border-color .1s,transform .08s}
+.ui .sh-optbtn span{font:600 14px var(--body);color:var(--sh-muted)}
+.ui .sh-optbtn:active{transform:scale(.97)}
+.ui .sh-optbtn.is-on{background:var(--sh-ink);color:var(--sh-bg);border-color:var(--sh-ink)}
+.ui .sh-optbtn.is-on span{color:var(--sh-bg);opacity:.8}
+.ui .sh-optbtn.is-on::after{content:"✓";position:absolute;top:6px;right:9px;font:800 14px var(--body);color:var(--sh-accent)}
+.ui .sh-opt-msg{min-height:20px;margin:0;color:var(--sh-warn);font-weight:600}
+.ui .sh-opt-add{min-width:150px}
+.ui .sh-line-o{display:block;font-size:13px;font-weight:600;color:var(--sh-ink);opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui .sh-it-groups{border:0;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:2px}
+.ui .sh-g-item{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;font:600 15px var(--body);color:var(--sh-ink);cursor:pointer}
+.ui .sh-g-item small{color:var(--sh-muted);font-weight:500}
+.ui .sh-g-itemlist{max-height:260px;overflow:auto;display:flex;flex-direction:column;padding:4px 2px}
+.ui .sh-it-photo{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
+.ui .sh-it-photoimg{width:72px;height:72px;flex:none;border-radius:14px;object-fit:cover;border:1px solid var(--sh-line2)}
+/* Tabs */
+.ui .sh-tabsbtn{position:relative}
+.ui .sh-badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--sh-accent);color:#2F220C;font:800 13px/1 var(--body)}
+.ui .sh-tabsbtn .sh-badge{position:absolute;top:-8px;right:-8px;box-shadow:0 0 0 2px var(--sh-bg)}
+.ui .sh-parkbtn{min-height:44px;padding:0 14px;font-size:15px;margin-left:auto;margin-right:12px}
+.ui .sh-parkbtn .sh-ic{width:20px;height:20px}
+.ui .sh-tables{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ui .sh-tablebtn{min-height:56px;border-radius:14px;border:1.5px solid var(--sh-line2);background:var(--sh-key);color:var(--sh-ink);font:800 20px var(--display);cursor:pointer;touch-action:manipulation}
+.ui .sh-tablebtn:hover:not(:disabled){background:var(--sh-keyh)}
+.ui .sh-tablebtn:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+@media (max-width:420px){.ui .sh-tables{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ui .sh-tablist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ui .sh-tabrow{display:flex;gap:8px;align-items:stretch}
+.ui .sh-tabopen{flex:1;min-width:0;min-height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:8px 14px;border-radius:14px;border:1.5px solid var(--sh-line2);background:var(--sh-key);color:var(--sh-ink);text-align:left;cursor:pointer;font:inherit}
+.ui .sh-tabopen:hover{background:var(--sh-keyh)}
+.ui .sh-tabname{font:800 18px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui .sh-tabopen small{grid-column:1;color:var(--sh-muted);font-size:13.5px}
+.ui .sh-tabtotal{grid-column:2;grid-row:1/3;font:800 20px var(--display);white-space:nowrap}
+.ui .sh-tabrow.is-current .sh-tabopen{border-color:var(--sh-ink);box-shadow:inset 0 0 0 1px var(--sh-ink)}
+.ui .sh-tabrow.is-old small{color:var(--sh-warn);font-weight:700}
+.ui .sh-tabmore{min-width:52px;font-size:22px}
+.ui .sh-tabtag{margin:2px 0 6px;padding:6px 10px;border-radius:10px;background:var(--sh-aux);font-size:14px;color:var(--sh-muted)}
+.ui .sh-tabtag b{color:var(--sh-ink)}
+.ui .sh-fullbar-tabs{position:relative;min-height:56px;padding:0 14px}
+.ui .sh-fullbar-tabs .sh-badge{margin-left:2px}
+.ui .sh-splitlines .sh-line{grid-template-columns:minmax(0,1fr) auto auto}
+.ui .sh-emptystate{text-align:center;padding:26px 12px;border:1.5px dashed var(--sh-line2);border-radius:16px;color:var(--sh-ink)}
+.ui .sh-emptystate b{display:block;font:800 18px var(--body);margin-bottom:6px}
+/* Refunds */
+.ui .sh-rf-calm{margin:0 0 6px;padding:10px 14px;border-radius:12px;background:var(--sh-aux);color:var(--sh-ink);font:600 15px/1.4 var(--body)}
+.ui .sh-rf-other{margin:14px 0 0;font-size:14px}
+.ui .sh-rf-pay{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;align-items:center;margin-top:10px}
+@media (max-width:520px){.ui .sh-rf-pay{grid-template-columns:1fr;justify-items:center;text-align:center}.ui .sh-rf-pay .u-row{justify-content:center}}
+.ui .sh-rf-qr{width:100%;max-width:220px;aspect-ratio:1;background:#fff;border-radius:14px;padding:10px;box-sizing:border-box}
+.ui .sh-rf-qr svg{width:100%;height:100%;display:block}
+.ui .sh-rf-amt{margin:0;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
+.ui .sh-rf-to{margin:0;word-spacing:.1em;line-height:1.5;overflow-wrap:anywhere;font-size:15px}
+.ui .sh-rf-facts .sh-label{margin:12px 0 4px}
+.ui .sh-rf-state{margin:4px 0 10px;padding:12px 14px;border-radius:12px;background:var(--sh-aux);font:600 16px var(--body)}
+.ui .sh-rf-state.is-seen{background:var(--sh-okbg);color:var(--sh-okink)}
+.ui .sh-rf-cam{margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.ui .sh-rf-cam[hidden]{display:none}
+.ui .sh-rf-video{width:100%;max-height:260px;border-radius:14px;background:#000;object-fit:cover}
+.ui .sh-rflist{list-style:none;margin:4px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ui .sh-rflist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--sh-aux)}
+.ui .sh-rflist li small{display:block;color:var(--sh-muted);font-size:13px}
+.ui .sh-rflist li.is-open{background:var(--sh-warnbg)}
+.ui .sh-rflist li.is-dropped{opacity:.6}
+.rc-n small.rc-opts{color:#2F220C;font-weight:600}
+@media (prefers-reduced-motion:reduce){.ui .sh-optbtn,.ui .sh-item{transition:none}}
+
+/* 0.8 polish: a phone on its side shows two full rows of tiles (the tip line and the Items heading step aside,
+   the tool buttons become icons, tiles are a little shorter). */
+@media (orientation:landscape) and (max-height:559px){
+  .ui .sh-till:not(.is-full) .sh-items-empty.is-tip{display:none}
+  .ui .sh-till:not(.is-full) .sh-items-head{margin:0 0 4px;min-height:44px}
+  .ui .sh-till:not(.is-full) .sh-items-head .sh-eyebrow{display:none}
+  .ui .sh-till:not(.is-full) .sh-items-tools{flex:1;justify-content:flex-start}
+  .ui .sh-till:not(.is-full) .sh-items-tools .sh-ibtn-l{display:none}
+  .ui .sh-till:not(.is-full) .sh-items{grid-auto-rows:minmax(58px,auto);gap:6px}
+  .ui .sh-till:not(.is-full) .sh-item{min-height:58px;padding:6px 10px 6px 12px;gap:2px}
+  .ui .sh-cattabs{margin-bottom:4px}
+  .ui .sh-rf-pay{grid-template-columns:minmax(120px,160px) minmax(0,1fr)}
+}
+.ui .sh-rf-amt{font-size:clamp(22px,4vw,28px);overflow-wrap:anywhere}
+.ui .sh-fullbar-cart[hidden]{display:none}
+/* 0.8 polish: an empty day says so kindly */
+.ui .sh-today-card.is-empty{display:flex;flex-direction:column}
+.ui .sh-emptyday{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 12px;color:var(--sh-ink)}
+.ui .sh-emptyday b{font:800 20px var(--body)}
+.ui .sh-emptyday .sh-sub{max-width:300px}
+.ui .sh-emptyday-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--sh-aux);color:var(--sh-muted)}
+.ui .sh-emptyday-ic svg{width:30px;height:30px}
+/* 0.8 polish: the Paid moment: a soft green ring goes out from the tick once */
+.ui .sh-check{position:relative;display:grid;place-items:center}
+.ui .sh-check::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 0 color-mix(in srgb,var(--sh-ok) 55%,transparent);animation:sh-ring 1.1s .35s ease-out both;pointer-events:none}
+@keyframes sh-ring{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--sh-ok) 55%,transparent)}to{box-shadow:0 0 0 28px color-mix(in srgb,var(--sh-ok) 0%,transparent)}}
+.ui .sh-paid .sh-cust-main,.ui .sh-c-paid .sh-cust-main{animation:sh-rise .35s .2s ease-out both}
+@keyframes sh-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ui .sh-check::after,.ui .sh-paid .sh-cust-main,.ui .sh-c-paid .sh-cust-main{animation:none}}
+/* 0.8 polish: the "change prices by" field keeps its size (a wider rule pushed Change prices off the card) */
+.ui .sh-host .sh-bulk-pct input[type=text]{width:96px;flex:none}
+.ui .sh-bulk-pct{flex:none}

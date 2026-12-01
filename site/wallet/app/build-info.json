@@ -1,7 +1,7 @@
 {
   "name": "@dogejs/wallet",
-  "version": "0.15.0",
-  "buildHash": "24e6bc10fd0aa611994cf2e2daf26429f2a5d4b8d30c61d8fa7d2295a6a89ebf",
+  "version": "0.15.1",
+  "buildHash": "bc0f59462178b6a6094ac3cf09de2e7d97d5a4894bcf5da990d027662feedbaf",
   "buildHashRule": "SHA-256 of the sorted lines \"<sha256>  <path>\\n\" (sha256sum format) for every file listed in \"files\". sw.js, SHA256SUMS and build-info.json are not included; sw.js embeds buildHash.",
   "verify": "cd wallet/app && sha256sum -c SHA256SUMS   (then compare buildHash with the value published in the DogeJS repository)",
   "files": {
@@ -9,9 +9,9 @@
       "bytes": 17003,
       "sha256": "1d382e944912e92d5e89181ad44fb7306700de36f3c48ce7123f4ca24a0c5482"
     },
-    "app-611dd259d0c5.js": {
+    "app-8589d7aeb1e1.js": {
       "bytes": 728817,
-      "sha256": "611dd259d0c57c966a20601c83a85c4ea0f0d3de843af32c4270d3624b5bfc95"
+      "sha256": "8589d7aeb1e16f24210a66a7f1a45cb4788c2a1561521928d19ea6837dadda84"
     },
     "app-cb97b36b022f.css": {
       "bytes": 61612,
@@ -51,55 +51,55 @@
     },
     "index.html": {
       "bytes": 4039,
-      "sha256": "f0e5b4fa43f8f56a83af58697e84aa129347bc9a25a8a714edabd79515e3f246"
+      "sha256": "5316e369f487697b9d7bf6020123caa4f7758e0ee377a94bb777be3dc69d8ff5"
     },
-    "locales/ar-acc621b4ee11.json": {
-      "bytes": 160939,
-      "sha256": "acc621b4ee11e3581fac447773088bd6d6de1fd6f3af335662cff0e52c8725a9"
+    "locales/ar-b33ab461d915.json": {
+      "bytes": 161002,
+      "sha256": "b33ab461d915f4381593744f69797538692dc190872bb3e26c724e5e8384d7e6"
     },
-    "locales/bn-b0e5be57672b.json": {
-      "bytes": 226520,
-      "sha256": "b0e5be57672bee3df41940f2d378cd2f1e94be69bf819031ac00ed7652222566"
+    "locales/bn-6a18d9fda6f4.json": {
+      "bytes": 226604,
+      "sha256": "6a18d9fda6f4f1be5763879b30f856d0dacdbea03bb85d8f2b1b41e43400db05"
     },
-    "locales/de-7e57fc44ef4c.json": {
-      "bytes": 128845,
-      "sha256": "7e57fc44ef4c40c7f6fa4defa761f21b8e9e23ce2a62c94f83b12cf149d97fc0"
+    "locales/de-3a5fc7bdccbd.json": {
+      "bytes": 128892,
+      "sha256": "3a5fc7bdccbde240412f349ad4a8b9c10713a868974e218f8ecc66f20eef7a86"
     },
-    "locales/es-0f083e0fd4c9.json": {
-      "bytes": 126268,
-      "sha256": "0f083e0fd4c9f14f4f4dc3863f5da6674f24e8a102cd8c59e31cdc3a1e95821e"
+    "locales/es-3420e7c380cf.json": {
+      "bytes": 126314,
+      "sha256": "3420e7c380cf3f4a8018bd805e68496724e355ae0f8e329ed3c22288963c3164"
     },
-    "locales/fr-441c95ac2b98.json": {
-      "bytes": 131286,
-      "sha256": "441c95ac2b98748d5957571b94d574a08c687af3ed920b301a51a318faf6e461"
+    "locales/fr-93022a97b154.json": {
+      "bytes": 131339,
+      "sha256": "93022a97b15472ae5587ac3972f9c6a16f325d2015af642c0ed243cda10a1106"
     },
-    "locales/hi-eb777f550f20.json": {
-      "bytes": 221756,
-      "sha256": "eb777f550f201904f9b52b9e179f7c61f4464e99eb391952ade683d93e1947c4"
+    "locales/hi-42c0eed179cc.json": {
+      "bytes": 221850,
+      "sha256": "42c0eed179ccc90f70a44e7e9e3c41d794650b1c162f8546cf1cb9eaccfc8ba0"
     },
-    "locales/id-9a99c31cea73.json": {
-      "bytes": 119142,
-      "sha256": "9a99c31cea738be2573504111763ee0bb1c2ce69d9da2cb4757062bc80305d3d"
+    "locales/id-e87a06b8dd49.json": {
+      "bytes": 119188,
+      "sha256": "e87a06b8dd494474037993e969f990d5fecf1cfa6dd6c2a88cf8fb22aa0357e1"
     },
-    "locales/ja-c9bb2da72026.json": {
-      "bytes": 152385,
-      "sha256": "c9bb2da72026cf62264e375bd1c54327aaa7c5597db44960b39c930239f74107"
+    "locales/ja-52fde68902ab.json": {
+      "bytes": 152448,
+      "sha256": "52fde68902ab16bb7c98ef6567d4eaa8ef8b7074e73311b544eb3290af964a2c"
     },
-    "locales/pt-5aef6d4e0cb6.json": {
-      "bytes": 125078,
-      "sha256": "5aef6d4e0cb6b0434581d7f865fa94cb9576d9459167adedd7efa825f0eb6c52"
+    "locales/pt-84c405cfa0b3.json": {
+      "bytes": 125123,
+      "sha256": "84c405cfa0b3b3a355e04a6b25e644e97d38bb0174f87527af1911c9a548689a"
     },
-    "locales/ru-12dc6767ef6f.json": {
-      "bytes": 183821,
-      "sha256": "12dc6767ef6facf18ba4be821ecd3c001e796f07b7f3cbb23f620ce4036c1bf1"
+    "locales/ru-a0173d189ea1.json": {
+      "bytes": 183884,
+      "sha256": "a0173d189ea14f59b014efe14ccf80d19930a41313622c28385ac70670c0e3b7"
     },
-    "locales/ur-0d292a7fe7b7.json": {
-      "bytes": 168000,
-      "sha256": "0d292a7fe7b709863a47726f463112341777582cc96863792c682222d0a0bfad"
+    "locales/ur-2b0fa5c013cf.json": {
+      "bytes": 168070,
+      "sha256": "2b0fa5c013cf6e092c808edfeead363d8102de7fad3dd04e9fff37d155b4cb1f"
     },
-    "locales/zh-e0d7b543aa25.json": {
-      "bytes": 112294,
-      "sha256": "e0d7b543aa2556337d7c8330d28974baf5579f15ab2a483159f90bb0285f522e"
+    "locales/zh-bdfdd7b37505.json": {
+      "bytes": 112336,
+      "sha256": "bdfdd7b3750502b64835dcdbedcca9ef5254e59ce26b4f8078eed7c7a5e08018"
     },
     "manifest.webmanifest": {
       "bytes": 979,
@@ -112,10 +112,10 @@
   },
   "sw.js": {
     "bytes": 9901,
-    "sha256": "3769d297b2a1570a6b359911406ac10e3a685eb7daebab36507ac4317a6541e0"
+    "sha256": "6c3a1627e204954c0d4d0513b522027f520f83f134a55ba4e1e22fa3314651be"
   },
   "subresourceIntegrity": {
-    "app-611dd259d0c5.js": "sha384-wOtLWr2jgMv0f31lVkQ7/FD8dEl5Rzyt9kkGOdNBBTd+7d/x6RxvK0nrE/Q8k+KP",
+    "app-8589d7aeb1e1.js": "sha384-qwgQUJlHM1W60h6Bqdx8onwdVMtUDIzPebuXQtuYFyx84x4IptCq9FtienWMYisH",
     "app-cb97b36b022f.css": "sha384-yU5cRAZl/SEWAnA1606bXdUgWwRlZd9+9YEkIg/w7Ksg8OF/QilmzUr8MxKZfeIM"
   },
   "verifyWorker": {
@@ -126,64 +126,64 @@
   "contentSecurityPolicy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
   "locales": {
     "ar": {
-      "file": "locales/ar-acc621b4ee11.json",
-      "sha256": "acc621b4ee11e3581fac447773088bd6d6de1fd6f3af335662cff0e52c8725a9",
-      "coverage": 0.9993
+      "file": "locales/ar-b33ab461d915.json",
+      "sha256": "b33ab461d915f4381593744f69797538692dc190872bb3e26c724e5e8384d7e6",
+      "coverage": 1
     },
     "bn": {
-      "file": "locales/bn-b0e5be57672b.json",
-      "sha256": "b0e5be57672bee3df41940f2d378cd2f1e94be69bf819031ac00ed7652222566",
-      "coverage": 0.9993
+      "file": "locales/bn-6a18d9fda6f4.json",
+      "sha256": "6a18d9fda6f4f1be5763879b30f856d0dacdbea03bb85d8f2b1b41e43400db05",
+      "coverage": 1
     },
     "de": {
-      "file": "locales/de-7e57fc44ef4c.json",
-      "sha256": "7e57fc44ef4c40c7f6fa4defa761f21b8e9e23ce2a62c94f83b12cf149d97fc0",
-      "coverage": 0.9993
+      "file": "locales/de-3a5fc7bdccbd.json",
+      "sha256": "3a5fc7bdccbde240412f349ad4a8b9c10713a868974e218f8ecc66f20eef7a86",
+      "coverage": 1
     },
     "es": {
-      "file": "locales/es-0f083e0fd4c9.json",
-      "sha256": "0f083e0fd4c9f14f4f4dc3863f5da6674f24e8a102cd8c59e31cdc3a1e95821e",
-      "coverage": 0.9993
+      "file": "locales/es-3420e7c380cf.json",
+      "sha256": "3420e7c380cf3f4a8018bd805e68496724e355ae0f8e329ed3c22288963c3164",
+      "coverage": 1
     },
     "fr": {
-      "file": "locales/fr-441c95ac2b98.json",
-      "sha256": "441c95ac2b98748d5957571b94d574a08c687af3ed920b301a51a318faf6e461",
-      "coverage": 0.9993
+      "file": "locales/fr-93022a97b154.json",
+      "sha256": "93022a97b15472ae5587ac3972f9c6a16f325d2015af642c0ed243cda10a1106",
+      "coverage": 1
     },
     "hi": {
-      "file": "locales/hi-eb777f550f20.json",
-      "sha256": "eb777f550f201904f9b52b9e179f7c61f4464e99eb391952ade683d93e1947c4",
-      "coverage": 0.9993
+      "file": "locales/hi-42c0eed179cc.json",
+      "sha256": "42c0eed179ccc90f70a44e7e9e3c41d794650b1c162f8546cf1cb9eaccfc8ba0",
+      "coverage": 1
     },
     "id": {
-      "file": "locales/id-9a99c31cea73.json",
-      "sha256": "9a99c31cea738be2573504111763ee0bb1c2ce69d9da2cb4757062bc80305d3d",
-      "coverage": 0.9993
+      "file": "locales/id-e87a06b8dd49.json",
+      "sha256": "e87a06b8dd494474037993e969f990d5fecf1cfa6dd6c2a88cf8fb22aa0357e1",
+      "coverage": 1
     },
     "ja": {
-      "file": "locales/ja-c9bb2da72026.json",
-      "sha256": "c9bb2da72026cf62264e375bd1c54327aaa7c5597db44960b39c930239f74107",
-      "coverage": 0.9993
+      "file": "locales/ja-52fde68902ab.json",
+      "sha256": "52fde68902ab16bb7c98ef6567d4eaa8ef8b7074e73311b544eb3290af964a2c",
+      "coverage": 1
     },
     "pt": {
-      "file": "locales/pt-5aef6d4e0cb6.json",
-      "sha256": "5aef6d4e0cb6b0434581d7f865fa94cb9576d9459167adedd7efa825f0eb6c52",
-      "coverage": 0.9993
+      "file": "locales/pt-84c405cfa0b3.json",
+      "sha256": "84c405cfa0b3b3a355e04a6b25e644e97d38bb0174f87527af1911c9a548689a",
+      "coverage": 1
     },
     "ru": {
-      "file": "locales/ru-12dc6767ef6f.json",
-      "sha256": "12dc6767ef6facf18ba4be821ecd3c001e796f07b7f3cbb23f620ce4036c1bf1",
-      "coverage": 0.9993
+      "file": "locales/ru-a0173d189ea1.json",
+      "sha256": "a0173d189ea14f59b014efe14ccf80d19930a41313622c28385ac70670c0e3b7",
+      "coverage": 1
     },
     "ur": {
-      "file": "locales/ur-0d292a7fe7b7.json",
-      "sha256": "0d292a7fe7b709863a47726f463112341777582cc96863792c682222d0a0bfad",
-      "coverage": 0.9993
+      "file": "locales/ur-2b0fa5c013cf.json",
+      "sha256": "2b0fa5c013cf6e092c808edfeead363d8102de7fad3dd04e9fff37d155b4cb1f",
+      "coverage": 1
     },
     "zh": {
-      "file": "locales/zh-e0d7b543aa25.json",
-      "sha256": "e0d7b543aa2556337d7c8330d28974baf5579f15ab2a483159f90bb0285f522e",
-      "coverage": 0.9993
+      "file": "locales/zh-bdfdd7b37505.json",
+      "sha256": "bdfdd7b3750502b64835dcdbedcca9ef5254e59ce26b4f8078eed7c7a5e08018",
+      "coverage": 1
     }
   },
   "localesNote": "Translations (0.13.0): fetched only when chosen, from this site; the app accepts a file only if its SHA-256 matches the value compiled into app-*.js, and the service worker caches it on first use."

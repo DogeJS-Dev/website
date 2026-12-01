@@ -342,3 +342,19 @@
    the title row lines up with the 640 px form card below it, and on phones "About this tool" sits under the title on every app. */
 .ui .pa-apphead.ap.one{max-width:688px}
 @media(max-width:560px){.ui .pa-apphead.ap.one{flex-direction:column;align-items:flex-start;gap:0;padding-top:28px}.ui .pa-apphead.ap.one .pa-about{min-height:36px}}
+/* AF2: Get started chooser (start/ only): four paths, each ending in the real app; and an h2 styled as the hero title under it */
+.ui .pr-paths{padding:44px 0 40px;border-bottom:1px solid var(--line)}
+.ui .pr-paths h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.03em;margin:0 0 8px}
+.ui .pr-paths-lead{color:var(--muted);font-size:18px;margin:0 0 26px}
+.ui .pr-paths-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ui .pr-path-a{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px 20px 18px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ui .pr-path-a:hover{border-color:var(--ink);box-shadow:0 8px 24px rgba(43,31,20,.08)}
+.ui .pr-path-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ui .pr-path-i{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:var(--bg-soft);color:#8A5A00;margin-bottom:4px}
+.ui .pr-path-t{font:700 19px/1.25 var(--display,inherit);letter-spacing:-0.01em}
+.ui .pr-path-p{color:var(--muted);font-size:15px;line-height:1.5;flex:1}
+.ui .pr-path-go{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+.ui .pr-hero .pr-h1like{font-size:clamp(30px,4vw,48px);line-height:1.06;letter-spacing:-0.03em;margin:0 0 14px}
+@media (max-width:1060px){.ui .pr-paths-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ui .pr-paths{padding:28px 0 28px}.ui .pr-paths-list{grid-template-columns:1fr;gap:10px}.ui .pr-path-a{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:2px;padding:14px 16px}.ui .pr-path-i{grid-row:1/4;width:44px;height:44px;margin:0}.ui .pr-path-p{font-size:14px}.ui .pr-paths-lead{font-size:16px;margin-bottom:18px}}
+@media (prefers-reduced-motion:no-preference){.ui .pr-path-a:hover{transform:translateY(-2px)}}

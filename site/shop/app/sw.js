@@ -1,15 +1,15 @@
 /* DogeJS Shop service worker. Scope: /shop/app/ only (the rest of the site is never controlled by it).
-   Version baea2f9384ba (a hash of the app's files, written by site.mjs).
+   Version a581ff8067cd (a hash of the app's files, written by site.mjs).
    - The app shell is cached at install, so the till opens with no connection after one visit.
    - Pages: network first (4 s), the cached copy when offline. A new version is never stuck behind an old one.
    - Versioned files (?v=): from the cache when present, else the network. Other files: network first.
    - Fonts: kept for offline use. Exchange-rate and payment-service answers are never cached.
    - A new version waits until the till says "Reload" (or every till tab is closed); old caches are deleted. */
-const VERSION = 'baea2f9384ba.202611302038';
+const VERSION = 'a581ff8067cd.202612010052';
 const PREFIX = 'dogejs-shop-app-';
 const CACHE = PREFIX + VERSION;
 const FONTS = 'dogejs-shop-fonts';
-const SHELL = [ "./", "manifest.webmanifest?v=202611302038", "icons/icon.svg?v=202611302038", "icons/icon-32.png?v=202611302038", "icons/icon-16.png?v=202611302038", "icons/icon-180.png?v=202611302038", "icons/icon-167.png?v=202611302038", "icons/icon-152.png?v=202611302038", "icons/icon-120.png?v=202611302038", "../../ui.css?v=202611302038", "../../apps.css?v=202611302038", "app.css?v=202611302038", "shop.js?v=202611302038", "icons/icon-192.png?v=202611302038", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "../../images/coin.png" ];
+const SHELL = [ "./", "manifest.webmanifest?v=202612010052", "icons/icon.svg?v=202612010052", "icons/icon-32.png?v=202612010052", "icons/icon-16.png?v=202612010052", "icons/icon-180.png?v=202612010052", "icons/icon-167.png?v=202612010052", "icons/icon-152.png?v=202612010052", "icons/icon-120.png?v=202612010052", "../../ui.css?v=202612010052", "../../apps.css?v=202612010052", "app.css?v=202612010052", "shop.js?v=202612010052", "icons/icon-192.png?v=202612010052", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "../../images/coin.png" ];
 const SAME_ORIGIN_PATHS = [/^\/shop\/app\//, /^\/ui\.css$/, /^\/apps\.css$/, /^\/images\//];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

@@ -170,3 +170,16 @@ dialog.u-modal .m-body .u-set label{margin:0}
 .ui .ap-sendrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px}
 .ui .ap-sendrow a.ap-textbtn{display:inline-block;line-height:24px}
 .ui .ap-sendrow [aria-disabled=true]{opacity:.5;pointer-events:none}
+/* AF2: two more printable sizes (US Letter poster, small 55 x 85 mm card); only .ap-sheet.sz-letter / .sz-card */
+@page letter{size:letter;margin:.55in}
+@page card{size:55mm 85mm;margin:4mm}
+@media print{
+  .ap-sheet.sz-letter{page:letter;gap:5mm;font-size:13pt}
+  .ap-sheet.sz-card{page:card;gap:1.2mm;font-size:6.4pt}
+  .sz-letter .ap-sheet-qr{width:11cm;height:11cm}
+  .sz-card .ap-sheet-qr{width:3.5cm;height:3.5cm}
+  .ap-sheet.sz-card h2{font-size:2.3em}
+  .ap-sheet.sz-card .ap-sheet-line{display:none}
+}
+/* AF2: the quiet links row under a one-card app lines up with the card (was 96px wider on desktop) */
+.ui .ap-wrap>.ap-one~.ap-quiet{max-width:640px;margin-inline:auto}

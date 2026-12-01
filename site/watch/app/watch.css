@@ -221,3 +221,10 @@ main.watch.ui:has(.wa-app.is-empty) .pa-apphead,.ui .wa-wrap:has(.wa-app.is-empt
 /* Round AD3: while loading, the first screen's width and height are kept, so it does not jump for a first visit. */
 main.watch.ui:has(.ap-loading) .pa-apphead,.ui .wa-wrap:has(.ap-loading){max-width:688px}
 .ui .wa-wrap .ap-loading{min-height:330px}
+/* AF2: new payments (since the visitor last looked) and the refresh arithmetic line */
+.ui .wa-tag.wa-new{background:var(--wa-in-bg);color:var(--wa-in)}
+.ui .wa-act.is-new{background:linear-gradient(90deg,var(--wa-in-bg),transparent 70%);border-radius:12px;padding-inline:8px;margin-inline:-8px}
+.ui .wa-newline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:15px;color:var(--wa-text)}
+.ui .wa-newline .ap-textbtn{margin-inline-start:auto}
+.ui .wa-plan{margin:10px 0 14px}
+@media (prefers-reduced-motion:no-preference){.ui .wa-act.is-new{animation:wa-newin .6s ease-out}@keyframes wa-newin{from{background-color:var(--wa-in-bg)}}}

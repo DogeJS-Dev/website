@@ -57,3 +57,17 @@
 /* Y2: a long diagram, table or code line never widens the single-column docs layout on narrow screens */
 .ui .u-doc>*{min-width:0}
 @media(max-width:980px){.ui .u-doc{grid-template-columns:minmax(0,1fr)}}
+/* AF2: opt-in stacked tables on phones (.u-tablewrap.stack, cells carry data-label): one card per row instead of sideways scrolling */
+@media (max-width:620px){
+  .ui .u-tablewrap.stack table,.ui .u-tablewrap.stack tbody,.ui .u-tablewrap.stack tr,.ui .u-tablewrap.stack td{display:block;width:auto}
+  .ui .u-tablewrap.stack thead{display:none}
+  .ui .u-tablewrap.stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .ui .u-tablewrap.stack tr:last-child{border-bottom:0}
+  .ui .u-tablewrap.stack td,.ui .u-prose .u-tablewrap.stack table td{border:0;padding:3px 14px;min-width:0;max-width:none;white-space:normal}
+  .ui .u-tablewrap.stack td:first-child{font-weight:700}
+  .ui .u-tablewrap.stack td:not(:first-child)[data-label]::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink)}
+  .ui .u-tablewrap.stack td:empty{display:none}
+  .ui .u-tablewrap.stack td code,.ui .u-tablewrap.stack td pre{white-space:normal;overflow-wrap:anywhere}
+}
+.ui .u-tablewrap.stack td.sig .sig,.ui .u-tablewrap.stack td.sig code{white-space:normal;overflow-wrap:anywhere}
+.ui .u-tablewrap.stack td{overflow-wrap:anywhere}
