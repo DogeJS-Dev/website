@@ -338,3 +338,7 @@
   .ui .pr-says.top .pr-says-b::before{top:-10px;left:50%;margin:0 0 0 -9px;transform:rotate(135deg)}
   .ui .pr-says-b p,.ui .pr-says.in .pr-says-b p{font-size:clamp(19px,5.2vw,23px)}
 }
+/* Round AD3 (payment links, tip jars, Get started apps only: class .one is used by link/app, tip/app, start/app):
+   the title row lines up with the 640 px form card below it, and on phones "About this tool" sits under the title on every app. */
+.ui .pa-apphead.ap.one{max-width:688px}
+@media(max-width:560px){.ui .pa-apphead.ap.one{flex-direction:column;align-items:flex-start;gap:0;padding-top:28px}.ui .pa-apphead.ap.one .pa-about{min-height:36px}}

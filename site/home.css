@@ -106,3 +106,24 @@
   .ui .hm-x-stage{width:min(100%,320px)}
 }
 @media (prefers-reduced-motion:reduce){.ui .hm-x-coin .ring,.ui .hm-x-word{animation:none}}
+
+/* Round AD3: app icon and name above the Shop heading; icons in the product card titles; even X chips; shorter phone page. */
+.ui .hm-app{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.ui .hm-app img{width:56px;height:56px;border-radius:14px;box-shadow:0 1px 2px rgba(47,34,12,.12),0 6px 16px rgba(47,34,12,.14)}
+.ui .hm-app strong{display:block;font:800 17px/1.2 var(--display);color:var(--ink)}
+.ui .hm-app span span{display:block;font-size:14.5px;color:var(--muted)}
+.ui .hm-cards h3{display:flex;align-items:center;gap:12px}
+.ui .hm-cards h3 .hm-ic{width:36px;height:36px}
+.ui .hm-cards h3 .hm-ic svg{width:19px;height:19px}
+.ui .hm-cards h3 .hm-appic{flex:none;width:36px;height:36px;border-radius:10px}
+.ui .hm-x-chips{max-width:500px}
+@media (max-width:620px){
+  .ui .hm-x-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui .hm-x-chips a{display:flex;justify-content:center;padding:0 10px;font-size:14.5px}
+  .ui #dogecoin .u-grid.c4,.ui #rules .u-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ui #dogecoin .u-grid.c4 .u-card,.ui #rules .u-grid.c4 .u-card{padding:18px 16px}
+  .ui #dogecoin .u-grid.c4 h3,.ui #rules .u-grid.c4 h3{font-size:18px}
+  .ui #dogecoin .u-grid.c4 p,.ui #rules .u-grid.c4 p{font-size:14.5px}
+  .ui .hm-tools a{padding:14px 16px}
+}
+@media (max-width:360px){.ui #dogecoin .u-grid.c4,.ui #rules .u-grid.c4{grid-template-columns:1fr}}

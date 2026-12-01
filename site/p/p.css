@@ -31,3 +31,5 @@
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .ui .lk-by{font-size:14px}.ui .lk-details{margin-top:18px}.ui .lk-details .lk-dl{margin-bottom:10px}
+.ui .lk-invoice:has(.lk-payhost doge-pay) .lk-amountbox.is-doge{display:none}
+.ui .lk-invoice:has(.lk-payhost doge-pay) .lk-amountbox.is-doge+.lk-paywrap{margin-top:20px}

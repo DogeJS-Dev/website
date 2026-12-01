@@ -953,3 +953,153 @@ html.sh-cust-open .ui .sh-app>:not(.sh-customer):not(dialog){visibility:hidden}
 .ui .sh-bulk select{width:auto;flex:0 1 220px;min-width:0}
 .ui .sh-bulk-pct input{width:96px;flex:none}
 .ui .sh-bulk .u-btn{white-space:nowrap}
+/* ---- 0.7: starter catalogues, undo, full screen pages, left-handed ---- */
+.ui .sh-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
+.ui .sh-kind{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px 16px;border-radius:16px;border:1.5px solid var(--sh-line2);background:var(--sh-card);color:var(--sh-ink);text-align:left;cursor:pointer;box-shadow:var(--sh-shadow)}
+.ui .sh-kind:hover{border-color:var(--sh-ink)}
+.ui .sh-kind:focus-visible{outline:3px solid var(--sh-accent);outline-offset:2px}
+.ui .sh-kind-t{font:800 20px var(--display)}
+.ui .sh-kind-p{font:500 15px/1.35 var(--body);color:var(--sh-muted)}
+.ui .sh-kind-n{font:600 13px var(--body);color:var(--sh-muted)}
+.ui .sh-start-skip{width:100%;min-height:56px;font-size:17px}
+.ui .sh-sampleline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--sh-aux);font:500 14px/1.3 var(--body);color:var(--sh-muted)}
+.ui .sh-sampleline .sh-btn{min-height:44px;padding:0 14px;font-size:14px}
+.ui .sh-undo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100vw - 24px));padding:6px 6px 6px 18px;border-radius:14px;background:var(--sh-ink);color:var(--sh-bg);font:600 16px var(--body);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:sh-undo-in .18s ease-out}
+.ui .sh-undo-btn{min-height:44px;min-width:72px;padding:0 16px;border:0;border-radius:10px;background:var(--sh-accent);color:#2F220C;font:800 16px var(--body);cursor:pointer}
+@keyframes sh-undo-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.ui .sh-undo{animation:none}}
+/* full screen: pages of big tiles that fill the screen */
+.ui .sh-till.is-full .sh-items.sh-pager{flex:1 1 0;min-height:0;display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:0;gap:0}
+.ui .sh-till.is-full .sh-items.sh-pager::-webkit-scrollbar{display:none}
+.ui .sh-page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(var(--fc,4),minmax(0,1fr));grid-auto-rows:var(--fh,112px);gap:10px;align-content:start;padding:8px 8px 6px 2px;scroll-snap-align:start;scroll-snap-stop:always}
+.ui .sh-page>.sh-nohits{grid-column:1/-1}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item{min-height:0;height:100%;padding:12px 14px 12px 18px;border-width:1.5px;border-left-width:10px;border-radius:16px;justify-content:space-between}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item-n{font:800 clamp(15px,1.1vw + 10px,24px)/1.18 var(--body);-webkit-line-clamp:3;overflow-wrap:normal;word-break:normal;hyphens:auto}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item-p{font:700 clamp(16px,.8vw + 10px,20px) var(--body);color:var(--sh-ink);opacity:.78}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item-q{top:-6px;right:-6px;min-width:32px;height:32px;line-height:32px;font-size:17px}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-yellow{background:color-mix(in srgb,var(--c-yellow-s) 30%,var(--sh-card))}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-green{background:color-mix(in srgb,var(--c-green-s) 24%,var(--sh-card))}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-blue{background:color-mix(in srgb,var(--c-blue-s) 22%,var(--sh-card))}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-red{background:color-mix(in srgb,var(--c-red-s) 22%,var(--sh-card))}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-purple{background:color-mix(in srgb,var(--c-purple-s) 22%,var(--sh-card))}
+.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-grey{background:color-mix(in srgb,var(--c-grey-s) 22%,var(--sh-card))}
+.ui .sh-pagenav{display:flex;align-items:center;justify-content:center;gap:14px;min-height:48px}
+.ui .sh-pagenav[hidden]{display:none}
+.ui .sh-pagebtn{min-width:56px;min-height:44px;border-radius:12px;border:1.5px solid var(--sh-line2);background:var(--sh-card);color:var(--sh-ink);font:800 24px/1 var(--body);cursor:pointer}
+.ui .sh-pagebtn:disabled{opacity:.3;cursor:default}
+.ui .sh-dots{display:flex;gap:8px}
+.ui .sh-dots i{width:9px;height:9px;border-radius:50%;background:var(--sh-line2)}
+.ui .sh-dots i.on{background:var(--sh-ink);transform:scale(1.25)}
+/* the slim bar: the lines of the sale with "−", the total and Charge */
+.ui .sh-fstrip{flex:1 1 auto;min-width:0;min-height:52px;align-items:center;display:flex;gap:8px;margin:0;padding:2px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.ui .sh-fstrip::-webkit-scrollbar{display:none}
+.ui .sh-fchip{flex:0 0 auto;display:flex;align-items:stretch;min-height:48px;border-radius:12px;border:1.5px solid var(--sh-line2);background:var(--sh-card);overflow:hidden}
+.ui .sh-fchip-minus{min-width:44px;border:0;border-right:1px solid var(--sh-line);background:var(--sh-aux);color:var(--sh-ink);font:800 20px var(--body);cursor:pointer}
+.ui .sh-fchip-t{min-height:44px;max-width:220px;padding:0 14px;border:0;background:none;color:var(--sh-ink);font:600 15px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ui .sh-fstrip-empty{align-self:center;padding:0 8px;font:500 15px var(--body);color:var(--sh-muted);white-space:nowrap}
+.ui .sh-fullbar .sh-fullbar-total{flex:0 0 auto}
+@media (max-width:640px){.ui .sh-fullbar{flex-wrap:wrap;row-gap:8px}
+.ui .sh-fstrip{order:-1;flex:1 0 100%}
+.ui .sh-fullbar-cart{min-height:52px}
+.ui .sh-fullbar .sh-fullbar-total{display:none}
+.ui .sh-fullbar-charge{flex:1;min-width:0;min-height:56px}}
+@media (orientation:landscape) and (max-height:500px){.ui .sh-fullbar{flex-wrap:nowrap}
+.ui .sh-fstrip{order:0;flex:1 1 auto}}
+/* Left-handed: the sale and Charge on the left, the items on the right (mirrors every layout) */
+.ui .sh-app.is-left .sh-till,.ui .sh-app.is-left .sh-fullbar{direction:rtl}
+.ui .sh-app.is-left .sh-till>*,.ui .sh-app.is-left .sh-fullbar>*{direction:ltr}
+@media (max-width:560px){.ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item{padding:10px 8px 10px 12px;border-left-width:7px}}
+/* calm "checking paused": a quiet line that says what to do, no warning colours */
+.ui .sh-checkline.is-paused{color:var(--sh-ink);background:var(--sh-aux);border-radius:12px;padding:8px 12px}
+.ui .sh-checkline.is-paused .sh-dot,.ui .sh-checkline.is-manual .sh-dot{background:var(--sh-line2)}
+.ui .sh-pill.is-paused{background:var(--sh-aux);color:var(--sh-ink)}
+.ui .sh-pill.is-paused::before{background:var(--sh-muted)}
+/* customer screen: logo, the three steps, the shop's own thank-you line */
+.ui .sh-c-logo{width:56px;height:56px;object-fit:contain;border-radius:12px;flex:none}
+.ui .sh-c-head{gap:14px}
+.ui .sh-steps{display:flex;gap:6px;margin:14px 0 4px;padding:0;list-style:none;flex-wrap:wrap}
+.ui .sh-steps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--sh-aux);color:var(--sh-muted);font:600 15px var(--body)}
+.ui .sh-step-dot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sh-card);border:1.5px solid var(--sh-line2);font:800 13px var(--body)}
+.ui .sh-steps li.is-now{background:var(--sh-ink);color:var(--sh-bg)}
+.ui .sh-steps li.is-now .sh-step-dot{background:var(--sh-accent);border-color:var(--sh-accent);color:#2F220C}
+.ui .sh-steps li.is-done{color:var(--sh-okink);background:var(--sh-okbg)}
+.ui .sh-steps li.is-done .sh-step-dot{background:var(--sh-ok);border-color:var(--sh-ok);color:#fff}
+.ui .sh-c-msg{margin:10px 0 0;font:600 22px/1.3 var(--body);color:var(--sh-ink);text-align:center}
+/* Settings: logo, Advanced */
+.ui .sh-s-logo{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+.ui .sh-s-logoimg,.ui .sh-s-logonone{width:64px;height:64px;flex:none;border-radius:14px;object-fit:contain;background:var(--sh-aux);border:1.5px dashed var(--sh-line2)}
+.ui .sh-s-logonone{display:grid;place-items:center;font:700 26px var(--body);color:var(--sh-muted)}
+.ui .sh-s-logot{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ui .sh-s-logot small{color:var(--sh-muted)}
+.ui .sh-s-adv{margin:18px 0 0;border-top:1px solid var(--sh-line)}
+.ui .sh-s-advsum{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 0 10px 28px;position:relative;cursor:pointer;list-style:none}
+.ui .sh-s-advsum::-webkit-details-marker{display:none}
+.ui .sh-s-advsum::before{content:"›";position:absolute;left:6px;top:50%;transform:translateY(-50%);font:800 22px var(--body);transition:transform .15s}
+.ui .sh-s-adv[open]>.sh-s-advsum::before{transform:translateY(-50%) rotate(90deg)}
+.ui .sh-s-advsum b{font:800 18px var(--display)}
+.ui .sh-s-advsum small{color:var(--sh-muted)}
+@media (prefers-reduced-motion:reduce){.ui .sh-s-advsum::before{transition:none}}
+/* customer display window (second screen of this computer) */
+.sh-display-root{min-height:100vh}
+.ui .sh-d{min-height:100vh;display:flex;flex-direction:column;background:var(--sh-bg);color:var(--sh-ink)}
+.ui .sh-d-head{display:flex;align-items:center;gap:16px;padding:24px 32px}
+.ui .sh-d-head b{display:block;font:800 30px var(--display)}
+.ui .sh-d-head small{color:var(--sh-muted);font:500 17px var(--body)}
+.ui .sh-d-logo{width:72px;height:72px;object-fit:contain;border-radius:16px}
+.ui .sh-d-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 40px 48px;text-align:center}
+.ui .sh-d-body.is-pay{flex-direction:row;gap:56px}
+.ui .sh-d-qr{width:min(46vw,62vh);padding:22px;background:#fff;border-radius:24px;box-shadow:var(--sh-shadow)}
+.ui .sh-d-qr svg{display:block;width:100%;height:auto}
+.ui .sh-d-info{text-align:left}
+.ui .sh-d-amount{margin:0;font:800 clamp(44px,7vw,96px)/1 var(--display)}
+.ui .sh-d-doge{margin:10px 0 0;font:600 clamp(20px,2.4vw,30px) var(--mono)}
+.ui .sh-d-sub{margin:8px 0 0;font:500 clamp(18px,2vw,26px)/1.35 var(--body);color:var(--sh-muted)}
+.ui .sh-d-welcome{margin:0;font:800 clamp(48px,8vw,110px)/1 var(--display)}
+.ui .sh-d-biglogo{width:min(30vw,220px);height:auto;border-radius:28px}
+.ui .sh-d-lines{width:min(720px,90vw);margin:0;padding:0;list-style:none;font:600 clamp(20px,2.2vw,30px) var(--body)}
+.ui .sh-d-lines li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--sh-line)}
+.ui .sh-d-total{display:flex;justify-content:space-between;width:min(720px,90vw);margin:16px 0 0;font:800 clamp(32px,4vw,56px) var(--display)}
+.ui .sh-d-wait{margin:auto;text-align:center;color:var(--sh-muted);font:500 20px var(--body);max-width:520px;padding:24px}
+.ui .sh-d-coin{border-radius:22px}
+@media (max-width:800px){.ui .sh-d-body.is-pay{flex-direction:column;gap:20px}.ui .sh-d-info{text-align:center}.ui .sh-d-qr{width:min(80vw,46vh)}}
+/* receipts: the item table spans the paper (the price sits at the right edge), logo on top */
+.rc-items{width:100%;border-collapse:collapse}
+.rc-sums{width:100%;border-collapse:collapse}
+.rc-logo{display:block;max-width:120px;max-height:64px;margin:0 auto 8px;object-fit:contain}
+.rc-taxno{font-size:12px}
+/* the app icon's purple, only around the icon itself where Shop asks to be installed */
+.ui .sh-app{--sh-icon:#8D2CD5;--sh-iconbg:#F3E8FC}
+:root[data-theme=dark] .ui .sh-app{--sh-iconbg:#2A1838}
+.ui .sh-installcard{border-color:color-mix(in srgb,var(--sh-icon) 45%,var(--sh-line2));background:linear-gradient(100deg,var(--sh-iconbg),var(--sh-card) 46%)}
+.ui .sh-installcard-ic,.ui .sh-installfirst .sh-installcard-ic{box-shadow:0 0 0 3px var(--sh-card),0 0 0 5px color-mix(in srgb,var(--sh-icon) 55%,transparent),0 6px 16px rgba(80,20,120,.18)}
+.ui .sh-ranges{display:flex;gap:8px;margin:10px 0 0}
+.ui .sh-ranges .sh-btn{flex:1;min-height:48px}
+.ui .sh-lastbackup .u-btn{margin-left:6px;vertical-align:middle}
+.rc-items .rc-n{width:100%}
+/* tile names never squeeze under the price (two lines fit; the tile grows) */
+.ui .sh-item>.sh-item-n{flex-shrink:0}
+.rc-sums td[colspan]{white-space:normal}
+.ui .sh-s-logot .sh-opt{margin-left:6px}
+@media (max-width:560px){.ui .sh-c-logo{width:40px;height:40px;border-radius:10px}
+.ui .sh-c-head{gap:10px}
+.ui .sh-steps{justify-content:center;flex-wrap:nowrap}
+.ui .sh-steps li:not(.is-now)>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ui .sh-steps li:not(.is-now){padding:6px}}
+.ui .sh-app.is-left .sh-till>.sh-fullbar{direction:rtl}
+/* a phone held sideways in full screen: less above the tiles */
+@media (orientation:landscape) and (max-height:500px){.ui .sh-till.is-full .sh-items-head{min-height:44px;margin:0 0 2px}
+.ui .sh-till.is-full .sh-items-head .sh-eyebrow{display:none}
+.ui .sh-till.is-full .sh-sampleline{display:none}
+.ui .sh-till.is-full .sh-pagenav{min-height:44px}
+.ui .sh-till.is-full .sh-items-empty.is-tip{display:none}}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-yellow{background:color-mix(in srgb,var(--c-yellow-s) 15%,var(--sh-card))}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-green{background:color-mix(in srgb,var(--c-green-s) 17%,var(--sh-card))}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-blue{background:color-mix(in srgb,var(--c-blue-s) 20%,var(--sh-card))}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-red{background:color-mix(in srgb,var(--c-red-s) 18%,var(--sh-card))}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-purple{background:color-mix(in srgb,var(--c-purple-s) 20%,var(--sh-card))}
+:root[data-theme=dark] .ui .sh-till.is-full .sh-items.sh-pager .sh-page .sh-item.c-grey{background:color-mix(in srgb,var(--c-grey-s) 16%,var(--sh-card))}
+.ui .sh-fchip-repeat{font-weight:800;padding:0 18px}
+.ui .sh-salepane:has(.sh-paid){background:var(--sh-okbg);border-color:transparent}
+.rc-items .rc-n{padding-left:6px}
+@media (max-width:560px){.ui .sh-c-brand{min-width:0;flex:1 1 auto}
+.ui .sh-c-shop{white-space:normal;overflow:visible;text-overflow:clip;font-size:18px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}

@@ -441,3 +441,7 @@
 }
 .ui #verify-box label{display:block;margin-top:14px}
 .ui #verify-box .xp-h+label{margin-top:0}
+/* Round AD3: no empty band between the tool and the two links under it. */
+.ui.xk-app .ap-wrap,.ui .xk-app .ap-wrap{padding-bottom:8px}
+.ui .xh-hero{overflow-x:clip}
+@media (max-width:980px){.ui .xh-how{grid-template-columns:minmax(0,1fr)}}

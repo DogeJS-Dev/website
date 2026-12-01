@@ -1,7 +1,7 @@
 {
   "name": "@dogejs/wallet",
-  "version": "0.13.1",
-  "buildHash": "42a5b38019e0d2482140be6367ac9d1341c7993745897ed812a1360d7a62e90f",
+  "version": "0.14.0",
+  "buildHash": "bde1c440f1f96060ad2a9831a1a1ec80b284651d3b5b39d68915415bff24005c",
   "buildHashRule": "SHA-256 of the sorted lines \"<sha256>  <path>\\n\" (sha256sum format) for every file listed in \"files\". sw.js, SHA256SUMS and build-info.json are not included; sw.js embeds buildHash.",
   "verify": "cd wallet/app && sha256sum -c SHA256SUMS   (then compare buildHash with the value published in the DogeJS repository)",
   "files": {
@@ -9,13 +9,13 @@
       "bytes": 17003,
       "sha256": "1d382e944912e92d5e89181ad44fb7306700de36f3c48ce7123f4ca24a0c5482"
     },
-    "app-7c36d11c5ada.css": {
-      "bytes": 52948,
-      "sha256": "7c36d11c5ada63fcfd33b6ec56391c861528f7850c3f8dd25afe021dad1784df"
+    "app-25f66ed2f01b.css": {
+      "bytes": 55476,
+      "sha256": "25f66ed2f01b6ffadad6c909d4aa89de8f11c6272b07b2de1b20afdb3bf63462"
     },
-    "app-cf8c4146058f.js": {
-      "bytes": 721027,
-      "sha256": "cf8c4146058fe93968c308d5e6f2fc4a31cd48056cef962ad31d914a246c4a24"
+    "app-47078427354e.js": {
+      "bytes": 722971,
+      "sha256": "47078427354ede9a7074beeac35b807cc2ce7e65f05cb75e6e7a304fe1d4ee1f"
     },
     "icons/coin-128.png": {
       "bytes": 19428,
@@ -26,32 +26,32 @@
       "sha256": "28f8ef90ffd194b6d413437ae95dafc812af93393906eff767eb316f6e466068"
     },
     "icons/icon-180.png": {
-      "bytes": 4890,
-      "sha256": "cde8a7f35b6ca7942d77ec5c9bead1361157bcc66a4b9a07835cd92fac07f5f5"
+      "bytes": 43425,
+      "sha256": "7d20190fccd39bed3dbcc8dc2cb2d821283c3bc407aaa3f665a809c2f8f5668b"
     },
     "icons/icon-192.png": {
-      "bytes": 6828,
-      "sha256": "1a99ddb0e85b505a027cffb7840283916283fa3855901d3781774f296b4d1178"
+      "bytes": 54584,
+      "sha256": "ab53680cfd1eb93c42e9f65ab3e4136cb29b5f7069a205d9f3c5891daae987ea"
     },
     "icons/icon-32.png": {
-      "bytes": 1060,
-      "sha256": "4da88ea35285d74e59df99f0b8ab18142d8b146364f3cf78cd6735d74f97c5b5"
+      "bytes": 2854,
+      "sha256": "531ca2be5b5785834693265871c03a588015f5301e571d83c22e7ad3539a0132"
     },
     "icons/icon-512.png": {
-      "bytes": 19086,
-      "sha256": "356d3857c298c582c4022d1e005967a796db67bda64fa18260cd1a255813bcb2"
+      "bytes": 305204,
+      "sha256": "0d1cc32fcfa50a805fa7f98f5440c10c127d74c31b755b9dba26dba6189d3f83"
     },
     "icons/icon-maskable-512.png": {
-      "bytes": 9452,
-      "sha256": "876e093bff198c5e1c7744a75a233a0b55ebaba00913b40e952aa6a5a1698bba"
+      "bytes": 267542,
+      "sha256": "29f39cad02320ed9d0848d919e0e3077a9893fa833b4431982c73223c0ec01a7"
     },
     "icons/icon.svg": {
-      "bytes": 281,
-      "sha256": "fca4df734ffd5f5d1338a1d8fe3ae8a121b1f57f96219190e91219f4c00ba85e"
+      "bytes": 117876,
+      "sha256": "853098efaea482c8b7e2b686b50319510434853f17f6cf59518d3cfda348902f"
     },
     "index.html": {
       "bytes": 4039,
-      "sha256": "62132b31f0e2d3e54d919da7ba3cc9fea179ec918eab646cf73491c6d9f02ed6"
+      "sha256": "32d2de0bafd6af6841f902cd2b0d1aa32b49067d16e6007a914705ae1f4147e7"
     },
     "locales/ar-87429ead58be.json": {
       "bytes": 160716,
@@ -112,11 +112,11 @@
   },
   "sw.js": {
     "bytes": 9901,
-    "sha256": "ec0c9659372f1e168e3ad20a32f183a1841a5f5510bfe9ef7a79b9863b0299fe"
+    "sha256": "6de8bc6545c351717874a59610f711009ddc88ace881e41fe704b0ca178388ab"
   },
   "subresourceIntegrity": {
-    "app-cf8c4146058f.js": "sha384-E9Pbzi4Xf4P4aLB7Je9uduqlR4ugCnbxoWnBE9BTkW1nvGB/hU8VHRUYl4lUB39L",
-    "app-7c36d11c5ada.css": "sha384-/VAY2BWBWVatD3BTaQqlYR+16cz/Tn+E2EWqPLdrtBPygx/hsUITFg6dlSvcU9CD"
+    "app-47078427354e.js": "sha384-EHSiQsHCbXhpQltVJQSZMgQk+OjnetYOqbbdL5qXQTNU75KXV2UR/D1LUjKg/Kce",
+    "app-25f66ed2f01b.css": "sha384-5cHggradiNuNDaZTT4NPkUQEFpiuvJKEumEed5OE2hkYqQIM9u+NF+gYUregGO2f"
   },
   "verifyWorker": {
     "path": "verify-worker-bc4ef4794f39.js",
@@ -128,62 +128,62 @@
     "ar": {
       "file": "locales/ar-87429ead58be.json",
       "sha256": "87429ead58be0eb05be1d5ab19af16926605191c4e66693d2eff5e237f5aa937",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "bn": {
       "file": "locales/bn-10cc1db455ee.json",
       "sha256": "10cc1db455eebc8e52a75cea482b086b989ea0ce81d7d09bb20005d2368ca542",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "de": {
       "file": "locales/de-9e6a8d05e64d.json",
       "sha256": "9e6a8d05e64d73fce554df42605b666dfaa724cd646e972b0bda20367bcaad42",
-      "coverage": 0.9993
+      "coverage": 0.9967
     },
     "es": {
       "file": "locales/es-455bd260b631.json",
       "sha256": "455bd260b63163b65d04ed16e313d95f9e2dc216d2cc552f355a0dc65032d92c",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "fr": {
       "file": "locales/fr-1277d3c28343.json",
       "sha256": "1277d3c283439e0fc00e400b2a22fbdb733232def14de6cc4c8bc0499e94359e",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "hi": {
       "file": "locales/hi-f4bd15bf98bf.json",
       "sha256": "f4bd15bf98bf5faca42e019b8e56eb8a359a1356e54192cea78aba127f90dc60",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "id": {
       "file": "locales/id-c5c0897fcdb6.json",
       "sha256": "c5c0897fcdb61b65a82590edba4c1390f51746874fcd3fcdea6147d0b17e5e02",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "ja": {
       "file": "locales/ja-fd46cabafbb8.json",
       "sha256": "fd46cabafbb8ad8b2b63d4a4605fd032fbd6e8450f5b650ecff7fc9d6f477bd6",
-      "coverage": 0.9993
+      "coverage": 0.9967
     },
     "pt": {
       "file": "locales/pt-eb81941a3cc0.json",
       "sha256": "eb81941a3cc0c332c5e7872643317d8482b32f1f8dbfbff1a8f188457fcd47df",
-      "coverage": 0.9993
+      "coverage": 0.9967
     },
     "ru": {
       "file": "locales/ru-21ee378920d2.json",
       "sha256": "21ee378920d251b86647500b93f16bb77f978b80aea8251dae3c3ad3a44541b4",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "ur": {
       "file": "locales/ur-4113a768eccc.json",
       "sha256": "4113a768ecccccb28a398803b63b7f1eb4846a083408a8d1d8b119a96b4beb49",
-      "coverage": 1
+      "coverage": 0.9974
     },
     "zh": {
       "file": "locales/zh-c6b6e96efd25.json",
       "sha256": "c6b6e96efd2514c3080fc7d3c3003123371486bc2dec9627f40a46fd05cbef1c",
-      "coverage": 1
+      "coverage": 0.9974
     }
   },
   "localesNote": "Translations (0.13.0): fetched only when chosen, from this site; the app accepts a file only if its SHA-256 matches the value compiled into app-*.js, and the service worker caches it on first use."

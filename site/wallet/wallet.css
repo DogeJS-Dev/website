@@ -19,3 +19,10 @@
 .ui .u-prose .u-steps>li+li{margin-top:0}
 @media (max-width:620px){.ui .wl-phones{gap:12px}.ui .wl-phones .u-phone{border-width:6px;border-radius:24px}}
 .ui .u-doc>*{min-width:0}
+/* Round AD (wallet 0.14.0): "Speaks your language". The chips are generated from the built wallet by
+   tools/capture/wallet_languages.py; the picture is four phones composed by tools/capture/wallet_main.py langs. */
+.ui .wl-langs-shot{width:100%;max-width:620px;height:auto;display:block}
+.ui .wl-langs{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ui .wl-langs li{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);font:600 14.5px/1.35 var(--body);color:var(--ink)}
+.ui .wl-langs li:is(:lang(hi),:lang(bn)){font-size:16px}
+.ui .wl-langs-fix{margin-top:16px;color:var(--muted);font-size:15.5px}

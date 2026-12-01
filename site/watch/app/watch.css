@@ -210,3 +210,14 @@
 .ui .wa-dayhead{list-style:none;font:800 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ap-mute,#6b5a2a);padding:16px 0 4px;border-top:0}
 .ui .wa-actlist .wa-dayhead:first-child{padding-top:2px}
 .ui .wa-dayhead+.wa-act{border-top:0}
+/* Round AD3: first screen as narrow as the other apps' forms; bar status when a read failed; one privacy line at a time. */
+main.watch.ui:has(.wa-app.is-empty) .pa-apphead,.ui .wa-wrap:has(.wa-app.is-empty){max-width:688px}
+.ui .wa-app.is-empty{padding:28px}
+.ui .wa-app.is-empty .ap-one{padding:0;margin:0}
+.ui .wa-first-bar{display:flex;justify-content:flex-end;margin-top:6px}
+.ui .wa-chip.is-warn::before{background:#C77700}
+.ui .wa-app:has(#wa-free-note) .wa-priv{display:none}
+@media(max-width:560px){main.watch.ui .pa-apphead{flex-direction:column;align-items:flex-start;gap:0;padding-top:28px}main.watch.ui .pa-apphead .pa-about{min-height:36px}.ui .wa-app.is-empty{padding:20px}}
+/* Round AD3: while loading, the first screen's width and height are kept, so it does not jump for a first visit. */
+main.watch.ui:has(.ap-loading) .pa-apphead,.ui .wa-wrap:has(.ap-loading){max-width:688px}
+.ui .wa-wrap .ap-loading{min-height:330px}

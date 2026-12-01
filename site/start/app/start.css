@@ -18,3 +18,4 @@
 .ui .st-codecol .u-code pre{font-size:13px}
 .ui .ap-one .pg-pick{opacity:.9;min-height:72px}
 .ui .ap-one .pg-pick:not([aria-checked="true"]){border-color:var(--line)}
+.ui .st-copied:empty{display:none}
