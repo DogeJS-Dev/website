@@ -8,26 +8,26 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/tip/">
-<link rel="icon" href="../../images/favicon.png?v=202612011039">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011039">
+<link rel="icon" href="../../images/favicon.png?v=202612011234">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011234">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202612011039">
-<link rel="stylesheet" href="../../ui.css?v=202612011039">
-<link rel="stylesheet" href="../../docs.css?v=202612011039">
-<link rel="stylesheet" href="../../apps.css?v=202612011039">
-<link rel="stylesheet" href="../../product.css?v=202612011039">
-<link rel="stylesheet" href="../../link/link.css?v=202612011039">
-<link rel="stylesheet" href="tip.css?v=202612011039">
+<link rel="stylesheet" href="../../styles.css?v=202612011234">
+<link rel="stylesheet" href="../../ui.css?v=202612011234">
+<link rel="stylesheet" href="../../docs.css?v=202612011234">
+<link rel="stylesheet" href="../../apps.css?v=202612011234">
+<link rel="stylesheet" href="../../product.css?v=202612011234">
+<link rel="stylesheet" href="../../link/link.css?v=202612011234">
+<link rel="stylesheet" href="tip.css?v=202612011234">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -45,6 +45,7 @@
                 <li><a href="../../donate/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
                 <li><a href="../../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
                 <li><a href="../../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+                <li><a href="../../shopify/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
               </ul>
             </div>
           </details>
@@ -75,105 +76,143 @@
 
 <main id="top" class="ui">
 
-  <div class="u-wrap pa-apphead ap one">
-    <h1>Make a tip jar</h1>
+  <div class="u-wrap fx-head one">
+    <div>
+      <h1>Make a tip jar</h1>
+      <p class="fx-head-sub">A page where fans tip in DOGE, with preset amounts and a goal bar.</p>
+    </div>
     <a class="pa-about" href="../">About this tool</a>
   </div>
 
-  <div class="u-wrap ap-wrap" id="make">
-    <section class="u-card ap-one" aria-label="Make a tip page">
-      <div class="ap-field">
-        <label class="ap-lab" for="addr">Your Dogecoin address</label>
-        <input type="text" id="addr" class="ap-big" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="D..." aria-describedby="addr-state">
-        <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite">Tips will arrive at this address.</p>
-      </div>
-      <div class="ap-field">
-        <label class="ap-lab" for="title">Title</label>
-        <input type="text" id="title" maxlength="60" autocomplete="off" placeholder="Coffee fund">
-        <p class="u-help ap-state" id="title-state">The big heading on your page.</p>
-      </div>
-      <div class="ap-field">
-        <label class="ap-lab" for="goal">Goal in DOGE <span class="ap-opt">optional</span></label>
-        <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" aria-describedby="goal-state">
-        <p class="u-help ap-state" id="goal-state">Leave blank for no goal.</p>
-      </div>
-      <div class="ap-bar">
-        <div class="ap-left"><button type="button" class="u-btn" id="create" disabled>Create tip page</button></div>
-        <button type="button" class="ap-gear" id="adv-open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Advanced</button>
-      </div>
-    </section>
+  <div class="u-wrap fx-app one" id="make">
+    <div class="fx-main">
+      <section class="u-card ap-one fx-card" aria-label="Make a tip page">
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span>Where tips go</span></h2>
+          <div class="fx-field ap-field" data-fx-addr>
+            <label class="fx-lab ap-lab" for="addr">Your Dogecoin address</label>
+            <div class="fx-control" data-i="wallet">
+              <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" aria-describedby="addr-state">
+              <span class="fx-tools"><button type="button" class="fx-tool" data-i="paste" data-fx-paste hidden aria-label="Paste the address from the clipboard" data-fx-paste-fail="This browser would not paste here. Press and hold in the box, then Paste."><span class="fx-tl">Paste</span></button><button type="button" class="fx-tool" data-i="scan" data-fx-scan hidden aria-label="Scan an address QR code with the camera" data-fx-scan-title="Point the camera at the address QR code" data-fx-scan-cancel="Cancel" data-fx-scan-none="That code is not a Dogecoin address." data-fx-scan-nocam="The camera could not be opened. Paste the address instead."><span class="fx-tl">Scan</span></button></span>
+              <span class="fx-mark" aria-hidden="true"></span>
+            </div>
+            <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite">Tips will arrive at this address.</p>
+          </div>
+        </div>
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">2</span><span>Your page</span></h2>
+          <div class="fx-field ap-field">
+            <label class="fx-lab ap-lab" for="title">Title</label>
+            <div class="fx-control is-big" data-i="tag"><input type="text" id="title" maxlength="60" data-fx-count="{n} left" autocomplete="off" placeholder="Coffee fund" aria-describedby="title-state"></div>
+            <p class="u-help ap-state" id="title-state">The big heading on your page.</p>
+          </div>
+        </div>
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">3</span><span>Goal</span> <span class="fx-sec-opt">optional</span></h2>
+          <div class="fx-field ap-field">
+            <label class="ap-sr" for="goal">Goal in DOGE</label>
+            <div class="fx-control" data-i="target"><input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" aria-describedby="goal-state"><span class="fx-unit-fixed" aria-hidden="true">DOGE</span></div>
+            <p class="u-help ap-state" id="goal-state">Leave blank for no goal.</p>
+          </div>
+        </div>
+        <div class="fx-actions ap-bar">
+          <div class="ap-left"><button type="button" class="u-btn fx-go" id="create" disabled>Create tip page</button></div>
+          <button type="button" class="ap-gear" id="adv-open" data-fx-badge-for="adv-modal" data-fx-badge-label="{n} set"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="fx-gl">More options</span></button>
+        </div>
+      </section>
 
-    <section class="u-card ap-result" id="result" aria-labelledby="h-res" hidden>
-      <h2 id="h-res"><span class="ap-ck" aria-hidden="true"></span>Your tip page is ready</h2>
-      <div class="lk-out">
-        <div class="lk-outmain">
-          <label class="ap-sr" for="out-url">Your link</label>
-          <input type="text" id="out-url" readonly spellcheck="false" aria-describedby="copied">
-          <div class="u-row lk-pad">
-            <button type="button" class="u-btn ap-copy" id="copy">Copy link</button>
-            <button type="button" class="u-btn alt" id="share" hidden>Share</button>
-          </div>
-          <div class="lk-acts" role="group" aria-label="More ways to share"><a class="lk-act" data-i="open" id="preview" target="_blank" rel="noopener" aria-disabled="true">Preview</a><a class="lk-act" data-i="mail" id="send-email" href="#">Email it</a><a class="lk-act" data-i="sms" id="send-sms" href="#">Text it</a><button type="button" class="lk-act" data-i="qr" id="qr-png">Download QR</button></div>
-          <p class="ap-copied" id="copied" role="status" aria-live="polite"></p>
-          <p class="u-help" id="keep-note"></p>
-          <p class="ap-calm lk-reuse">Your tip page takes as many tips as people like to send. Share the same link everywhere.</p>
-          <p class="ap-calm" id="server-note"><span id="server-note-t"></span> <button type="button" class="ap-textbtn" id="server-change">Change</button></p>
-        </div>
-        <div class="lk-qrcol"><div class="ap-qr" id="qr" role="img" aria-label="QR code of your page"></div></div>
-      </div>
-      <details class="ap-where">
-        <summary>Embed on your site or print a sign</summary>
-        <div class="lk-more">
+      <section class="u-card ap-result fx-ready" id="result" aria-labelledby="h-res" hidden>
+        <div class="fx-ready-h"><span class="ap-ck" aria-hidden="true"></span><div><h2 id="h-res">Your tip page is ready</h2><p>Put the link in your bio, or print the QR code for your counter.</p></div></div>
+        <div class="fx-ready-grid">
           <div>
-            <h3 class="lk-h3">Embed on your site</h3>
-            <p class="u-help">A "Tip in DOGE" button that opens the payment window on your own page.</p>
-            <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="embed-code" tabindex="0">&lt;script src="https://dogejs.com/pay.js" defer&gt;&lt;/script&gt;
+            <div class="fx-linkbox">
+              <label class="ap-sr" for="out-url">Your link</label>
+              <input type="text" id="out-url" readonly spellcheck="false" aria-describedby="copied">
+              <button type="button" class="u-btn fx-copy ap-copy" id="copy">Copy link</button>
+            </div>
+            <p class="ap-copied" id="copied" role="status" aria-live="polite"></p>
+            <div class="fx-tiles" role="group" aria-label="More ways to share"><button type="button" class="fx-tile" data-i="share" id="share" hidden>Share</button><a class="fx-tile" data-i="open" id="preview" target="_blank" rel="noopener" aria-disabled="true">Preview</a><a class="fx-tile" data-i="mail" id="send-email" href="#">Email it</a><a class="fx-tile" data-i="sms" id="send-sms" href="#">Text it</a></div>
+            <div class="fx-notes">
+              <p class="u-help" id="keep-note"></p>
+              <p class="ap-calm lk-reuse">Your tip page takes as many tips as people like to send. Share the same link everywhere.</p>
+              <p class="ap-calm" id="server-note"><span id="server-note-t"></span> <button type="button" class="ap-textbtn" id="server-change">Change</button></p>
+            </div>
+          </div>
+          <div class="fx-qrcard"><div class="ap-qr" id="qr" role="img" aria-label="QR code of your page"></div><span>Scan to tip</span><button type="button" class="u-btn alt sm fx-ico" data-i="download" id="qr-png">Download QR</button></div>
+        </div>
+        <div class="fx-acc">
+          <details>
+            <summary><span class="fx-sum-i" data-i="code" aria-hidden="true"></span><span class="fx-sum-t"><span>Put it on your website</span><small>For your own website or blog</small></span></summary>
+            <div class="fx-acc-in">
+              <p class="u-help">A "Tip in DOGE" button that opens the payment window on your own page.</p>
+              <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="embed-code" tabindex="0">&lt;script src="https://dogejs.com/pay.js" defer&gt;&lt;/script&gt;
 &lt;doge-pay mode="button" button-label="Tip in DOGE" address="YOUR ADDRESS"&gt;&lt;/doge-pay&gt;</code></pre></div>
-            <p class="u-row lk-pad"><button type="button" class="u-btn alt" id="copy-embed">Copy code</button></p>
-          </div>
-          <div>
-            <h3 class="lk-h3">Print a sign</h3>
-            <p class="u-help">A sign with a large QR code that opens your tip page. Pick the paper.</p>
-            <p class="lk-pad"><label class="ap-sr" for="sheet-size">Paper size</label><select id="sheet-size"><option value="a6">A6 table tent</option><option value="a5">A5 sign</option><option value="a4">A4 poster</option><option value="letter">US Letter poster</option><option value="card">Small card (55 x 85 mm)</option></select></p>
-            <p class="u-row lk-pad"><button type="button" class="u-btn alt" id="print-poster">Print sign</button></p>
-          </div>
+              <p class="fx-row"><button type="button" class="u-btn alt sm" id="copy-embed">Copy code</button></p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="fx-sum-i" data-i="print" aria-hidden="true"></span><span class="fx-sum-t"><span>Print a sign</span><small>Table tent, poster or a small card</small></span></summary>
+            <div class="fx-acc-in">
+              <p class="u-help">A sign with a large QR code that opens your tip page. Pick the paper.</p>
+              <div class="fx-row"><label class="ap-sr" for="sheet-size">Paper size</label><div class="fx-control"><select id="sheet-size"><option value="a6">A6 table tent</option><option value="a5">A5 sign</option><option value="a4">A4 poster</option><option value="letter">US Letter poster</option><option value="card">Small card (55 x 85 mm)</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print-poster">Print sign</button></div>
+            </div>
+          </details>
         </div>
-      </details>
-    </section>
-    <p class="ap-quiet"><button type="button" class="ap-textbtn" id="mine-open">My pages</button> &middot; Asking for a set amount? <a href="../../link/app/">Make a payment link</a>.</p>
+      </section>
+      <p class="ap-quiet fx-quiet"><button type="button" class="ap-textbtn fx-ico" data-i="list" id="mine-open">My pages</button> <span aria-hidden="true">&middot;</span> Asking for a set amount? <a href="../../link/app/">Make a payment link</a></p>
+    </div>
   </div>
 
-  <dialog class="u-modal" id="adv-modal" aria-labelledby="adv-title">
-    <div class="m-head"><h3 id="adv-title">Advanced</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
+  <dialog class="u-modal fx-dlg" id="adv-modal" aria-labelledby="adv-title">
+    <div class="m-head"><h3 id="adv-title">More options</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
     <div class="m-body">
-      <label for="message">Short message <span class="ap-opt">optional</span></label>
-      <input type="text" id="message" maxlength="200" autocomplete="off" placeholder="Thanks for keeping the lights on.">
-      <span class="lk-lab" id="chips-l" style="margin-top:14px">Suggested amounts in DOGE</span>
-      <div class="lk-chips3" role="group" aria-labelledby="chips-l"><label class="ap-sr" for="chip1">First amount</label><input type="text" id="chip1" inputmode="decimal" value="5"><label class="ap-sr" for="chip2">Second amount</label><input type="text" id="chip2" inputmode="decimal" value="10"><label class="ap-sr" for="chip3">Third amount</label><input type="text" id="chip3" inputmode="decimal" value="50"></div>
-      <p class="u-help ap-state" id="chip-state">Shown as three buttons on your page.</p>
-      <span class="lk-lab" id="pal-l" style="margin-top:14px">Colour</span><div class="lk-palette" id="palette" role="radiogroup" aria-labelledby="pal-l"></div>
-      <label for="initial">Badge letter <span class="ap-opt">one letter</span></label>
-      <input type="text" id="initial" maxlength="2" autocomplete="off" placeholder="C" class="lk-initial">
-      <div class="u-set lk-set"><div><b>Count earlier tips</b><small>Include what this address received before today</small></div><input type="checkbox" class="u-switch" id="early" aria-label="Include earlier payments to this address"></div>
-      <label for="server">Server that reads the progress bar <span class="ap-opt">optional</span></label>
-      <input type="text" id="server" autocomplete="off" spellcheck="false" placeholder="https://your-server.example" aria-describedby="server-state">
-      <p class="u-help ap-state" id="server-state">Optional.</p>
+      <div class="fx-msec">
+        <h4 data-i="sparkle">Short message</h4>
+        <div class="fx-field">
+          <label class="ap-sr" for="message">Short message</label>
+          <div class="fx-control" data-i="note"><input type="text" id="message" maxlength="200" data-fx-count="{n} left" autocomplete="off" placeholder="Thanks for keeping the lights on."></div>
+          <p class="u-help">Shown under the title. Optional.</p>
+        </div>
+      </div>
+      <div class="fx-msec">
+        <h4 data-i="coin" id="chips-l">Suggested amounts in DOGE</h4>
+        <div class="fx-field">
+          <div class="fx-amts lk-chips3" role="group" aria-labelledby="chips-l" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fx-control"><label class="ap-sr" for="chip1">First amount</label><input type="text" id="chip1" inputmode="decimal" value="5"></div><div class="fx-control"><label class="ap-sr" for="chip2">Second amount</label><input type="text" id="chip2" inputmode="decimal" value="10"></div><div class="fx-control"><label class="ap-sr" for="chip3">Third amount</label><input type="text" id="chip3" inputmode="decimal" value="50"></div></div>
+          <p class="u-help ap-state" id="chip-state">Shown as three buttons on your page.</p>
+        </div>
+      </div>
+      <div class="fx-msec">
+        <h4 data-i="palette" id="pal-l">Colour</h4>
+        <div class="fx-swatches lk-palette" id="palette" role="radiogroup" aria-labelledby="pal-l"></div>
+        <div class="fx-field" style="margin-top:16px">
+          <label class="fx-lab" for="initial">Badge letter <span class="fx-opt">one letter</span></label>
+          <div class="fx-control" style="max-width:120px"><input type="text" id="initial" maxlength="2" autocomplete="off" placeholder="C" class="lk-initial" data-fx-ignore></div>
+        </div>
+      </div>
+      <div class="fx-msec">
+        <h4 data-i="target">Progress bar</h4>
+        <label class="fx-switch-row"><span>Count earlier tips<small>Include what this address received before today</small></span><input type="checkbox" class="u-switch" id="early"></label>
+        <div class="fx-field" style="margin-top:12px">
+          <label class="fx-lab" for="server">Server that reads the progress bar <span class="fx-opt">optional</span></label>
+          <div class="fx-control" data-i="server"><input type="text" id="server" autocomplete="off" spellcheck="false" placeholder="https://your-server.example" aria-describedby="server-state"></div>
+          <p class="u-help ap-state" id="server-state">Optional.</p>
+        </div>
+      </div>
     </div>
     <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
 
-  <dialog class="u-modal" id="mine-modal" aria-labelledby="mine-title">
+  <dialog class="u-modal fx-dlg" id="mine-modal" aria-labelledby="mine-title">
     <div class="m-head"><h3 id="mine-title">My pages</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
     <div class="m-body">
-      <p class="u-help" id="mine-empty">Pages you make appear here. They are kept on this device only.</p>
+      <div class="fx-empty" id="mine-empty"><img src="../../images/doge-helper.webp?v=202612011234" alt="" width="96" height="96"><b>No tip pages yet</b><span>Pages you make appear here. They are kept on this device only.</span></div>
       <p class="u-help u-bad" id="mine-warn" hidden>This browser is not keeping a list (storage is blocked), so it lasts only until you close the page.</p>
       <ul class="lk-mine" id="mine-list"></ul>
       <p class="u-help lk-undo" id="mine-undo" role="status" aria-live="polite"></p>
     </div>
     <div class="m-foot"><button type="button" class="u-btn alt sm" id="mine-export" hidden>Download list (CSV)</button><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
-
-  </main>
+</main>
 
 <div class="artband" role="presentation"></div>
 
@@ -185,12 +224,12 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Apps</h2>
-        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/" aria-current="page">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li></ul>
+        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/" aria-current="page">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li><li><a href="../../shopify/">Shopify</a></li></ul>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Developers</h2>
@@ -209,7 +248,8 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202612011039" defer></script>
-<script src="tip.js?v=202612011039" defer></script>
+<script src="../../site.js?v=202612011234" defer></script>
+<script src="tip.js?v=202612011234" defer></script>
+<script src="../../forms.js?v=202612011234" defer></script>
 </body>
 </html>

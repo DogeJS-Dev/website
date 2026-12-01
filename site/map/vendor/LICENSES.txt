@@ -4,7 +4,9 @@ vendor/leaflet.js, vendor/leaflet.css: Leaflet 1.9.4, https://leafletjs.com (BSD
 vendor/leaflet.markercluster.js, vendor/MarkerCluster.css: Leaflet.markercluster 1.5.3 (MIT)
 world.json: Natural Earth 1:110m countries (public domain), from world-atlas 2.0.2 (ISC)
 places.json: © OpenStreetMap contributors, Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)
-online.json: DogeJS, CC0 1.0
+online.json, online.csv: DogeJS, CC0 1.0
+places.csv: © OpenStreetMap contributors, Open Database License 1.0
+badge.svg, sticker.svg: DogeJS (MIT, like the code); the coin drawing is the site's own images/coin.svg
 
 ---- leaflet/LICENSE
 BSD 2-Clause License

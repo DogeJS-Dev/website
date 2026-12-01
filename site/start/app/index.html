@@ -8,26 +8,26 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/start/">
-<link rel="icon" href="../../images/favicon.png?v=202612011039">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011039">
+<link rel="icon" href="../../images/favicon.png?v=202612011234">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011234">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202612011039">
-<link rel="stylesheet" href="../../ui.css?v=202612011039">
-<link rel="stylesheet" href="../../docs.css?v=202612011039">
-<link rel="stylesheet" href="../../apps.css?v=202612011039">
-<link rel="stylesheet" href="../../product.css?v=202612011039">
-<link rel="stylesheet" href="../../demos/pay-signin.css?v=202612011039">
-<link rel="stylesheet" href="start.css?v=202612011039">
+<link rel="stylesheet" href="../../styles.css?v=202612011234">
+<link rel="stylesheet" href="../../ui.css?v=202612011234">
+<link rel="stylesheet" href="../../docs.css?v=202612011234">
+<link rel="stylesheet" href="../../apps.css?v=202612011234">
+<link rel="stylesheet" href="../../product.css?v=202612011234">
+<link rel="stylesheet" href="../../demos/pay-signin.css?v=202612011234">
+<link rel="stylesheet" href="start.css?v=202612011234">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -45,6 +45,7 @@
                 <li><a href="../../donate/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
                 <li><a href="../../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
                 <li><a href="../../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+                <li><a href="../../shopify/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
               </ul>
             </div>
           </details>
@@ -75,30 +76,43 @@
 
 <main id="top" class="ui">
 
-  <div class="u-wrap pa-apphead ap one">
-    <h1>Get your button code</h1>
+  <div class="u-wrap fx-head one">
+    <div>
+      <h1>Get your button code</h1>
+      <p class="fx-head-sub">A pay button for your website, ready to copy and paste.</p>
+    </div>
     <a class="pa-about" href="../">About this tool</a>
   </div>
 
-  <div class="u-wrap ap-wrap" id="make">
-    <section class="u-card ap-one" aria-label="Make your button">
-      <label class="ap-lab" for="addr">Your Dogecoin address</label>
-      <input type="text" id="addr" class="ap-big" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="D..." aria-describedby="addr-state">
-      <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite">Paste the address that should receive your payments. <button type="button" class="ap-textbtn" id="no-addr">I don't have one yet</button></p>
+  <div class="u-wrap fx-app one" id="make">
+    <div class="fx-main">
+    <section class="u-card ap-one fx-card st-fx" aria-label="Make your button">
+<div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span>Where payments go</span></h2>
+          <div class="fx-field ap-field" data-fx-addr>
+            <label class="fx-lab ap-lab" for="addr">Your Dogecoin address</label>
+            <div class="fx-control" data-i="wallet">
+              <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" aria-describedby="addr-state">
+              <span class="fx-tools"><button type="button" class="fx-tool" data-i="paste" data-fx-paste hidden aria-label="Paste the address from the clipboard" data-fx-paste-fail="This browser would not paste here. Press and hold in the box, then Paste."><span class="fx-tl">Paste</span></button><button type="button" class="fx-tool" data-i="scan" data-fx-scan hidden aria-label="Scan an address QR code with the camera" data-fx-scan-title="Point the camera at the address QR code" data-fx-scan-cancel="Cancel" data-fx-scan-none="That code is not a Dogecoin address." data-fx-scan-nocam="The camera could not be opened. Paste the address instead."><span class="fx-tl">Scan</span></button></span>
+              <span class="fx-mark" aria-hidden="true"></span>
+            </div>
+            <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite">Paste the address that should receive your payments. <button type="button" class="ap-textbtn" id="no-addr">I don't have one yet</button></p>
+          </div>
+        </div>
 
-      <div id="rest" class="st-rest" hidden>
-        <p class="ap-lab st-pick-l" id="pick-l">Pick a button</p>
+      <div id="rest" class="st-rest fx-sec" hidden>
+        <h2 class="fx-sec-h" id="pick-l"><span class="fx-num" aria-hidden="true">2</span><span>Pick a button</span></h2>
         <div class="pg-picker" id="picker" role="radiogroup" aria-labelledby="pick-l"></div>
         <div class="st-codecol">
           <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="code" tabindex="0">&lt;script src="https://dogejs.com/pay.js" defer&gt;&lt;/script&gt;
 &lt;doge-pay mode="button" address="YOUR ADDRESS"&gt;&lt;/doge-pay&gt;</code></pre></div>
         </div>
-        <div class="ap-bar">
+        <div class="fx-actions ap-bar">
           <div class="ap-left">
-            <button type="button" class="u-btn ap-copy" id="copy">Copy code</button>
+            <button type="button" class="u-btn fx-go fx-copy ap-copy" id="copy">Copy code</button>
             <span class="ap-copied st-copied" id="copied" role="status" aria-live="polite"></span>
           </div>
-          <button type="button" class="ap-gear" id="adv-open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Advanced</button>
+          <button type="button" class="ap-gear" id="adv-open" data-fx-badge-for="adv-modal" data-fx-badge-label="{n} set"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="fx-gl">More options</span></button>
         </div>
         <details class="ap-where">
           <summary>Where do I paste this?</summary>
@@ -112,19 +126,22 @@
         </details>
       </div>
     </section>
-    <p class="ap-quiet">Selling in person? Try <a href="../../shop/">Shop mode</a>. Rather send a link than add a button? <a href="../../link/app/">Make a payment link</a>.</p>
+    <p class="ap-quiet fx-quiet">Selling in person? Try <a href="../../shop/">Shop mode</a>. Rather send a link than add a button? <a href="../../link/app/">Make a payment link</a>.</p>
+    </div>
   </div>
 
-  <dialog class="u-modal" id="adv-modal" aria-labelledby="adv-title">
-    <div class="m-head"><h3 id="adv-title">Advanced</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
+  <dialog class="u-modal fx-dlg" id="adv-modal" aria-labelledby="adv-title">
+    <div class="m-head"><h3 id="adv-title">More options</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
     <div class="m-body">
-      <label for="amount">Amount in DOGE <span class="ap-opt">optional</span></label>
-      <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="Customer chooses">
-      <p class="u-help ap-state" id="amount-state" aria-live="polite">Leave blank to let the customer choose.</p>
-      <label for="label">Label <span class="ap-opt">optional</span></label>
-      <input type="text" id="label" autocomplete="off" maxlength="60" placeholder="Order 1042">
-      <p class="u-help">Shown in the payment window.</p>
-      <p class="ap-lab st-dl"><a class="u-btn alt sm" id="download" download="dogecoin-button.html" href="#">Download as a file</a></p>
+      <div class="fx-msec"><h4 data-i="coin">Amount</h4><div class="fx-field">
+      <label class="fx-lab" for="amount">Amount <span class="fx-opt">optional</span></label>
+      <div class="fx-control" data-i="coin"><input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="Customer chooses"><span class="fx-unit-fixed" aria-hidden="true">DOGE</span></div>
+      <p class="u-help ap-state" id="amount-state" aria-live="polite">Leave blank to let the customer choose.</p></div>
+      <div class="fx-field">
+      <label class="fx-lab" for="label">Label <span class="fx-opt">optional</span></label>
+      <div class="fx-control" data-i="tag"><input type="text" id="label" autocomplete="off" maxlength="60" data-fx-count="{n} left" placeholder="Order 1042"></div>
+      <p class="u-help">Shown in the payment window.</p></div></div>
+      <p class="ap-lab st-dl"><a class="u-btn alt sm fx-ico" data-i="download" id="download" download="dogecoin-button.html" href="#">Download as a file</a></p>
     </div>
     <div class="m-foot"><button type="button" class="u-btn sm" data-close>Done</button></div>
   </dialog>
@@ -150,12 +167,12 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Apps</h2>
-        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li></ul>
+        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li><li><a href="../../shopify/">Shopify</a></li></ul>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Developers</h2>
@@ -174,7 +191,8 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202612011039" defer></script>
-<script type="module" src="start.js?v=202612011039"></script>
+<script src="../../site.js?v=202612011234" defer></script>
+<script type="module" src="start.js?v=202612011234"></script>
+<script src="../../forms.js?v=202612011234" defer></script>
 </body>
 </html>

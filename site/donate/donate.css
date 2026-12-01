@@ -116,66 +116,15 @@ html[data-embed] .ui.dn-host{padding:0;background:transparent}
 html[data-embed] .ui .dn-page{grid-template-columns:minmax(0,1fr);gap:14px}
 html[data-embed] .ui .dn-main,html[data-embed] .ui .dn-side{display:contents}
 
-/* the maker (/donate/app/) */
-.ui .dn-maker{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media (min-width:1000px){.ui .dn-maker{grid-template-columns:minmax(0,1fr) minmax(0,440px)}}
-.ui .dn-maker .ap-one,.ui .dn-maker .ap-result{max-width:none;margin:0}
-.ui .dn-mk-left{display:grid;gap:20px;min-width:0}
-.ui .dn-mk-right{position:sticky;top:calc(var(--hdr-h,72px) + 16px);min-width:0}
-@media (max-width:999px){.ui .dn-mk-right{position:static}}
-.ui .dn-prev-l{margin:0 0 10px;font-weight:700;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
-.ui .dn-prev-frame{border:1px solid var(--line-strong);border-radius:24px;background:#FFFBEF;padding:14px;max-height:calc(100vh - 140px);overflow:auto;overscroll-behavior:contain}
+/* the maker (/donate/app/): laid out by the fx- form system in apps.css; only the preview's insides here */
 .ui .dn-prev-frame:has(.dn-page[data-theme=dark]){background:#120D07}
-.ui .dn-prev-frame .dn-page{grid-template-columns:minmax(0,1fr);gap:14px;font-size:16px}
+.ui .dn-prev-frame .dn-page{grid-template-columns:minmax(0,1fr);gap:12px;font-size:15px}
 .ui .dn-prev-frame .dn-main,.ui .dn-prev-frame .dn-side{display:contents}
-.ui .dn-prev-frame .dn-name{font-size:26px}
-.ui .dn-prev-empty{margin:0;padding:40px 16px;text-align:center;color:var(--muted)}
-.ui .dn-prev-empty img{margin:0 auto 12px;width:96px;opacity:.9}
-.ui .dn-addrrow{display:flex;gap:8px}
-.ui .dn-addrrow input{flex:1;min-width:0}
-.ui .dn-addrrow .u-btn[hidden]{display:none}
-.ui .dn-goalrow{display:flex;gap:8px}
-.ui .dn-goalrow input{flex:1;min-width:0}
-.ui .dn-goalrow select{width:auto;flex:none}
-.ui .dn-count{float:right;font-size:13px;color:var(--faint);font-weight:500}
-.ui textarea.dn-about-in{min-height:88px;resize:vertical;font:500 16px/1.5 var(--body)}
-.ui input.dn-date{font:500 16px var(--body);color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);padding:9px 12px;min-height:44px}
-.ui input.dn-date:disabled{opacity:.5}
-.ui .dn-palette{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ui .dn-sw{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line-strong);background:var(--sw);cursor:pointer}
-.ui .dn-sw[aria-checked=true]{box-shadow:0 0 0 3px var(--ink)}
-.ui .dn-custom{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.ui .dn-custom input{width:44px;height:40px;padding:2px;border-radius:10px}
-.ui .dn-amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ui .dn-pic-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ui .dn-pic-thumb img{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
-.ui .dn-pic-thumb:empty{display:none}
-.ui .dn-filebtn{position:relative;overflow:hidden}
-.ui .dn-filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.ui .dn-radios{display:flex;gap:18px;flex-wrap:wrap}
-.ui .dn-radios label{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin:0}
-.ui .dn-check-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:500}
-.ui .dn-check-row input{width:20px;height:20px}
-.ui .dn-mbody h4{font:800 15px var(--display);color:var(--ink);margin:22px 0 8px}
-.ui .dn-mbody h4:first-child{margin-top:0}
-.ui .dn-res-grid{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:20px;align-items:start}
-@media (max-width:560px){.ui .dn-res-grid{grid-template-columns:minmax(0,1fr)}.ui .dn-res-grid .ap-qr{max-width:200px;margin:0 auto}}
-.ui .dn-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.ui .dn-acts .u-btn{min-height:44px}
-.ui .dn-more{margin-top:18px;border-top:1px solid var(--line)}
-.ui .dn-more details{border-bottom:1px solid var(--line)}
-.ui .dn-more summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
-.ui .dn-more summary::-webkit-details-marker{display:none}
-.ui .dn-more summary::after{content:'+';font:700 22px var(--display);color:var(--muted)}
-.ui .dn-more details[open] summary::after{content:'−'}
-.ui .dn-more .dn-in{padding:0 0 18px;display:grid;gap:12px}
-.ui .dn-more h3{font:800 16px var(--display);margin:6px 0 0;color:var(--ink)}
-.ui .dn-more .u-code pre{white-space:pre-wrap;word-break:break-all;max-height:180px}
-.ui .dn-ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ui .dn-prev-frame .dn-name{font-size:24px}
+.ui .dn-prev-empty[hidden]{display:none}
+.ui .dn-ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:560px){.ui .dn-ovgrid{grid-template-columns:minmax(0,1fr)}}
-.ui .dn-ovgrid label{margin:0 0 4px}
-.ui .dn-edit{margin:14px 0 0;font-size:14px;color:var(--muted)}
-.ui .dn-edit[hidden]{display:none}
+.ui .dn-ovgrid .fx-field+.fx-field{margin-top:0}
 .ui .dn-mine{list-style:none;margin:0;padding:0}
 .ui .dn-mine-item{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .ui .dn-mine-item:first-child{border-top:0}
@@ -187,7 +136,6 @@ html[data-embed] .ui .dn-main,html[data-embed] .ui .dn-side{display:contents}
 .ui .dn-del{color:var(--bad)!important}
 .ui .dn-scan-v{width:100%;max-height:60vh;border-radius:14px;background:#000}
 .dn-sheet .dn-sheet-pic{width:2.2cm;height:2.2cm;border-radius:6mm;object-fit:cover}
-.ui input.dn-namein{font:600 18px var(--body);min-height:56px}
 .ui .dn-textbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ui .u-btn.sm.dn-copy,.ui .u-btn.sm.dn-share{min-height:44px}
 .ui .dn-page.is-thanked .dn-sharerow{display:none}

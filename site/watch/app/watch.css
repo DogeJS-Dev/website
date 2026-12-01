@@ -228,3 +228,23 @@ main.watch.ui:has(.ap-loading) .pa-apphead,.ui .wa-wrap:has(.ap-loading){max-wid
 .ui .wa-newline .ap-textbtn{margin-inline-start:auto}
 .ui .wa-plan{margin:10px 0 14px}
 @media (prefers-reduced-motion:no-preference){.ui .wa-act.is-new{animation:wa-newin .6s ease-out}@keyframes wa-newin{from{background-color:var(--wa-in-bg)}}}
+/* AH3: add from a link (#add=...): a small confirmation card above the list. Nothing is added before the tap. */
+.ui .wa-linkcard{max-width:640px;margin:0 auto 18px;padding:20px 22px;border:2px solid var(--wa-line2)}
+.ui .wa-app.is-empty .wa-linkcard{margin-bottom:22px}
+.ui .wa-linkcard .wa-h{font-size:20px;margin:0 0 12px}
+.ui .wa-linkrows{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
+.ui .wa-linkrows li{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:var(--wa-soft)}
+.ui .wa-linkaddr{background:none;padding:0;font-family:var(--mono);font-size:15px;line-height:1.5;color:var(--wa-text);overflow-wrap:anywhere;word-break:break-all}
+.ui .wa-linkaddr b{color:var(--wa-ink);font-weight:700;background:var(--wa-card);border-radius:4px;padding:0 2px}
+.ui .wa-linkname{font-size:14.5px;color:var(--wa-text)}
+.ui .wa-linkmsg{font-size:14.5px;margin:0}
+.ui .wa-linkrows li.is-bad{background:var(--wa-out-bg)}
+.ui .wa-linkrows li.is-bad .wa-linkaddr b{background:none}
+.ui .wa-linkwhy{margin:4px 0 14px}
+.ui .wa-linkbtns{gap:10px;flex-wrap:wrap}
+.ui .wa-plist li.is-known{grid-template-columns:minmax(0,1fr)}
+.ui .wa-plist li.is-known .wa-pmsg{color:var(--wa-muted)}
+.ui .wa-plist li.is-known .wa-paddr{color:var(--wa-text)}
+/* AH3: scan a QR code (browsers with a barcode reader and a camera only) */
+.ui .wa-first-bar:has(.wa-scanbtn){justify-content:space-between;align-items:center;gap:10px}
+.ui .wa-scanvideo{display:block;width:100%;max-height:60vh;aspect-ratio:4/3;object-fit:cover;background:#000;border-radius:14px;margin:0 0 12px}

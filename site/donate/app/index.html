@@ -8,24 +8,24 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/donate/">
-<link rel="icon" href="../../images/favicon.png?v=202612011039">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011039">
+<link rel="icon" href="../../images/favicon.png?v=202612011234">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011234">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202612011039">
-<link rel="stylesheet" href="../../ui.css?v=202612011039">
-<link rel="stylesheet" href="../../docs.css?v=202612011039">
-<link rel="stylesheet" href="../../apps.css?v=202612011039">
-<link rel="stylesheet" href="../donate.css?v=202612011039">
+<link rel="stylesheet" href="../../styles.css?v=202612011234">
+<link rel="stylesheet" href="../../ui.css?v=202612011234">
+<link rel="stylesheet" href="../../docs.css?v=202612011234">
+<link rel="stylesheet" href="../../apps.css?v=202612011234">
+<link rel="stylesheet" href="../donate.css?v=202612011234">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -43,6 +43,7 @@
                 <li><a href="../../donate/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
                 <li><a href="../../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
                 <li><a href="../../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+                <li><a href="../../shopify/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
               </ul>
             </div>
           </details>
@@ -73,75 +74,91 @@
 
 <main id="top" class="ui">
 
-  <div class="u-wrap pa-apphead ap one">
-    <h1 data-t="mk.title">Make a donation page</h1>
+  <div class="u-wrap fx-head">
+    <div>
+      <h1 data-t="mk.title">Make a donation page</h1>
+      <p class="fx-head-sub" data-t="mk.sub">A page with a live goal bar. Donations go straight to your wallet.</p>
+    </div>
     <a class="pa-about" href="../" data-t="mk.about">About this tool</a>
   </div>
 
-  <div class="u-wrap dn-maker" id="make">
-    <div class="dn-mk-left">
-      <section class="u-card ap-one" aria-label="Make a donation page" data-t-aria="mk.formLabel">
-        <div class="ap-field">
-          <label class="ap-lab" for="name" data-t="mk.name">Name of the cause</label>
-          <input type="text" id="name" class="dn-namein" maxlength="60" autocomplete="off" placeholder="Riverside Animal Rescue" data-t-ph="mk.namePh" aria-describedby="name-state">
-          <p class="u-help ap-state" id="name-state" data-t="mk.nameHelp">The big heading on your page.</p>
-        </div>
-        <div class="ap-field">
-          <label class="ap-lab" for="addr" data-t="mk.addr">Your Dogecoin address</label>
-          <div class="dn-addrrow">
-            <input type="text" id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="D..." aria-describedby="addr-state">
-            <button type="button" class="u-btn alt" id="scan" hidden aria-label="Scan an address QR code with the camera" data-t-aria="mk.scanLabel"><span data-t="mk.scan">Scan</span></button>
+  <div class="u-wrap fx-app" id="make">
+    <div class="fx-split dn-maker" data-fx-view="form">
+    <div class="fx-main dn-mk-left">
+      <div class="fx-tabs" role="group" aria-label="Show the form or the preview" data-t-aria="mk.viewLabel"><button type="button" class="fx-tab" data-i="form" data-fx-show="form" aria-pressed="true" data-t="mk.tabForm">Form</button><button type="button" class="fx-tab" data-i="eye" data-fx-show="preview" aria-pressed="false" data-t="mk.tabPreview">Preview</button></div>
+      <section class="u-card ap-one fx-card" aria-label="Make a donation page" data-t-aria="mk.formLabel">
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span data-t="mk.sec1">Your cause</span></h2>
+          <div class="fx-field ap-field">
+            <label class="fx-lab ap-lab" for="name" data-t="mk.name">Name of the cause</label>
+            <div class="fx-control is-big" data-i="heart"><input type="text" id="name" class="dn-namein" maxlength="60" data-fx-count="{n} left" autocomplete="off" placeholder="Riverside Animal Rescue" data-t-ph="mk.namePh" aria-describedby="name-state"></div>
+            <p class="u-help ap-state" id="name-state" data-t="mk.nameHelp">The big heading on your page.</p>
           </div>
-          <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite" data-t="mk.addrHelp">Donations arrive at this address, in your own wallet.</p>
-        </div>
-        <div class="ap-field">
-          <label class="ap-lab" for="about"><span data-t="mk.desc">Short description</span> <span class="ap-opt" data-t="mk.optional">optional</span> <span class="dn-count" id="about-count" aria-hidden="true">0 / 280</span></label>
-          <textarea id="about" class="dn-about-in" maxlength="280" rows="3" placeholder="Food, beds and vet care for 40 rescued dogs and cats." data-t-ph="mk.descPh"></textarea>
-        </div>
-        <div class="ap-field">
-          <label class="ap-lab" for="goal"><span data-t="mk.goal">Goal</span> <span class="ap-opt" data-t="mk.optional">optional</span></label>
-          <div class="dn-goalrow">
-            <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" data-t-ph="mk.goalPh" aria-describedby="goal-state">
-            <label class="ap-sr" for="goal-unit" data-t="mk.goalUnit">Goal currency</label>
-            <select id="goal-unit"><option value="DOGE">DOGE</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select>
+          <div class="fx-field ap-field" data-fx-optional>
+            <label class="fx-lab ap-lab" for="about"><span data-t="mk.desc">Short description</span> <span class="fx-opt ap-opt" data-t="mk.optional">optional</span><span class="dn-count" id="about-count" hidden>0 / 280</span></label>
+            <div class="fx-control" data-i="text"><textarea id="about" class="dn-about-in" maxlength="280" data-fx-count="{n} left" rows="3" placeholder="Food, beds and vet care for 40 rescued dogs and cats." data-t-ph="mk.descPh"></textarea></div>
           </div>
-          <p class="u-help ap-state" id="goal-state" data-t="mk.goalHelp">Optional. The page shows a bar that fills as donations arrive.</p>
         </div>
-        <div class="ap-bar">
-          <div class="ap-left"><button type="button" class="u-btn" id="create" disabled data-t="mk.create">Create page</button></div>
-          <button type="button" class="ap-gear" id="adv-open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-t="adv.open">More options</span></button>
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">2</span><span data-t="mk.sec2">Where donations go</span></h2>
+          <div class="fx-field ap-field" data-fx-addr>
+            <label class="fx-lab ap-lab" for="addr" data-t="mk.addr">Your Dogecoin address</label>
+            <div class="fx-control" data-i="wallet">
+              <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" data-t-ph="mk.addrPh" aria-describedby="addr-state">
+              <span class="fx-tools"><button type="button" class="fx-tool" data-i="paste" data-fx-paste hidden aria-label="Paste the address from the clipboard" data-t-aria="mk.pasteLabel" data-fx-paste-fail="This browser would not paste here. Press and hold in the box, then Paste."><span class="fx-tl" data-t="mk.paste">Paste</span></button><button type="button" class="fx-tool" data-i="scan" id="scan" hidden aria-label="Scan an address QR code with the camera" data-t-aria="mk.scanLabel"><span class="fx-tl" data-t="mk.scan">Scan</span></button></span>
+              <span class="fx-mark" aria-hidden="true"></span>
+            </div>
+            <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite" data-t="mk.addrHelp">Donations arrive at this address, in your own wallet.</p>
+          </div>
         </div>
-        <p class="dn-edit" id="edit-note" hidden></p>
+        <div class="fx-sec">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">3</span><span data-t="mk.sec3">Goal</span> <span class="fx-sec-opt" data-t="mk.optional">optional</span></h2>
+          <div class="fx-field ap-field" data-fx-optional>
+            <label class="ap-sr" for="goal" data-t="mk.goal">Goal</label>
+            <div class="fx-control" data-i="target">
+              <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" data-t-ph="mk.goalPh" aria-describedby="goal-state">
+              <label class="ap-sr" for="goal-unit" data-t="mk.goalUnit">Goal currency</label>
+              <select id="goal-unit" class="fx-unit"><option value="DOGE">DOGE</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select>
+            </div>
+            <p class="u-help ap-state" id="goal-state" data-t="mk.goalHelp">Optional. The page shows a bar that fills as donations arrive.</p>
+          </div>
+        </div>
+        <div class="fx-actions ap-bar">
+          <div class="ap-left"><button type="button" class="u-btn fx-go" id="create" disabled data-t="mk.create">Create page</button></div>
+          <button type="button" class="ap-gear" id="adv-open" data-fx-badge-for="adv-modal" data-fx-badge-label="{n} set"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="fx-gl" data-t="adv.open">More options</span></button>
+        </div>
+        <p class="fx-edit dn-edit" id="edit-note" hidden></p>
       </section>
 
-      <section class="u-card ap-result" id="result" aria-labelledby="h-res" hidden>
-        <h2 id="h-res"><span class="ap-ck" aria-hidden="true"></span><span data-t="res.title">Your donation page is ready</span></h2>
-        <div class="dn-res-grid">
+      <section class="u-card ap-result fx-ready" id="result" aria-labelledby="h-res" hidden>
+        <div class="fx-ready-h"><span class="ap-ck" aria-hidden="true"></span><div><h2 id="h-res" data-t="res.title">Your donation page is ready</h2><p data-t="res.sub">Share this one link anywhere: on social media, in a newsletter, or as a QR code.</p></div></div>
+        <div class="fx-ready-grid">
           <div>
-            <label class="ap-sr" for="out-url" data-t="res.link">Your link</label>
-            <input type="text" id="out-url" readonly spellcheck="false" aria-describedby="copied">
-            <div class="u-row lk-pad" style="margin-top:12px">
-              <button type="button" class="u-btn ap-copy" id="copy" data-t="res.copy">Copy link</button>
-              <button type="button" class="u-btn alt" id="share" hidden data-t="res.share">Share</button>
+            <div class="fx-linkbox">
+              <label class="ap-sr" for="out-url" data-t="res.link">Your link</label>
+              <input type="text" id="out-url" readonly spellcheck="false" aria-describedby="copied">
+              <button type="button" class="u-btn fx-copy ap-copy" id="copy" data-t="res.copy">Copy link</button>
             </div>
             <p class="ap-copied" id="copied" role="status" aria-live="polite"></p>
-            <div class="dn-acts" role="group" aria-label="More ways to share" data-t-aria="res.moreWays">
-              <a class="u-btn alt sm" id="open-page" target="_blank" rel="noopener" data-t="res.open">Open page</a>
-              <a class="u-btn alt sm" id="send-email" href="#" data-t="res.email">Email</a>
-              <a class="u-btn alt sm" id="send-sms" href="#" data-t="res.text">Text</a>
-              <a class="u-btn alt sm" id="send-x" href="#" target="_blank" rel="noopener" data-t="res.x">Post on X</a>
-              <button type="button" class="u-btn alt sm" id="qr-png" data-t="res.qrPng">Download QR</button>
+            <div class="fx-tiles dn-acts" role="group" aria-label="More ways to share" data-t-aria="res.moreWays">
+              <button type="button" class="fx-tile" data-i="share" id="share" hidden data-t="res.share">Share</button>
+              <a class="fx-tile" data-i="open" id="open-page" target="_blank" rel="noopener" data-t="res.open">Open page</a>
+              <a class="fx-tile" data-i="mail" id="send-email" href="#" data-t="res.email">Email</a>
+              <a class="fx-tile" data-i="sms" id="send-sms" href="#" data-t="res.text">Text</a>
+              <a class="fx-tile" data-i="x" id="send-x" href="#" target="_blank" rel="noopener" data-t="res.x">Post on X</a>
             </div>
-            <p class="u-help" id="keep-note"></p>
-            <p class="ap-calm" data-t="res.reuse">Share the same link everywhere. To change something, edit it in My pages and share the new link.</p>
-            <p class="ap-calm" id="qr-short" hidden data-t="res.qrShort">The QR code opens the page without the picture, so it stays easy to scan.</p>
+            <div class="fx-notes">
+              <p class="u-help" id="keep-note"></p>
+              <p class="ap-calm" data-t="res.reuse">Share the same link everywhere. To change something, edit it in My pages and share the new link.</p>
+              <p class="ap-calm" id="qr-short" hidden data-t="res.qrShort">The QR code opens the page without the picture, so it stays easy to scan.</p>
+            </div>
           </div>
-          <div class="ap-qr" id="qr" role="img" aria-label="QR code of your donation page" data-t-aria="res.qr"></div>
+          <div class="fx-qrcard"><div class="ap-qr" id="qr" role="img" aria-label="QR code of your donation page" data-t-aria="res.qr"></div><span data-t="res.qrCaption">Scan to open</span><button type="button" class="u-btn alt sm fx-ico" data-i="download" id="qr-png" data-t="res.qrPng">Download QR</button></div>
         </div>
-        <div class="dn-more">
+        <div class="fx-acc dn-more">
           <details id="more-embed">
-            <summary data-t="res.embed">Put it on your website</summary>
-            <div class="dn-in">
+            <summary><span class="fx-sum-i" data-i="code" aria-hidden="true"></span><span class="fx-sum-t"><span data-t="res.embed">Put it on your website</span><small data-t="res.embedSub">The page in a frame, or a small button</small></span></summary>
+            <div class="fx-acc-in dn-in">
               <h3 data-t="res.embedFrame">The whole page in a frame</h3>
               <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="embed-frame"></code></pre></div>
               <p><button type="button" class="u-btn alt sm" id="copy-frame" data-t="res.embedCopy">Copy code</button></p>
@@ -151,90 +168,124 @@
             </div>
           </details>
           <details id="more-print">
-            <summary data-t="res.print">Print a poster or table sign</summary>
-            <div class="dn-in">
+            <summary><span class="fx-sum-i" data-i="print" aria-hidden="true"></span><span class="fx-sum-t"><span data-t="res.print">Print a poster or table sign</span><small data-t="res.printSub">A4, US Letter or a small table card</small></span></summary>
+            <div class="fx-acc-in dn-in">
               <p class="u-help" data-t="res.printHelp">A large QR code that opens your page. Pick the paper.</p>
-              <div class="dn-goalrow"><label class="ap-sr" for="paper" data-t="res.paper">Paper size</label><select id="paper"><option value="a4" data-t="sheet.a4">A4 poster</option><option value="letter" data-t="sheet.letter">US Letter poster</option><option value="card" data-t="sheet.card">Small table card (55 x 85 mm)</option></select><button type="button" class="u-btn alt" id="print" data-t="res.printGo">Print</button></div>
+              <div class="fx-row"><label class="ap-sr" for="paper" data-t="res.paper">Paper size</label><div class="fx-control"><select id="paper"><option value="a4" data-t="sheet.a4">A4 poster</option><option value="letter" data-t="sheet.letter">US Letter poster</option><option value="card" data-t="sheet.card">Small table card (55 x 85 mm)</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print" data-t="res.printGo">Print</button></div>
             </div>
           </details>
           <details id="more-overlay">
-            <summary data-t="res.overlay">Stream overlay for OBS or Streamlabs</summary>
-            <div class="dn-in">
+            <summary><span class="fx-sum-i" data-i="stream" aria-hidden="true"></span><span class="fx-sum-t"><span data-t="res.overlay">Stream overlay for OBS or Streamlabs</span><small data-t="res.overlaySub">Goal bar and Doge alerts for live streams</small></span></summary>
+            <div class="fx-acc-in dn-in">
               <p class="u-help" data-t="res.overlayHelp">Add it as a Browser source. It shows the goal bar and a Doge alert for each new donation.</p>
               <div class="dn-ovgrid">
-                <div><label for="ov-w" data-t="res.overlayWidth">Width in pixels</label><input type="number" id="ov-w" min="240" max="1920" step="10" inputmode="numeric"></div>
-                <div><label for="ov-pos" data-t="res.overlayPos">Goal bar at the</label><select id="ov-pos"><option value="bottom" data-t="res.overlayBottom">Bottom</option><option value="top" data-t="res.overlayTop">Top</option></select></div>
-                <div><label for="ov-theme" data-t="res.overlayTheme">Style</label><select id="ov-theme"><option value="dark" data-t="res.overlayDark">Dark</option><option value="light" data-t="res.overlayLight">Light</option><option value="clear" data-t="res.overlayClear">See-through</option></select></div>
+                <div class="fx-field"><label class="fx-lab" for="ov-w" data-t="res.overlayWidth">Width in pixels</label><div class="fx-control"><input type="number" id="ov-w" min="240" max="1920" step="10" inputmode="numeric"></div></div>
+                <div class="fx-field"><label class="fx-lab" for="ov-pos" data-t="res.overlayPos">Goal bar at the</label><div class="fx-control"><select id="ov-pos"><option value="bottom" data-t="res.overlayBottom">Bottom</option><option value="top" data-t="res.overlayTop">Top</option></select></div></div>
+                <div class="fx-field"><label class="fx-lab" for="ov-theme" data-t="res.overlayTheme">Style</label><div class="fx-control"><select id="ov-theme"><option value="dark" data-t="res.overlayDark">Dark</option><option value="light" data-t="res.overlayLight">Light</option><option value="clear" data-t="res.overlayClear">See-through</option></select></div></div>
               </div>
-              <label class="dn-check-row"><input type="checkbox" id="ov-sound"> <span data-t="res.overlaySound">Play a sound with each alert</span></label>
-              <label class="dn-check-row"><input type="checkbox" id="ov-motion"> <span data-t="res.overlayMotion">Less motion</span></label>
-              <label class="dn-check-row"><input type="checkbox" id="ov-test"> <span data-t="res.overlayTest">Show a Test alert button (for setting up)</span></label>
-              <label class="ap-sr" for="ov-url" data-t="res.overlayLink">Overlay link</label>
-              <input type="text" id="ov-url" readonly spellcheck="false">
-              <p class="u-row"><button type="button" class="u-btn alt sm" id="ov-copy" data-t="res.overlayCopy">Copy overlay link</button><a class="u-btn alt sm" id="ov-open" target="_blank" rel="noopener" data-t="res.overlayOpen">Open overlay</a></p>
+              <div>
+                <label class="fx-switch-row"><span data-t="res.overlaySound">Play a sound with each alert</span><input type="checkbox" class="u-switch" id="ov-sound"></label>
+                <label class="fx-switch-row"><span data-t="res.overlayMotion">Less motion</span><input type="checkbox" class="u-switch" id="ov-motion"></label>
+                <label class="fx-switch-row"><span data-t="res.overlayTest">Show a Test alert button (for setting up)</span><input type="checkbox" class="u-switch" id="ov-test"></label>
+              </div>
+              <div class="fx-linkbox">
+                <label class="ap-sr" for="ov-url" data-t="res.overlayLink">Overlay link</label>
+                <input type="text" id="ov-url" readonly spellcheck="false">
+                <button type="button" class="u-btn fx-copy" id="ov-copy" data-t="res.overlayCopy">Copy overlay link</button>
+              </div>
+              <p class="fx-row"><a class="u-btn alt sm fx-ico" data-i="open" id="ov-open" target="_blank" rel="noopener" data-t="res.overlayOpen">Open overlay</a></p>
               <p class="u-help"><span data-t="res.overlaySteps">In OBS: Sources, +, Browser, paste the link as URL, set the width and a height of 400.</span> <a href="../#overlay" data-t="res.overlayGuide">Step by step</a></p>
             </div>
           </details>
         </div>
       </section>
-      <p class="ap-quiet"><button type="button" class="ap-textbtn" id="mine-open" data-t="mine.open">My pages</button> &middot; <span data-t="mk.tipsInstead">Just want tips?</span> <a href="../../tip/app/" data-t="mk.tipsLink">Make a tip jar</a></p>
+      <p class="ap-quiet fx-quiet"><button type="button" class="ap-textbtn fx-ico" data-i="list" id="mine-open" data-t="mine.open">My pages</button> <span class="fx-dot" aria-hidden="true">&middot;</span> <span data-t="mk.tipsInstead">Just want tips?</span> <a href="../../tip/app/" data-t="mk.tipsLink">Make a tip jar</a></p>
     </div>
 
-    <aside class="dn-mk-right" aria-label="Live preview" data-t-aria="mk.preview">
-      <p class="dn-prev-l"><span data-t="mk.preview">Live preview</span><span data-t="mk.previewNote">Preview: the real page shows live totals.</span></p>
-      <div class="dn-prev-frame">
-        <div class="dn-prev-empty" id="preview-empty"><img src="../../images/doge-helper.webp?v=202612011039" alt="" width="96" height="96"><span data-t="mk.previewEmpty">Your page appears here as you type.</span></div>
-        <div id="preview"></div>
+    <aside class="fx-preview dn-mk-right" aria-label="Live preview" data-t-aria="mk.preview">
+      <p class="fx-prev-l"><span class="fx-live" aria-hidden="true"></span><span data-t="mk.preview">Live preview</span></p>
+      <div class="fx-phone">
+        <div class="fx-screen dn-prev-frame">
+          <div class="dn-prev-empty fx-skel" id="preview-empty" aria-hidden="false"><i class="s1"></i><i class="s2"></i><i class="s3"></i><p class="fx-skel-note"><img src="../../images/doge-helper.webp?v=202612011234" alt="" width="96" height="96"><span data-t="mk.previewEmpty">Your page appears here as you type.</span></p><i class="s4"></i></div>
+          <div id="preview"></div>
+        </div>
       </div>
+      <p class="fx-prev-note" data-t="mk.previewNote">Preview: the real page shows live totals.</p>
     </aside>
+    </div>
   </div>
 
-  <dialog class="u-modal" id="adv-modal" aria-labelledby="adv-title">
+  <dialog class="u-modal fx-dlg" id="adv-modal" aria-labelledby="adv-title">
     <div class="m-head"><h3 id="adv-title" data-t="adv.title">More options</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
     <div class="m-body dn-mbody">
-      <h4 data-t="adv.picture">Picture</h4>
-      <div class="dn-pic-row">
-        <span class="dn-pic-thumb" id="pic-thumb"></span>
-        <span class="u-btn alt sm dn-filebtn"><span data-t="adv.pictureChoose">Choose a picture</span><input type="file" id="pic-file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a picture" data-t-aria="adv.pictureChoose"></span>
-        <button type="button" class="ap-textbtn" id="pic-remove" hidden data-t="adv.pictureRemove">Remove picture</button>
+      <div class="fx-msec">
+        <h4 data-i="image" data-t="adv.picture">Picture</h4>
+        <div class="fx-drop">
+          <span class="fx-thumb dn-pic-thumb" id="pic-thumb" data-i="image" data-fx-track></span>
+          <span class="fx-drop-t"><b data-t="adv.pictureChoose">Choose a picture</b><span data-t="adv.pictureDrop">or drop one here: PNG, JPG or WebP</span></span>
+          <input type="file" id="pic-file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a picture" data-t-aria="adv.pictureChoose">
+        </div>
+        <p class="fx-row" style="margin-top:6px"><button type="button" class="ap-textbtn" id="pic-remove" hidden data-t="adv.pictureRemove">Remove picture</button></p>
+        <div class="fx-field">
+          <label class="fx-lab" for="pic-url" data-t="adv.pictureUrl">Or the address of a picture you host</label>
+          <div class="fx-control" data-i="link"><input type="url" id="pic-url" autocomplete="off" spellcheck="false" placeholder="https://your-site.example/logo.png" data-t-ph="adv.pictureUrlPh" aria-describedby="pic-state"></div>
+          <p class="u-help ap-state" id="pic-state" role="status" aria-live="polite" data-t="adv.pictureHelp">A small square picture or logo. It is kept inside the link if it fits.</p>
+        </div>
       </div>
-      <label for="pic-url" style="margin-top:12px" data-t="adv.pictureUrl">Or the address of a picture you host</label>
-      <input type="url" id="pic-url" autocomplete="off" spellcheck="false" placeholder="https://your-site.example/logo.png" data-t-ph="adv.pictureUrlPh" aria-describedby="pic-state">
-      <p class="u-help ap-state" id="pic-state" role="status" aria-live="polite" data-t="adv.pictureHelp">A small square picture or logo. It is kept inside the link if it fits.</p>
 
-      <h4 id="amt-l" data-t="adv.amounts">Suggested amounts in DOGE</h4>
-      <div class="dn-amts" role="group" aria-labelledby="amt-l"><label class="ap-sr" for="amt1">Amount 1</label><input type="text" id="amt1" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt2">Amount 2</label><input type="text" id="amt2" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt3">Amount 3</label><input type="text" id="amt3" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt4">Amount 4</label><input type="text" id="amt4" inputmode="decimal" autocomplete="off"></div>
-      <p class="u-help ap-state" id="amt-state" data-t="adv.amountsHelp">Up to four buttons. Leave a box empty for fewer.</p>
+      <div class="fx-msec">
+        <h4 id="amt-l" data-i="coin" data-t="adv.amounts">Suggested amounts in DOGE</h4>
+        <div class="fx-field">
+          <div class="fx-amts dn-amts" role="group" aria-labelledby="amt-l"><div class="fx-control"><label class="ap-sr" for="amt1">Amount 1</label><input type="text" id="amt1" inputmode="decimal" autocomplete="off"></div><div class="fx-control"><label class="ap-sr" for="amt2">Amount 2</label><input type="text" id="amt2" inputmode="decimal" autocomplete="off"></div><div class="fx-control"><label class="ap-sr" for="amt3">Amount 3</label><input type="text" id="amt3" inputmode="decimal" autocomplete="off"></div><div class="fx-control"><label class="ap-sr" for="amt4">Amount 4</label><input type="text" id="amt4" inputmode="decimal" autocomplete="off"></div></div>
+          <p class="u-help ap-state" id="amt-state" data-t="adv.amountsHelp">Up to four buttons. Leave a box empty for fewer.</p>
+        </div>
+      </div>
 
-      <h4 id="pal-l" data-t="adv.accent">Accent colour</h4>
-      <div class="dn-palette"><div class="dn-palette" id="palette" role="radiogroup" aria-labelledby="pal-l"></div><label class="dn-custom" for="accent-custom"><input type="color" id="accent-custom" value="#c98a00"> <span data-t="adv.accentCustom">Custom colour</span></label></div>
+      <div class="fx-msec">
+        <h4 id="pal-l" data-i="palette" data-t="adv.accent">Accent colour</h4>
+        <div class="fx-swatches dn-palette"><div class="fx-swatches dn-palette" id="palette" role="radiogroup" aria-labelledby="pal-l"></div><label class="fx-custom dn-custom" for="accent-custom"><input type="color" id="accent-custom" value="#c98a00"> <span data-t="adv.accentCustom">Custom colour</span></label></div>
+      </div>
 
-      <h4 data-t="adv.thanks">Thank-you message</h4>
-      <label class="ap-sr" for="thanks" data-t="adv.thanks">Thank-you message</label>
-      <input type="text" id="thanks" maxlength="140" autocomplete="off" placeholder="Thank you! Every coin helps." data-t-ph="adv.thanksPh" aria-describedby="thanks-help">
-      <p class="u-help" id="thanks-help" data-t="adv.thanksHelp">Shown when a donation arrives while someone has the page open.</p>
+      <div class="fx-msec">
+        <h4 data-i="heart" data-t="adv.thanks">Thank-you message</h4>
+        <div class="fx-field">
+          <label class="ap-sr" for="thanks" data-t="adv.thanks">Thank-you message</label>
+          <div class="fx-control" data-i="sparkle"><input type="text" id="thanks" maxlength="140" data-fx-count="{n} left" autocomplete="off" placeholder="Thank you! Every coin helps." data-t-ph="adv.thanksPh" aria-describedby="thanks-help"></div>
+          <p class="u-help" id="thanks-help" data-t="adv.thanksHelp">Shown when a donation arrives while someone has the page open.</p>
+        </div>
+      </div>
 
-      <h4 data-t="adv.since">Count donations from</h4>
-      <label class="ap-sr" for="since" data-t="adv.since">Count donations from</label>
-      <input type="date" id="since" class="dn-date" min="2013-01-01" max="2099-12-31" aria-describedby="since-help">
-      <p class="u-help" id="since-help" data-t="adv.sinceHelp">Only donations from this day count towards the goal.</p>
-      <label class="dn-check-row"><input type="checkbox" id="since-all"> <span data-t="adv.sinceAll">Count everything this address ever received</span></label>
+      <div class="fx-msec">
+        <h4 data-i="calendar" data-t="adv.since">Count donations from</h4>
+        <div class="fx-field">
+          <label class="ap-sr" for="since" data-t="adv.since">Count donations from</label>
+          <div class="fx-control" data-i="calendar"><input type="date" id="since" class="dn-date" min="2013-01-01" max="2099-12-31" aria-describedby="since-help"></div>
+          <p class="u-help" id="since-help" data-t="adv.sinceHelp">Only donations from this day count towards the goal.</p>
+        </div>
+        <label class="fx-switch-row"><span data-t="adv.sinceAll">Count everything this address ever received</span><input type="checkbox" class="u-switch" id="since-all"></label>
+      </div>
 
-      <h4 id="theme-h" data-t="adv.theme">Page style</h4>
-      <div class="dn-radios" role="radiogroup" aria-labelledby="theme-h"><label><input type="radio" name="theme" id="theme-l" value="light" checked> <span data-t="adv.themeLight">Light</span></label><label><input type="radio" name="theme" id="theme-d" value="dark"> <span data-t="adv.themeDark">Dark</span></label></div>
+      <div class="fx-msec">
+        <h4 id="theme-h" data-i="eye" data-t="adv.theme">Page style</h4>
+        <div class="fx-seg dn-radios" role="radiogroup" aria-labelledby="theme-h"><label><input type="radio" name="theme" id="theme-l" value="light" checked><span data-t="adv.themeLight">Light</span></label><label><input type="radio" name="theme" id="theme-d" value="dark"><span data-t="adv.themeDark">Dark</span></label></div>
+      </div>
 
-      <h4 data-t="adv.server">Your own server for the totals</h4>
-      <label class="ap-sr" for="server" data-t="adv.server">Your own server for the totals</label>
-      <input type="url" id="server" autocomplete="off" spellcheck="false" placeholder="https://your-server.example" data-t-ph="adv.serverPh" aria-describedby="server-state">
-      <p class="u-help ap-state" id="server-state" data-t="adv.serverHelp">Optional. Without one, totals come from a free public service.</p>
+      <div class="fx-msec">
+        <h4 data-i="server" data-t="adv.server">Your own server for the totals</h4>
+        <div class="fx-field">
+          <label class="ap-sr" for="server" data-t="adv.server">Your own server for the totals</label>
+          <div class="fx-control" data-i="server"><input type="url" id="server" autocomplete="off" spellcheck="false" placeholder="https://your-server.example" data-t-ph="adv.serverPh" aria-describedby="server-state"></div>
+          <p class="u-help ap-state" id="server-state" data-t="adv.serverHelp">Optional. Without one, totals come from a free public service.</p>
+        </div>
+      </div>
     </div>
     <div class="m-foot"><button type="button" class="u-btn sm" data-close data-t="adv.done">Done</button></div>
   </dialog>
 
-  <dialog class="u-modal" id="mine-modal" aria-labelledby="mine-title">
+  <dialog class="u-modal fx-dlg" id="mine-modal" aria-labelledby="mine-title">
     <div class="m-head"><h3 id="mine-title" data-t="mine.title">My pages</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
     <div class="m-body">
-      <p class="u-help" id="mine-empty" data-t="mine.empty">Pages you make appear here. They are kept on this device only.</p>
+      <div class="fx-empty" id="mine-empty"><img src="../../images/doge-helper.webp?v=202612011234" alt="" width="96" height="96"><b data-t="mine.emptyTitle">No pages yet</b><span data-t="mine.empty">Pages you make appear here. They are kept on this device only.</span></div>
       <p class="u-help u-bad" id="mine-warn" hidden data-t="mine.blocked">This browser is not keeping a list (storage is blocked), so it lasts only until you close the page.</p>
       <ul class="dn-mine" id="mine-list"></ul>
       <p class="u-help" id="mine-undo" role="status" aria-live="polite"></p>
@@ -261,12 +312,12 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Apps</h2>
-        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/" aria-current="page">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li></ul>
+        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/" aria-current="page">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li><li><a href="../../shopify/">Shopify</a></li></ul>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Developers</h2>
@@ -285,7 +336,8 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202612011039" defer></script>
-<script src="maker.js?v=202612011039" defer></script>
+<script src="../../site.js?v=202612011234" defer></script>
+<script src="maker.js?v=202612011234" defer></script>
+<script src="../../forms.js?v=202612011234" defer></script>
 </body>
 </html>

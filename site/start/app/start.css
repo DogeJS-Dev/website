@@ -19,3 +19,15 @@
 .ui .ap-one .pg-pick{opacity:.9;min-height:72px}
 .ui .ap-one .pg-pick:not([aria-checked="true"]){border-color:var(--line)}
 .ui .st-copied:empty{display:none}
+/* AH2: the fx- form system (apps.css) */
+.ui .st-fx .fx-field .ap-state{display:block}
+.ui .st-fx .fx-field .ap-state::before{display:inline-block;vertical-align:-4px;margin-right:8px}
+.ui .st-fx #no-addr{margin-left:4px}
+.ui .st-fx .st-rest.fx-sec{margin-top:0;border-top:1px solid var(--line);padding-top:24px}
+.ui .st-fx .fx-actions .ap-copied{margin:0}
+.ui .st-fx .pg-picker{margin-bottom:16px}
+@media(max-width:760px){.ui .st-fx .ap-bar .ap-left{width:auto}.ui .st-fx .ap-copy{width:100%}}
+.ui .st-fx .fx-actions{align-items:flex-start}
+.ui .st-fx .fx-actions .ap-left{flex-wrap:wrap;flex:1}
+.ui .st-fx .fx-actions .st-copied{flex-basis:100%;font-size:15px}
+.ui .st-fx .fx-actions .ap-gear{margin-top:5px}
