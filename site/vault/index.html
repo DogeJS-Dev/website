@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DogeJS Vault: a paper vault for your Dogecoin savings | DogeJS</title>
+<meta name="description" content="Make a Dogecoin paper vault on your own device, offline, step by step: a deposit address and recovery words on paper. Nothing is sent or stored.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="DogeJS Vault: a paper vault for your Dogecoin savings | DogeJS">
+<meta property="og:description" content="Make a Dogecoin paper vault on your own device, offline, step by step: a deposit address and recovery words on paper. Nothing is sent or stored.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dogejs.com/vault/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og-vault.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An example DogeJS Vault sheet with public test words, and the vault on two phones.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DogeJS Vault: a paper vault for your Dogecoin savings | DogeJS">
+<meta name="twitter:description" content="Make a Dogecoin paper vault on your own device, offline, step by step: a deposit address and recovery words on paper. Nothing is sent or stored.">
+<meta name="twitter:image" content="https://dogejs.com/images/og-vault.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dogejs.com/vault/">
+<link rel="icon" href="../images/favicon.png?v=202612011039">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612011039">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202612011039">
+<link rel="stylesheet" href="../ui.css?v=202612011039">
+<link rel="stylesheet" href="../docs.css?v=202612011039">
+<link rel="stylesheet" href="../product.css?v=202612011039">
+<link rel="stylesheet" href="vault.css?v=202612011039">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DogeJS Vault","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser, offline","softwareVersion":"0.1.0","description":"Make a Dogecoin paper vault on your own device, offline, step by step: a deposit address and recovery words on paper. Nothing is sent or stored.","url":"https://dogejs.com/vault/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Vault","item":"https://dogejs.com/vault/"}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top is-current">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../shop/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips, with preset amounts</span></span></a></li>
+                <li><a href="../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+                <li><a href="../donate/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
+                <li><a href="../vault/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
+                <li><a href="../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+<section class="pr-hero" aria-labelledby="h-vault"><div class="u-wrap pr-hero-in">
+  <div class="pr-hero-text">
+    <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Vault</p>
+    <h1 id="h-vault">A paper vault for your Dogecoin savings</h1>
+    <p class="pr-promise">Make a new Dogecoin address whose keys exist only on paper. It happens on your own device, offline, one calm step at a time. Nothing is sent anywhere and nothing is kept.</p>
+    <div class="pr-cta"><a class="u-btn" href="app/">Make a paper vault</a><a class="u-btn alt" href="#download">Download it for offline use</a></div>
+  </div>
+  <div class="pr-hero-vis"><div class="vt-hero-vis"><figure class="vt-sheet"><img src="../images/shots/vault-sheet-example.webp?v=202612011039" alt="An example printed vault sheet, marked EXAMPLE ONLY: at the top the deposit address with its QR code and Send Dogecoin here; in the middle twelve numbered recovery words (the public test words abandon … about); at the bottom how to restore and lines for notes, with two dashed fold lines." width="1400" height="1981" decoding="async"></figure><div class="pr-phone"><img src="../images/shots/vault-phone-offline.webp?v=202612011039" alt="The Go offline step: This device is offline, and a ladder of good, better and best ways to make a vault." width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+</div></section>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>The words in these pictures are public test words. Never send coins to the example address.</p></div></aside></div>
+
+<section class="pr-sec" id="features" aria-labelledby="h-feat"><div class="u-wrap">
+  <div class="pr-head"><h2 id="h-feat">Cold storage you can hold in your hand</h2><p class="u-lead">For savings you rarely touch. For everyday spending, use the <a href="../wallet/">DogeJS Wallet</a>.</p></div>
+  <div class="pr-feats">
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/vault-phone-ready.webp?v=202612011039" alt="Step 1 of 8, Make a paper vault for your Dogecoin: what it is for, what it is not for, and what you need." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="pr-row-text"><p class="u-eyebrow">Guided</p><h3>Eight short steps, one per screen</h3><p>Each step says what to do and why, in a sentence or two. Big type, no jargon, and a dot for every step so you always know where you are.</p><ul class="pr-ticks"><li>About ten minutes from start to finish</li><li>Works on a phone, a tablet or a computer</li><li>Every step can be read again before you continue</li></ul></div></article>
+
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/vault-phone-offline.webp?v=202612011039" alt="Go offline: the page shows This device is offline, with Good, Better and Best ways to do it." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="pr-row-text"><p class="u-eyebrow">Offline</p><h3>Made on your device, with the network off</h3><p>The page has everything it needs once it has loaded. It shows live whether your device is online, and asks you to turn on airplane mode before the words exist.</p><ul class="pr-ticks"><li>Its security policy forbids every connection</li><li>Download it as one file for a computer that stays offline</li><li>Honest about what is safer: good, better, best</li></ul></div></article>
+
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/vault-phone-made.webp?v=202612011039" alt="Make your vault: Your vault is ready, with the deposit address and its QR code." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="pr-row-text"><p class="u-eyebrow">Your keys</p><h3>Words from your device’s secure randomness</h3><p>The browser’s cryptographic random number generator picks 12 standard recovery words. If you would rather not rely on it alone, roll a die and type the numbers: your rolls are mixed in, so the result is at least as strong as either.</p><ul class="pr-ticks"><li>Standard BIP39 words, the same as most wallets</li><li>24 words and up to five addresses under Advanced</li><li>Restores in the DogeJS Wallet with the same addresses</li></ul></div></article>
+
+<article class="pr-row"><div class="pr-row-vis bare"><figure class="vt-sheet"><img src="../images/shots/vault-sheet-example.webp?v=202612011039" alt="The example sheet: address and QR code at the top, the numbered words in the middle, notes at the bottom, two fold lines." width="1400" height="1981" loading="lazy" decoding="async"></figure></div>
+<div class="pr-row-text"><p class="u-eyebrow">On paper</p><h3>A sheet that folds like a letter</h3><p>A4 or US Letter, in three equal parts: the address and its QR code on top, your numbered words in the middle, notes at the bottom. Fold it and the words are inside, the address outside. Prefer a pen? The page shows the words large and prints a blank form.</p><ul class="pr-ticks"><li>No QR code of the words unless you ask for it</li><li>Plain advice on which printers to avoid</li><li>The date and how to restore, printed on the sheet</li></ul><aside class="pr-says in r" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Write it by hand if your only printer is on the office Wi-Fi.</p></div></aside></div></article>
+
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/vault-phone-check.webp?v=202612011039" alt="Check your paper: type words 2, 3, 8 and 9 from the paper." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="pr-row-text"><p class="u-eyebrow">Checked</p><h3>It checks your paper before you rely on it</h3><p>You type four words, chosen at random, from the paper. A misprint or a slip of the pen is caught now, while it is easy to fix.</p><ul class="pr-ticks"><li>On touch screens, letter keys on the page instead of your keyboard app</li><li>Optionally scan the printed QR code to check the address</li></ul></div></article>
+
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/vault-phone-wiped.webp?v=202612011039" alt="Remove the digital copy: Removed, checked on this device just now, and what else to do." width="780" height="1688" loading="lazy" decoding="async"></div></div>
+<div class="pr-row-text"><p class="u-eyebrow">Nothing stays</p><h3>It removes the digital copy, and shows you</h3><p>The page overwrites the words and keys in its memory, checks that it wrote nothing to the browser, and lists what is left for you to do: close the tab, clear the printer queue.</p><ul class="pr-ticks"><li>Also wiped if you leave or reload the page</li><li>The words are hidden while you are away from the page</li><li>Never in a file, the clipboard, the address bar or a cookie</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="pr-sec soft" id="steps" aria-labelledby="h-steps"><div class="u-wrap">
+  <div class="pr-head"><h2 id="h-steps">The eight steps</h2><p class="u-lead">What the page walks you through, in order.</p></div>
+  <ol class="pr-steps vt-steps"><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/></svg></div><h3>Get ready</h3><p>Read what a paper vault is for. You need a printer or a pen, ten minutes and a private place.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 4-2.4"/><path d="M14.5 10.2a10 10 0 0 1 4.5 2.3"/><path d="M12 20h.01"/></svg></div><h3>Go offline</h3><p>Turn on airplane mode or unplug. The page shows live whether the device is online.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg></div><h3>Make your vault</h3><p>Your device picks 12 words. Add your own dice rolls if you like. You see the deposit address.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><path d="M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg></div><h3>Put it on paper</h3><p>Print a clean sheet that folds like a letter, or write the words by hand.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3>Check your paper</h3><p>Type four words back from the paper, so a misprint is caught now and not years later.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></div><h3>Remove the digital copy</h3><p>The page wipes its memory, checks it saved nothing, and tells you what else to do.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Store it</h3><p>Two copies in two places, safe from fire and water. Tell someone you trust that it exists.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/></svg></div><h3>To spend later</h3><p>Restore the words in the DogeJS Wallet, move everything out, and treat the paper as used.</p></li></ol>
+</div></section>
+
+<section class="pr-sec" id="limits" aria-labelledby="h-limits"><div class="u-wrap">
+  <div class="pr-head"><h2 id="h-limits">What this protects against, and what it does not</h2><p class="u-lead">A paper vault moves the risk from computers to paper. Know both sides.</p></div>
+  <div class="vt-limits">
+    <div><h3>It protects against</h3><ul><li>Theft over the internet after the vault is made: the keys are on no computer.</li><li>An exchange or app failing, freezing accounts or closing.</li><li>A lost or broken phone or computer: the coins are on the Dogecoin network and the words are on paper.</li></ul></div>
+    <div><h3>It does not protect against</h3><ul><li>Malware, a bad browser extension or a compromised browser or operating system on the device while you make it.</li><li>A camera that can see your screen or paper, or a photo of the sheet.</li><li>A printer that keeps a copy of what it prints.</li><li>Fire, water or simply losing the paper.</li><li>Someone finding the paper: whoever has the words owns the coins.</li><li>The page you load being changed one day: the downloaded file, checked against its fingerprint below, avoids that.</li></ul></div>
+  </div>
+  <h3 class="vt-ladder-h">How careful do you want to be?</h3>
+  <ol class="vt-ladder"><li><b>Good</b><span>This page, with the device offline while you make the vault.</span></li><li><b>Better</b><span>The downloaded file, checked against its fingerprint, opened in a private window on a computer you trust, offline.</span></li><li><b>Best</b><span>A computer that never goes online again. For large amounts, a hardware wallet is safer than any paper vault made on a computer.</span></li></ol>
+</div></section>
+
+<section class="pr-sec soft" id="download" aria-labelledby="h-download"><div class="u-wrap">
+  <div class="pr-head"><h2 id="h-download">Download it for offline use</h2><p class="u-lead">The whole tool in one HTML file. Save it to a USB stick and open it on a computer that is not online.</p></div>
+  <div class="vt-dl">
+    <div><a class="u-btn" href="app/dogejs-vault-0.1.0.html" download>Download dogejs-vault-0.1.0.html</a><p class="vt-dl-note">160 KB. It holds no secrets and needs nothing else: double-click it and it opens in your browser. You may keep it.</p></div>
+    <div><p><b>Check the file before you use it.</b> Its SHA-256 fingerprint must be exactly:</p><code class="vt-hash" id="single-sha256">2ca002a5becb535b5f4080c93c743aade406fed7b6138eb15cf511273b5f2bb1</code>
+    <ul><li>Windows (PowerShell): <code>Get-FileHash dogejs-vault-0.1.0.html</code></li><li>Mac: <code>shasum -a 256 dogejs-vault-0.1.0.html</code></li><li>Linux: <code>sha256sum dogejs-vault-0.1.0.html</code></li></ul>
+    <p>The same fingerprint is listed in <a href="app/SHA256SUMS">SHA256SUMS</a>, and anyone can rebuild the file from the source and get the same bytes (see For developers).</p></div>
+  </div>
+</div></section>
+
+<section class="pr-sec" id="faq" aria-labelledby="h-faq"><div class="u-wrap">
+  <div class="pr-head"><h2 id="h-faq">Questions</h2></div>
+  <div class="pr-faq"><details><summary>Is this a good idea?</summary><div><p>For savings you rarely touch, yes: coins in a paper vault cannot be taken by anyone online, because the keys are on no computer. It is only as safe as the device you make it on and the place you keep the paper. For large amounts, a hardware wallet is safer.</p></div></details><details><summary>Does DogeJS see my words or my address?</summary><div><p>No. The page is a set of static files. Its security policy forbids it to connect anywhere, and it stores nothing in the browser. The words exist in the page’s memory until you remove them, and then only on your paper.</p></div></details><details><summary>Why go offline if the page cannot send anything?</summary><div><p>The page cannot, but other things on the same device might: a browser extension, malware or another app. Offline, nothing can send your words anywhere while they exist.</p></div></details><details><summary>Printer or hand-written?</summary><div><p>A simple USB printer is fine and avoids writing mistakes. Office, shared, Wi-Fi and cloud printers can keep a copy of what they print. If you are unsure, write the words by hand: the page shows them large and numbered, and prints a blank form that holds no secret.</p></div></details><details><summary>Can I add more coins later?</summary><div><p>Yes. Send to the deposit address as often as you like. You do not need the words to receive, only to spend.</p></div></details><details><summary>How do I check my balance?</summary><div><p>Open DogeJS Watch on your everyday phone and type or scan the address from your paper. Watch only reads public data. The free service it uses sees the address and your internet address, never your words.</p></div></details><details><summary>How do I spend from it?</summary><div><p>Open the DogeJS Wallet, choose Restore from recovery phrase, then Real Dogecoin, and type the words. Move everything to its new home in one go, and do not reuse the paper.</p></div></details><details><summary>Why not reuse the paper after spending?</summary><div><p>Once the words have been typed on a device that goes online, they are no longer only on paper. A new vault starts clean.</p></div></details><details><summary>Is there a passphrase (25th word) option?</summary><div><p>No. The DogeJS Wallet has no field to enter one, so a vault with a passphrase could not be restored there. The vault uses plain BIP39 words with no passphrase.</p></div></details><details><summary>12 or 24 words?</summary><div><p>Twelve words (128 bits) are already far beyond what anyone can guess, and are easier to write and check. Twenty-four are under Advanced if you prefer them.</p></div></details><details><summary>What if I lose the paper?</summary><div><p>Then the coins are lost. Nobody, including DogeJS, can recover them. That is why the page asks for two copies in two places.</p></div></details><details><summary>Can someone who finds the paper take the coins?</summary><div><p>Yes. Whoever has the words owns the coins. Fold it so the words are inside, keep it where you would keep cash or documents, and never photograph it.</p></div></details></div>
+</div></section>
+
+<section class="pr-band" aria-labelledby="h-band"><div class="u-wrap">
+  <h2 id="h-band">Ready when you are</h2>
+  <p>Ten minutes, a private place, and a printer or a pen.</p>
+  <div class="pr-cta"><a class="u-btn" href="app/">Make a paper vault</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
+</div></section>
+
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>How the keys are made, the test vectors, what the page is allowed to do, and how to rebuild it byte for byte.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#derivation">Derivation</a><a href="#entropy">Randomness</a><a href="#vectors">Test vectors</a><a href="#policy">What the page may do</a><a href="#build">Reproducible build</a><a href="#api">Package API</a><a href="#tests">Tests</a></nav>
+<div class="u-prose">
+<section id="derivation"><h2>Derivation</h2>
+<p>A vault is a standard HD wallet, made exactly the way the DogeJS Wallet restores one on the main network, so “Restore from recovery phrase”, then “Real Dogecoin”, shows the same addresses.</p>
+<div class="u-tablewrap stack"><table><thead><tr><th>Part</th><th>Value</th></tr></thead><tbody>
+<tr><td data-label="Part">Words</td><td data-label="Value">BIP39, English list, 12 words (128 bits) or 24 words (256 bits), no passphrase</td></tr>
+<tr><td data-label="Part">Seed</td><td data-label="Value">PBKDF2-HMAC-SHA512, 2048 rounds, salt <code>mnemonic</code></td></tr>
+<tr><td data-label="Part">Account</td><td data-label="Value"><code>m/44'/3'/0'</code> (BIP44, SLIP-0044 coin type 3, Dogecoin)</td></tr>
+<tr><td data-label="Part">Addresses</td><td data-label="Value"><code>m/44'/3'/0'/0/i</code>, P2PKH of the compressed public key, version byte 0x1e (“D…”)</td></tr>
+<tr><td data-label="Part">Code</td><td data-label="Value"><code>@dogejs/core</code> (noble and scure libraries); every vault is derived twice, from the entropy and again from the words, and must agree</td></tr>
+</tbody></table></div>
+<p>There is no BIP39 passphrase option because the DogeJS Wallet cannot enter one; a vault with a passphrase could not be restored there.</p>
+</section>
+<section id="entropy"><h2>Randomness</h2>
+<ul>
+<li><strong>System:</strong> 32 bytes from <code>crypto.getRandomValues</code>; the first 16 (12 words) or all 32 (24 words) are the entropy. Without <code>crypto.getRandomValues</code> and <code>crypto.subtle</code> the page refuses to run. There is no other source and no <code>Math.random</code> anywhere (the build refuses a bundle that contains it).</li>
+<li><strong>With dice:</strong> entropy = first 16 or 32 bytes of SHA-256(32 system bytes ‖ the rolls as ASCII digits). At least as unpredictable as either part alone.</li>
+<li><strong>Dice only</strong> (a choice under the dice box, at least 99 rolls, 99 × log2 6 ≈ 255.9 bits): entropy = first 16 or 32 bytes of SHA-256(the rolls as ASCII digits), so it can be recomputed with any SHA-256 tool, e.g. <code>printf '%s' 1623… | sha256sum</code>.</li>
+<li>The four words of the paper check are chosen with <code>crypto.getRandomValues</code> (rejection sampling, no modulo bias).</li>
+</ul>
+</section>
+<section id="vectors"><h2>Test vectors</h2>
+<p>Public test values only. Never send coins to them: anyone can spend from these words.</p>
+<div class="u-tablewrap stack"><table><thead><tr><th>Input</th><th>Words</th><th>m/44'/3'/0'/0/0</th></tr></thead><tbody>
+<tr><td data-label="Input">entropy <code>00000000000000000000000000000000</code></td><td data-label="Words">abandon ×11, about</td><td data-label="m/44'/3'/0'/0/0"><code>DBus3bamQjgJULBJtYXpEzDWQRwF5iwxgC</code> (libdogecoin vector)</td></tr>
+<tr><td data-label="Input">dice only, 12 words, rolls <code>123456</code> ×17 (102 rolls)</td><td data-label="Words">more matter caught bind tip twin indicate visa rifle angle defense local</td><td data-label="m/44'/3'/0'/0/0"><code>DGAQbZnBPk3W2MUGeu5dBtxYvJLPxRqpkc</code></td></tr>
+<tr><td data-label="Input">dice only, 24 words, the same rolls</td><td data-label="Words">more matter caught … affair garlic (entropy <code>8fd12891…1d36c112</code>, the full SHA-256 of the rolls)</td><td data-label="m/44'/3'/0'/0/0"><code>DENgjLpHyQuZcjjQ5Pue28PLfjDvQ5Rg3f</code></td></tr>
+</tbody></table></div>
+<p>The unit tests also check every address against an independent implementation written in the test from the specifications (Node’s SHA-256, HMAC-SHA512, PBKDF2 and RIPEMD-160, and secp256k1 in plain BigInt arithmetic), which itself first reproduces the 24 BIP39 Trezor vectors, BIP32 test vector 1 and the libdogecoin address vectors.</p>
+</section>
+<section id="policy"><h2>What the page may do</h2>
+<p>The tool page carries this Content-Security-Policy (the single file has the same, with the SHA-256 of its inline script and style instead of <code>'self'</code>):</p>
+<div class="u-code"><div class="bar"><span>Content-Security-Policy</span><button type="button">Copy</button></div><pre tabindex="0"><code>default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src data:; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'</code></pre></div>
+<ul>
+<li>No connection of any kind (<code>connect-src 'none'</code>), no outside host, no fonts, no analytics, no service worker. The script and stylesheet have hash-pinned names and Subresource Integrity.</li>
+<li>Trusted Types are enforced and the code never builds HTML from text; it refuses to run inside a frame.</li>
+<li>It never writes to localStorage, sessionStorage, IndexedDB, cookies, Cache Storage, the clipboard or the address bar. Fields have autocomplete, spellcheck and autocorrect off.</li>
+<li>Secrets live in memory only. “Remove it now”, “Finish” and leaving or reloading the page overwrite the entropy bytes, empty the word arrays and the parts of the page that showed them. JavaScript strings cannot be overwritten in place; they are released for the garbage collector, and closing the browser clears what remains.</li>
+</ul>
+</section>
+<section id="build"><h2>Reproducible build</h2>
+<p>The build has no timestamps; two builds give the same bytes (a test builds twice and compares). To check the site’s files yourself:</p>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre tabindex="0"><code>git clone https://github.com/DogeJS-Dev/vault &amp;&amp; cd vault
+git checkout v0.1.0
+npm install
+VAULT_OUT=/tmp/vault node build.mjs
+cd /tmp/vault &amp;&amp; sha256sum -c SHA256SUMS
+# compare with https://dogejs.com/vault/app/SHA256SUMS</code></pre></div>
+<p>Build 0.1.0: build hash <code>93168aafdaab08d03f70e62e7faf8053bf800fa80f5040b70484d33f6b695a08</code> (the SHA-256 of SHA256SUMS). Files: <code>index.html</code>, <code>app-….js</code>, <code>app-….css</code>, <code>dogejs-vault-0.1.0.html</code>, <code>THIRD_PARTY_LICENSES.txt</code>; details in <a href="app/build-info.json">build-info.json</a>.</p>
+</section>
+<section id="api"><h2>Package API</h2>
+<p><code>@dogejs/vault</code> exports the logic without the page (ES module, depends on <code>@dogejs/core</code>):</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code>import { makeEntropy, vaultFromEntropy, addressesFromPhrase, parseDice, pickPositions, wordMatches } from '@dogejs/vault';
+
+const { entropy, source } = await makeEntropy({ words: 12, rolls: parseDice('3 1 4 1 5').rolls });
+const { words, addresses } = await vaultFromEntropy(entropy, 5);   // 12 words, m/44'/3'/0'/0/0..4
+entropy.fill(0);                                                     // the caller wipes
+const again = await addressesFromPhrase(words.join(' '), 1);         // same first address</code></pre></div>
+<div class="u-tablewrap stack"><table><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Export"><code>makeEntropy({ words, rolls?, diceOnly? })</code></td><td data-label="What it does">16 or 32 bytes as described under Randomness; returns <code>{ entropy, source }</code></td></tr>
+<tr><td data-label="Export"><code>vaultFromEntropy(entropy, count)</code></td><td data-label="What it does">Words and the first <code>count</code> receive addresses (1 to 20)</td></tr>
+<tr><td data-label="Export"><code>addressesFromPhrase(phrase, count)</code></td><td data-label="What it does">Validates the phrase (words and checksum) and returns its addresses</td></tr>
+<tr><td data-label="Export"><code>parseDice(text)</code>, <code>diceBits(n)</code></td><td data-label="What it does">Reads typed rolls (1-6); bits carried by n rolls</td></tr>
+<tr><td data-label="Export"><code>pickPositions(total, count)</code>, <code>wordMatches(typed, expected)</code></td><td data-label="What it does">The paper check</td></tr>
+<tr><td data-label="Export"><code>snapshotStorage()</code>, <code>storageChanges(a, b)</code></td><td data-label="What it does">The “saved nothing” check shown after the wipe</td></tr>
+</tbody></table></div>
+</section>
+<section id="tests"><h2>Tests</h2>
+<p>Unit tests (Vitest): derivation and vectors, the entropy pipeline and BIP39 checksum, the flow and the wipe in jsdom, the string table, and the build. Browser tests (Chrome): the whole flow online, with the network off, and from the single file on <code>file://</code>; zero requests after load; storage empty and the browser profile on disk free of the words afterwards; the printed sheet and the blank form at A4 and Letter, each word in the PDF exactly as often as in the phrase; restoring vaults of 12 and 24 words in the built DogeJS Wallet and comparing its addresses and watch-only key; touch input; four screen widths, dark mode and axe-core.</p>
+</section>
+</div>
+</div>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join" class="site-foot">
+  <div class="wrap">
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
+    </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/" aria-current="page">Vault</a></li><li><a href="../map/">Where to spend</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../start/">Get started</a></li><li><a href="../pay/">Pay button</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../tools/">Browser utilities</a></li><li><a href="../cli/">Command line</a></li><li><a href="../core/">Core SDK</a></li><li><a href="../backends/">Backends</a></li><li><a href="../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Doge on X</h2>
+        <ul><li><a href="../x/">All X tools</a></li><li><a href="../x/tip/">X tip jar</a></li><li><a href="../x/proof/">Prove your address</a></li><li><a href="../x/price/">Price it in DOGE</a></li><li><a href="../x/wow/">Doge-speak maker</a></li><li><a href="../x/profile/">Header and avatar</a></li><li><a href="../x/giveaway/">Giveaway picker</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
+  </div>
+</footer>
+
+<script src="../site.js?v=202612011039" defer></script>
+</body>
+</html>

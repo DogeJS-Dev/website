@@ -1,0 +1,50 @@
+/* DogeJS Donate stream overlay (/d/overlay/): a transparent page for an OBS or Streamlabs Browser source.
+   Size and look come from the link: --ov-w (width), data-pos (top|bottom), data-theme (dark|light|clear),
+   data-motion=reduced. Nothing here paints the page background: the stream shows through. */
+:root{--ov-w:480px;--dn-accent:#c98a00;--dn-on:#1b1407;--ov-card:rgba(27,20,7,.86);--ov-ink:#FFF8E6;--ov-muted:#E4D6AE;--ov-track:rgba(255,255,255,.18);--ov-shadow:0 8px 28px rgba(0,0,0,.35)}
+:root[data-theme=light]{--ov-card:rgba(255,255,255,.94);--ov-ink:#2F220C;--ov-muted:#6B5C3E;--ov-track:rgba(47,34,12,.12);--ov-shadow:0 8px 28px rgba(0,0,0,.18)}
+:root[data-theme=clear]{--ov-card:transparent;--ov-ink:#FFFFFF;--ov-muted:#FFFFFF;--ov-track:rgba(255,255,255,.28);--ov-shadow:none}
+html,body{margin:0;background:transparent!important;overflow:hidden}
+*{box-sizing:border-box}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ov-ink);-webkit-font-smoothing:antialiased}
+#ov{width:var(--ov-w);max-width:100vw;padding:12px}
+.ov-wrap{display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 24px);justify-content:flex-end}
+:root[data-pos=top] .ov-wrap{flex-direction:column-reverse;justify-content:flex-end}
+.ov-goal{background:var(--ov-card);border-radius:16px;padding:12px 14px;box-shadow:var(--ov-shadow)}
+.ov-goal[hidden]{display:none}
+:root[data-theme=clear] .ov-goal{padding:0;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
+.ov-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:0}
+.ov-badge{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--dn-accent);color:var(--dn-on);font:800 15px 'Montserrat',system-ui,sans-serif;text-shadow:none}
+.ov-name{font:800 16px/1.2 'Montserrat',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.ov-figs{font:700 15px/1.2 'Figtree',system-ui,sans-serif;color:var(--ov-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-bar{height:14px;border-radius:999px;background:var(--ov-track);overflow:hidden}
+.ov-bar[hidden]{display:none}
+.ov-fill{display:block;height:100%;width:0;border-radius:999px;background:var(--dn-accent);background-image:linear-gradient(110deg,rgba(255,255,255,.3) 0 25%,transparent 25% 50%,rgba(255,255,255,.3) 50% 75%,transparent 75%);background-size:28px 100%;transition:width 1.2s cubic-bezier(.2,.8,.2,1);animation:ov-stripes 2s linear infinite}
+@keyframes ov-stripes{to{background-position:28px 0}}
+.ov-state{display:block;margin-top:6px;font-size:12px;color:var(--ov-muted);opacity:.85}
+.ov-state[hidden]{display:none}
+.ov-stage{position:relative;display:grid;min-height:0}
+.ov-alert{position:relative;display:flex;align-items:center;gap:14px;background:var(--ov-card);border-radius:20px;padding:14px 18px 14px 12px;box-shadow:var(--ov-shadow);border:3px solid var(--dn-accent);animation:ov-in .7s cubic-bezier(.2,1.5,.4,1) both;overflow:visible}
+:root[data-theme=clear] .ov-alert{background:rgba(27,20,7,.55)}
+.ov-alert.is-out{animation:ov-out .7s ease-in both}
+.ov-doge{width:84px;height:auto;flex:none;transform-origin:50% 90%;animation:ov-doge 1.4s ease-in-out .5s 2}
+.ov-alert-t{min-width:0}
+.ov-amt{margin:0;font:900 34px/1.05 'Montserrat',system-ui,sans-serif;color:var(--ov-ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ov-line{margin:4px 0 0;font:700 16px/1.3 'Figtree',system-ui,sans-serif;color:var(--ov-muted);overflow-wrap:anywhere}
+.ov-coins{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.ov-coin{position:absolute;left:50%;top:50%;width:28px;height:28px;opacity:0;animation:ov-coin 1.6s cubic-bezier(.2,.7,.4,1) calc(var(--i) * 60ms) both}
+@keyframes ov-in{from{transform:translateY(24px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes ov-out{to{transform:translateY(16px) scale(.9);opacity:0}}
+@keyframes ov-doge{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+@keyframes ov-coin{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(calc(var(--x) * 4px - 50%),calc(-140px - var(--i) * 6px)) rotate(calc(var(--x) * 6deg)) scale(1);opacity:0}}
+:root[data-motion=reduced] .ov-alert,:root[data-motion=reduced] .ov-alert.is-out{animation:ov-fade .3s ease both}
+:root[data-motion=reduced] .ov-alert.is-out{animation-direction:reverse}
+:root[data-motion=reduced] .ov-doge,:root[data-motion=reduced] .ov-fill{animation:none}
+:root[data-motion=reduced] .ov-fill{transition:none}
+@keyframes ov-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ov-alert,.ov-doge,.ov-fill{animation-duration:.01s!important;animation-iteration-count:1!important}.ov-coin{display:none}}
+.ov-testbox{position:fixed;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:260px;text-align:right}
+.ov-test{font:800 15px 'Montserrat',system-ui,sans-serif;background:#FDC606;color:#2F220C;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ov-test:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ov-testbox p{margin:0;font-size:12px;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:8px}
+.ov-invalid{margin:12px;padding:12px 16px;background:rgba(161,43,18,.92);color:#fff;border-radius:12px;font-weight:700;max-width:420px}

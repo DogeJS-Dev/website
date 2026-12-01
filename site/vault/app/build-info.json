@@ -1,0 +1,44 @@
+{
+  "name": "@dogejs/vault",
+  "version": "0.1.0",
+  "buildHash": "93168aafdaab08d03f70e62e7faf8053bf800fa80f5040b70484d33f6b695a08",
+  "buildHashRule": "SHA-256 of the sorted lines \"<sha256>  <path>\\n\" (sha256sum format) for every file listed in \"files\" (the same text as SHA256SUMS).",
+  "verify": "cd vault/app && sha256sum -c SHA256SUMS",
+  "singleFile": {
+    "path": "dogejs-vault-0.1.0.html",
+    "bytes": 164281,
+    "sha256": "2ca002a5becb535b5f4080c93c743aade406fed7b6138eb15cf511273b5f2bb1"
+  },
+  "files": {
+    "THIRD_PARTY_LICENSES.txt": {
+      "bytes": 7867,
+      "sha256": "1d1c818d5087fc456fb3495b2811dc4ff6d036bace9217e05e0052db10ec2d29"
+    },
+    "app-98eec0de26c9.css": {
+      "bytes": 13771,
+      "sha256": "98eec0de26c90d79bf342d5a865f7271bf4b41358e61a4375f6c6d276fe14188"
+    },
+    "app-a5514364886c.js": {
+      "bytes": 141389,
+      "sha256": "a5514364886c4cbc05b33985414cfb3317e1aef49f5722850b4f4f7a4f79c9cf"
+    },
+    "dogejs-vault-0.1.0.html": {
+      "bytes": 164281,
+      "sha256": "2ca002a5becb535b5f4080c93c743aade406fed7b6138eb15cf511273b5f2bb1"
+    },
+    "index.html": {
+      "bytes": 1273,
+      "sha256": "356fae85fd27fe722085f9f8214279230c9744717ca0563fd40bc3f4b2f528a2"
+    }
+  },
+  "subresourceIntegrity": {
+    "app-a5514364886c.js": "sha384-7Wt+mRzbMBH9T4VU6991TOHDtbnpaxcYR/JJEBYDlAU9Db5jP4FsQkf+xPFIbMWt",
+    "app-98eec0de26c9.css": "sha384-Lz52MN8LNfHzs+fj5PaVfBLrLTDErVpfX9ou3srVYWSBl44oYmOHX+h/J+709mSj"
+  },
+  "contentSecurityPolicy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src data:; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+  "contentSecurityPolicySingleFile": "default-src 'none'; script-src 'sha256-Pj3ciTv460DRuY6DoPsUZQ8ajkEp6e49/+kJ24j0oTE='; style-src 'sha256-9SGq7QN5ZBJ/GFGY0B7n4JFcVVPUoZN83cwXtbYyXU4='; connect-src 'none'; img-src data:; media-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'",
+  "bundledPackages": [
+    "@dogejs/core",
+    "qrcode-generator"
+  ]
+}

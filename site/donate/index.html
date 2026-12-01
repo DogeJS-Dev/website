@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dogecoin donation page with a live goal bar and stream overlay | DogeJS</title>
+<meta name="description" content="Make a Dogecoin donation page for a charity, a community project or a stream: a live goal bar, a QR poster and an OBS overlay. No account, no fees, nothing held for you.">
+<meta name="theme-color" content="#FDC606">
+<meta property="og:title" content="Dogecoin donation page with a live goal bar and stream overlay | DogeJS">
+<meta property="og:description" content="Make a Dogecoin donation page for a charity, a community project or a stream: a live goal bar, a QR poster and an OBS overlay. No account, no fees, nothing held for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dogejs.com/donate/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dogecoin donation page with a live goal bar and stream overlay | DogeJS">
+<meta name="twitter:description" content="Make a Dogecoin donation page for a charity, a community project or a stream: a live goal bar, a QR poster and an OBS overlay. No account, no fees, nothing held for you.">
+<meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dogejs.com/donate/">
+<link rel="icon" href="../images/favicon.png?v=202612011039">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612011039">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202612011039">
+<link rel="stylesheet" href="../ui.css?v=202612011039">
+<link rel="stylesheet" href="../docs.css?v=202612011039">
+<link rel="stylesheet" href="../product.css?v=202612011039">
+<link rel="stylesheet" href="donate.css?v=202612011039">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DogeJS Donate","url":"https://dogejs.com/donate/","description":"Make a Dogecoin donation page for a charity, a community project or a stream: a live goal bar, a QR poster and an OBS overlay. No account, no fees, nothing held for you.","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. There is no account and no fee. Donors pay the normal Dogecoin network fee, and every donation goes straight from their wallet to your address. DogeJS never holds any funds."}},{"@type":"Question","name":"Where do the numbers come from?","acceptedAnswer":{"@type":"Answer","text":"From the Dogecoin chain, read in the visitor's own browser through a free public service (BlockCypher), or through your own server if you add one. The page reads every 3 minutes while it is open, and the overlay once a minute. If a reading fails, the page keeps the last figures and says when they are from; it never shows a made-up zero."}},{"@type":"Question","name":"What counts as a donation?","acceptedAnswer":{"@type":"Answer","text":"Every payment to your address after the campaign start you chose. Coins you move out of the address yourself, and their change, are left out. If other payments reach the same address, they count too, so use an address just for this campaign."}},{"@type":"Question","name":"What about privacy?","acceptedAnswer":{"@type":"Answer","text":"Donors are never named: the page shows amounts and times only. The page itself is the link, so DogeJS stores nothing; \"My pages\" lives in your own browser. The free service sees which address a visitor's browser asks about. If you add a picture by its web address, visitors load it from that site."}},{"@type":"Question","name":"Can someone change my link?","acceptedAnswer":{"@type":"Answer","text":"Anyone can make a page that looks like yours with another address, so the page shows the address in full and asks people to check it matches the one you published. Put your address on your own website or profile too."}},{"@type":"Question","name":"Does it make my cause a registered charity, or handle taxes?","acceptedAnswer":{"@type":"Answer","text":"No: it gives no tax or legal status and issues no receipts, so follow the rules where you are."}},{"@type":"Question","name":"Can I change a page later?","acceptedAnswer":{"@type":"Answer","text":"Yes, in My pages: edit it and share the new link. Totals stay the same because they come from your address, but people holding the old link see the old wording."}}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top is-current">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../shop/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips, with preset amounts</span></span></a></li>
+                <li><a href="../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+                <li><a href="../donate/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
+                <li><a href="../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
+                <li><a href="../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+<section class="pr-hero"><div class="u-wrap pr-hero-in"><div class="pr-hero-text">
+<p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Donate</p>
+<h1>Raise Dogecoin for a good cause</h1><p class="pr-promise">A donation page with a live goal bar, a QR poster and a stream overlay. Donations go straight to your wallet. No account, no fees.</p>
+<div class="pr-cta"><a class="u-btn" id="pr-open" href="app/">Make a donation page</a><a class="u-btn alt" href="#features">See features</a></div></div>
+<div class="pr-hero-vis"><div class="pr-pair"><div class="pr-phone"><img src="../images/shots/donate-page.webp?v=202612011039" alt="A donation page on a phone: Riverside Animal Rescue, 960 DOGE raised of a 5,000 DOGE goal and amount buttons." width="780" height="1688"></div><div class="pr-phone"><img src="../images/shots/donate-thanks.webp?v=202612011039" alt="The same page after a donation arrived: a thank-you card from Doge and the list of recent donations." width="780" height="1688"></div></div></div></div></section>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Charity, club, stream or school trip? Your page is ready in about a minute.</p><a class="pr-says-go" href="app/">Make a donation page</a></div></aside></div>
+
+<section class="pr-sec" id="features" aria-labelledby="h-features"><div class="u-wrap">
+<div class="pr-head"><p class="u-eyebrow">What you get</p><h2 id="h-features">Everything a small fundraiser needs</h2><p class="u-lead">A page, live totals, a thank-you, a poster and an overlay, all from one link.</p></div>
+<div class="pr-feats">
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/donate-page.webp?v=202612011039" alt="A donation page on a phone: Riverside Animal Rescue with a picture, 960 DOGE raised of a 5,000 DOGE goal, seven donations, and amount buttons." width="780" height="1688" loading="lazy"></div></div><div class="pr-row-text"><p class="u-eyebrow">The page</p><h3>A page people want to give to</h3><p>Your cause, a picture and a short description, then a goal bar that fills as donations arrive. Built for phones first.</p><ul class="pr-ticks"><li>A goal in DOGE, or in dollars, euros or pounds</li><li>Up to four suggested amounts and "Other"</li><li>Light or dark, in your own colour</li></ul></div></article><article class="pr-row"><div class="pr-row-vis"><div class="pr-phone"><img src="../images/shots/donate-thanks.webp?v=202612011039" alt="The thank-you card after a donation arrives: Thank you! 50 DOGE just arrived, the owner's message and a share button, above the list of recent donations." width="780" height="1688" loading="lazy"></div></div><div class="pr-row-text"><p class="u-eyebrow">Live</p><h3>Real numbers, and a thank-you</h3><p>The total, the number of donations and the latest ones come straight from the Dogecoin chain. When a new donation arrives while someone has the page open, Doge says thank you.</p><ul class="pr-ticks"><li>Amounts and times only, never names</li><li>Each donation links to a block explorer</li><li>Only donations after your campaign start count</li></ul></div></article><article class="pr-row"><div class="pr-row-vis bare"><div class="dn-ovshot"><img src="../images/shots/donate-overlay.webp?v=202612011039" alt="The stream overlay over a dark game scene: a Doge alert saying +50 DOGE with a thank-you line, above a goal bar at 1,010 of 5,000 DOGE." width="1280" height="760" loading="lazy"></div></div><div class="pr-row-text"><p class="u-eyebrow">For streamers</p><h3>An overlay for OBS and Streamlabs</h3><p>Add one link as a Browser source. Your stream shows the goal bar, and a Doge pops up with coins and an optional chime for every new donation.</p><ul class="pr-ticks"><li>Width, position and style in the link</li><li>A Test alert button while you set it up</li><li>Less motion on request</li></ul></div></article><article class="pr-row"><div class="pr-row-vis"><div class="pr-browser"><div class="pr-bar"><i></i><i></i><i></i><span>dogejs.com/donate/app/</span></div><img src="../images/shots/donate-maker.webp?v=202612011039" alt="The maker: name, address, short description and a 5,000 DOGE goal on the left, a live preview of the page on the right." width="2240" height="1784" loading="lazy"></div></div><div class="pr-row-text"><p class="u-eyebrow">Make it</p><h3>See it while you make it</h3><p>Type a name, paste or scan your address and watch the page appear next to the form. One button makes the link.</p><ul class="pr-ticks"><li>Paste or scan your address; it is checked as you type</li><li>More options behind one gear: picture, amounts, colour, start date</li><li>My pages keeps everything you made on this device</li></ul></div></article><article class="pr-row"><div class="pr-row-vis bare"><img src="../images/shots/donate-share.webp?v=202612011039" alt="The finished page: link, Copy link, Open page, Email, Text, Post on X, Download QR, a QR code, and the stream overlay options." width="1208" height="2340" loading="lazy"></div><div class="pr-row-text"><p class="u-eyebrow">Share</p><h3>One link, everywhere</h3><p>Copy it, post it, or embed it on your website as a frame or a small "Donate in DOGE" button.</p><ul class="pr-ticks"><li>Email, text and X in one tap</li><li>Embed code for any website, no script needed for the button</li><li>Edit, duplicate, export and import in My pages</li></ul></div></article><article class="pr-row"><div class="pr-row-vis bare"><img src="../images/shots/donate-poster.webp?v=202612011039" alt="A printed A4 poster: Donate in DOGE, the picture, Riverside Animal Rescue, the description, the goal, a large QR code and the address." width="1588" height="2246" loading="lazy"></div><div class="pr-row-text"><p class="u-eyebrow">Print</p><h3>A poster for the wall, a card for the table</h3><p>Print an A4 or US Letter poster or a small table card with a big QR code that opens your page.</p><ul class="pr-ticks"><li>Sized for the paper you pick</li><li>Shows the full address so people can check it</li><li>Same page, same totals</li></ul></div></article>
+</div></div></section>
+
+<section class="pr-sec soft" id="how-it-works" aria-labelledby="h-how-it-works"><div class="u-wrap"><div class="pr-head"><p class="u-eyebrow">How it works</p><h2 id="h-how-it-works">Three steps, no sign-up</h2></div><ol class="pr-steps"><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></div><h3>Paste your address</h3><p>Donations go straight to your own wallet.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div><h3>Name your cause</h3><p>Add a description and, if you like, a goal.</p></li><li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></div><h3>Share the link</h3><p>Post it, print the poster, or add the overlay to your stream.</p></li></ol><aside class="pr-says sect" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Use a fresh address just for this campaign. Then the goal bar counts only what people gave.</p></div></aside></div></section>
+
+<section class="pr-sec" id="faq" aria-labelledby="h-faq"><div class="u-wrap"><div class="pr-head"><p class="u-eyebrow">Questions</p><h2 id="h-faq">Good to know</h2></div><div class="pr-faq"><details><summary>What does it cost?</summary><div><p>Nothing. There is no account and no fee. Donors pay the normal Dogecoin network fee, and every donation goes straight from their wallet to your address. DogeJS never holds any funds.</p></div></details><details><summary>Where do the numbers come from?</summary><div><p>From the Dogecoin chain, read in the visitor's own browser through a free public service (BlockCypher), or through your own server if you add one. The page reads every 3 minutes while it is open, and the overlay once a minute. If a reading fails, the page keeps the last figures and says when they are from; it never shows a made-up zero.</p></div></details><details><summary>What counts as a donation?</summary><div><p>Every payment to your address after the campaign start you chose. Coins you move out of the address yourself, and their change, are left out. If other payments reach the same address, they count too, so use an address just for this campaign.</p></div></details><details><summary>What about privacy?</summary><div><p>Donors are never named: the page shows amounts and times only. The page itself is the link, so DogeJS stores nothing; "My pages" lives in your own browser. The free service sees which address a visitor's browser asks about. If you add a picture by its web address, visitors load it from that site.</p></div></details><details><summary>Can someone change my link?</summary><div><p>Anyone can make a page that looks like yours with another address, so the page shows the address in full and asks people to check it matches the one you published. Put your address on your own website or profile too.</p></div></details><details><summary>Does it make my cause a registered charity, or handle taxes?</summary><div><p>No: it gives no tax or legal status and issues no receipts, so follow the rules where you are.</p></div></details><details><summary>Can I change a page later?</summary><div><p>Yes, in My pages: edit it and share the new link. Totals stay the same because they come from your address, but people holding the old link see the old wording.</p></div></details></div></div></section>
+
+<section class="pr-band" aria-labelledby="h-band"><div class="u-wrap"><h2 id="h-band">Start your fundraiser</h2><p>About a minute to set up. No account, no fees.</p><div class="pr-cta"><a class="u-btn" href="app/">Make a donation page</a><a class="u-btn alt" href="#docs">Read the docs</a></div></div></section>
+
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Documentation</h2><p>The link format, the reading budget, the overlay options and the package API.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#how">How it works</a><a href="#format">Link format</a><a href="#numbers">The numbers</a><a href="#overlay">Stream overlay</a><a href="#embed">Embed</a><a href="#code">From code</a><a href="#selfhost">Self-hosting</a></nav>
+<div class="u-prose">
+<section id="how"><h2>How it works</h2>
+<p>A donation page is a link to a static page, <code>/d/</code>, with the whole page packed into the part of the URL after <code>#</code>. That part never reaches a web server, so there is no account and no database. The page is drawn in the visitor's browser, which also reads the address's history to fill the goal bar. A donation goes from the donor's wallet straight to your address; DogeJS never holds funds.</p>
+<p>The maker clears a private key or recovery phrase if one is pasted, and accepts main network addresses only. Because anyone can make a link, every field is checked on decode, all text is shown as plain text, and the page shows the receiving address in full with one line asking visitors to check it.</p>
+</section>
+<section id="format"><h2>Link format</h2>
+<p><code>https://dogejs.com/d/#1.&lt;base64url(JSON + CRC-32)&gt;</code>, at most 3,000 characters after the <code>#</code>. The checksum catches links cut short in a chat app; it is not a signature. Display options follow after <code>&amp;</code> (<code>&amp;embed=1</code> on <code>/d/</code>, the overlay options on <code>/d/overlay/</code>) and are not part of the page. The JSON array has exactly thirteen entries:</p>
+<div class="u-tablewrap stack"><table><thead><tr><th>#</th><th>Field</th><th>Value</th><th>Limit</th></tr></thead><tbody><tr><td data-label="#">0</td><td data-label="Field">network</td><td data-label="Value"><code>"m"</code> (main network only)</td><td data-label="Limit"></td></tr><tr><td data-label="#">1</td><td data-label="Field">address</td><td data-label="Value">The main network address that receives donations</td><td data-label="Limit"></td></tr><tr><td data-label="#">2</td><td data-label="Field">name</td><td data-label="Value">Required. The big heading.</td><td data-label="Limit">60 characters</td></tr><tr><td data-label="#">3</td><td data-label="Field">about</td><td data-label="Value">Short description, may be empty</td><td data-label="Limit">280 characters</td></tr><tr><td data-label="#">4</td><td data-label="Field">goal kind</td><td data-label="Value"><code>""</code> no goal, <code>"d"</code> DOGE, or <code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code></td><td data-label="Limit"></td></tr><tr><td data-label="#">5</td><td data-label="Field">goal</td><td data-label="Value">The amount as canonical text (<code>"5000"</code>, <code>"1250.5"</code>), empty with no goal</td><td data-label="Limit">0.01 to 1,000,000,000 DOGE</td></tr><tr><td data-label="#">6</td><td data-label="Field">amounts</td><td data-label="Value">Array of one to four suggested amounts in DOGE, as text</td><td data-label="Limit">4</td></tr><tr><td data-label="#">7</td><td data-label="Field">accent</td><td data-label="Value"><code>"#rrggbb"</code> in lower case</td><td data-label="Limit"></td></tr><tr><td data-label="#">8</td><td data-label="Field">thanks</td><td data-label="Value">Thank-you message, may be empty</td><td data-label="Limit">140 characters</td></tr><tr><td data-label="#">9</td><td data-label="Field">since</td><td data-label="Value">A number: Unix seconds from which donations count, or 0 for all history (2013-2100)</td><td data-label="Limit"></td></tr><tr><td data-label="#">10</td><td data-label="Field">picture</td><td data-label="Value"><code>""</code>, a WebP/JPEG/PNG <code>data:</code> URL whose bytes match its type (never SVG), or an <code>https://</code> address</td><td data-label="Limit">1,600 / 300 characters</td></tr><tr><td data-label="#">11</td><td data-label="Field">theme</td><td data-label="Value"><code>"l"</code> light or <code>"d"</code> dark</td><td data-label="Limit"></td></tr><tr><td data-label="#">12</td><td data-label="Field">server</td><td data-label="Value">Your own Esplora-style server, or empty for the free service</td><td data-label="Limit">200 characters</td></tr></tbody></table></div>
+<p>A picture inside the link is shrunk on the maker's device (at most 96 x 96 pixels) until it fits. QR codes and posters use the same page without the picture when the link is longer than 900 characters, so they stay easy to scan.</p>
+</section>
+<section id="numbers"><h2>The numbers and the reading budget</h2>
+<p>Donations are the outputs paying your address in the newest transactions the service returns, minus transactions that spend from the address (the owner moving coins) and minus confirmed ones in blocks before <code>since</code>. Payments not yet in a block count at once and show "not in a block yet". All sums are exact integers of koinu (bigint); fiat goals are converted with the day's CoinGecko price, rounded down.</p>
+<p>The free public service (BlockCypher) allows 3 requests a second, 100 an hour and 1,000 a day <strong>per IP address</strong>. The browser calls it directly, so every visitor uses their own allowance: a thousand visitors are a thousand separate allowances, and nothing is shared or paid for. One reading is one request (the newest 50 transactions; a browser's first reading may take two, for 100).</p>
+<ul>
+<li><strong>Donation page:</strong> every 3 minutes while the tab is visible (20 an hour); after "Open in wallet" or "Copy address", every 30 seconds for 10 minutes so the thank-you appears quickly. Never more than 40 an hour or 250 a day from one browser for all donation pages together. A hidden tab reads nothing; a reload within a minute reuses the last reading.</li>
+<li><strong>Stream overlay:</strong> once a minute (60 an hour) for the first 450 readings of a day, then every 3 minutes; never more than 700 a day. A whole day of streaming fits.</li>
+<li><strong>Both on one computer</strong> (OBS plus the page in a browser, same IP): at most 60 + 40 = 100 an hour and 700 + 250 = 950 a day.</li>
+<li><strong>Many people behind one IP</strong> (an office or school network): they share 100 an hour. When it runs out the service refuses, and the page says "Paused to stay within the free service's limits", keeps the last figures and tries again later.</li>
+</ul>
+<aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Goal bar says it could not update? Donations still arrive. The page keeps the last total it read and says when that was.</p></div></aside>
+<p>With your own Esplora-style server (the last field), readings are every minute on the page and every 20 seconds in the overlay, with no allowance to keep to. When the newest readings do not reach back to the campaign start the page says "At least"; each browser keeps the donations it has seen, so the total grows complete as it keeps reading.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code>import { nextReadAt, PAGE_PLAN, OVERLAY_PLAN, MINUTE, HOUR } from '@dogejs/donate';
+
+const t0 = Date.UTC(2026, 11, 1, 12);
+console.log('page, after a reading now:', (nextReadAt(PAGE_PLAN, [t0], t0, t0) - t0) / MINUTE, 'min');
+console.log('page, visitor opened their wallet:', (nextReadAt(PAGE_PLAN, [t0], t0, t0, t0 + 10 * MINUTE) - t0) / 1000, 's');
+const hourFull = Array.from({ length: 60 }, (_, i) =&gt; t0 - HOUR + 1000 + i * MINUTE);
+console.log('overlay, 60 readings in the last hour:', Math.round((nextReadAt(OVERLAY_PLAN, hourFull, t0, t0) - t0) / 1000), 's to wait');</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre tabindex="0"><code>page, after a reading now: 3 min
+page, visitor opened their wallet: 30 s
+overlay, 60 readings in the last hour: 60 s to wait</code></pre></div>
+</section>
+<section id="overlay"><h2>Stream overlay: set up OBS step by step</h2>
+<ol>
+<li>Make your page, open <strong>Stream overlay for OBS or Streamlabs</strong> in the result, pick the width and style, and tick <strong>Show a Test alert button</strong>. Copy the overlay link.</li>
+<li>In OBS, under <strong>Sources</strong>, press <strong>+</strong> and choose <strong>Browser</strong>. Name it "Donations".</li>
+<li>Paste the link as <strong>URL</strong>. Set <strong>Width</strong> to the same width (480 by default) and <strong>Height</strong> to 400. Leave "Custom CSS" as it is. To hear the chime, tick <strong>Control audio via OBS</strong>.</li>
+<li>Right-click the source, choose <strong>Interact</strong> and press <strong>Test alert</strong>. You should see this:</li>
+</ol>
+<figure class="dn-ovshot"><img src="../images/shots/donate-overlay-bar.webp?v=202612011039" alt="The overlay with no alert: a goal bar reading Riverside Animal Rescue, 1,010 of 5,000 DOGE, at the bottom of a transparent area." width="1280" height="760" loading="lazy"></figure>
+<figure class="dn-ovshot"><img src="../images/shots/donate-overlay.webp?v=202612011039" alt="The overlay during an alert: Doge, +50 DOGE and the thank-you message above the goal bar." width="1280" height="760" loading="lazy"></figure>
+<ol start="5">
+<li>Drag the source where you want it. Then copy the overlay link again <strong>without</strong> the test button and paste it into the source's URL. In Streamlabs Desktop the steps are the same: <strong>+</strong>, <strong>Browser Source</strong>, URL, width and height.</li>
+</ol>
+<p>The light style suits bright scenes:</p>
+<figure class="dn-ovshot"><img src="../images/shots/donate-overlay-light.webp?v=202612011039" alt="The light style of the overlay during an alert." width="1280" height="760" loading="lazy"></figure>
+<p>Options (after the page, each as <code>&amp;name=value</code>):</p>
+<div class="u-tablewrap stack"><table><thead><tr><th>Option</th><th>Values</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td data-label="Option"><code>w</code></td><td data-label="Values">240 to 1920</td><td data-label="Default">480</td><td data-label="What it does">Width in pixels. Match the Browser source width.</td></tr><tr><td data-label="Option"><code>pos</code></td><td data-label="Values"><code>top</code>, <code>bottom</code></td><td data-label="Default">bottom</td><td data-label="What it does">Where the goal bar sits; alerts appear on the other side of it.</td></tr><tr><td data-label="Option"><code>theme</code></td><td data-label="Values"><code>dark</code>, <code>light</code>, <code>clear</code></td><td data-label="Default">dark</td><td data-label="What it does"><code>clear</code> has no card behind the goal bar, only shadowed text.</td></tr><tr><td data-label="Option"><code>sound</code></td><td data-label="Values"><code>1</code></td><td data-label="Default">off</td><td data-label="What it does">A short chime made in the browser with each alert.</td></tr><tr><td data-label="Option"><code>motion</code></td><td data-label="Values"><code>reduced</code></td><td data-label="Default">full</td><td data-label="What it does">A simple fade instead of the pop and coins (also when the computer asks for less motion).</td></tr><tr><td data-label="Option"><code>bar</code></td><td data-label="Values"><code>0</code></td><td data-label="Default">on</td><td data-label="What it does">Hide the goal bar and show alerts only.</td></tr><tr><td data-label="Option"><code>min</code></td><td data-label="Values">DOGE</td><td data-label="Default">0</td><td data-label="What it does">Alert only for donations of at least this amount; all still count in the total.</td></tr><tr><td data-label="Option"><code>test</code></td><td data-label="Values"><code>1</code></td><td data-label="Default">off</td><td data-label="What it does">Shows a Test alert button. Remove it before you go live.</td></tr></tbody></table></div>
+<p>Alerts come only for donations seen after the overlay opened, oldest first, about 7 seconds each. A donation shows up within about a minute of being broadcast.</p>
+</section>
+<section id="embed"><h2>Embed on your website</h2>
+<p>"Put it on your website" in the result gives two snippets. The frame shows the whole page without the site's header and footer (<code>&amp;embed=1</code>):</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre tabindex="0"><code>&lt;iframe src="https://dogejs.com/d/#1.…&amp;embed=1" title="Riverside Animal Rescue" width="420" height="760" style="border:0;max-width:100%;border-radius:16px" loading="lazy"&gt;&lt;/iframe&gt;</code></pre></div>
+<p>The button is a plain link in your accent colour, with no script:</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre tabindex="0"><code>&lt;a href="https://dogejs.com/d/#1.…" target="_blank" rel="noopener" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#1f8a5b;color:#ffffff;font:700 16px/1 system-ui,sans-serif;text-decoration:none"&gt;Donate in DOGE&lt;/a&gt;</code></pre></div>
+</section>
+<section id="code"><h2>Make pages from code</h2>
+<p>The helper library is <code>@dogejs/donate</code> 0.1.0 (not on npm yet: build it from the repository). These programs were run with Node 22 against the built package.</p>
+<h3>1. Encode a page and its overlay link</h3>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code>import { encodePage, decodePage, pageUrl, overlayUrl, OVERLAY_DEFAULTS } from '@dogejs/donate';
+
+const page = {
+  address: 'DEAisrs43iFjSGSXnqKrZ5s5BbAhzv5zA5',
+  name: 'Riverside Animal Rescue',
+  about: 'Food, beds and vet care for 40 rescued dogs and cats.',
+  goal: { kind: 'doge', koinu: 500_000_000_000n },          // 5,000 DOGE (or { kind: 'fiat', currency: 'USD', minor: 100000n })
+  amounts: [1_000_000_000n, 2_500_000_000n, 5_000_000_000n], // 10, 25, 50 DOGE
+  accent: '#1f8a5b', thanks: 'Thank you! Every coin helps.',
+  since: 1_796_083_200,                                        // count from 1 Dec 2026 (Unix seconds); 0 = all history
+  picture: '', theme: 'light', server: '',
+};
+const fragment = encodePage(page);
+console.log(pageUrl(fragment));
+console.log(overlayUrl(fragment, { ...OVERLAY_DEFAULTS, width: 600, sound: true }));
+const back = decodePage(fragment);
+console.log(back.ok, back.page.name, back.page.goal.koinu);</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre tabindex="0"><code>https://dogejs.com/d/#1.WyJtIiwiREVBaXNyczQzaUZqU0dTWG5xS3JaNXM1QmJBaHp2NXpBNSIsIlJpdmVyc2lkZSBBbmltYWwgUmVzY3VlIiwiRm9vZCwgYmVkcyBhbmQgdmV0IGNhcmUgZm9yIDQwIHJlc2N1ZWQgZG9ncyBhbmQgY2F0cy4iLCJkIiwiNTAwMCIsWyIxMCIsIjI1IiwiNTAiXSwiIzFmOGE1YiIsIlRoYW5rIHlvdSEgRXZlcnkgY29pbiBoZWxwcy4iLDE3OTYwODMyMDAsIiIsImwiLCIiXa38G4A
+https://dogejs.com/d/overlay/#1.WyJtIiwiREVBaXNyczQzaUZqU0dTWG5xS3JaNXM1QmJBaHp2NXpBNSIsIlJpdmVyc2lkZSBBbmltYWwgUmVzY3VlIiwiRm9vZCwgYmVkcyBhbmQgdmV0IGNhcmUgZm9yIDQwIHJlc2N1ZWQgZG9ncyBhbmQgY2F0cy4iLCJkIiwiNTAwMCIsWyIxMCIsIjI1IiwiNTAiXSwiIzFmOGE1YiIsIlRoYW5rIHlvdSEgRXZlcnkgY29pbiBoZWxwcy4iLDE3OTYwODMyMDAsIiIsImwiLCIiXa38G4A&amp;w=600&amp;sound=1
+true Riverside Animal Rescue 500000000000n</code></pre></div>
+<h3>2. Count donations</h3>
+<p>Transactions as a <a href="../backends/">backend</a> returns them. The owner's own spend and the payment before the start are left out; the payment still in the mempool counts.</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code>import { donationsTo, total, summarize, goalView, combine } from '@dogejs/donate';
+
+const me = 'DEAisrs43iFjSGSXnqKrZ5s5BbAhzv5zA5';
+const other = 'DH5yaieqoZN36fDVciNyRueRGvGLR3mr7L';
+const id = (n) =&gt; String(n).repeat(64);
+// What a backend returns for the address (amounts in koinu as bigint), newest first
+const txs = [
+  { txid: id(1), outputs: [{ address: me, valueKoinu: 2_500_000_000n }], status: { confirmed: false } },                                  // in the mempool: counts
+  { txid: id(2), outputs: [{ address: me, valueKoinu: 10_000_000_000n }], status: { confirmed: true, blockHeight: 5, blockTime: 1_796_100_000 } },
+  { txid: id(3), inputs: [{ prevout: { address: me } }], outputs: [{ address: other, valueKoinu: 5_000_000_000n }, { address: me, valueKoinu: 900_000_000n }],
+    status: { confirmed: true, blockHeight: 4, blockTime: 1_796_090_000 } },                                                            // the owner spending: not a donation
+  { txid: id(4), outputs: [{ address: me, valueKoinu: 7_000_000_000n }], status: { confirmed: true, blockHeight: 3, blockTime: 1_790_000_000 } }, // before the start
+];
+const since = 1_796_083_200;
+const list = donationsTo(me, txs, since);
+console.log(list.map((d) =&gt; d.koinu), total(list));
+const snap = combine(null, txs, 50, me, since, Date.now());
+const v = goalView({ kind: 'doge', koinu: 500_000_000_000n }, summarize(snap), null);
+console.log(v.big, '|', v.sub, '|', v.percent + '%');</code></pre></div>
+<p class="y-run">Output</p>
+<div class="u-code out"><div class="bar"><span>Output (run with Node 22)</span><button type="button">Copy</button></div><pre tabindex="0"><code>[ 2500000000n, 10000000000n ] 12500000000n
+125 DOGE raised | of 5,000 DOGE goal | 2%</code></pre></div>
+<h3>Package API</h3>
+<div class="u-tablewrap stack"><table><thead><tr><th>Export</th><th>What it does</th></tr></thead><tbody><tr><td data-label="Export" class="sig"><code>encodePage(page)</code></td><td data-label="What it does">Page object to the fragment (<code>1.…</code>).</td></tr><tr><td data-label="Export" class="sig"><code>decodePage(fragment)</code></td><td data-label="What it does"><code>{ ok: true, page }</code> or <code>{ ok: false, reason }</code>. Checks every field.</td></tr><tr><td data-label="Export" class="sig"><code>pageUrl(fragment) / overlayUrl(fragment, options)</code></td><td data-label="What it does">Full links on dogejs.com.</td></tr><tr><td data-label="Export" class="sig"><code>splitHash(hash) / parseOverlayOptions(map) / formatOverlayOptions(o)</code></td><td data-label="What it does">The options after <code>&amp;</code>.</td></tr><tr><td data-label="Export" class="sig"><code>donationsTo(address, txs, since)</code></td><td data-label="What it does">Donations among a backend's transactions, newest first.</td></tr><tr><td data-label="Export" class="sig"><code>total(list), summarize(snapshot), combine(known, txs, limit, address, since, now)</code></td><td data-label="What it does">Exact bigint totals; merging readings; "at least" when a reading cannot reach the start.</td></tr><tr><td data-label="Export" class="sig"><code>goalView(goal, summary, priceE8)</code></td><td data-label="What it does">The words and bar width a page shows.</td></tr><tr><td data-label="Export" class="sig"><code>nextReadAt(plan, log, now, last, eagerUntil), PAGE_PLAN, OVERLAY_PLAN</code></td><td data-label="What it does">The reading schedule and its caps.</td></tr><tr><td data-label="Export" class="sig"><code>DonationReader</code></td><td data-label="What it does">Reads on that schedule, remembers the last reading, reports new donations.</td></tr><tr><td data-label="Export" class="sig"><code>paymentUri(address, koinu, label)</code></td><td data-label="What it does">The <code>dogecoin:</code> link for a wallet.</td></tr><tr><td data-label="Export" class="sig"><code>frameSnippet(c), buttonSnippet(c, label)</code></td><td data-label="What it does">Embed code, escaped.</td></tr><tr><td data-label="Export" class="sig"><code>PageStore</code></td><td data-label="What it does">My pages: list, put, remove/restore, duplicate, exportJson, importJson.</td></tr><tr><td data-label="Export" class="sig"><code>EN, t(key, vars), setStrings(table, lang)</code></td><td data-label="What it does">Every visible word, for translations.</td></tr></tbody></table></div>
+</section>
+<section id="selfhost"><h2>Self-hosting</h2>
+<p>In the repository, <code>packages/donate</code>: <code>npm run build</code> writes <code>dist/d.js</code> (the page), <code>dist/overlay.js</code> and <code>dist/maker.js</code>; <code>npm run site</code> also copies them into a website folder. Serve them with the <code>d</code>, <code>d/overlay</code> and <code>donate</code> folders of the website, as <code>.js</code> files. Change <code>SITE</code> in <code>src/codec.ts</code> to your own origin first, so the links the maker makes open your copy.</p>
+</section>
+</div>
+</div>
+
+<div class="u-wrap"><div class="u-pager">
+    <a href="../tip/"><small>Previous</small>Tip jars</a>
+    <a class="next" href="../watch/"><small>Next</small>Watch</a>
+  </div></div>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join" class="site-foot">
+  <div class="wrap">
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
+    </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/" aria-current="page">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../start/">Get started</a></li><li><a href="../pay/">Pay button</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../tools/">Browser utilities</a></li><li><a href="../cli/">Command line</a></li><li><a href="../core/">Core SDK</a></li><li><a href="../backends/">Backends</a></li><li><a href="../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Doge on X</h2>
+        <ul><li><a href="../x/">All X tools</a></li><li><a href="../x/tip/">X tip jar</a></li><li><a href="../x/proof/">Prove your address</a></li><li><a href="../x/price/">Price it in DOGE</a></li><li><a href="../x/wow/">Doge-speak maker</a></li><li><a href="../x/profile/">Header and avatar</a></li><li><a href="../x/giveaway/">Giveaway picker</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
+  </div>
+</footer>
+
+<script src="../site.js?v=202612011039" defer></script>
+</body>
+</html>

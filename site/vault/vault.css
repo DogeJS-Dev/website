@@ -1,0 +1,22 @@
+/* DogeJS Vault product page (vault/index.html) only. Small additions to ui.css/product.css, using their tokens. */
+.ui .vt-sheet{width:min(100%,430px);border-radius:6px;box-shadow:0 2px 4px rgba(47,34,12,.08),0 24px 60px rgba(47,34,12,.18);transform:rotate(-1.2deg);background:#fff;line-height:0}
+.ui .vt-sheet img{width:100%;height:auto;border-radius:6px}
+.ui .vt-hero-vis{display:flex;align-items:flex-start;justify-content:center;gap:0;position:relative}
+.ui .vt-hero-vis .pr-phone{width:min(42%,210px);margin:60px 0 0 -70px;transform:rotate(2deg)}
+.ui .pr-steps.vt-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.ui .pr-steps.vt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.ui .pr-steps.vt-steps{grid-template-columns:minmax(0,1fr)}.ui .vt-hero-vis .pr-phone{margin-left:-48px}}
+.ui .vt-limits{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ui .vt-limits>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.ui .vt-limits h3{font-size:19px;margin:0 0 10px}
+.ui .vt-limits ul{margin:0;padding-left:1.2em}
+.ui .vt-limits li{margin:6px 0}
+@media (max-width:760px){.ui .vt-limits{grid-template-columns:minmax(0,1fr)}}
+.ui .vt-dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.ui .vt-dl .vt-hash{font-family:var(--mono);font-size:14px;word-break:break-all;background:var(--bg-soft);border-radius:10px;padding:10px 12px;display:block;margin:8px 0 14px}
+@media (max-width:760px){.ui .vt-dl{grid-template-columns:minmax(0,1fr)}}
+.ui .vt-ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ui .vt-ladder li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ui .vt-ladder b{color:#8A5A00}
+.ui .vt-ladder-h{margin:36px 0 14px;font-size:20px}
+.ui .vt-dl-note{margin-top:14px}

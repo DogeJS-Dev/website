@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to spend Dogecoin: a map of shops that take DOGE | DogeJS</title>
+<meta name="description" content="Shops, cafés and online services that accept Dogecoin, on one map and one list. Open data from OpenStreetMap, online shops checked at the source.">
+<meta name="theme-color" content="#FDC606">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta property="og:title" content="Where to spend Dogecoin | DogeJS">
+<meta property="og:description" content="Shops, cafés and online services that accept Dogecoin, on one map and one list. Open data from OpenStreetMap, online shops checked at the source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dogejs.com/map/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where to spend Dogecoin | DogeJS">
+<meta name="twitter:description" content="Shops, cafés and online services that accept Dogecoin, on one map and one list. Open data from OpenStreetMap, online shops checked at the source.">
+<meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dogejs.com/map/">
+<link rel="icon" href="../images/favicon.png?v=202612011039">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612011039">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202612011039">
+<link rel="stylesheet" href="../ui.css?v=202612011039">
+<link rel="stylesheet" href="../docs.css?v=202612011039">
+<link rel="stylesheet" href="../product.css?v=202612011039">
+<link rel="stylesheet" href="vendor/leaflet.css?v=202612011039">
+<link rel="stylesheet" href="vendor/MarkerCluster.css?v=202612011039">
+<link rel="stylesheet" href="map.css?v=202612011039">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Where to spend Dogecoin","url":"https://dogejs.com/map/","description":"Shops, cafés and online services that accept Dogecoin, on one map and one list. Open data from OpenStreetMap, online shops checked at the source.","applicationCategory":"TravelApplication","operatingSystem":"Any modern web browser","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Places that accept Dogecoin (from OpenStreetMap)","description":"Every OpenStreetMap place tagged currency:DOGE=yes or payment:dogecoin=yes, cleaned and de-duplicated, with name, kind, address, coordinates, website, phone, opening hours and the OpenStreetMap element id.","url":"https://dogejs.com/map/#data","license":"https://opendatacommons.org/licenses/odbl/1-0/","creator":{"@type":"Organization","name":"OpenStreetMap contributors","url":"https://www.openstreetmap.org/copyright"},"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://dogejs.com/map/places.json"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/map/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Where to spend Dogecoin","item":"https://dogejs.com/map/"}]}]}</script>
+</head>
+<body>
+<!-- The header and footer below are generated: edit tools/chrome/header.html and footer.html, then run python3 tools/apply-chrome.py SITE_DIR. -->
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top is-current">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../shop/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips, with preset amounts</span></span></a></li>
+                <li><a href="../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+                <li><a href="../donate/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
+                <li><a href="../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
+                <li><a href="../map/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main id="top" class="ui mp-page">
+
+<section class="mp-hero" aria-labelledby="h-top"><div class="u-wrap">
+<p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Where to spend</p>
+<h1 id="h-top">Where to spend Dogecoin</h1>
+<p class="pr-promise">Shops, cafés and online services that take Dogecoin, on one map and one list. Free, open data, checked at the source.</p>
+</div></section>
+
+<section class="mp-appsec" id="find" aria-label="Find a place or an online shop"><div class="u-wrap">
+<div id="mp-app" class="mp-app" data-places="places.json?v=202612011733" data-online="online.json?v=202612011733" data-world="world.json?v=202612011733" data-tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png" data-page="https://dogejs.com/map/">
+<p class="mp-boot">Loading the map…</p>
+<noscript><div class="mp-noscript"><p>The map needs JavaScript. The lists are plain files you can open: <a href="places.json?v=202612011733">places.json</a> (places with a door) and <a href="online.json?v=202612011733">online.json</a> (online shops).</p></div></noscript>
+</div>
+<aside class="pr-says sect mp-says" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>At the counter, scan the shop’s code with your wallet and send. Much easy. Know a place that is missing? <a href="#add">Add it</a>.</p></div></aside>
+</div></section>
+
+<section class="pr-band" aria-labelledby="h-band"><div class="u-wrap"><h2 id="h-band">Run a shop? Take Dogecoin today with the free DogeJS Shop till</h2><p>A till for your counter on an iPad or phone. No account and no fees from us. Then put your shop on the map.</p><div class="pr-cta"><a class="u-btn accent" href="../shop/">Open the Shop till</a><a class="u-btn alt" href="#add">Get on the map</a></div></div></section>
+
+<section class="pr-sec" id="add" aria-labelledby="h-add"><div class="u-wrap">
+<div class="pr-head left"><p class="u-eyebrow">Get on the map</p><h2 id="h-add">Add a business</h2><p class="u-lead">Tell us about a shop, café or online service that takes Dogecoin. Your own or one you like.</p></div>
+<div class="mp-addgrid" id="mp-add-form"><p>Adding a business needs JavaScript. You can also open an issue at <a href="https://github.com/DogeJS-Dev/where-to-spend/issues">github.com/DogeJS-Dev/where-to-spend</a>.</p></div>
+</div></section>
+
+<section class="pr-sec soft" id="how" aria-labelledby="h-how"><div class="u-wrap">
+<div class="pr-head"><p class="u-eyebrow">How the list is made</p><h2 id="h-how">Two sources, both checked</h2><p class="u-lead">Nobody pays to be listed, and the order is by distance or by name, never by money.</p></div>
+<ol class="pr-steps">
+<li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><path d="M12 11a2 2 0 1 0 0-.01"/></svg></div><h3>Places with a door</h3><p>From OpenStreetMap, the map that volunteers keep up to date. Every place its mappers tagged as taking Dogecoin, updated each time the map’s data is refreshed.</p></li>
+<li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg></div><h3>Online shops</h3><p>We read each business’s own website and keep the page where it says it takes Dogecoin, with the date we read it. No copying from other directories.</p></li>
+<li><div class="pr-step-vis"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></div><h3>You</h3><p>Every entry has Report a problem. Fix a place on OpenStreetMap and it is right here, and on every other map that uses it.</p></li>
+</ol>
+<div class="mp-sources">
+<div><h3>Sources and licences</h3>
+<ul class="pr-ticks">
+<li>Places: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Our cleaned file <a href="places.json?v=202612011733">places.json</a> is shared under the same licence.</li>
+<li>Online shops: checked by us on the business’s own website. <a href="online.json?v=202612011733">online.json</a> is free to reuse (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</li>
+<li>Outline map: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Street map, when you turn it on: OpenStreetMap’s tile servers.</li>
+</ul></div>
+<div><h3>What we leave out</h3>
+<ul class="pr-ticks">
+<li>Private people and home addresses. Only businesses, and full addresses only for places open to the public.</li>
+<li>Claims we cannot see on the business’s own site, very old announcements, and gift-card workarounds.</li>
+<li>Logos and brand pictures: names and small icons only.</li>
+</ul></div>
+</div>
+<aside class="pr-says sect" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011039" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Fix a shop once on OpenStreetMap and every map gets it right. Much share.</p></div></aside>
+</div></section>
+
+<section class="pr-sec" id="faq" aria-labelledby="h-faq"><div class="u-wrap"><div class="pr-head"><p class="u-eyebrow">Questions</p><h2 id="h-faq">Good to know</h2></div><div class="pr-faq">
+<details><summary>Is this list complete?</summary><div><p>No. It shows the places mappers have tagged on OpenStreetMap and the online shops we could check ourselves. Many more businesses take Dogecoin. If you know one, <a href="#add">add it</a>.</p></div></details>
+<details><summary>How do I fix an entry?</summary><div><p>Open the place or shop and choose Report a problem: it opens a short form on GitHub with the details filled in. For a place with a door, Edit on OpenStreetMap is quicker still, and the map here picks it up at the next refresh.</p></div></details>
+<details><summary>Does every place still take Dogecoin?</summary><div><p>We cannot promise it. Each online shop shows the date we read its page and a link to that page. Each place shows when it was last checked on OpenStreetMap, when its mappers recorded one. Ask before you order if you are not sure.</p></div></details>
+<details><summary>Why are ATMs and exchanges separate?</summary><div><p>They sell Dogecoin for cash or swap it; they do not take it as payment for something else. They are under their own chip, so the map of places to spend stays clear.</p></div></details>
+<details><summary>Is my location sent anywhere?</summary><div><p>No. Near me asks your browser only when you tap it, and the answer stays on your device to sort the list. With Street map on, OpenStreetMap’s servers see the area of the map you look at, as with any online map.</p></div></details>
+<details><summary>Why is the street map off at first?</summary><div><p>So the page makes no requests to anyone else until you choose. The simple map shows the world outline and every place; turn on Street map for streets and we remember your choice on this device.</p></div></details>
+<details><summary>Can businesses pay to be listed or to appear first?</summary><div><p>No. There are no ads, no paid places and no affiliate links. Lists are sorted by distance or by name.</p></div></details>
+</div></div></section>
+
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>Open data, a small pipeline</h2><p>The two data files, their format, how they are built, and how to put the map on your own site.</p></div></div>
+<div class="u-wrap u-doc">
+<nav class="u-docnav" aria-label="On this page"><a href="#data">Data files</a><a href="#format">Format</a><a href="#pipeline">Pipeline</a><a href="#embed">Embed</a><a href="#privacy">Map and privacy</a><a href="#rules">Data rules</a></nav>
+<div class="u-prose">
+<section id="data"><h2>Data files</h2>
+<div class="u-tablewrap stack"><table><thead><tr><th>File</th><th>What it holds</th><th>Licence</th></tr></thead><tbody>
+<tr><td data-label="File"><a href="places.json?v=202612011733"><code>/map/places.json</code></a></td><td data-label="What it holds">Places with a door, from OpenStreetMap: name, kind, coordinates, address, opening hours, website, phone, check date and the OpenStreetMap element id.</td><td data-label="Licence">ODbL 1.0, © OpenStreetMap contributors</td></tr>
+<tr><td data-label="File"><a href="online.json?v=202612011733"><code>/map/online.json</code></a></td><td data-label="What it holds">Online shops and services: name, category, home page, how Dogecoin is paid, the evidence page on their own site and the date it was read.</td><td data-label="Licence">CC0 1.0</td></tr>
+<tr><td data-label="File"><a href="world.json?v=202612011733"><code>/map/world.json</code></a></td><td data-label="What it holds">The outline map, as GeoJSON.</td><td data-label="Licence">Natural Earth, public domain</td></tr>
+</tbody></table></div>
+<p>If you reuse <code>places.json</code>, credit “© OpenStreetMap contributors” with a link to <a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>, and share anything built from it under the ODbL too.</p>
+</section>
+<section id="format"><h2>Format (version 1)</h2>
+<p>Both files say what they are in <code>format</code> and <code>version</code>. Version 1 only ever gains new optional fields; a field is removed or changes meaning only in version 2. Unknown values are left out, never <code>null</code>.</p>
+<div class="u-code"><div class="bar"><span>places.json</span><button type="button">Copy</button></div><pre tabindex="0"><code>{
+  "format": "dogejs-where-to-spend-places",
+  "version": 1,
+  "dataAsOf": "2026-12-01T00:00:00.000Z",
+  "licence": { "name": "ODbL-1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+               "attribution": "© OpenStreetMap contributors", "attributionUrl": "https://www.openstreetmap.org/copyright" },
+  "sources": [ { "name": "OpenStreetMap (Overpass API export)", "url": "https://www.openstreetmap.org/", "asOf": "…", "elements": 1234 } ],
+  "counts": { "food": 0, "shop": 0, "stay": 0, "service": 0, "atm": 0, "other": 0, "total": 0 },
+  "places": [
+    { "id": "osm:node/360322132", "name": "EXPEDICE", "category": "shop", "kind": "books",
+      "lat": 48.81058, "lon": 14.31595, "address": "Horní 157, 381 01 Český Krumlov",
+      "city": "Český Krumlov", "country": "Czechia", "hours": "Mo-Fr 09:00-18:00; Sa 09:00-12:00",
+      "website": "https://kniha-expedice.cz/", "phone": "+420 380 713 148",
+      "tag": "currency:DOGE", "osm": { "type": "node", "id": 360322132 } }
+  ]
+}</code></pre></div>
+<div class="u-tablewrap stack"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td data-label="Field"><code>id</code></td><td data-label="Meaning"><code>osm:node/…</code>, <code>osm:way/…</code> or <code>osm:relation/…</code>. Stable while the element exists on OpenStreetMap.</td></tr>
+<tr><td data-label="Field"><code>category</code></td><td data-label="Meaning"><code>food</code>, <code>shop</code>, <code>stay</code>, <code>service</code>, <code>atm</code> (ATMs and exchanges) or <code>other</code>. <code>kind</code> is the OpenStreetMap value, e.g. <code>cafe</code>.</td></tr>
+<tr><td data-label="Field"><code>lat</code>, <code>lon</code></td><td data-label="Meaning">WGS84, 5 decimals (about a metre); 3 decimals for places that are not a public shopfront.</td></tr>
+<tr><td data-label="Field"><code>address</code>, <code>city</code>, <code>country</code></td><td data-label="Meaning">One readable line, the town, and the English country name.</td></tr>
+<tr><td data-label="Field"><code>hours</code></td><td data-label="Meaning">The OpenStreetMap <code>opening_hours</code> text as tagged.</td></tr>
+<tr><td data-label="Field"><code>checked</code></td><td data-label="Meaning">The newest of <code>check_date:currency:DOGE</code>, <code>check_date</code> and <code>survey:date</code> on the element.</td></tr>
+<tr><td data-label="Field"><code>tag</code></td><td data-label="Meaning">Which tag says Dogecoin: <code>currency:DOGE</code>, <code>currency:XDG</code>, <code>payment:dogecoin</code> or <code>payment:doge</code>.</td></tr>
+<tr><td data-label="Field"><code>brand</code></td><td data-label="Meaning">ATMs and exchanges only: whose machine it is.</td></tr>
+</tbody></table></div>
+<div class="u-code"><div class="bar"><span>online.json (one entry)</span><button type="button">Copy</button></div><pre tabindex="0"><code>{ "id": "web:bitrefill.com", "name": "Bitrefill", "category": "giftcards",
+  "url": "https://www.bitrefill.com/", "how": "direct",
+  "evidence": "https://www.bitrefill.com/", "checked": "2026-12-01",
+  "note": "Which cryptocurrencies do you support? … Litecoin, Dogecoin, Solana or Dash and more" }</code></pre></div>
+<p><code>how</code> is <code>direct</code> (paid to the business’s own address or its own checkout) or <code>processor</code> (through a payment service; <code>processor</code> names it when the business does). Categories: <code>shopping</code>, <code>jewellery</code>, <code>metals</code>, <code>giftcards</code>, <code>travel</code>, <code>internet</code>, <code>privacy</code>, <code>games</code>, <code>charity</code>.</p>
+</section>
+<section id="pipeline"><h2>Pipeline</h2>
+<p>The package is <code>packages/map</code> in the DogeJS repository. Two steps, so the network part can run anywhere and the build stays offline and repeatable:</p>
+<div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre tabindex="0"><code># 1. Download (needs the internet, plain Node 20, nothing to install)
+node packages/map/scripts/fetch-osm.mjs --contact you@example.com
+#    -> packages/map/data/raw/osm.json   (main Overpass server, then mirrors, with back-off)
+
+# 2. Build (offline, same input = same output)
+cd packages/map &amp;&amp; npm run build
+#    -> dist/site/places.json, online.json, world.json</code></pre></div>
+<p>The query asks for every node, way and relation with <code>currency:DOGE</code>, <code>currency:XDG</code>, <code>payment:dogecoin</code> or <code>payment:doge</code> set to <code>yes</code>, tags and one coordinate only (no contributor data). The build keeps business facts, removes duplicates (same element; same website or a near-identical name within 100 m), checks coordinates and links, and sorts everything so the files only change when the data does. The online list is <code>data/curated/online.json</code>: a pull request adds an entry with its evidence page and date.</p>
+</section>
+<section id="embed"><h2>Embed</h2>
+<p>Put the map and lists on your own page:</p>
+<div class="u-code"><div class="bar"><span>HTML</span><button type="button">Copy</button></div><pre tabindex="0"><code>&lt;iframe src="https://dogejs.com/map/?embed" title="Where to spend Dogecoin"
+        width="100%" height="760" style="border:0" loading="lazy"
+        allow="geolocation"&gt;&lt;/iframe&gt;</code></pre></div>
+<p>Or read the data yourself:</p>
+<div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code>const res = await fetch('https://dogejs.com/map/places.json');
+const data = await res.json();               // check data.format and data.version
+const cafes = data.places.filter((p) =&gt; p.category === 'food');
+// show "© OpenStreetMap contributors" wherever you show these places</code></pre></div>
+</section>
+<section id="privacy"><h2>Map and privacy</h2>
+<p>The page loads only from this website: the map library (Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, copied into the site, licences in <a href="vendor/LICENSES.txt">vendor/LICENSES.txt</a>), the outline and the two data files. There are no analytics and no cookies. Street map is off until you turn it on; then the tiles come from <code>tile.openstreetmap.org</code> under the OpenStreetMap Foundation’s <a href="https://operations.osmfoundation.org/policies/tiles/">tile usage policy</a>: the credit is always visible on the map, the browser sends its normal headers and keeps its normal cache, and nothing is downloaded ahead or saved for offline use. Near me uses your browser’s location only when you tap it, and only on your device.</p>
+</section>
+<section id="rules"><h2>Data rules</h2>
+<ul>
+<li>OpenStreetMap is the source for places with a door; we keep its element id and its licence.</li>
+<li>Online shops are added only with a page on the business’s own website that says it takes Dogecoin, and the date it was read. Old or indirect claims (for example “through a gift card service”) are left out; payment services are named when the business names them.</li>
+<li>We do not copy listings from commercial directories or from sites whose terms forbid reuse; they can only point us to a business that we then check on its own site.</li>
+<li>Businesses only. No private people, and no street address for a place that is not open to the public.</li>
+</ul>
+</section>
+</div></div>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join" class="site-foot">
+  <div class="wrap">
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
+    </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/" aria-current="page">Where to spend</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../start/">Get started</a></li><li><a href="../pay/">Pay button</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../tools/">Browser utilities</a></li><li><a href="../cli/">Command line</a></li><li><a href="../core/">Core SDK</a></li><li><a href="../backends/">Backends</a></li><li><a href="../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Doge on X</h2>
+        <ul><li><a href="../x/">All X tools</a></li><li><a href="../x/tip/">X tip jar</a></li><li><a href="../x/proof/">Prove your address</a></li><li><a href="../x/price/">Price it in DOGE</a></li><li><a href="../x/wow/">Doge-speak maker</a></li><li><a href="../x/profile/">Header and avatar</a></li><li><a href="../x/giveaway/">Giveaway picker</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
+  </div>
+</footer>
+
+<script src="../site.js?v=202612011039" defer></script>
+<script src="vendor/leaflet.js?v=202612011039" defer></script>
+<script src="vendor/leaflet.markercluster.js?v=202612011039" defer></script>
+<script src="map.js?v=202612011039" defer></script>
+</body>
+</html>

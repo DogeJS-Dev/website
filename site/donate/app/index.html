@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a donation page | DogeJS</title>
+<meta name="description" content="Make a Dogecoin donation page with a live goal bar, a QR poster and a stream overlay. No account, no fees.">
+<meta name="theme-color" content="#FDC606">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://dogejs.com/donate/">
+<link rel="icon" href="../../images/favicon.png?v=202612011039">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011039">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../styles.css?v=202612011039">
+<link rel="stylesheet" href="../../ui.css?v=202612011039">
+<link rel="stylesheet" href="../../docs.css?v=202612011039">
+<link rel="stylesheet" href="../../apps.css?v=202612011039">
+<link rel="stylesheet" href="../donate.css?v=202612011039">
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011039" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top is-current">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../../shop/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips, with preset amounts</span></span></a></li>
+                <li><a href="../../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+                <li><a href="../../donate/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
+                <li><a href="../../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
+                <li><a href="../../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="../../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main id="top" class="ui">
+
+  <div class="u-wrap pa-apphead ap one">
+    <h1 data-t="mk.title">Make a donation page</h1>
+    <a class="pa-about" href="../" data-t="mk.about">About this tool</a>
+  </div>
+
+  <div class="u-wrap dn-maker" id="make">
+    <div class="dn-mk-left">
+      <section class="u-card ap-one" aria-label="Make a donation page" data-t-aria="mk.formLabel">
+        <div class="ap-field">
+          <label class="ap-lab" for="name" data-t="mk.name">Name of the cause</label>
+          <input type="text" id="name" class="dn-namein" maxlength="60" autocomplete="off" placeholder="Riverside Animal Rescue" data-t-ph="mk.namePh" aria-describedby="name-state">
+          <p class="u-help ap-state" id="name-state" data-t="mk.nameHelp">The big heading on your page.</p>
+        </div>
+        <div class="ap-field">
+          <label class="ap-lab" for="addr" data-t="mk.addr">Your Dogecoin address</label>
+          <div class="dn-addrrow">
+            <input type="text" id="addr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="D..." aria-describedby="addr-state">
+            <button type="button" class="u-btn alt" id="scan" hidden aria-label="Scan an address QR code with the camera" data-t-aria="mk.scanLabel"><span data-t="mk.scan">Scan</span></button>
+          </div>
+          <p class="u-help ap-state" id="addr-state" role="status" aria-live="polite" data-t="mk.addrHelp">Donations arrive at this address, in your own wallet.</p>
+        </div>
+        <div class="ap-field">
+          <label class="ap-lab" for="about"><span data-t="mk.desc">Short description</span> <span class="ap-opt" data-t="mk.optional">optional</span> <span class="dn-count" id="about-count" aria-hidden="true">0 / 280</span></label>
+          <textarea id="about" class="dn-about-in" maxlength="280" rows="3" placeholder="Food, beds and vet care for 40 rescued dogs and cats." data-t-ph="mk.descPh"></textarea>
+        </div>
+        <div class="ap-field">
+          <label class="ap-lab" for="goal"><span data-t="mk.goal">Goal</span> <span class="ap-opt" data-t="mk.optional">optional</span></label>
+          <div class="dn-goalrow">
+            <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" data-t-ph="mk.goalPh" aria-describedby="goal-state">
+            <label class="ap-sr" for="goal-unit" data-t="mk.goalUnit">Goal currency</label>
+            <select id="goal-unit"><option value="DOGE">DOGE</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select>
+          </div>
+          <p class="u-help ap-state" id="goal-state" data-t="mk.goalHelp">Optional. The page shows a bar that fills as donations arrive.</p>
+        </div>
+        <div class="ap-bar">
+          <div class="ap-left"><button type="button" class="u-btn" id="create" disabled data-t="mk.create">Create page</button></div>
+          <button type="button" class="ap-gear" id="adv-open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-t="adv.open">More options</span></button>
+        </div>
+        <p class="dn-edit" id="edit-note" hidden></p>
+      </section>
+
+      <section class="u-card ap-result" id="result" aria-labelledby="h-res" hidden>
+        <h2 id="h-res"><span class="ap-ck" aria-hidden="true"></span><span data-t="res.title">Your donation page is ready</span></h2>
+        <div class="dn-res-grid">
+          <div>
+            <label class="ap-sr" for="out-url" data-t="res.link">Your link</label>
+            <input type="text" id="out-url" readonly spellcheck="false" aria-describedby="copied">
+            <div class="u-row lk-pad" style="margin-top:12px">
+              <button type="button" class="u-btn ap-copy" id="copy" data-t="res.copy">Copy link</button>
+              <button type="button" class="u-btn alt" id="share" hidden data-t="res.share">Share</button>
+            </div>
+            <p class="ap-copied" id="copied" role="status" aria-live="polite"></p>
+            <div class="dn-acts" role="group" aria-label="More ways to share" data-t-aria="res.moreWays">
+              <a class="u-btn alt sm" id="open-page" target="_blank" rel="noopener" data-t="res.open">Open page</a>
+              <a class="u-btn alt sm" id="send-email" href="#" data-t="res.email">Email</a>
+              <a class="u-btn alt sm" id="send-sms" href="#" data-t="res.text">Text</a>
+              <a class="u-btn alt sm" id="send-x" href="#" target="_blank" rel="noopener" data-t="res.x">Post on X</a>
+              <button type="button" class="u-btn alt sm" id="qr-png" data-t="res.qrPng">Download QR</button>
+            </div>
+            <p class="u-help" id="keep-note"></p>
+            <p class="ap-calm" data-t="res.reuse">Share the same link everywhere. To change something, edit it in My pages and share the new link.</p>
+            <p class="ap-calm" id="qr-short" hidden data-t="res.qrShort">The QR code opens the page without the picture, so it stays easy to scan.</p>
+          </div>
+          <div class="ap-qr" id="qr" role="img" aria-label="QR code of your donation page" data-t-aria="res.qr"></div>
+        </div>
+        <div class="dn-more">
+          <details id="more-embed">
+            <summary data-t="res.embed">Put it on your website</summary>
+            <div class="dn-in">
+              <h3 data-t="res.embedFrame">The whole page in a frame</h3>
+              <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="embed-frame"></code></pre></div>
+              <p><button type="button" class="u-btn alt sm" id="copy-frame" data-t="res.embedCopy">Copy code</button></p>
+              <h3 data-t="res.embedButton">A small "Donate in DOGE" button</h3>
+              <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="embed-button"></code></pre></div>
+              <p><button type="button" class="u-btn alt sm" id="copy-button" data-t="res.embedCopy">Copy code</button></p>
+            </div>
+          </details>
+          <details id="more-print">
+            <summary data-t="res.print">Print a poster or table sign</summary>
+            <div class="dn-in">
+              <p class="u-help" data-t="res.printHelp">A large QR code that opens your page. Pick the paper.</p>
+              <div class="dn-goalrow"><label class="ap-sr" for="paper" data-t="res.paper">Paper size</label><select id="paper"><option value="a4" data-t="sheet.a4">A4 poster</option><option value="letter" data-t="sheet.letter">US Letter poster</option><option value="card" data-t="sheet.card">Small table card (55 x 85 mm)</option></select><button type="button" class="u-btn alt" id="print" data-t="res.printGo">Print</button></div>
+            </div>
+          </details>
+          <details id="more-overlay">
+            <summary data-t="res.overlay">Stream overlay for OBS or Streamlabs</summary>
+            <div class="dn-in">
+              <p class="u-help" data-t="res.overlayHelp">Add it as a Browser source. It shows the goal bar and a Doge alert for each new donation.</p>
+              <div class="dn-ovgrid">
+                <div><label for="ov-w" data-t="res.overlayWidth">Width in pixels</label><input type="number" id="ov-w" min="240" max="1920" step="10" inputmode="numeric"></div>
+                <div><label for="ov-pos" data-t="res.overlayPos">Goal bar at the</label><select id="ov-pos"><option value="bottom" data-t="res.overlayBottom">Bottom</option><option value="top" data-t="res.overlayTop">Top</option></select></div>
+                <div><label for="ov-theme" data-t="res.overlayTheme">Style</label><select id="ov-theme"><option value="dark" data-t="res.overlayDark">Dark</option><option value="light" data-t="res.overlayLight">Light</option><option value="clear" data-t="res.overlayClear">See-through</option></select></div>
+              </div>
+              <label class="dn-check-row"><input type="checkbox" id="ov-sound"> <span data-t="res.overlaySound">Play a sound with each alert</span></label>
+              <label class="dn-check-row"><input type="checkbox" id="ov-motion"> <span data-t="res.overlayMotion">Less motion</span></label>
+              <label class="dn-check-row"><input type="checkbox" id="ov-test"> <span data-t="res.overlayTest">Show a Test alert button (for setting up)</span></label>
+              <label class="ap-sr" for="ov-url" data-t="res.overlayLink">Overlay link</label>
+              <input type="text" id="ov-url" readonly spellcheck="false">
+              <p class="u-row"><button type="button" class="u-btn alt sm" id="ov-copy" data-t="res.overlayCopy">Copy overlay link</button><a class="u-btn alt sm" id="ov-open" target="_blank" rel="noopener" data-t="res.overlayOpen">Open overlay</a></p>
+              <p class="u-help"><span data-t="res.overlaySteps">In OBS: Sources, +, Browser, paste the link as URL, set the width and a height of 400.</span> <a href="../#overlay" data-t="res.overlayGuide">Step by step</a></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <p class="ap-quiet"><button type="button" class="ap-textbtn" id="mine-open" data-t="mine.open">My pages</button> &middot; <span data-t="mk.tipsInstead">Just want tips?</span> <a href="../../tip/app/" data-t="mk.tipsLink">Make a tip jar</a></p>
+    </div>
+
+    <aside class="dn-mk-right" aria-label="Live preview" data-t-aria="mk.preview">
+      <p class="dn-prev-l"><span data-t="mk.preview">Live preview</span><span data-t="mk.previewNote">Preview: the real page shows live totals.</span></p>
+      <div class="dn-prev-frame">
+        <div class="dn-prev-empty" id="preview-empty"><img src="../../images/doge-helper.webp?v=202612011039" alt="" width="96" height="96"><span data-t="mk.previewEmpty">Your page appears here as you type.</span></div>
+        <div id="preview"></div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="u-modal" id="adv-modal" aria-labelledby="adv-title">
+    <div class="m-head"><h3 id="adv-title" data-t="adv.title">More options</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
+    <div class="m-body dn-mbody">
+      <h4 data-t="adv.picture">Picture</h4>
+      <div class="dn-pic-row">
+        <span class="dn-pic-thumb" id="pic-thumb"></span>
+        <span class="u-btn alt sm dn-filebtn"><span data-t="adv.pictureChoose">Choose a picture</span><input type="file" id="pic-file" accept="image/png,image/jpeg,image/webp" aria-label="Choose a picture" data-t-aria="adv.pictureChoose"></span>
+        <button type="button" class="ap-textbtn" id="pic-remove" hidden data-t="adv.pictureRemove">Remove picture</button>
+      </div>
+      <label for="pic-url" style="margin-top:12px" data-t="adv.pictureUrl">Or the address of a picture you host</label>
+      <input type="url" id="pic-url" autocomplete="off" spellcheck="false" placeholder="https://your-site.example/logo.png" data-t-ph="adv.pictureUrlPh" aria-describedby="pic-state">
+      <p class="u-help ap-state" id="pic-state" role="status" aria-live="polite" data-t="adv.pictureHelp">A small square picture or logo. It is kept inside the link if it fits.</p>
+
+      <h4 id="amt-l" data-t="adv.amounts">Suggested amounts in DOGE</h4>
+      <div class="dn-amts" role="group" aria-labelledby="amt-l"><label class="ap-sr" for="amt1">Amount 1</label><input type="text" id="amt1" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt2">Amount 2</label><input type="text" id="amt2" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt3">Amount 3</label><input type="text" id="amt3" inputmode="decimal" autocomplete="off"><label class="ap-sr" for="amt4">Amount 4</label><input type="text" id="amt4" inputmode="decimal" autocomplete="off"></div>
+      <p class="u-help ap-state" id="amt-state" data-t="adv.amountsHelp">Up to four buttons. Leave a box empty for fewer.</p>
+
+      <h4 id="pal-l" data-t="adv.accent">Accent colour</h4>
+      <div class="dn-palette"><div class="dn-palette" id="palette" role="radiogroup" aria-labelledby="pal-l"></div><label class="dn-custom" for="accent-custom"><input type="color" id="accent-custom" value="#c98a00"> <span data-t="adv.accentCustom">Custom colour</span></label></div>
+
+      <h4 data-t="adv.thanks">Thank-you message</h4>
+      <label class="ap-sr" for="thanks" data-t="adv.thanks">Thank-you message</label>
+      <input type="text" id="thanks" maxlength="140" autocomplete="off" placeholder="Thank you! Every coin helps." data-t-ph="adv.thanksPh" aria-describedby="thanks-help">
+      <p class="u-help" id="thanks-help" data-t="adv.thanksHelp">Shown when a donation arrives while someone has the page open.</p>
+
+      <h4 data-t="adv.since">Count donations from</h4>
+      <label class="ap-sr" for="since" data-t="adv.since">Count donations from</label>
+      <input type="date" id="since" class="dn-date" min="2013-01-01" max="2099-12-31" aria-describedby="since-help">
+      <p class="u-help" id="since-help" data-t="adv.sinceHelp">Only donations from this day count towards the goal.</p>
+      <label class="dn-check-row"><input type="checkbox" id="since-all"> <span data-t="adv.sinceAll">Count everything this address ever received</span></label>
+
+      <h4 id="theme-h" data-t="adv.theme">Page style</h4>
+      <div class="dn-radios" role="radiogroup" aria-labelledby="theme-h"><label><input type="radio" name="theme" id="theme-l" value="light" checked> <span data-t="adv.themeLight">Light</span></label><label><input type="radio" name="theme" id="theme-d" value="dark"> <span data-t="adv.themeDark">Dark</span></label></div>
+
+      <h4 data-t="adv.server">Your own server for the totals</h4>
+      <label class="ap-sr" for="server" data-t="adv.server">Your own server for the totals</label>
+      <input type="url" id="server" autocomplete="off" spellcheck="false" placeholder="https://your-server.example" data-t-ph="adv.serverPh" aria-describedby="server-state">
+      <p class="u-help ap-state" id="server-state" data-t="adv.serverHelp">Optional. Without one, totals come from a free public service.</p>
+    </div>
+    <div class="m-foot"><button type="button" class="u-btn sm" data-close data-t="adv.done">Done</button></div>
+  </dialog>
+
+  <dialog class="u-modal" id="mine-modal" aria-labelledby="mine-title">
+    <div class="m-head"><h3 id="mine-title" data-t="mine.title">My pages</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
+    <div class="m-body">
+      <p class="u-help" id="mine-empty" data-t="mine.empty">Pages you make appear here. They are kept on this device only.</p>
+      <p class="u-help u-bad" id="mine-warn" hidden data-t="mine.blocked">This browser is not keeping a list (storage is blocked), so it lasts only until you close the page.</p>
+      <ul class="dn-mine" id="mine-list"></ul>
+      <p class="u-help" id="mine-undo" role="status" aria-live="polite"></p>
+      <input type="file" id="mine-import-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="m-foot"><button type="button" class="u-btn alt sm" id="mine-import" data-t="mine.import">Import</button><button type="button" class="u-btn alt sm" id="mine-export" data-t="mine.export">Export</button><button type="button" class="u-btn sm" data-close data-t="mine.done">Done</button></div>
+  </dialog>
+
+  <dialog class="u-modal" id="scan-modal" aria-labelledby="scan-title">
+    <div class="m-head"><h3 id="scan-title" data-t="mk.scanTitle">Point the camera at the address QR code</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
+    <div class="m-body"><video id="scan-video" class="dn-scan-v" playsinline muted></video><p class="u-help" id="scan-msg" role="status" aria-live="polite"></p></div>
+    <div class="m-foot"><button type="button" class="u-btn alt sm" data-close data-t="mk.scanCancel">Cancel</button></div>
+  </dialog>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join" class="site-foot">
+  <div class="wrap">
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
+    </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011039" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../../shop/">Shop</a></li><li><a href="../../link/">Payment links</a></li><li><a href="../../tip/">Tip jars</a></li><li><a href="../../watch/">Watch</a></li><li><a href="../../wallet/">Wallet</a></li><li><a href="../../donate/" aria-current="page">Donate</a></li><li><a href="../../vault/">Vault</a></li><li><a href="../../map/">Where to spend</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../../start/">Get started</a></li><li><a href="../../pay/">Pay button</a></li><li><a href="../../signin/">Sign in with Doge</a></li><li><a href="../../tools/">Browser utilities</a></li><li><a href="../../cli/">Command line</a></li><li><a href="../../core/">Core SDK</a></li><li><a href="../../backends/">Backends</a></li><li><a href="../../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Doge on X</h2>
+        <ul><li><a href="../../x/">All X tools</a></li><li><a href="../../x/tip/">X tip jar</a></li><li><a href="../../x/proof/">Prove your address</a></li><li><a href="../../x/price/">Price it in DOGE</a></li><li><a href="../../x/wow/">Doge-speak maker</a></li><li><a href="../../x/profile/">Header and avatar</a></li><li><a href="../../x/giveaway/">Giveaway picker</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
+  </div>
+</footer>
+
+<script src="../../site.js?v=202612011039" defer></script>
+<script src="maker.js?v=202612011039" defer></script>
+</body>
+</html>
