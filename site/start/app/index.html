@@ -8,26 +8,26 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/start/">
-<link rel="icon" href="../../images/favicon.png?v=202612011234">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011234">
+<link rel="icon" href="../../images/favicon.png?v=202612011741">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011741">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202612011234">
-<link rel="stylesheet" href="../../ui.css?v=202612011234">
-<link rel="stylesheet" href="../../docs.css?v=202612011234">
-<link rel="stylesheet" href="../../apps.css?v=202612011234">
-<link rel="stylesheet" href="../../product.css?v=202612011234">
-<link rel="stylesheet" href="../../demos/pay-signin.css?v=202612011234">
-<link rel="stylesheet" href="start.css?v=202612011234">
+<link rel="stylesheet" href="../../styles.css?v=202612011741">
+<link rel="stylesheet" href="../../ui.css?v=202612011741">
+<link rel="stylesheet" href="../../docs.css?v=202612011741">
+<link rel="stylesheet" href="../../apps.css?v=202612011741">
+<link rel="stylesheet" href="../../product.css?v=202612011741">
+<link rel="stylesheet" href="../../demos/pay-signin.css?v=202612011741">
+<link rel="stylesheet" href="start.css?v=202612011741">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011741" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -74,7 +74,7 @@
   </div>
 </header>
 
-<main id="top" class="ui">
+<main id="top" class="ui" data-fx-flow="start" data-fx-done="st-final" data-fx-inline="adv-modal" data-fx-finish="Show my code" data-fx-doge="../../images/doge-helper.webp?v=202612011234">
 
   <div class="u-wrap fx-head one">
     <div>
@@ -86,10 +86,11 @@
 
   <div class="u-wrap fx-app one" id="make">
     <div class="fx-main">
+    <div class="fx-modebar" data-fx-modebar></div>
     <section class="u-card ap-one fx-card st-fx" aria-label="Make your button">
 <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span>Where payments go</span></h2>
-          <div class="fx-field ap-field" data-fx-addr>
+          <div class="fx-field ap-field" data-fx-addr data-fx-step data-fx-ask="Where should payments go? Paste your Dogecoin address." data-fx-yay="Wow. Address checks out!">
             <label class="fx-lab ap-lab" for="addr">Your Dogecoin address</label>
             <div class="fx-control" data-i="wallet">
               <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" aria-describedby="addr-state">
@@ -102,7 +103,8 @@
 
       <div id="rest" class="st-rest fx-sec" hidden>
         <h2 class="fx-sec-h" id="pick-l"><span class="fx-num" aria-hidden="true">2</span><span>Pick a button</span></h2>
-        <div class="pg-picker" id="picker" role="radiogroup" aria-labelledby="pick-l"></div>
+        <div class="pg-picker" id="picker" role="radiogroup" aria-labelledby="pick-l" data-fx-step data-fx-need="#picker [aria-checked=true]" data-fx-ask="Pick a button you like. Tap one to see it."></div>
+        <div id="st-final">
         <div class="st-codecol">
           <div class="u-code"><div class="bar"><span>HTML</span></div><pre tabindex="0"><code id="code" tabindex="0">&lt;script src="https://dogejs.com/pay.js" defer&gt;&lt;/script&gt;
 &lt;doge-pay mode="button" address="YOUR ADDRESS"&gt;&lt;/doge-pay&gt;</code></pre></div>
@@ -124,6 +126,8 @@
             <li><strong>Test it:</strong> open your page and press the button. A payment window opens with your address and amount. Close it without paying and nothing happens.</li>
           </ul>
         </details>
+        </div>
+        <div class="fx-sec fx-more" data-fx-more="adv-modal"><h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">3</span><span>More settings</span> <span class="fx-sec-opt">optional</span></h2><div class="fx-more-in"></div></div>
       </div>
     </section>
     <p class="ap-quiet fx-quiet">Selling in person? Try <a href="../../shop/">Shop mode</a>. Rather send a link than add a button? <a href="../../link/app/">Make a payment link</a>.</p>
@@ -133,7 +137,7 @@
   <dialog class="u-modal fx-dlg" id="adv-modal" aria-labelledby="adv-title">
     <div class="m-head"><h3 id="adv-title">More options</h3><button type="button" class="m-x" data-close aria-label="Close">&times;</button></div>
     <div class="m-body">
-      <div class="fx-msec"><h4 data-i="coin">Amount</h4><div class="fx-field">
+      <div class="fx-msec"><h4 data-i="coin">Amount</h4><div class="fx-field" data-fx-step data-fx-optional data-fx-ask="Should the button ask for a set amount? Type it, or skip to let customers choose." data-fx-yay="Such price. Very clear.">
       <label class="fx-lab" for="amount">Amount <span class="fx-opt">optional</span></label>
       <div class="fx-control" data-i="coin"><input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="Customer chooses"><span class="fx-unit-fixed" aria-hidden="true">DOGE</span></div>
       <p class="u-help ap-state" id="amount-state" aria-live="polite">Leave blank to let the customer choose.</p></div>
@@ -167,7 +171,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011741" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -191,8 +195,8 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202612011234" defer></script>
-<script type="module" src="start.js?v=202612011234"></script>
-<script src="../../forms.js?v=202612011234" defer></script>
+<script src="../../site.js?v=202612011741" defer></script>
+<script type="module" src="start.js?v=202612011741"></script>
+<script src="../../forms.js?v=202612011741" defer></script>
 </body>
 </html>

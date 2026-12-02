@@ -8,24 +8,24 @@
 <meta name="theme-color" content="#FDC606">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://dogejs.com/donate/">
-<link rel="icon" href="../../images/favicon.png?v=202612011234">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011234">
+<link rel="icon" href="../../images/favicon.png?v=202612011741">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612011741">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=202612011234">
-<link rel="stylesheet" href="../../ui.css?v=202612011234">
-<link rel="stylesheet" href="../../docs.css?v=202612011234">
-<link rel="stylesheet" href="../../apps.css?v=202612011234">
-<link rel="stylesheet" href="../donate.css?v=202612011234">
+<link rel="stylesheet" href="../../styles.css?v=202612011741">
+<link rel="stylesheet" href="../../ui.css?v=202612011741">
+<link rel="stylesheet" href="../../docs.css?v=202612011741">
+<link rel="stylesheet" href="../../apps.css?v=202612011741">
+<link rel="stylesheet" href="../donate.css?v=202612011741">
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../" aria-label="DogeJS home"><img src="../../images/logo.png?v=202612011741" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../shop/">Shop</a></li>
@@ -72,7 +72,8 @@
   </div>
 </header>
 
-<main id="top" class="ui">
+<main id="top" class="ui" data-fx-flow="donate" data-fx-go="create" data-fx-done="result" data-fx-inline="adv-modal" data-fx-doge="../../images/doge-helper.webp?v=202612011900">
+  <script type="application/json" data-fx-strings>{"modeLabel": "How to fill this in", "simple": "Simple", "advanced": "Advanced", "next": "Next", "back": "Back", "skip": "Skip", "finish": "Done", "step": "Step {n} of {total}", "count": "{n} of {total}", "progress": "Progress", "ok": "Looks good", "more": "Want to add more?", "moreGo": "Switch to Advanced", "change": "Change my answers", "fixAdv": "One of the extra settings needs a look.", "yays": "Wow. Such good.|Much nice!|Very correct. Wow.|Excellent, fren.|So valid. Amaze.", "ready": "Done!", "readySay": "All done. Much proud. Wow."}</script>
 
   <div class="u-wrap fx-head">
     <div>
@@ -85,23 +86,24 @@
   <div class="u-wrap fx-app" id="make">
     <div class="fx-split dn-maker" data-fx-view="form">
     <div class="fx-main dn-mk-left">
+      <div class="fx-modebar" data-fx-modebar></div>
       <div class="fx-tabs" role="group" aria-label="Show the form or the preview" data-t-aria="mk.viewLabel"><button type="button" class="fx-tab" data-i="form" data-fx-show="form" aria-pressed="true" data-t="mk.tabForm">Form</button><button type="button" class="fx-tab" data-i="eye" data-fx-show="preview" aria-pressed="false" data-t="mk.tabPreview">Preview</button></div>
       <section class="u-card ap-one fx-card" aria-label="Make a donation page" data-t-aria="mk.formLabel">
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">1</span><span data-t="mk.sec1">Your cause</span></h2>
-          <div class="fx-field ap-field">
+          <div class="fx-field ap-field" data-fx-step data-fx-ask="What are you raising money for? Give it a name." data-t-ask="ask.name" data-fx-yay="Such cause. Very good." data-t-yay="yay.name">
             <label class="fx-lab ap-lab" for="name" data-t="mk.name">Name of the cause</label>
             <div class="fx-control is-big" data-i="heart"><input type="text" id="name" class="dn-namein" maxlength="60" data-fx-count="{n} left" autocomplete="off" placeholder="Riverside Animal Rescue" data-t-ph="mk.namePh" aria-describedby="name-state"></div>
             <p class="u-help ap-state" id="name-state" data-t="mk.nameHelp">The big heading on your page.</p>
           </div>
-          <div class="fx-field ap-field" data-fx-optional>
+          <div class="fx-field ap-field" data-fx-optional data-fx-step data-fx-ask="Tell people about it in a sentence or two. Or skip this, no problem." data-t-ask="ask.about" data-fx-yay="Much story. People will love it." data-t-yay="yay.about">
             <label class="fx-lab ap-lab" for="about"><span data-t="mk.desc">Short description</span> <span class="fx-opt ap-opt" data-t="mk.optional">optional</span><span class="dn-count" id="about-count" hidden>0 / 280</span></label>
             <div class="fx-control" data-i="text"><textarea id="about" class="dn-about-in" maxlength="280" data-fx-count="{n} left" rows="3" placeholder="Food, beds and vet care for 40 rescued dogs and cats." data-t-ph="mk.descPh"></textarea></div>
           </div>
         </div>
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">2</span><span data-t="mk.sec2">Where donations go</span></h2>
-          <div class="fx-field ap-field" data-fx-addr>
+          <div class="fx-field ap-field" data-fx-addr data-fx-step data-fx-ask="Where should the donations go? Paste your Dogecoin address." data-t-ask="ask.addr" data-fx-yay="Wow. Address checks out!" data-t-yay="yay.addr">
             <label class="fx-lab ap-lab" for="addr" data-t="mk.addr">Your Dogecoin address</label>
             <div class="fx-control" data-i="wallet">
               <input type="text" id="addr" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" data-t-ph="mk.addrPh" aria-describedby="addr-state">
@@ -113,15 +115,25 @@
         </div>
         <div class="fx-sec">
           <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">3</span><span data-t="mk.sec3">Goal</span> <span class="fx-sec-opt" data-t="mk.optional">optional</span></h2>
-          <div class="fx-field ap-field" data-fx-optional>
+          <div class="fx-simple-only" data-fx-step data-fx-ask="Want a goal bar that fills up as donations arrive?" data-t-ask="ask.goalPick">
+            <div class="fx-cards" data-fx-choice="goal" data-fx-derive="goal" aria-label="Goal" data-t-aria="mk.goalPick">
+              <button type="button" class="fx-pick" data-fx-pick="yes" data-i="target"><b data-t="mk.goalYes">Yes, set a goal</b><small data-t="mk.goalYesSub">A bar fills up as donations arrive</small></button>
+              <button type="button" class="fx-pick" data-fx-pick="no" data-fx-clear="goal" data-i="none"><b data-t="mk.goalNo">No goal</b><small data-t="mk.goalNoSub">Just collect donations</small></button>
+            </div>
+          </div>
+          <div class="fx-field ap-field" data-fx-optional data-fx-step data-fx-required data-fx-when="goal=yes" data-fx-ask="How much are you hoping to raise?" data-t-ask="ask.goal" data-fx-yay="Big goal. Much ambition. Wow." data-t-yay="yay.goal">
             <label class="ap-sr" for="goal" data-t="mk.goal">Goal</label>
             <div class="fx-control" data-i="target">
               <input type="text" id="goal" inputmode="decimal" autocomplete="off" placeholder="No goal" data-t-ph="mk.goalPh" aria-describedby="goal-state">
               <label class="ap-sr" for="goal-unit" data-t="mk.goalUnit">Goal currency</label>
-              <select id="goal-unit" class="fx-unit"><option value="DOGE">DOGE</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select>
+              <select id="goal-unit" class="fx-unit" data-fx-chips><option value="DOGE">DOGE</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CAD">CAD</option><option value="AUD">AUD</option></select>
             </div>
             <p class="u-help ap-state" id="goal-state" data-t="mk.goalHelp">Optional. The page shows a bar that fills as donations arrive.</p>
           </div>
+        </div>
+        <div class="fx-sec fx-more" data-fx-more="adv-modal">
+          <h2 class="fx-sec-h"><span class="fx-num" aria-hidden="true">4</span><span data-t="mk.more">More settings</span> <span class="fx-sec-opt" data-t="mk.optional">optional</span></h2>
+          <div class="fx-more-in"></div>
         </div>
         <div class="fx-actions ap-bar">
           <div class="ap-left"><button type="button" class="u-btn fx-go" id="create" disabled data-t="mk.create">Create page</button></div>
@@ -171,7 +183,7 @@
             <summary><span class="fx-sum-i" data-i="print" aria-hidden="true"></span><span class="fx-sum-t"><span data-t="res.print">Print a poster or table sign</span><small data-t="res.printSub">A4, US Letter or a small table card</small></span></summary>
             <div class="fx-acc-in dn-in">
               <p class="u-help" data-t="res.printHelp">A large QR code that opens your page. Pick the paper.</p>
-              <div class="fx-row"><label class="ap-sr" for="paper" data-t="res.paper">Paper size</label><div class="fx-control"><select id="paper"><option value="a4" data-t="sheet.a4">A4 poster</option><option value="letter" data-t="sheet.letter">US Letter poster</option><option value="card" data-t="sheet.card">Small table card (55 x 85 mm)</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print" data-t="res.printGo">Print</button></div>
+              <div class="fx-row"><label class="ap-sr" for="paper" data-t="res.paper">Paper size</label><div class="fx-control"><select id="paper" data-fx-cards><option value="a4" data-i="page" data-sub="210 x 297 mm" data-t="sheet.a4">A4 poster</option><option value="letter" data-i="page" data-sub="8.5 x 11 in" data-t="sheet.letter">US Letter poster</option><option value="card" data-i="card" data-sub="For a table or a counter" data-t="sheet.card">Small table card (55 x 85 mm)</option></select></div><button type="button" class="u-btn alt fx-ico" data-i="print" id="print" data-t="res.printGo">Print</button></div>
             </div>
           </details>
           <details id="more-overlay">
@@ -206,7 +218,7 @@
       <p class="fx-prev-l"><span class="fx-live" aria-hidden="true"></span><span data-t="mk.preview">Live preview</span></p>
       <div class="fx-phone">
         <div class="fx-screen dn-prev-frame">
-          <div class="dn-prev-empty fx-skel" id="preview-empty" aria-hidden="false"><i class="s1"></i><i class="s2"></i><i class="s3"></i><p class="fx-skel-note"><img src="../../images/doge-helper.webp?v=202612011234" alt="" width="96" height="96"><span data-t="mk.previewEmpty">Your page appears here as you type.</span></p><i class="s4"></i></div>
+          <div class="dn-prev-empty fx-skel" id="preview-empty" aria-hidden="false"><i class="s1"></i><i class="s2"></i><i class="s3"></i><p class="fx-skel-note"><img src="../../images/doge-helper.webp?v=202612011741" alt="" width="96" height="96"><span data-t="mk.previewEmpty">Your page appears here as you type.</span></p><i class="s4"></i></div>
           <div id="preview"></div>
         </div>
       </div>
@@ -285,7 +297,7 @@
   <dialog class="u-modal fx-dlg" id="mine-modal" aria-labelledby="mine-title">
     <div class="m-head"><h3 id="mine-title" data-t="mine.title">My pages</h3><button type="button" class="m-x" data-close aria-label="Close" data-t-aria="ui.close">&times;</button></div>
     <div class="m-body">
-      <div class="fx-empty" id="mine-empty"><img src="../../images/doge-helper.webp?v=202612011234" alt="" width="96" height="96"><b data-t="mine.emptyTitle">No pages yet</b><span data-t="mine.empty">Pages you make appear here. They are kept on this device only.</span></div>
+      <div class="fx-empty" id="mine-empty"><img src="../../images/doge-helper.webp?v=202612011741" alt="" width="96" height="96"><b data-t="mine.emptyTitle">No pages yet</b><span data-t="mine.empty">Pages you make appear here. They are kept on this device only.</span></div>
       <p class="u-help u-bad" id="mine-warn" hidden data-t="mine.blocked">This browser is not keeping a list (storage is blocked), so it lasts only until you close the page.</p>
       <ul class="dn-mine" id="mine-list"></ul>
       <p class="u-help" id="mine-undo" role="status" aria-live="polite"></p>
@@ -312,7 +324,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../"><img src="../../images/coin.png?v=202612011741" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -336,8 +348,8 @@
   </div>
 </footer>
 
-<script src="../../site.js?v=202612011234" defer></script>
-<script src="maker.js?v=202612011234" defer></script>
-<script src="../../forms.js?v=202612011234" defer></script>
+<script src="../../site.js?v=202612011741" defer></script>
+<script src="maker.js?v=202612011741" defer></script>
+<script src="../../forms.js?v=202612011741" defer></script>
 </body>
 </html>

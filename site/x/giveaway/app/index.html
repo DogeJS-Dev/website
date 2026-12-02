@@ -23,16 +23,16 @@
 <meta name="twitter:image:alt" content="Giveaway picker: the X logo with the Doge gear coin. A fair draw anyone can re-run.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/x/giveaway/app/">
-<link rel="icon" href="../../../images/favicon.png?v=202612011234">
-<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202612011234">
+<link rel="icon" href="../../../images/favicon.png?v=202612011741">
+<link rel="apple-touch-icon" href="../../../images/icon-180.png?v=202612011741">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../../../styles.css?v=202612011234">
-<link rel="stylesheet" href="../../../ui.css?v=202612011234">
-<link rel="stylesheet" href="../../../apps.css?v=202612011234">
-<link rel="stylesheet" href="../../../x/x.css?v=202612011234">
+<link rel="stylesheet" href="../../../styles.css?v=202612011741">
+<link rel="stylesheet" href="../../../ui.css?v=202612011741">
+<link rel="stylesheet" href="../../../apps.css?v=202612011741">
+<link rel="stylesheet" href="../../../x/x.css?v=202612011741">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://dogejs.com/x/giveaway/app/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"DogeJS","item":"https://dogejs.com/"},{"@type":"ListItem","position":2,"name":"Doge on X","item":"https://dogejs.com/x/"},{"@type":"ListItem","position":3,"name":"Giveaway picker","item":"https://dogejs.com/x/giveaway/"},{"@type":"ListItem","position":4,"name":"Open the tool","item":"https://dogejs.com/x/giveaway/app/"}]},{"@type":"WebApplication","name":"DogeJS Giveaway picker","url":"https://dogejs.com/x/giveaway/app/","description":"Tipping the replies? Paste the names, draw the winners, and show everyone the draw was fair.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202612011234" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../../../" aria-label="DogeJS home"><img src="../../../images/logo.png?v=202612011741" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../../../shop/">Shop</a></li>
@@ -87,10 +87,10 @@
   </div>
 </header>
 
-<main id="top" class="ui xk xk-app">
+<main id="top" class="ui xk xk-app" data-fx-flow="x-giveaway" data-fx-go="draw" data-fx-done="result" data-fx-bypass="#verify-box" data-fx-doge="../../../images/doge-helper.webp?v=202612011234">
   <div class="u-pagehead xk-head">
     <div class="u-wrap">
-      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202612011234" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202612011234" alt="" width="450" height="450"></span>
+      <span class="u-char xk-gear" aria-hidden="true"><img class="face" src="../../../images/doge-gear-coin.png?v=202612011741" alt="" width="450" height="450"><img class="ring" src="../../../images/doge-gear-coin.png?v=202612011741" alt="" width="450" height="450"></span>
       <p class="u-crumbs"><a href="../../../">DogeJS</a> / <a href="../../">Doge on X</a> / <a href="../">Giveaway picker</a> / Tool</p>
       <div class="xk-title"><span class="xk-tile"><svg viewBox="0 0 1200 1227" aria-hidden="true" focusable="false"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></span><h1>A fair giveaway draw anyone can check</h1></div>
       <p class="u-lead">Tipping the replies? Paste the names, draw the winners, and show everyone the draw was fair.</p>
@@ -99,11 +99,12 @@
   </div>
 
   <div class="u-wrap ap-wrap" id="tool">
+    <div class="fx-modebar" data-fx-modebar></div>
     <div class="ap-notice is-demo" id="check-banner" hidden><span id="check-banner-text"></span></div>
     <section class="u-card ap-one fx-card xk-wide xk-fx" aria-label="Giveaway draw">
       <div class="u-tabs xk-seg" id="mode" role="group" aria-label="What do you want to do"><button type="button" class="u-tab" data-mode="run" aria-pressed="true">Run a draw</button><button type="button" class="u-tab" data-mode="verify" aria-pressed="false">Verify a draw</button></div>
       <p class="xk-two" id="two"><span><b>Lock</b> before you draw: post the fingerprint of a secret number, so nobody can pick winners to suit.</span><span><b>Reveal</b> after: post the number. Anyone can match it to the fingerprint and re-run the draw.</span></p>
-      <div id="lock-step">
+      <div id="lock-step" data-fx-step data-fx-need="#lock-box:not([hidden])" data-fx-ask="First, lock the draw. Then nobody can pick winners to suit. Very fair.">
         <h2 class="xp-h"><span class="n" aria-hidden="true">1</span>Lock the draw</h2>
         <p class="u-help xk-tight">The page picks a secret number and shows only its fingerprint. Post the fingerprint before you draw.</p>
         <p class="u-row xk-pad"><button type="button" class="u-btn alt" id="lock">Lock the draw</button></p>
@@ -113,13 +114,15 @@
           <p class="u-row xk-pad"><a class="u-btn xk-post" id="lock-post" aria-disabled="true"><span>Post the lock on X</span></a></p>
         </div>
       </div>
+      <div data-fx-step data-fx-need="#entries-state.u-ok" data-fx-ask="Who is in the draw? Paste the entries: X usernames or Dogecoin addresses, one per line.">
       <h2 class="xp-h xk-gap" id="h-entries"><span class="n" id="n-entries" aria-hidden="true">2</span><span id="t-entries">Paste the entries</span></h2>
       <label class="ap-sr" for="entries">Entries</label>
-      <div class="fx-control" data-i="list"><textarea id="entries" class="xk-list" rows="6" spellcheck="false" placeholder="@example_entrant_one&#10;@example_entrant_two&#10;D..." aria-describedby="entries-state"></textarea></div>
+      <div class="fx-control" data-i="list"><textarea id="entries" data-fx-enter="newline" class="xk-list" rows="6" spellcheck="false" placeholder="@example_entrant_one&#10;@example_entrant_two&#10;D..." aria-describedby="entries-state"></textarea></div>
       <p class="xk-count-line" id="entrants" aria-live="polite"></p>
       <p class="u-help ap-state" id="entries-state" role="status" aria-live="polite">One X username (with @) or Dogecoin address per line. You can paste whole replies: names are picked out.</p>
       <ul class="xk-notes" id="entries-notes"></ul>
-      <div id="run-bottom">
+      </div>
+      <div id="run-bottom" data-fx-step data-fx-ask="How many winners, and how much does each win?">
         <h2 class="xp-h xk-gap"><span class="n" aria-hidden="true">3</span>Draw</h2>
         <div class="xk-draw-row">
           <div class="fx-field xk-num"><label class="fx-lab" for="count">Winners</label><div class="fx-control" data-i="user"><input type="number" id="count" min="1" max="100" value="3" inputmode="numeric"></div></div>
@@ -160,7 +163,7 @@
       </div>
     </section>
 
-    <section class="u-card xk-wide xk-saved" id="saved-box" aria-labelledby="h-saved" hidden>
+    <section class="u-card xk-wide xk-saved fx-adv-only" id="saved-box" aria-labelledby="h-saved" hidden>
       <div class="xk-linehead"><h2 class="u-h4" id="h-saved">Saved draws</h2><button type="button" class="ap-textbtn" id="saved-clear">Clear list</button></div>
       <p class="u-help">Kept on this device only. The list of entries is not saved: paste it again to verify.</p>
       <ul class="xk-savedlist" id="saved"></ul>
@@ -188,7 +191,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202612011234" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../../../"><img src="../../../images/coin.png?v=202612011741" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -212,8 +215,8 @@
   </div>
 </footer>
 
-<script src="../../../site.js?v=202612011234" defer></script>
-<script src="../../x-giveaway.js?v=202612011234" defer></script>
-<script src="../../../forms.js?v=202612011234" defer></script>
+<script src="../../../site.js?v=202612011741" defer></script>
+<script src="../../x-giveaway.js?v=202612011741" defer></script>
+<script src="../../../forms.js?v=202612011741" defer></script>
 </body>
 </html>
