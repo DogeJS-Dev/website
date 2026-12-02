@@ -1,7 +1,7 @@
-// Doge Moon: the "Other views" (returns calendar and table, cycles and drawdowns, DOGE vs BTC, converter and what-if)
-// and the small canvas line charts they use. DOM is built with createElement and textContent only.
-import { makeScale, ticks } from './indicators.js?v=202612020003';
-import * as F from './format.js?v=202612020003';
+// Doge Moon: the "Other views" (returns calendar and table, cycles and drawdowns, DOGE vs BTC, weekday and hour) and
+// the small canvas line charts they and the network trends use. DOM is built with createElement and textContent only.
+import { makeScale, ticks } from './indicators.js?v=202612021026';
+import * as F from './format.js?v=202612021026';
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAY = 86400000;
@@ -58,10 +58,15 @@ export function lineChart(canvas, series, opts = {}) {
   for (const v of tk) { const y = Math.round(S.y(v)) + 0.5; ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); }
   ctx.stroke(); ctx.fillStyle = '#8A96A8';
   for (const v of tk) { const y = S.y(v); if (y > padT + 4 && y < H - padB - 2) ctx.fillText(fmt(v), padL + plotW + 6, y); }
-  // years along the bottom
-  ctx.textAlign = 'center'; const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear();
+  // years along the bottom (or days, for short charts)
+  ctx.textAlign = 'center';
+  if (opts.dayTicks) {
+    for (let t = t1; t >= t0; t -= 7 * DAY) { const x = X(t), d = new Date(t); if (x > padL + 18 && x <= padL + plotW) ctx.fillText(`${d.getUTCDate()} ${MON[d.getUTCMonth()]}`, Math.min(x, padL + plotW - 18), H - padB / 2); }
+  } else {
+  const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear();
   const every = Math.max(1, Math.ceil((y1 - y0 + 1) / Math.max(2, plotW / 70)));
   for (let y = y0 + 1; y <= y1; y += every) { const x = X(Date.UTC(y, 0, 1)); if (x > padL + 14 && x < padL + plotW - 14) { ctx.fillText(String(y), x, H - padB / 2); ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(Math.round(x), padT, 1, H - padT - padB); ctx.fillStyle = '#8A96A8'; } }
+  }
   for (const r of opts.refLines || []) {
     const y = Math.round(S.y(r.v)) + 0.5; ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke(); ctx.setLineDash([]);
     if (r.label) { ctx.textAlign = 'left'; ctx.fillStyle = '#8A96A8'; ctx.fillText(r.label, padL + 4, y - 8); }

@@ -9,8 +9,8 @@ export const SOURCE_ORDER = ['binance', 'coinbase', 'coingecko'];
 // Market class tries the sources in order, keeps what it got in memory and in localStorage (with the time it was
 // fetched), fetches long history once, then only asks for the newest candles, at most once a minute per series.
 // Nothing is logged to the console: a blocked or offline host is a normal state here, said on the page in words.
-import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612020003';
-import { supplyAt } from './study.js?v=202612020003';
+import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612021026';
+import { supplyAt } from './study.js?v=202612021026';
 export { supplyAt };
 
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;
@@ -179,6 +179,25 @@ export const TICKERS = {
 // https://blockchair.com/api/docs  (GET /dogecoin/stats). Free without a key for up to 1440 requests a day.
 export const CHAIN_URL = 'https://api.blockchair.com/dogecoin/stats';
 export const CHAIN_EVERY = { open: 2 * MIN, closed: 10 * MIN };
+/** 30 days of daily network history from Blockchair's blocks table, grouped by date: transactions, fees and the average
+ *  difficulty. Its documented price ("request cost") is 2 for the blocks table + 1 for the date filter + 10 for each of
+ *  the three sums/averages = 33 of the 1,440 free daily points. Asked at most once a day per device, and only when the
+ *  network section is on screen. */
+export const CHAIN_HISTORY_COST = 33;
+export const CHAIN_HISTORY_EVERY = DAY;
+export const chainHistoryUrl = (fromDay) => `https://api.blockchair.com/dogecoin/blocks?a=date,sum(transaction_count),sum(fee_total),avg(difficulty)&q=time(${fromDay}..)`;
+/** Daily rows [{t, tx, fees (DOGE), difficulty}] from that answer, oldest first; rows that are not a whole UTC day before
+ *  `now` (today, still filling up) are dropped. */
+export function parseChainHistory(body, now = Date.now()) {
+  const rows = body && Array.isArray(body.data) ? body.data : null;
+  if (!rows) throw new Error('shape');
+  const today = now - (now % DAY);
+  return rows.map((r) => ({ t: Date.parse(String(r.date) + 'T00:00:00Z'), tx: Number(r['sum(transaction_count)']), fees: Number(r['sum(fee_total)']) / 1e8, difficulty: Number(r['avg(difficulty)']) }))
+    .filter((r) => Number.isFinite(r.t) && r.t < today && Number.isFinite(r.tx) && r.tx >= 0 && Number.isFinite(r.fees) && r.difficulty > 0)
+    .sort((a, b) => a.t - b.t).slice(-30);
+}
+/** Hashrate from difficulty: difficulty x 2^32 hashes per block, one block every 60 seconds. */
+export const hashFromDifficulty = (d) => (d * 4294967296) / 60;
 export function parseChain(body) {
   const d = body && body.data;
   if (!d || !Number.isFinite(d.best_block_height)) throw new Error('shape');
@@ -437,7 +456,25 @@ export class Market {
     return out;
   }
 
-  /** Chain numbers from Blockchair, kept for `every` ms (2 minutes while the On-chain view is open, else 10). */
+  /** 30 days of network history (see chainHistoryUrl), kept on the device for a day. */
+  async chainHistory({ force = false } = {}) {
+    const saved = this.histMem || this.db.get('chainhist');
+    if (saved && !force && this.now() - saved.at < CHAIN_HISTORY_EVERY && saved.rows && saved.rows.length) { this.histMem = saved; return { ok: true, ...saved }; }
+    if ((this.down.get('blockchair') || 0) > this.now()) return saved ? { ok: true, stale: true, ...saved } : { ok: false };
+    try {
+      const d = new Date(this.now() - 31 * DAY), from = d.toISOString().slice(0, 10);
+      const rows = parseChainHistory(await this.get(chainHistoryUrl(from)), this.now());
+      if (!rows.length) throw new Error('empty');
+      this.histMem = { at: this.now(), rows }; this.db.set('chainhist', this.histMem);
+      this.chainPoints = (this.chainPoints || 0) + CHAIN_HISTORY_COST;
+      return { ok: true, ...this.histMem };
+    } catch (e) {
+      if (e.status === 402 || e.status === 429 || e.status === 430) this.down.set('blockchair', this.now() + 15 * MIN);
+      return saved ? { ok: true, stale: true, ...saved } : { ok: false };
+    }
+  }
+
+  /** Chain numbers from Blockchair, kept for `every` ms (2 minutes while the network section is on screen, else 10). */
   async chain({ force = false, every = CHAIN_EVERY.closed } = {}) {
     const saved = this.chainMem || this.db.get('chain');
     if (saved && !force && this.now() - saved.at < every) { this.chainMem = saved; return { ok: true, ...saved }; }
@@ -446,7 +483,7 @@ export class Market {
       const data = parseChain(await this.get(CHAIN_URL));
       this.chainMem = { at: this.now(), data };
       this.db.set('chain', this.chainMem);
-      this.chainRequests = (this.chainRequests || 0) + 1;
+      this.chainRequests = (this.chainRequests || 0) + 1; this.chainPoints = (this.chainPoints || 0) + 1;
       return { ok: true, ...this.chainMem };
     } catch (e) {
       if (e.status === 402 || e.status === 429 || e.status === 430) this.down.set('blockchair', this.now() + 15 * MIN);

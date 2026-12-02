@@ -231,3 +231,25 @@
   .ui .hm-pick-t,.ui .hm-w,.ui .hm-pick-art svg,.ui .hm-w-art svg,.ui .hm-pick-more{transition:none}
   .ui .hm-pick-t:hover,.ui .hm-pick-t:active,.ui .hm-w:hover,.ui .hm-w:active,.ui .hm-pick-t:hover .hm-pick-art svg,.ui .hm-w:hover .hm-w-art svg{transform:none}
 }
+
+/* Home: the live chart feature (dark, like the chart page itself) */
+.ui .hm-moon{background:#0B0E14;color:#E8ECF4;padding:96px 0 88px;overflow:hidden}
+.ui .hm-moon-head{max-width:760px;margin:0 auto 44px;text-align:center}
+.ui .hm-moon-eye{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border:1px solid #2A3142;border-radius:999px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9AA4B8}
+.ui .hm-moon-dot{width:8px;height:8px;border-radius:50%;background:#2ECC8F;box-shadow:0 0 0 4px rgba(46,204,143,.18)}
+.ui .hm-moon h2{margin:0 0 16px;color:#fff;font-size:clamp(36px,5.2vw,64px);line-height:1.02;letter-spacing:-.035em}
+.ui .hm-moon-lead{margin:0 auto 22px;max-width:56ch;color:#B7C0D2;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+.ui .hm-moon-ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:0 0 28px;padding:0;list-style:none;color:#D5DBE8;font-size:15px}
+.ui .hm-moon-ticks li{display:inline-flex;align-items:center;gap:8px}
+.ui .hm-moon-ticks li::before{content:"";width:16px;height:16px;border-radius:50%;background:#F5C542 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' fill='none' stroke='%230B0E14' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ui .hm-moon-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;margin:0}
+.ui .hm-moon-btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:#F5C542;color:#14100A;font:800 17px/1 var(--body);text-decoration:none;box-shadow:0 6px 0 #B98D14;transition:transform .12s,box-shadow .12s}
+.ui .hm-moon-btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #B98D14}
+.ui .hm-moon-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ui .hm-moon-note{color:#8A94A8;font-size:14px}
+.ui .hm-moon-shot{display:block;max-width:1180px;margin:0 auto;border:1px solid #232A3A;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03)}
+.ui .hm-moon-shot img{display:block;width:100%;height:auto}
+.ui .hm-moon-shot:focus-visible{outline:3px solid #F5C542;outline-offset:4px}
+.ui .hm-moon-fine{margin:18px auto 0;text-align:center;color:#7C869A;font-size:13px}
+@media(max-width:760px){.ui .hm-moon{padding:64px 0 56px}.ui .hm-moon-shot{border-radius:12px}.ui .hm-moon-ticks{flex-direction:column;align-items:center}}
+@media(prefers-reduced-motion:reduce){.ui .hm-moon-btn{transition:none}}

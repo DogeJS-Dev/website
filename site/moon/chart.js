@@ -4,10 +4,12 @@
 // alert lines, Moon mode), then optional RSI, MACD, ATR and drawdown panes, then the time axis.
 // Only the candles in view are drawn; with more candles than pixels each pixel column is drawn once, so 5,000+
 // candles stay smooth. Drawings are stored as (time, price) so they stay put across zoom and time frames.
-import { makeScale, ticks, indexAt } from './indicators.js?v=202612020003';
-import { markers, biggestMove, busiest, longestRuns } from './study.js?v=202612020003';
-import { moonScene, drawMoonMode, MOON_LEVEL, moonSvgUrl } from './moonmode.js?v=202612020003';
-import { pct as fmtPct, monthYear, dayMonth, hhmm } from './format.js?v=202612020003';
+import { makeScale, ticks, indexAt } from './indicators.js?v=202612021026';
+import { markers, biggestMove, busiest, longestRuns } from './study.js?v=202612021026';
+import { lastSeen, pivots, pivotK, zones, regression, swingStructure, retracements, roundLevels, prevHighLow, unusualCandles, strongest, volumeProfile, layoutLabels, helperAlpha } from './helpers.js?v=202612021026';
+import { RANGES_LABEL } from './ranges.js?v=202612021026';
+import { moonScene, drawMoonMode, MOON_LEVEL, moonSvgUrl } from './moonmode.js?v=202612021026';
+import { pct as fmtPct, monthYear, dayMonth, hhmm } from './format.js?v=202612021026';
 
 /** Colours of real data. None of them is pink: pink belongs to the jokes (tested). */
 export const COLORS = {
@@ -16,8 +18,16 @@ export const COLORS = {
   ma20: '#F5C542', ma50: '#4FA3FF', ma200: '#B48CFF', ema: '#2DD4BF', bb: '#7F93AD', vwap: '#E2E8F0',
   BTC: '#FF8A3D', ETH: '#A3E635', rsi: '#F5C542', macd: '#4FA3FF', signal: '#FF8A3D', atr: '#2DD4BF', dd: '#E5484D',
   volAvg: '#C7CFDA', line: '#F5C542', draw: '#7DD3FC', alert: '#FFB020', mark: '#F4F7FB', pinLine: 'rgba(231,236,243,.16)',
+  // the auto helpers (none of them pink either)
+  seenLow: '#FDBA74', seenHigh: '#86EFAC', seenPrice: '#E2E8F0', zoneUp: '#F87171', zoneDown: '#34D399', channel: '#93C5FD',
+  swing: '#CBD5E1', retrace: '#A5B4FC', round: '#94A3B8', prevDay: '#FDE68A', prevWeek: '#C4B5FD', ath: '#FACC15',
+  bigCandle: '#FBBF24', volSpike: '#38BDF8', gap: '#E2E8F0', vprofile: '#94A3B8', fan: '#818CF8', fanMid: '#A5B4FC',
 };
-export const INDICATOR_COLORS = ['ma20', 'ma50', 'ma200', 'ema', 'bb', 'vwap', 'BTC', 'ETH', 'rsi', 'macd', 'signal', 'atr', 'dd', 'volAvg', 'line', 'draw', 'alert'].map((k) => COLORS[k]);
+export const INDICATOR_COLORS = ['ma20', 'ma50', 'ma200', 'ema', 'bb', 'vwap', 'BTC', 'ETH', 'rsi', 'macd', 'signal', 'atr', 'dd', 'volAvg', 'line', 'draw', 'alert',
+  'seenLow', 'seenHigh', 'seenPrice', 'zoneUp', 'zoneDown', 'channel', 'swing', 'retrace', 'round', 'prevDay', 'prevWeek', 'ath', 'bigCandle', 'volSpike', 'gap', 'vprofile', 'fan', 'fanMid'].map((k) => COLORS[k]);
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+const DAY_MS = 86400000;
+const agoText = (ms) => (ms < 2 * DAY_MS ? `${Math.max(1, Math.round(ms / 3600000))} h ago` : `${Math.round(ms / DAY_MS).toLocaleString('en-US')} days ago`);
 const JOKE = '#FF4FA3', JOKE_BG = 'rgba(255,79,163,.07)';
 export const CATEGORY_MARK = { chain: 'N', software: 'S', markets: 'M', culture: 'C', statements: 'P' };
 export const CATEGORY_COLOR = { chain: '#4FA3FF', software: '#34D399', markets: '#F5C542', culture: '#FF8A65', statements: '#C084FC' };
@@ -31,7 +41,7 @@ const SUB_NAME = { rsi: 'RSI 14', macd: 'MACD 12 26 9', atr: 'ATR 14', dd: 'Draw
 let moonImg = null, coinImg = null;
 function art() {
   if (typeof Image !== 'function') return {};
-  if (!moonImg) { moonImg = new Image(); moonImg.src = moonSvgUrl(); coinImg = new Image(); coinImg.src = '../images/coin.png?v=202612012048'; }
+  if (!moonImg) { moonImg = new Image(); moonImg.src = moonSvgUrl(); coinImg = new Image(); coinImg.src = '../images/coin.png?v=202612021730'; }
   return { moon: moonImg, coin: coinImg };
 }
 
@@ -48,8 +58,12 @@ export class Chart {
     this.opt = {
       log: false, type: 'candles', lineOnly: false, quote: 'USD', categories: null, jokes: false,
       ind: { ma20: true, ma50: true, ma200: false, ema: false, bb: false, vwap: false, volume: true, rsi: false, macd: false, atr: false, dd: false, pins: true },
-      marks: { H: true, L: true, N: true, big: false, busy: false, runs: false },
+      marks: { H: true, L: true, N: true, big: true, busy: true, runs: true },
+      helpers: {},
     };
+    this.ath = null;  // {price, t}: the highest price in the daily data, for the ATH line
+    this.fan = null;  // {res, label}: past ranges, drawn from the newest close
+    this.futureRoom = 0;
     this.fmt = (p) => String(p); this.unit = '';
     this.start = 0; this.span = 120; this.cursor = -1; this.hover = null; this.step = 86400000;
     this.tool = null; this.pending = null; this.preview = null; this.selected = null;
@@ -131,7 +145,7 @@ export class Chart {
     const plotW = Math.max(1, this.w - this.axisW());
     const minSpan = Math.min(len || 10, Math.max(8, plotW / 40)), maxSpan = Math.max(minSpan, len * 1.15 + 5, 20);
     this.span = Math.min(Math.max(this.span, minSpan), maxSpan);
-    const room = Math.max(2, this.span * 0.3);
+    const room = Math.max(2, this.span * 0.3, this.futureRoom ? this.futureRoom + 4 : 0);
     this.start = Math.min(Math.max(this.start, -this.span * 0.08), Math.max(0, len - this.span + room));
   }
   visible() { const a = Math.max(0, Math.floor(this.start)), b = Math.min(this.candles.length - 1, Math.ceil(this.start + this.span)); return [a, b]; }
@@ -157,6 +171,8 @@ export class Chart {
     const cmp = this.compareLines(a, b);
     for (const s of cmp) for (let i = a; i <= b; i++) take(s.vals[i]);
     if (this.moon) { take(MOON_LEVEL * 1.12); }
+    const fanOn = this.fan && this.fan.res && !this.compact && C.length;
+    if (fanOn) { const p0 = this.raw[this.raw.length - 1].c; for (const r of this.fan.res.horizons) { take(p0 * (1 + r.p5)); take(p0 * (1 + r.p95)); } }
     if (!(hi > lo)) { hi = lo * 1.01 + 1e-12; lo = lo * 0.99; }
     const log = this.opt.log && lo > 0;
     if (log) { const r = Math.log(hi / lo); lo = lo * Math.exp(-r * 0.05); hi = hi * Math.exp(r * 0.07); }
@@ -177,6 +193,8 @@ export class Chart {
     if (on.volume) this.drawVolume(T, L, a, b);
     ctx.save(); ctx.beginPath(); ctx.rect(0, P.top, L.plotW, P.bottom - P.top); ctx.clip();
     if (on.bb && I.bb) this.drawBands(I.bb, a, b, S);
+    const HC = this.compact ? null : this.helperCalc(a, b);
+    if (HC) this.drawHelpersBack(HC, L, a, b, S);
     if (lineType) {
       const closes = this.closes || (this.closes = C.map((k) => k.c));
       if (this.opt.type === 'area' && !this.opt.lineOnly) this.drawArea(closes, a, b, S, P.plotBottom);
@@ -196,7 +214,11 @@ export class Chart {
     }
     ctx.save(); ctx.beginPath(); ctx.rect(0, P.top, L.plotW, P.bottom - P.top); ctx.clip();
     for (const s of cmp) this.compareLabel(s, L, S, b);
+    this.pendingLabels = null;
+    if (HC) this.drawHelpers(HC, L, a, b, S);
+    if (fanOn) this.drawFan(L, S);
     this.drawMarks(T, L, a, b, S);
+    this.drawHelperLabels(L);
     this.drawAlerts(T, L, S);
     this.drawDrawings(T, L, S, this.drawings, false);
     ctx.restore();
@@ -213,6 +235,7 @@ export class Chart {
     ctx.stroke();
     if (this.moon) this.drawMoon(L, S);
     else this.moonDrawn = null;
+    if (!fanOn) this.fanDrawn = null;
     const ms = performance.now() - t0; this.stats.draws++; this.stats.lastMs = ms; if (ms > this.stats.maxMs) this.stats.maxMs = ms;
     this.stats.times.push(ms); if (this.stats.times.length > 400) this.stats.times.shift();
   }
@@ -389,6 +412,8 @@ export class Chart {
   /* H / L / N and the other "On the chart" marks. */
   drawMarks(T, L, a, b, S) {
     const M = this.opt.marks, ctx = this.ctx, C = this.candles;
+    const rects = this.markRects = [];
+    if (this.fanDrawn && this.fan) { const [x, y, w, hh] = this.fanDrawn.box; rects.push({ x1: x, x2: x + w, y1: y, y2: y + hh }); }
     if (this.compact || b - a < 2) { this.markInfo = null; return; }
     const last = Math.min(b, C.length - 1);
     const mk = markers(C, a, last); this.markInfo = mk;
@@ -396,7 +421,7 @@ export class Chart {
     const pos = (m) => ({ x: Math.min(L.plotW - 11, Math.max(11, this.x(m.i))), y: S.y(lineType && m.key !== 'N' ? C[m.i].c : m.price) });
     const badge = (m, color, dy) => {
       const p = pos(m), y = p.y + dy;
-      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, y, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, y, 9, 0, Math.PI * 2); ctx.fill(); rects.push({ x1: p.x - 10, x2: p.x + 10, y1: y - 10, y2: y + 10 });
       ctx.fillStyle = '#0B0F14'; ctx.font = '800 11px Figtree, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.key, p.x, y + 0.5);
       return { x: p.x, y };
     };
@@ -415,14 +440,19 @@ export class Chart {
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - ux * 8 - uy * 4, ey - uy * 8 + ux * 4); ctx.moveTo(ex, ey); ctx.lineTo(ex - ux * 8 + uy * 4, ey - uy * 8 - ux * 4); ctx.stroke();
       const text = fmtPct(leg.pct, 1), w = ctx.measureText(text).width + 12, mx = (sx + ex) / 2, my = (sy + ey) / 2;
+      rects.push({ x1: mx - w / 2, x2: mx + w / 2, y1: my - 10, y2: my + 10 });
       ctx.fillStyle = leg.pct >= 0 ? 'rgba(31,176,125,.92)' : 'rgba(229,72,77,.92)';
       roundRect(ctx, mx - w / 2, my - 10, w, 20, 6); ctx.fill();
       ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, mx, my + 0.5);
     }
     ctx.lineWidth = 1;
-    const note = (x, y, text, color) => {
+    const note = (x, y0, text, color) => {
       ctx.font = MONO_B; const w = ctx.measureText(text).width + 12;
       const lx = Math.min(Math.max(4, x - w / 2), L.plotW - w - 4);
+      // marks do not cover each other either: the next free spot one or two label heights away, else left out
+      const y = [y0, y0 - 22, y0 + 22, y0 - 44].find((yy) => !rects.some((q) => lx < q.x2 && lx + w > q.x1 && yy - 10 < q.y2 && yy + 10 > q.y1));
+      if (y == null) return;
+      rects.push({ x1: lx, x2: lx + w, y1: y - 10, y2: y + 10 });
       ctx.fillStyle = 'rgba(11,15,20,.88)'; roundRect(ctx, lx, y - 10, w, 20, 6); ctx.fill();
       ctx.strokeStyle = color; ctx.lineWidth = 1; roundRect(ctx, lx + 0.5, y - 9.5, w - 1, 19, 6); ctx.stroke();
       ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, lx + 6, y + 0.5);
@@ -625,6 +655,191 @@ export class Chart {
     }
     ctx.font = '600 12px "Pixelify Sans", system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = JOKE;
     ctx.fillText('notes by Doge, not analysis', L.plotW - 8, (J.top + J.bottom) / 2);
+  }
+  /* ---------- the auto helpers (helpers.js has the maths) ---------- */
+  /** Everything the helpers need for the candles in view, worked out once per view and kept until it changes. */
+  helperCalc(a, b) {
+    const H = this.opt.helpers || {}, R = this.raw;
+    if (!R.length || !Object.values(H).some(Boolean) || b - a < 3) { this.hc = null; return null; }
+    const last = Math.min(b, R.length - 1), z = R[R.length - 1];
+    const key = [a, last, R.length, z.c, z.h, z.l, Math.round(this.span / 8), Object.keys(H).filter((k) => H[k]).join('.')].join('|');
+    if (this.hc && this.hc.key === key) return this.hc;
+    const out = { key, k: pivotK(this.span), price: z.c, alpha: helperAlpha(this.span) };
+    if (H.lastSeen) out.seen = lastSeen(R, R.length - 1, 10, z.t + (this.step || 0));
+    if (H.zones) out.zones = zones(R, a, last, z.c, { k: out.k });
+    if (H.channel) out.reg = regression(R, a, last);
+    if (H.swings) out.swing = swingStructure(pivots(R, a, last, out.k));
+    if (H.retrace) { const mk = markers(R, a, last); out.ret = retracements(mk.H.price, mk.H.i, mk.L.price, mk.L.i, z.c); }
+    if (H.prevHL) out.prev = prevHighLow(R, this.step);
+    if (H.bigCandles || H.volSpikes) out.unusual = unusualCandles(R, a, last);
+    this.hc = out; return out;
+  }
+  /** Zones and the volume profile go behind the candles. */
+  drawHelpersBack(HC, L, a, b, S) {
+    const ctx = this.ctx, P = L.panes.price, H = this.opt.helpers;
+    ctx.globalAlpha = HC.alpha;
+    if (HC.zones) for (const zn of HC.zones.list) {
+      const y1 = S.y(zn.hi), y2 = S.y(zn.lo); if (y2 < P.plotTop || y1 > P.plotBottom) continue;
+      const col = zn.side === 'above' ? COLORS.zoneUp : COLORS.zoneDown;
+      ctx.fillStyle = rgba(col, 0.09 + Math.min(0.08, zn.touches * 0.015)); ctx.fillRect(0, y1, L.plotW, Math.max(2, y2 - y1));
+      ctx.strokeStyle = rgba(col, 0.32); ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(0, this.snap(y1)); ctx.lineTo(L.plotW, this.snap(y1)); ctx.moveTo(0, this.snap(y2)); ctx.lineTo(L.plotW, this.snap(y2)); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (H.vprofile) {
+      const [lo, hi] = [S.p(P.plotBottom), S.p(P.plotTop)];
+      const vk = HC.key + '|' + lo.toPrecision(5) + '|' + hi.toPrecision(5);
+      if (!this.vp || this.vp.k !== vk) this.vp = { k: vk, d: volumeProfile(this.raw, a, Math.min(b, this.raw.length - 1), lo, hi, 40) };
+      const vp = this.vp.d;
+      if (vp && vp.max > 0) {
+        const maxW = L.plotW * 0.16;
+        for (let s2 = 0; s2 < vp.bins; s2++) {
+          if (!vp.vol[s2]) continue;
+          const yTop = S.y(vp.lo + (s2 + 1) * vp.w), yBot = S.y(vp.lo + s2 * vp.w), w = (vp.vol[s2] / vp.max) * maxW;
+          ctx.fillStyle = s2 === vp.poc ? rgba(COLORS.seenPrice, 0.32) : rgba(COLORS.vprofile, 0.16);
+          ctx.fillRect(L.plotW - w, yTop + 0.5, w, Math.max(1, yBot - yTop - 1));
+        }
+        this.vpInfo = vp;
+      } else this.vpInfo = null;
+    }
+    ctx.globalAlpha = 1;
+  }
+  /** Lines, marks and their labels (labels are placed without overlapping; ones that do not fit are left out). */
+  drawHelpers(HC, L, a, b, S) {
+    const ctx = this.ctx, P = L.panes.price, H = this.opt.helpers, C = this.raw, labels = [];
+    const inY = (y) => y >= P.plotTop && y <= P.plotBottom;
+    const label = (x, y, text, color, priority, opt = {}) => { ctx.font = MONO_B; labels.push({ x, y, w: ctx.measureText(text).width + 10, h: 17, text, color, priority, ...opt }); };
+    const hline = (y, x1, x2, color, dash, width = 1.2) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1, this.snap(y)); ctx.lineTo(x2, this.snap(y)); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; };
+    ctx.globalAlpha = HC.alpha;
+    if (HC.reg) {
+      const r = HC.reg, x1 = this.x(r.a), x2 = this.x(r.b);
+      ctx.strokeStyle = rgba(COLORS.channel, 0.8); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x1, S.y(r.at(r.a))); ctx.lineTo(x2, S.y(r.end)); ctx.stroke();
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = rgba(COLORS.channel, 0.55); ctx.lineWidth = 1;
+      for (const d of [2, -2]) { ctx.beginPath(); ctx.moveTo(x1, S.y(r.at(r.a) + d * r.sd)); ctx.lineTo(x2, S.y(r.end + d * r.sd)); ctx.stroke(); }
+      ctx.setLineDash([]);
+      const per = ((r.slope / (r.end || 1)) * (86400000 / (this.step || 86400000))) * 100;
+      label(Math.min(x2, L.plotW) - 150, S.y(r.end + 2 * r.sd) - 10, `channel ${per >= 0 ? '+' : '−'}${Math.abs(per).toFixed(Math.abs(per) < 1 ? 2 : 1)}%/day`, COLORS.channel, 3);
+    }
+    if (HC.zones) for (const zn of HC.zones.list) { const y = S.y(zn.mid); if (inY(y)) label(6, y, `zone ×${zn.touches}`, zn.side === 'above' ? COLORS.zoneUp : COLORS.zoneDown, 2); }
+    if (H.round) {
+      const rl = roundLevels(S.p(P.plotBottom), S.p(P.plotTop), 6);
+      for (const v of rl.levels) { const y = S.y(v); if (!inY(y)) continue; hline(y, 0, L.plotW, 'rgba(255,255,255,.16)', [1, 5]); label(L.plotW - 58, y, this.fmt(v), COLORS.round, 1); }
+    }
+    if (HC.prev) for (const [k, name, col] of [['day', 'prev day', COLORS.prevDay], ['week', 'prev week', COLORS.prevWeek]]) {
+      const v = HC.prev[k]; if (!v) continue;
+      const x0 = Math.max(0, this.xOfTime(v.t));
+      for (const [p, w] of [[v.hi, 'high'], [v.lo, 'low']]) {
+        const y = S.y(p); if (!inY(y)) continue;
+        hline(y, 0, x0, rgba(col, 0.22), [8, 4, 2, 4]); hline(y, x0, L.plotW, rgba(col, 0.6), [8, 4, 2, 4]);
+        label(L.plotW * 0.3, y, `${name} ${w} ${this.fmt(p)}`, col, 4);
+      }
+    }
+    if (HC.ret) for (const lv of HC.ret.levels) {
+      const y = S.y(lv.price); if (!inY(y)) continue;
+      hline(y, 0, L.plotW, rgba(COLORS.retrace, 0.45), [2, 3]);
+      label(L.plotW * 0.18, y, `${(lv.f * 100).toFixed(lv.f === 0.5 ? 0 : 1)}% back`, COLORS.retrace, 2);
+    }
+    if (this.ath && H.ath) {
+      const y = S.y(this.ath.price), pct = this.ath.price / HC.price - 1;
+      const narrow = L.plotW < 520;
+      const text = `highest ${this.fmt(this.ath.price)} · ${pct >= 0 ? '+' : '−'}${Math.abs(pct * 100).toFixed(pct > 9.99 ? 0 : 1)}%${narrow ? '' : ' from now'}`;
+      if (inY(y)) { hline(y, 0, L.plotW, rgba(COLORS.ath, 0.7), [10, 4], 1.4); label(10, y, text, COLORS.ath, 5); }
+      else if (y < P.plotTop) label(narrow ? 8 : L.plotW / 2 - 110, P.plotTop + 12, text + (narrow ? ' (above)' : ' (above the chart)'), COLORS.ath, 5, { fixed: true });
+    }
+    if (HC.seen) {
+      for (const [k, col, word] of [['low', COLORS.seenLow, 'low'], ['high', COLORS.seenHigh, 'high'], ['price', COLORS.seenPrice, 'price']]) {
+        const sn = HC.seen[k]; const y = S.y(sn.price); if (!inY(y)) continue;
+        const xi = this.x(sn.i);
+        if (sn.j < 0) { label(Math.max(4, Math.min(xi, L.plotW) - 170), y + (k === 'high' ? -12 : 12), k === 'price' ? 'first time at this price in this data' : `${word}est in all this data`, col, 6); continue; }
+        if (k === 'price' && sn.candles < 3) continue;
+        const xj = this.x(sn.j);
+        if (xi < 0 || xj > L.plotW) continue;
+        hline(y, Math.max(0, xj), Math.min(L.plotW, xi), rgba(col, 0.85), [6, 4], 1.4);
+        if (xj >= 0) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(xj, y, 3.2, 0, Math.PI * 2); ctx.fill(); }
+        const when = `${new Date(sn.since).getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][new Date(sn.since).getUTCMonth()]} ${new Date(sn.since).getUTCFullYear()}`;
+        const ago = agoText((C[C.length - 1].t + (this.step || 0)) - sn.since);
+        const text = `${k === 'price' ? 'last at this price' : `last this ${word}`}: ${when} · ${ago}`;
+        ctx.font = MONO_B; const tw = ctx.measureText(text).width + 12;
+        label(Math.max(xj, 0) + (xj < 0 ? 4 : 8), y + (k === 'high' ? -12 : 12), (xj < 0 ? '← ' : '') + text, col, 6, { xs: [Math.max(xj, 0) - tw - 6, Math.min(xi, L.plotW) - tw - 4, 8] });
+      }
+    }
+    if (HC.swing) {
+      const pts = HC.swing.points.filter((p) => p.label && p.i >= a && p.i <= b).slice(-8);
+      for (const p of pts) { const x = this.x(p.i), y = S.y(p.price) + (p.kind === 'H' ? -14 : 14); label(x - 11, y, p.label, COLORS.swing, 2, { small: true }); }
+    }
+    if (HC.unusual) {
+      const maxFlags = this.cw < 3 ? 5 : this.span > 150 ? 6 : 10;
+      if (H.bigCandles) {
+        for (const g of HC.unusual.gaps.slice(-maxFlags)) {
+          const x = this.x(g.i) - this.cw / 2, y1 = S.y(Math.max(g.from, g.to)), y2 = S.y(Math.min(g.from, g.to));
+          ctx.fillStyle = rgba(COLORS.gap, 0.12); ctx.fillRect(x - Math.max(3, this.cw), y1, Math.max(6, this.cw * 2), Math.max(2, y2 - y1));
+          ctx.strokeStyle = rgba(COLORS.gap, 0.6); ctx.strokeRect(x - Math.max(3, this.cw), y1, Math.max(6, this.cw * 2), Math.max(2, y2 - y1));
+        }
+        for (const f of strongest(HC.unusual.big, maxFlags)) {
+          const k = C[f.i], x = this.x(f.i), y = S.y(k.h) - 10;
+          ctx.fillStyle = COLORS.bigCandle; ctx.beginPath(); ctx.moveTo(x, y - 5); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 4, y); ctx.closePath(); ctx.fill();
+          label(x - 18, y - 14, `${f.ratio.toFixed(1)}× range`, COLORS.bigCandle, 1, { small: true });
+        }
+      }
+      if (H.volSpikes && this.volScale) for (const f of strongest(HC.unusual.vol, maxFlags)) {
+        const x = this.x(f.i), y = this.volScale.foot - 4;
+        ctx.fillStyle = COLORS.volSpike; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+        label(x - 22, y - 12, `vol ${f.ratio.toFixed(1)}×`, COLORS.volSpike, 0, { small: true });
+      }
+    }
+    if (H.vprofile && this.vpInfo) { const y = S.y(this.vpInfo.pocPrice); if (inY(y)) label(L.plotW - 116, y, 'busiest price', COLORS.seenPrice, 1); }
+    ctx.globalAlpha = 1;
+    this.pendingLabels = { labels, alpha: HC.alpha };
+  }
+  /** Helper labels, after the marks: no two overlap and none covers a mark; the most useful win. */
+  drawHelperLabels(L) {
+    const ctx = this.ctx, P = L.panes.price, pend = this.pendingLabels; this.pendingLabels = null;
+    if (!pend) { this.helperLabels = []; return; }
+    // level of detail: on narrow charts the small flag labels give way (their marks stay)
+    const list = L.plotW < 520 ? pend.labels.filter((x) => !x.small) : pend.labels;
+    const placed = layoutLabels(list, { top: P.plotTop + 2, bottom: P.plotBottom - 2, left: 2, right: L.plotW - 2 }, 2, this.markRects || []);
+    this.helperLabels = placed; const HC = { alpha: pend.alpha };
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    for (const it of placed) {
+      if (!it.shown) continue;
+      ctx.globalAlpha = Math.max(0.6, HC.alpha);
+      ctx.font = it.small ? '600 10px "JetBrains Mono", monospace' : MONO_B;
+      ctx.fillStyle = 'rgba(11,15,20,.82)'; roundRect(ctx, it.x, it.y - it.h / 2, it.w, it.h, 5); ctx.fill();
+      ctx.fillStyle = it.color; ctx.fillText(it.text, it.x + 5, it.y + 0.5);
+    }
+    ctx.globalAlpha = 1;
+  }
+  /** Past ranges: from the newest close, the middle 90% and 50% of what happened after every past start, and the median
+   *  as a thin line. The label is part of the drawing (and so of saved images) whenever the fan is. */
+  drawFan(L, S) {
+    const ctx = this.ctx, R = this.raw, last = R.length - 1, p0 = R[last].c, hs = this.fan.res.horizons, P = L.panes.price;
+    const X = (h) => this.x(last + h), pts = (key) => hs.map((r) => [X(r.h), S.y(p0 * (1 + r[key]))]);
+    const band = (lo, hi, alpha) => {
+      const top = pts(hi), bot = pts(lo);
+      ctx.beginPath(); ctx.moveTo(X(0), S.y(p0)); for (const [x, y] of top) ctx.lineTo(x, y);
+      for (let i = bot.length - 1; i >= 0; i--) ctx.lineTo(bot[i][0], bot[i][1]); ctx.closePath();
+      ctx.fillStyle = rgba(COLORS.fan, alpha); ctx.fill();
+    };
+    band('p5', 'p95', 0.12); band('p25', 'p75', 0.24);
+    ctx.strokeStyle = COLORS.fanMid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), S.y(p0)); for (const [x, y] of pts('p50')) ctx.lineTo(x, y); ctx.stroke();
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = rgba(COLORS.fan, 0.6); ctx.beginPath(); ctx.moveTo(X(0), P.plotTop); ctx.lineTo(X(0), P.plotBottom); ctx.stroke(); ctx.setLineDash([]);
+    // the label, always with the fan
+    const lines = [RANGES_LABEL.split('. ')[0] + '.', RANGES_LABEL.split('. ').slice(1).join('. ')];
+    ctx.font = '700 11.5px Figtree, system-ui, sans-serif';
+    const w = Math.max(...lines.map((t) => ctx.measureText(t).width)) + 16, hh = 40;
+    const top = pts('p95'), xEnd = top[top.length - 1][0];
+    let bx = Math.min(L.plotW - w - 6, Math.max(6, xEnd - w)), by = Math.max(P.plotTop + 4, Math.min(...top.map((p) => p[1])) - hh - 8);
+    if (by + hh > P.plotBottom) by = P.plotBottom - hh - 4;
+    ctx.fillStyle = 'rgba(17,22,34,.94)'; roundRect(ctx, bx, by, w, hh, 7); ctx.fill();
+    ctx.strokeStyle = rgba(COLORS.fan, 0.8); ctx.lineWidth = 1; roundRect(ctx, bx + 0.5, by + 0.5, w - 1, hh - 1, 7); ctx.stroke();
+    ctx.fillStyle = '#E0E7FF'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(lines[0], bx + 8, by + 13); ctx.fillText(lines[1], bx + 8, by + 28);
+    this.fanDrawn = { label: RANGES_LABEL, box: [bx, by, w, hh], horizons: hs.length };
+  }
+  /** Room on the right for the fan: the newest candle at about 65% of the width. */
+  showFuture(h) {
+    this.futureRoom = h;
+    if (!h) { this.clamp(); this.invalidate(); return; }
+    const len = this.candles.length; this.span = Math.max(this.span, (h + 4) / 0.35);
+    this.start = len - this.span * 0.65; this.clamp(); this.invalidate(); this.emitView();
   }
   /** Moon mode (a joke): drawn last, on the main canvas, so saved images carry it together with its stamp. */
   drawMoon(L, S) {

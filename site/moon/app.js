@@ -1,22 +1,28 @@
 // Doge Moon: the page. Wires the charts, the data sources, the live stream, the study panels, the other views, the
 // drawings, alerts, replay, sharing and the jokes together. Text from data files and APIs goes in with textContent only.
-import { Chart, CATEGORY_MARK, CATEGORY_COLOR, COLORS, span as spanText } from './chart.js?v=202612020003';
-import { Market, ADAPTERS, PAIRS, PAIR_IDS, VIEWS, STEP, STREAM_URL, CHAIN_EVERY } from './data.js?v=202612020003';
-import { sma, ema, rsi, macd, atr, bollinger, vwap, heikinAshi, drawdown, smaValues, indexAt, applyTrade, bucketFor, alignByTime, logReturns, rollingCorrelation, rollingVolatility } from './indicators.js?v=202612020003';
-import * as St from './study.js?v=202612020003';
-import { parseDepth, bookStats, averageFill, depthCurve, parseTrade, parseMini, LiveFeed } from './book.js?v=202612020003';
-import { cleanPrefs, encodeHash, decodeHash, deviceStore, cleanDrawings, cleanAlerts, PAIR_KEYS } from './state.js?v=202612020003';
-import { MOON_STAMP } from './moonmode.js?v=202612020003';
-import { moonPhase, nextPhase } from './astro.js?v=202612020003';
-import { moonForecast, wowIndex, wowWord, fortune, annotationTargets } from './jokes.js?v=202612020003';
-import { h, heat, lineChart, attachReadout, drawCalendar, monthTable, movesTable } from './views.js?v=202612020003';
-import * as F from './format.js?v=202612020003';
+import { Chart, CATEGORY_MARK, CATEGORY_COLOR, COLORS, span as spanText } from './chart.js?v=202612021026';
+import { Market, ADAPTERS, PAIRS, PAIR_IDS, VIEWS, STEP, STREAM_URL, CHAIN_EVERY } from './data.js?v=202612021026';
+import { sma, ema, rsi, macd, atr, bollinger, vwap, heikinAshi, drawdown, smaValues, indexAt, applyTrade, bucketFor, alignByTime, logReturns, rollingCorrelation, rollingVolatility } from './indicators.js?v=202612021026';
+import * as St from './study.js?v=202612021026';
+import { parseDepth, bookStats, averageFill, depthCurve, parseTrade, parseMini, LiveFeed } from './book.js?v=202612021026';
+import { cleanPrefs, encodeHash, decodeHash, deviceStore, cleanDrawings, cleanAlerts, PAIR_KEYS } from './state.js?v=202612021026';
+import { MOON_STAMP } from './moonmode.js?v=202612021026';
+import { moonPhase } from './astro.js?v=202612021026';
+import { annotationTargets } from './jokes.js?v=202612021026';
+import { h, lineChart, attachReadout, drawCalendar, monthTable, movesTable } from './views.js?v=202612021026';
+import * as F from './format.js?v=202612021026';
+import * as Hp from './helpers.js?v=202612021026';
+import { pastRanges, rangeWords, similarWords, RANGES_LABEL, RANGES_NOTE, RANGES_DOGE } from './ranges.js?v=202612021026';
+import { todaySoFar, todayWords, keyLevels, weekdayStats, hourStats, WEEKDAYS, frameSummary, sinceLastVisit, agoWords, sparkPoints } from './extras.js?v=202612021026';
+import { GLOSSARY } from './glossary.js?v=202612021026';
+import { Tour, shouldShowTour, markTourSeen } from './tour.js?v=202612021026';
+import { hashFromDifficulty } from './data.js?v=202612021026';
 
 const $ = (id) => document.getElementById(id);
-const page = document.querySelector('.mn-page');
 const DAY = 86400000;
 const INTRADAY = new Set(['1m', '5m', '15m', '1h', '4h']);
 const FIT = { '1m': 180, '5m': 180, '15m': 180, '1h': 168, '4h': 180, '1d': 200, '1w': 160, all: Infinity };
+const TF_KEYS = ['1m', '5m', '15m', '1h', '4h', '1d', '1w', 'all'];
 const TF_NAME = { '1m': '1-minute', '5m': '5-minute', '15m': '15-minute', '1h': 'hourly', '4h': '4-hour', '1d': 'daily', '1w': 'weekly', all: 'daily' };
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now = () => Date.now();
@@ -42,6 +48,7 @@ let lastPrice = {};       // pair -> newest price seen (for alerts and the top b
 let chainInfo = null, chainAt = 0;
 let events = [];
 let moonOn = false, moonAnim = 0;
+let rangesOn = false, rangesRes = null;   // past ranges: never on when the page opens, never in a link
 let replay = null;        // {end, timer}
 let loadSeq = 0, olderBusy = false, studyTimer = 0;
 
@@ -80,7 +87,7 @@ function applyPanels() {
   for (const el of document.querySelectorAll('[data-panel]')) el.hidden = !prefs.panels[el.dataset.panel];
   for (const c of document.querySelectorAll('[data-panel-opt]')) c.checked = !!prefs.panels[c.dataset.panelOpt];
   const left = document.querySelector('.mn-left'), right = document.querySelector('.mn-right');
-  left.hidden = !prefs.panels.watch && !prefs.panels.info;
+  left.hidden = !prefs.panels.watch && !prefs.panels.info && (!prefs.panels.tools || narrow.matches);
   right.hidden = !['book', 'sizes', 'tape', 'get'].some((k) => prefs.panels[k]);
   document.querySelector('.mn-grid').dataset.left = left.hidden ? 'off' : 'on';
   document.querySelector('.mn-grid').dataset.right = right.hidden ? 'off' : 'on';
@@ -114,9 +121,8 @@ document.querySelector('.mn-seg').addEventListener('click', (e) => {
 });
 
 /* ---------- controls ---------- */
+const NO_MARKS = { H: false, L: false, N: false, big: false, busy: false, runs: false };
 function applyPrefs() {
-  if (prefs.serious) page.dataset.serious = ''; else delete page.dataset.serious;
-  $('mn-serious').setAttribute('aria-checked', String(!!prefs.serious));
   $('mn-log').setAttribute('aria-pressed', String(!!prefs.log));
   $('mn-type').value = prefs.type;
   $('mn-pair').value = prefs.pair;
@@ -125,9 +131,14 @@ function applyPrefs() {
   for (const c of document.querySelectorAll('[data-ind]')) c.checked = !!prefs.ind[c.dataset.ind];
   for (const c of document.querySelectorAll('[data-cmp]')) c.checked = !!prefs.compare[c.dataset.cmp];
   for (const sw of document.querySelectorAll('.sw[data-c]')) sw.style.background = COLORS[sw.dataset.c];
-  chart.set({ log: prefs.log, type: prefs.type, ind: { ...prefs.ind, vwap: prefs.ind.vwap && INTRADAY.has(prefs.tf) }, marks: prefs.marks, jokes: !prefs.serious && prefs.notes, categories: prefs.cats ? new Set(prefs.cats) : null });
+  for (const c of document.querySelectorAll('[data-helper]')) c.checked = !!prefs.helpers[c.dataset.helper];
+  for (const c of document.querySelectorAll('[data-markopt]')) c.checked = !!prefs.marks[c.dataset.markopt];
+  $('mn-notes').checked = !!prefs.notes;
+  $('mn-clean').setAttribute('aria-pressed', String(!!prefs.clean));
+  $('mn-clean2').textContent = prefs.clean ? 'Bring the helpers and marks back' : 'Clean chart: hide every helper and mark';
+  chart.opt.helpers = {}; chart.opt.marks = {};
+  chart.set({ log: prefs.log, type: prefs.type, ind: { ...prefs.ind, vwap: prefs.ind.vwap && INTRADAY.has(prefs.tf) }, marks: prefs.clean ? NO_MARKS : prefs.marks, helpers: prefs.clean ? {} : prefs.helpers, jokes: !!prefs.notes, categories: prefs.cats ? new Set(prefs.cats) : null });
   cells.forEach((c) => c.chart && c.chart.set({ log: prefs.log, ind: { ma20: true, ma50: false, ma200: false, ema: false, bb: false, vwap: false, volume: true, rsi: false, macd: false, atr: false, dd: false, pins: false } }));
-  if (prefs.serious && moonOn) setMoon(false);
   const btcPair = isBTC(quoteOf(prefs.pair));
   $('mn-moon').disabled = btcPair; $('mn-moon').title = btcPair ? 'Moon mode is for the dollar and euro pairs' : 'Moon mode (a joke)';
   if (btcPair && moonOn) setMoon(false);
@@ -148,8 +159,21 @@ $('mn-cmp').addEventListener('change', (e) => {
   prefs.compare = { ...prefs.compare, [c.dataset.cmp]: c.checked }; savePrefs(); loadCompare();
 });
 $('mn-log').addEventListener('click', () => { prefs.log = !prefs.log; savePrefs(); applyPrefs(); });
-$('mn-serious').addEventListener('click', () => { prefs.serious = !prefs.serious; savePrefs(); applyPrefs(); updateShareLink(); });
-$('mn-source').addEventListener('change', (e) => { prefs.source = e.target.value; savePrefs(); load({ fit: true }); loadTickers(true); });
+$('mn-help').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset.helper) prefs.helpers = { ...prefs.helpers, [t.dataset.helper]: t.checked };
+  else if (t.dataset.markopt) { const k = t.dataset.markopt; prefs.marks = k === 'H' ? { ...prefs.marks, H: t.checked, L: t.checked, N: t.checked } : { ...prefs.marks, [k]: t.checked }; }
+  else if (t.id === 'mn-notes') prefs.notes = t.checked;
+  else return;
+  if (t.checked && prefs.clean) prefs.clean = false;
+  savePrefs(); applyPrefs();
+});
+$('mn-clean').addEventListener('click', toggleClean);
+$('mn-clean2').addEventListener('click', () => { toggleClean(); closeMenus(); });
+function toggleClean() {
+  prefs.clean = !prefs.clean; savePrefs(); applyPrefs();
+  $('mn-live').textContent = prefs.clean ? 'Clean chart: helpers and marks hidden. Press again to bring them back.' : 'Helpers and marks back on the chart.';
+}$('mn-source').addEventListener('change', (e) => { prefs.source = e.target.value; savePrefs(); load({ fit: true }); loadTickers(true); });
 $('mn-forget').addEventListener('click', () => {
   dev.clearAll(); drawings = []; alerts = []; undoStack = []; chart.drawings = []; chart.alerts = []; renderAlerts(); chart.invalidate(); updateDrawButtons();
   closeMenus(); toast('Everything this page saved on this device is cleared.');
@@ -165,7 +189,7 @@ function selectPair(pair) {
   prefs.pair = pair; savePrefs();
   drawings = cleanDrawings(dev.get('draw.' + PAIR_KEYS[pair])); undoStack = []; chart.selected = null; chart.drawings = drawings; updateDrawButtons();
   daily = null; book = null; tape = []; renderTape();
-  applyPrefs(); stopReplay(); closeEvent();
+  applyPrefs(); stopReplay(); closeEvent(); mtfData = {};
   load({ fit: true }); cells.forEach((c) => !c.el.hidden && loadCell(c, true));
   loadDaily(); startFeed(); loadBook(); loadTape(); renderWatch(); showTop(); renderAlerts();
 }
@@ -204,6 +228,8 @@ async function load({ fit = false, force = false, keepView = false } = {}) {
   setMainData(keepView && !fit);
   if (fit) chart.fit(FIT[tf]);
   showSource(); showReadout(chart.cursor); summarise(); scheduleStudy(0);
+  if (rangesOn) computeRanges(fit);
+  loadMtf();
   if (tf === '1d' || tf === 'all') { daily = { pair: prefs.pair, candles: r.candles, adapter: r.adapter, pairLabel: r.pairLabel }; afterDaily(); }
   else if (!daily || daily.pair !== prefs.pair) loadDaily();
   loadCompare();
@@ -226,7 +252,10 @@ async function loadDaily() {
   const r = await market.view('1d', { pair, prefer: main ? main.r.source : null });
   if (r.ok && pair === prefs.pair) { daily = { pair, candles: r.candles, adapter: r.adapter, pairLabel: r.pairLabel }; afterDaily(); }
 }
-function afterDaily() { showInfo(); renderPlain(); renderEventList(); viewsDirty(); }
+function afterDaily() {
+  showInfo(); renderPlain(); renderEventList(); viewsDirty(); renderWhatIf(); renderToday(); renderSince();
+  if (daily && daily.pair === prefs.pair && daily.candles.length) { const ath = St.athInfo(daily.candles, daily.candles[daily.candles.length - 1].c, now()); chart.ath = ath ? { price: ath.ath, t: ath.athT } : null; chart.invalidate(); }
+}
 async function loadOlder() {
   if (olderBusy || !main || replay || !['1m', '5m', '15m', '1h', '4h'].includes(main.view) || main.stale) return;
   const a = main.r.adapter; if (!a.native[main.view]) return;
@@ -345,7 +374,7 @@ function renderStudy() {
   const C = chart.raw;
   if (!main || !C || C.length < 2) { $('mn-say').textContent = St.helperLine(null); return; }
   const d = St.directionChecks(C);
-  $('mn-say').textContent = St.helperLine(d.direction);
+  $('mn-say').textContent = rangesOn ? RANGES_DOGE[0].toUpperCase() + RANGES_DOGE.slice(1) : St.helperLine(d.direction);
   $('mn-say-sub').textContent = `${main.r.pairLabel}, ${TF_NAME[main.view]} chart${replay ? ', replay at ' + chart.timeLabel(C[C.length - 1].t) : ''}: ${St.directionWords(d).toLowerCase()} Calm words about the chart as it is, not advice.`;
   $('sd-dir').textContent = d.direction ? { up: 'Going up', down: 'Going down', sideways: 'Going sideways' }[d.direction] + ` (${d.count} of ${d.made})` : 'Not enough candles yet';
   $('sd-dir').className = 'mn-big ' + (d.direction === 'up' ? 'mn-up' : d.direction === 'down' ? 'mn-down' : '');
@@ -369,31 +398,84 @@ const MARK_INFO = {
   busy: ['▮', 'Busiest moment', 'The candle with the most volume, against the average in view.'],
   runs: ['≡', 'Longest green and red runs', 'The most candles in a row that closed above, or below, their open.'],
 };
+const HELPER_INFO = {
+  lastSeen: ['⇠', 'Last time it was this low, high or price', 'Dashed lines from the current low, high and price back to the last earlier candle that traded there, with the date and how long ago.', 'lastseen', 'seenLow'],
+  zones: ['▤', 'Support and resistance zones', 'Soft bands where swing highs or lows bunched together before; the label counts the touches. Places to watch, not walls.', 'zones', 'zoneDown'],
+  channel: ['⟋', 'Trend channel', 'A straight line through the closes in view with a band 2 standard deviations wide each side.', 'channel', 'channel'],
+  swings: ['⌇', 'Swings', 'Turning points marked HH, HL, LH or LL: higher or lower than the one before.', 'swings', 'swing'],
+  retrace: ['%', 'How far back it has come', 'Levels between the high and low in view (23.6% to 78.6%) and how much of that move the price has given back.', 'retrace', 'retrace'],
+  round: ['○', 'Round numbers', 'Faint lines at round prices near the price, the ones people tend to talk about.', null, 'round'],
+  prevHL: ['◫', 'Previous day and week', 'High and low of the last complete UTC day and Monday-to-Sunday week.', null, 'prevDay'],
+  ath: ['★', 'Highest price', 'The highest price in the daily data, as a line when in view (or a note at the top) with its distance from now.', null, 'ath'],
+  bigCandles: ['◆', 'Gaps and big candles', 'Candles with a range over 3× the 20 before them, and gaps where a candle did not overlap the one before.', 'flags', 'bigCandle'],
+  volSpikes: ['●', 'Unusually high volume', 'Candles with volume over 3× the average of the 20 before them, marked at the foot of the chart.', 'flags', 'volSpike'],
+  vprofile: ['▥', 'Volume by price', 'Bars on the right edge: how much DOGE traded at each price in view. The longest is the busiest price.', 'vprofile', 'vprofile'],
+};
+function helperValues(C, a, b) {
+  const out = {}; if (!C || C.length < 5) return out;
+  const last = Math.min(b, C.length - 1), z = C[C.length - 1], when = (t) => (chart.timeLabel ? chart.timeLabel(t) : F.dateUTC(t));
+  const span = chart.span, k = Hp.pivotK(span), stepMs = chart.step || 86400000;
+  const seen = Hp.lastSeen(C, C.length - 1, 10, z.t + stepMs);
+  if (seen) {
+    const one = (x, w) => (x.j < 0 ? `${w} ${fmtP(x.price)}: not seen before in this data` : `${w} ${fmtP(x.price)}: last on ${F.dateUTC(x.since)}, ${agoWords(z.t + stepMs - x.since)}`);
+    out.lastSeen = [one(seen.low, 'Low'), one(seen.high, 'High'), seen.price.j < 0 ? `Price ${fmtP(seen.price.price)}: first time here in this data` : `Price ${fmtP(seen.price.price)}: last here ${F.dateUTC(seen.price.since)}`].join(' · ');
+  }
+  const zn = Hp.zones(C, a, last, z.c, { k });
+  out.zones = zn.list.length ? zn.list.map((x) => `${fmtP(x.lo)}–${fmtP(x.hi)} ×${x.touches}`).join(' · ') + ` (within ${(zn.tol * 100).toFixed(1)}%, k = ${k})` : `No price was touched twice in view (within ${(zn.tol * 100).toFixed(1)}%).`;
+  out.channel = Hp.slopeWords(Hp.regression(C, a, last), stepMs).text;
+  out.swings = Hp.structureWords(Hp.swingStructure(Hp.pivots(C, a, last, k)));
+  const mk = St.markers(C, a, last), ret = mk && Hp.retracements(mk.H.price, mk.H.i, mk.L.price, mk.L.i, z.c);
+  out.retrace = ret ? `The move in view went ${ret.up ? 'up' : 'down'} from ${fmtP(ret.up ? mk.L.price : mk.H.price)} to ${fmtP(ret.up ? mk.H.price : mk.L.price)}; the price has come ${Math.round(Math.max(0, ret.back) * 100)}% of the way back.` : '–';
+  const S = chart.scale, P = chart.L && chart.L.panes.price;
+  if (S && P) { const rl = Hp.roundLevels(S.p(P.plotBottom), S.p(P.plotTop), 6); out.round = rl.levels.map(fmtP).join(' · ') || '–'; }
+  const ph = Hp.prevHighLow(C, stepMs);
+  out.prevHL = [ph.day && `Day ${fmtP(ph.day.lo)}–${fmtP(ph.day.hi)}`, ph.week && `week of ${F.dateUTC(ph.week.t)} ${fmtP(ph.week.lo)}–${fmtP(ph.week.hi)}`].filter(Boolean).join(' · ') || 'Needs candles of a day or shorter.';
+  if (chart.ath) out.ath = `${fmtP(chart.ath.price)} on ${F.dateUTC(chart.ath.t)}; the price now is ${F.pct(z.c / chart.ath.price - 1, 1)} from it.`;
+  const un = Hp.unusualCandles(C, a, last);
+  out.bigCandles = `${un.big.length} big candle${un.big.length === 1 ? '' : 's'} and ${un.gaps.length} gap${un.gaps.length === 1 ? '' : 's'} in view${un.big.length ? `; the largest ${Hp.strongest(un.big, 1)[0].ratio.toFixed(1)}× usual on ${when(C[Hp.strongest(un.big, 1)[0].i].t)}` : ''}.`;
+  out.volSpikes = `${un.vol.length} in view${un.vol.length ? `; the largest ${Hp.strongest(un.vol, 1)[0].ratio.toFixed(1)}× usual on ${when(C[Hp.strongest(un.vol, 1)[0].i].t)}` : ''}.`;
+  if (chart.vpInfo) out.vprofile = `Busiest price in view: about ${fmtP(chart.vpInfo.pocPrice)}.`;
+  return out;
+}
 function renderMarksCards() {
   const ul = $('mn-marks'); if (!ul) return;
   const C = chart.raw, ok = main && C && C.length > 2;
   const [a, b] = ok ? chart.visible() : [0, -1];
   const mk = ok ? St.markers(C, a, b) : null, bm = ok ? St.biggestMove(C, a, b) : null, bz = ok ? St.busiest(C, a, b) : null, runs = ok ? St.longestRuns(C, a, b) : null;
   const when = (t) => (chart.timeLabel ? chart.timeLabel(t) : F.dateUTC(t));
-  const value = {
+  const value = ok ? helperValues(C, a, b) : {};
+  Object.assign(value, {
     H: mk && `${fmtP(mk.H.price)} · ${when(mk.H.t)}`,
     L: mk && `${fmtP(mk.L.price)} · ${when(mk.L.t)}`,
     N: mk && `${fmtP(mk.N.price)}${mk.legs.length ? ' · ' + mk.legs.map((l) => `${l.from}→${l.to} ${F.pct(l.pct, 1)}`).join(', ') : ''}`,
     big: bm && `${F.pct(bm.pct, 2)} · ${when(bm.t)}`,
     busy: bz && `${F.big(bz.v)} DOGE${bz.ratio ? `, ${bz.ratio.toFixed(1)}× the average` : ''} · ${when(bz.t)}`,
     runs: runs && [runs.green && `${runs.green.len} green (${F.pct(runs.green.pct, 1)})`, runs.red && `${runs.red.len} red (${F.pct(runs.red.pct, 1)})`].filter(Boolean).join(' · '),
-  };
+  });
   if (!ul.children.length) {
-    for (const k of Object.keys(MARK_INFO)) {
-      const [icon, title, text] = MARK_INFO[k];
-      const btn = h('button', { type: 'button', class: 'mn-toggle', role: 'switch', 'aria-checked': 'false', 'data-mark': k }, h('span', { class: 'mn-vh' }, `Show ${title} on the chart`));
-      btn.addEventListener('click', () => { prefs.marks = { ...prefs.marks, [k]: !prefs.marks[k] }; savePrefs(); applyPrefs(); });
-      ul.append(h('li', { class: 'mn-mark', 'data-k': k }, h('span', { class: 'mn-mk mk-' + k, 'aria-hidden': 'true' }, icon), h('div', { class: 'mn-mark-b' }, h('h3', null, title), h('p', { class: 'mn-mark-v' }), h('p', { class: 'mn-mark-d' }, text)), btn));
-    }
+    const card = (k, kind, icon, title, text, color, termId) => {
+      const btn = h('button', { type: 'button', class: 'mn-toggle', role: 'switch', 'aria-checked': 'false', 'data-k': k, 'data-kind': kind }, h('span', { class: 'mn-vh' }, `Show ${title} on the chart`));
+      btn.addEventListener('click', () => {
+        const val = prefs.clean ? true : !(kind === 'mark' ? prefs.marks[k] : prefs.helpers[k]); // touching a switch ends "Clean chart"
+        if (kind === 'mark') prefs.marks = { ...prefs.marks, [k]: val }; else prefs.helpers = { ...prefs.helpers, [k]: val };
+        prefs.clean = false;
+        savePrefs(); applyPrefs();
+      });
+      const ic = h('span', { class: 'mn-mk mk-' + k, 'aria-hidden': 'true' }, icon); if (color) ic.style.background = COLORS[color];
+      const hd = h('h3', null, title); if (termId) hd.append(' ', h('span', { 'data-term': termId }));
+      return h('li', { class: 'mn-mark', 'data-k': k, 'data-kind': kind }, ic, h('div', { class: 'mn-mark-b' }, hd, h('p', { class: 'mn-mark-v' }), h('details', { class: 'mn-mark-more' }, h('summary', null, 'What it is'), h('p', { class: 'mn-mark-d' }, text))), btn);
+    };
+    ul.append(h('li', { class: 'mn-markh' }, 'Marks'));
+    for (const k of Object.keys(MARK_INFO)) { const [icon, title, text] = MARK_INFO[k]; ul.append(card(k, 'mark', icon, title, text)); }
+    ul.append(h('li', { class: 'mn-markh' }, 'Helpers'));
+    for (const k of Hp.HELPERS) { const [icon, title, text, termId, color] = HELPER_INFO[k]; ul.append(card(k, 'helper', icon, title, text, color, termId)); }
+    addTermButtons(ul);
   }
-  for (const li of ul.children) {
-    const k = li.dataset.k; li.querySelector('.mn-mark-v').textContent = value[k] || '–';
-    li.querySelector('.mn-toggle').setAttribute('aria-checked', String(!!prefs.marks[k]));
+  for (const li of ul.querySelectorAll('.mn-mark')) {
+    const k = li.dataset.k, isMark = li.dataset.kind === 'mark';
+    li.querySelector('.mn-mark-v').textContent = value[k] || '–';
+    const on = !prefs.clean && (isMark ? prefs.marks[k] : prefs.helpers[k]);
+    li.querySelector('.mn-toggle').setAttribute('aria-checked', String(!!on));
   }
 }
 
@@ -430,13 +512,14 @@ function renderPlain() {
   }
   const w = St.worth(price);
   row('What DOGE is worth now', w.map((x) => `${F.int(x.n)} DOGE = ${money(x.value, q)}`).join(' · '));
+  renderLevels();
 }
 
 /* ---------- the top bar, watchlist and coin facts ---------- */
 async function loadTickers(force = false) {
   const t = await market.tickers({ force });
   for (const [k, v] of Object.entries(t)) { ticker[k] = { ...(ticker[k] || {}), ...v }; if (!lastPrice[k] || v.source !== 'binance' || feedState !== 'live') lastPrice[k] = v.price; }
-  renderWatch(); showTop(); renderPlain(); renderConvert();
+  renderWatch(); showTop(); renderPlain(); renderConvert(); renderToday(); renderSince();
 }
 let shownPrice = null;
 function showTop() {
@@ -475,7 +558,7 @@ function renderWatch() {
   }
   for (const [s, name] of [['BTCUSDT', 'BTC/USDT'], ['ETHUSDT', 'ETH/USDT']]) {
     const t = ticker[s]; if (!t) continue;
-    ul.append(h('li', { class: 'mn-wother' }, h('span', { class: 'mn-wp' }, name), h('span', { class: 'mn-wv' }, F.int(t.price)), h('span', { class: 'mn-wc ' + (t.change >= 0 ? 'mn-up' : 'mn-down') }, F.pct(t.change))));
+    ul.append(h('li', { class: 'mn-wother' }, h('span', { class: 'mn-wp' }, name, spark(s)), h('span', { class: 'mn-wv' }, F.int(t.price)), h('span', { class: 'mn-wc ' + (t.change >= 0 ? 'mn-up' : 'mn-down') }, F.pct(t.change))));
   }
   const srcs = [...new Set(WATCH_ROWS.map((p) => ticker[p] && ticker[p].source).filter(Boolean))].map((id) => ADAPTERS[id].credit);
   $('watch-src').textContent = srcs.length ? `24 hours. ${srcs.join(', ')}.` : 'Waiting for prices.';
@@ -744,11 +827,19 @@ $('mn-chart').addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape' && chart.tool) { setTool(null); keyPoint = null; e.preventDefault(); return; }
+  const tfKey = e.shiftKey ? -1 : '12345678'.indexOf(e.key);
+  if (tfKey >= 0) { e.preventDefault(); $('mn-tf').querySelector(`[data-tf="${TF_KEYS[tfKey]}"]`).click(); return; }
+  const k = e.key.length === 1 ? e.key.toLowerCase() : '';
+  if (k === 'c') { e.preventDefault(); toggleClean(); return; }
+  if (k === 'r') { e.preventDefault(); setRanges(!rangesOn); return; }
+  if (k === 'm') { e.preventDefault(); if (!$('mn-moon').disabled) setMoon(!moonOn); return; }
+  if (e.key === '?') { e.preventDefault(); openKeys(); return; }
   if (chart.key(e)) e.preventDefault();
 });
 $('mn-chart').addEventListener('blur', () => { if (chart.cursor >= 0 && !chart.hover) chart.clearCursor(); });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (!$('mn-gloss').hidden) { closeGloss(true); return; }
   const m = document.querySelector('.mn-menu[open]'); if (m) { m.open = false; m.querySelector('summary').focus(); return; }
   if (!$('mn-evpop').hidden) { closeEvent(true); return; }
   if (!$('mn-notebox').hidden) { $('mn-notebox').hidden = true; setTool(null); return; }
@@ -773,6 +864,7 @@ function setReplay(end) {
   $('mn-replay-date').value = F.isoDay(t);
   $('mn-replay-at').textContent = `${chart.timeLabel(t)} · candle ${F.int(replay.end + 1)} of ${F.int(C.length)}, later candles hidden`;
   scheduleStudy(60);
+  if (rangesOn) computeRanges(false);
   if (replay.end >= C.length - 1) pausePlay();
   const st = chart.start + chart.span; if (replay.end > st - 3) chart.pan(-chart.cw * (replay.end - st + 6));
 }
@@ -796,8 +888,9 @@ $('mn-replay-date').addEventListener('change', (e) => {
 /* ---------- Moon mode (a joke) ---------- */
 $('mn-moon').addEventListener('click', () => setMoon(!moonOn));
 function setMoon(on) {
-  moonOn = on && !prefs.serious && !isBTC(quoteOf(prefs.pair));
+  moonOn = on && !isBTC(quoteOf(prefs.pair));
   $('mn-moon').setAttribute('aria-pressed', String(moonOn));
+  $('mn-moon').querySelector('.mn-moon-s').textContent = moonOn ? 'on · tap to land' : 'a joke · tap me';
   cancelAnimationFrame(moonAnim);
   if (!moonOn) { chart.moon = null; chart.invalidate(); $('mn-live').textContent = 'Moon mode off.'; return; }
   $('mn-live').textContent = `Moon mode on. ${MOON_STAMP}.`;
@@ -807,9 +900,9 @@ function setMoon(on) {
   const step = (t) => { if (!chart.moon) return; const p = Math.min(1, (t - t0) / dur); chart.moon.progress = 1 - (1 - p) ** 3; chart.draw(); if (p < 1) moonAnim = requestAnimationFrame(step); };
   moonAnim = requestAnimationFrame(step);
 }
-/** A tiny "wow" when a live candle closes green (not in Serious mode, not with reduced motion). */
+/** A tiny "wow" when a live candle closes green (not with reduced motion, not in a hidden tab). */
 function celebrate(closed) {
-  if (!closed || !(closed.c > closed.o) || prefs.serious || reduceMotion() || document.hidden) return;
+  if (!closed || !(closed.c > closed.o) || reduceMotion() || document.hidden) return;
   const box = $('mn-celebrate'); if (box.childElementCount > 2) return;
   const w = h('span', { class: 'mn-wow' }, ['wow', 'such green', 'very candle'][Math.floor(Math.random() * 3)]);
   w.style.top = Math.max(30, (chart.lastY || 100) - 20) + 'px';
@@ -826,13 +919,14 @@ $('mn-share-link').addEventListener('click', async () => {
 $('mn-share-x').addEventListener('click', () => { updateShareLink(); setTimeout(closeMenus, 0); });
 function updateShareLink() {
   const ph = moonPhase(now()); const pct = Math.round(ph.fraction * 100);
-  const text = prefs.serious ? 'Watching the Dogecoin price, with plain-words study panels, on DogeJS.' : `Watching the Dogecoin price on DogeJS. The Moon is ${pct}% full, so Doge is ${pct}% to the moon. (It is a joke. Much science.)`;
+  const text = `Watching the Dogecoin price on DogeJS. The Moon is ${pct}% full, so Doge is ${pct}% to the moon. (It is a joke. Much science.)`;
   $('mn-share-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://dogejs.com/moon/' + encodeHash(prefs));
 }
 function shareLines() {
   const a = main.r.adapter, last = chart.raw[chart.raw.length - 1];
-  const lines = [`${main.r.pairLabel} · ${TF_NAME[main.view]} · ${fmtP(last.c)}`, `Data: ${a.credit} · ${F.dateTimeUTC(main.r.at)}${replay ? ' · replay' : ''}${!prefs.serious && prefs.notes ? ' · pink notes are jokes' : ''}`];
+  const lines = [`${main.r.pairLabel} · ${TF_NAME[main.view]} · ${fmtP(last.c)}`, `Data: ${a.credit} · ${F.dateTimeUTC(main.r.at)}${replay ? ' · replay' : ''}${prefs.notes ? ' · pink notes are jokes' : ''}`];
   if (chart.moon) lines.push(MOON_STAMP);
+  if (chart.fanDrawn) lines.push(RANGES_LABEL);
   return lines;
 }
 function shareImage() {
@@ -848,7 +942,7 @@ function shareImage() {
   const W = c.width / dpr, H = c.height / dpr;
   x.fillStyle = '#F4F7FB'; x.font = '700 18px Figtree, system-ui, sans-serif'; x.textBaseline = 'middle'; x.fillText(lines[0], 14, 20);
   x.fillStyle = '#8A96A8'; x.font = '500 12px "JetBrains Mono", monospace'; x.fillText(lines[1], 14, 40);
-  if (lines[2]) { x.fillStyle = '#FF4FA3'; x.font = '800 13px Figtree, system-ui, sans-serif'; x.fillText(lines[2], 14, 60); }
+  if (lines[2]) { x.fillStyle = lines[2] === MOON_STAMP ? '#FF4FA3' : '#C7D2FE'; x.font = '800 13px Figtree, system-ui, sans-serif'; x.fillText(lines.slice(2).join('   ·   '), 14, 60); }
   x.fillStyle = '#8A96A8'; x.font = '500 12px "JetBrains Mono", monospace'; x.fillText('Not financial advice.', 14, H - 16);
   const coin = document.querySelector('.mn-coin');
   x.textAlign = 'right'; x.fillStyle = '#F4F7FB'; x.font = '700 13px Figtree, system-ui, sans-serif'; x.fillText('dogejs.com/moon', W - 12, H - 16);
@@ -896,11 +990,9 @@ function isViewVisible() { const s = document.querySelector('.mn-views'); return
 function renderView() {
   if (!isViewVisible()) return;
   const v = prefs.view;
-  if (v === 'chain') { renderChain(); loadChain(); return; }
-  if (v === 'convert') { renderConvert(); renderWhatIf(); return; }
   if (v === 'events') { renderEventList(); return; }
   if (viewsDone[v]) return;
-  if (v === 'returns') renderReturns(); else if (v === 'cycles') renderCycles(); else if (v === 'vsbtc') renderVsBtc();
+  if (v === 'returns') renderReturns(); else if (v === 'cycles') renderCycles(); else if (v === 'vsbtc') renderVsBtc(); else if (v === 'patterns') renderPatterns();
 }
 const needDaily = (el, what) => { el.textContent = `${what} needs the daily candles of ${prefs.pair}; they have not loaded (Binance, Coinbase or CoinGecko must answer).`; };
 let calYear = null;
@@ -974,11 +1066,11 @@ async function renderVsBtc() {
 /* On-chain */
 let clockTimer = 0;
 async function loadChain(force = false) {
-  const open = isViewVisible() && prefs.view === 'chain' && !document.hidden;
+  const open = netOnScreen && !document.hidden;
   const r = await market.chain({ force, every: open ? CHAIN_EVERY.open : CHAIN_EVERY.closed });
-  if (!r.ok) { $('ch-src').textContent = 'On-chain numbers need Blockchair; it has not answered from this browser yet.'; return; }
+  if (!r.ok) { $('ch-src').textContent = 'Network numbers need Blockchair; it has not answered from this browser yet.'; return; }
   chainInfo = r.data; chainAt = r.at; chainStale = !!r.stale;
-  showInfo(); showTop(); renderChain(); showJokes();
+  showInfo(); showTop(); renderChain(); updateShareLink();
 }
 let chainStale = false;
 function renderChain() {
@@ -996,12 +1088,12 @@ function renderChain() {
   const inf = St.inflation(d.supply);
   set('ch-new', `${(St.NEW_PER_YEAR / 1e9).toFixed(3)} billion`, h('small', null, `${(inf.now * 100).toFixed(2)}% of all coins`));
   if (d.largest) set('ch-largest', `≈ $${F.big(d.largest.usd)}`, h('small', null, h('a', { href: `https://blockchair.com/dogecoin/transaction/${d.largest.hash}`, rel: 'noopener' }, 'view on Blockchair')));
-  $('ch-inflation').textContent = `New supply is fixed at 10,000 DOGE a block, about ${(St.NEW_PER_YEAR / 1e9).toFixed(3)} billion a year. Because that amount never changes while the total keeps growing, it is a smaller share each year: ${(inf.now * 100).toFixed(2)}% of all coins now, ${(inf.nextYear * 100).toFixed(2)}% a year from now.`;
-  $('ch-budget').textContent = `Requests: Blockchair allows 1,440 free requests a day. This page asks once every 2 minutes while this view is open (30 an hour, at most 720 a day) and once every 10 minutes otherwise (144 a day). This visit has asked ${market.chainRequests || 0} time${market.chainRequests === 1 ? '' : 's'} so far.`;
+  $('ch-inflation').textContent = `About ${(St.NEW_PER_YEAR / 1e9).toFixed(3)} billion new DOGE a year (10,000 a block), a fixed amount, so a falling share of all coins: ${(inf.now * 100).toFixed(2)}% now, ${(inf.nextYear * 100).toFixed(2)}% a year from now.`;
+  $('ch-budget').textContent = `Requests: Blockchair allows 1,440 free request points a day. Network numbers cost 1 point: every 2 minutes while this section is on screen (at most 720 a day), every 10 minutes otherwise (144 a day). The 30-day trends cost 33 points, once a day. Worst case 753 a day. This visit has used ${market.chainPoints || 0} point${market.chainPoints === 1 ? '' : 's'} so far.`;
   const src = $('ch-src'); src.textContent = '';
   src.append(h('a', { href: 'https://blockchair.com/dogecoin', rel: 'noopener' }, 'Blockchair'), `${chainStale ? ', saved copy' : ''}. Updated ${F.localTime(chainAt)}. Coins in existence: estimate from the block height.`);
   tickClock();
-  clearInterval(clockTimer); clockTimer = setInterval(() => { if (prefs.view !== 'chain' || !isViewVisible() || document.hidden) return; tickClock(); if (now() - chainAt > CHAIN_EVERY.open) loadChain(); }, 1000);
+  clearInterval(clockTimer); clockTimer = setInterval(() => { if (!netOnScreen || document.hidden) return; tickClock(); if (now() - chainAt > CHAIN_EVERY.open) loadChain(); }, 1000);
 }
 function tickClock() {
   if (!chainInfo || !chainInfo.blockTime) return;
@@ -1016,7 +1108,6 @@ function rates() {
   return { DOGE: 1, USD: usd ? (lastPrice['DOGE/USDT'] ?? usd.price) : null, EUR: eur ? (lastPrice['DOGE/EUR'] ?? eur.price) : null, BTC: btc ? (lastPrice['DOGE/BTC'] ?? btc.price) : null, src: { USD: usd && usd.pairLabel, EUR: eur && eur.pairLabel, BTC: btc && btc.pairLabel } };
 }
 function renderConvert() {
-  if (prefs.view !== 'convert') return;
   const R = rates(), amt = parseFloat(String($('cv-amount').value).replace(/,/g, '')), from = $('cv-from').value;
   const out = $('cv-out'); out.textContent = '';
   for (const to of ['DOGE', 'USD', 'EUR', 'BTC']) {
@@ -1024,7 +1115,7 @@ function renderConvert() {
     const v = St.convert(amt, from, to, R);
     out.append(h('li', null, h('span', null, to), h('strong', null, v == null ? (R[to] == null || R[from] == null ? `needs the DOGE/${to === 'DOGE' ? from : to} price` : '–') : to === 'BTC' ? v.toFixed(8) : to === 'DOGE' ? F.int(v) + (v < 100 ? v.toFixed(2).slice(-3) : '') : (to === 'EUR' ? '€' : '$') + (v >= 1 ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : F.price(v)))));
   }
-  $('cv-rates').textContent = `Rates now: 1 DOGE = ${R.USD ? '$' + F.price(R.USD) + ` (${R.src.USD})` : '–'}, ${R.EUR ? '€' + F.price(R.EUR) : '–'}, ${R.BTC ? (R.BTC * 1e8).toFixed(2) + ' sat' : '–'}. USDT is counted as a dollar.`;
+  $('cv-rates').textContent = `1 DOGE = ${R.USD ? '$' + F.price(R.USD) + ` (${R.src.USD})` : '–'}, ${R.EUR ? '€' + F.price(R.EUR) : '–'}, ${R.BTC ? (R.BTC * 1e8).toFixed(2) + ' sat' : '–'}. USDT counted as a dollar.`;
 }
 $('cv-form').addEventListener('input', renderConvert);
 $('cv-form').addEventListener('submit', (e) => e.preventDefault());
@@ -1044,7 +1135,8 @@ function renderWhatIf() {
   const amount = parseFloat(String($('wi-amount').value).replace(/,/g, ''));
   const price = lastPrice[daily.pair] ?? D[D.length - 1].c;
   const r = St.whatIf(D, Date.parse(dateEl.value + 'T00:00:00Z'), amount, price);
-  if (!r.ok) { out.append(h('p', null, r.reason === 'before' ? `The chart's data starts on ${F.dateUTC(r.first)}.` : r.reason === 'input' ? 'Type an amount above 0.' : 'No candle for that day.')); return; }
+  if (!r.ok) { $('wi-doge').hidden = true; out.append(h('p', null, r.reason === 'before' ? `The chart's data starts on ${F.dateUTC(r.first)}.` : r.reason === 'input' ? 'Type an amount above 0.' : 'No candle for that day.')); return; }
+  dogeReacts(r.pct);
   const mny = (v) => (isBTC(q) ? v.toFixed(6) + ' BTC' : sym(q) + v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }));
   out.append(h('p', { class: 'mn-wi-big' }, mny(r.value), ' ', h('span', { class: r.pct >= 0 ? 'mn-up' : 'mn-down' }, `(${F.pct(r.pct, 1)})`)),
     h('p', { class: 'mn-wi-math' }, `${mny(r.amount)} ÷ ${fmtP(r.buyPrice, q)} (close on ${F.dateUTC(r.t)}) = ${F.int(r.coins)} DOGE. ${F.int(r.coins)} × ${fmtP(r.price, q)} (now) = ${mny(r.value)}.`));
@@ -1052,32 +1144,10 @@ function renderWhatIf() {
 $('wi-form').addEventListener('input', renderWhatIf);
 $('wi-form').addEventListener('submit', (e) => e.preventDefault());
 
-/* ---------- the fun corner ---------- */
-function moonPath(k, waxing) {
-  const r = 40, rx = Math.abs(1 - 2 * k) * r;
-  if (k < 0.005) return '';
-  if (k > 0.995) return 'M50 10 A40 40 0 1 1 50 90 A40 40 0 1 1 50 10Z';
-  const outer = waxing ? 1 : 0, term = (k < 0.5) === waxing ? 0 : 1;
-  return `M50 10 A${r} ${r} 0 0 ${outer} 50 90 A${rx.toFixed(2)} ${r} 0 0 ${term} 50 10Z`;
-}
-function showJokes() {
-  const t = now(), ph = moonPhase(t), f = moonForecast(ph);
-  $('mn-moon-lit').setAttribute('d', moonPath(ph.fraction, ph.waxing));
-  $('mn-moon-label').textContent = `The Moon tonight: ${ph.name.toLowerCase()}, ${f.pct}% lit`;
-  $('mn-forecast').textContent = f.headline; $('mn-aside').textContent = f.aside;
-  const full = nextPhase(180, t);
-  $('mn-phase').textContent = `${ph.name}, ${f.pct}% lit. Next full moon: ${F.dateUTC(full)}, ${F.hhmm(full)} UTC. (The Moon part is real astronomy.)`;
-  const w = wowIndex({ now: t, height: chainInfo ? chainInfo.height : NaN, moonPct: f.pct });
-  $('mn-wow-v').textContent = String(w.value); $('mn-wow-w').textContent = wowWord(w.value);
-  $('mn-wow-f').textContent = `= (vowels in "${w.words}" = ${w.vowels}) × 7 + (${w.heightKnown ? 'last two digits of the block height' : 'block height not loaded, so 42'} = ${w.tail}) + (Moon % = ${w.moonPct}), mod 101. Means nothing.`;
-  $('mn-fortune').textContent = fortune(t);
-  updateShareLink();
-}
-
 /* ---------- events ---------- */
 async function loadEvents() {
   try {
-    const res = await fetch('events.json?v=202612012048', { credentials: 'omit' });
+    const res = await fetch('events.json?v=202612021730', { credentials: 'omit' });
     const j = await res.json();
     events = (j.events || []).filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.title === 'string')
       .map((e) => ({ ...e, t: Date.parse(e.date + 'T00:00:00Z'), sources: Array.isArray(e.sources) ? e.sources : [] }))
@@ -1173,6 +1243,253 @@ function closeEvent(restore) {
 }
 $('mn-evpop-x').addEventListener('click', () => closeEvent(true));
 
+/* ---------- past ranges: "What could happen? (who can know)" ---------- */
+const RANGE_H = 30;
+const UNIT = { '1m': ['minute', 'minutes'], '5m': ['5-minute candle', '5-minute candles'], '15m': ['15-minute candle', '15-minute candles'], '1h': ['hour', 'hours'], '4h': ['4-hour candle', '4-hour candles'], '1d': ['day', 'days'], all: ['day', 'days'], '1w': ['week', 'weeks'] };
+$('mn-rangesbtn').addEventListener('click', () => setRanges(!rangesOn));
+$('rg-close').addEventListener('click', () => { setRanges(false); $('mn-rangesbtn').focus(); });
+$('rg-similar').addEventListener('change', (e) => { prefs.rangesSimilar = e.target.checked; savePrefs(); computeRanges(false); });
+function setRanges(on) {
+  rangesOn = !!on && !!main;
+  $('mn-rangesbtn').setAttribute('aria-pressed', String(rangesOn));
+  $('mn-rangesbox').hidden = !rangesOn;
+  if (!rangesOn) { rangesRes = null; chart.fan = null; chart.showFuture(0); if (main) chart.fit(FIT[prefs.tf]); scheduleStudy(0); $('mn-live').textContent = 'Past ranges off.'; return; }
+  computeRanges(true);
+  $('mn-live').textContent = `Past ranges on. ${RANGES_LABEL} ${$('rg-words').textContent}`;
+}
+function computeRanges(refit) {
+  if (!rangesOn || !main) return;
+  const C = replay ? main.candles.slice(0, replay.end + 1) : main.candles;
+  rangesRes = pastRanges(C, { horizon: RANGE_H, similar: prefs.rangesSimilar });
+  const [u1, uN] = UNIT[main.view] || ['candle', 'candles'];
+  $('rg-similar').checked = !!prefs.rangesSimilar;
+  $('rg-words').textContent = rangeWords(rangesRes, u1, uN);
+  $('rg-similar-words').textContent = similarWords(rangesRes);
+  $('rg-note').textContent = `${RANGES_NOTE} From ${F.int(C.length)} ${TF_NAME[main.view]} candles of ${main.r.pairLabel} (${main.r.adapter.name}), before fees.`;
+  const tb = $('rg-table'); tb.textContent = '';
+  if (rangesRes) for (const hh of [1, 7, 14, 30]) {
+    const r = rangesRes.horizons[hh - 1]; if (!r) continue;
+    const pc = (v) => h('span', { class: v >= 0 ? 'mn-up' : 'mn-down' }, F.pct(v, 1));
+    tb.append(h('tr', null, h('th', { scope: 'row' }, `${hh} ${hh === 1 ? u1 : uN}`), h('td', null, pc(r.p25), ' to ', pc(r.p75)), h('td', null, pc(r.p5), ' to ', pc(r.p95)), h('td', null, pc(r.p50)), h('td', null, F.int(r.n))));
+  }
+  chart.fan = rangesRes ? { res: rangesRes } : null;
+  if (refit) chart.showFuture(RANGE_H); else chart.invalidate();
+  scheduleStudy(0);
+}
+
+/* ---------- other time frames at a glance ---------- */
+let mtfData = {};
+const MTF = [['1h', '1h'], ['4h', '4h'], ['1d', '1D'], ['1w', '1W']];
+async function loadMtf() {
+  const pair = prefs.pair;
+  if (mtfData.pair === pair && now() - mtfData.at < 5 * 60000) { renderMtf(); return; }
+  if (loadMtf.busy) return; loadMtf.busy = true;
+  const out = { pair, at: now(), frames: {} };
+  try {
+    for (const [tf] of MTF) {
+      const C = main && main.view === tf && main.pair === pair ? main.candles : null;
+      const r = C ? { ok: true, candles: C } : await market.view(tf, { pair, prefer: main ? main.r.source : null });
+      if (pair !== prefs.pair) return;
+      out.frames[tf] = r.ok ? frameSummary(r.candles) : null;
+    }
+    mtfData = out;
+  } finally { loadMtf.busy = false; }
+  renderMtf();
+}
+function renderMtf() {
+  const box = $('mn-mtf'); box.textContent = '';
+  box.append(h('span', { class: 'mn-mtf-h' }, 'At a glance'));
+  for (const [tf, label] of MTF) {
+    const f = mtfData.pair === prefs.pair ? mtfData.frames && mtfData.frames[tf] : null;
+    const b = h('button', { type: 'button', class: 'mn-mtf-b ' + (f && f.direction ? 'd-' + f.direction : ''), 'data-tf': tf, 'aria-pressed': String(prefs.tf === tf) },
+      h('b', null, label), h('span', { class: 'mn-mtf-dot', 'aria-hidden': 'true' }), h('span', null, f ? f.short : '…'), f && f.rsi != null ? h('small', null, ` RSI ${Math.round(f.rsi)}`) : null);
+    b.setAttribute('aria-label', f ? `${label}: ${f.dir}, ${f.count} of ${f.made} checks up${f.rsi != null ? `, RSI ${Math.round(f.rsi)} (${f.mom})` : ''}. Show this time frame.` : `${label}: loading. Show this time frame.`);
+    b.addEventListener('click', () => { if (prefs.tf !== tf) { prefs.tf = tf; savePrefs(); applyPrefs(); closeEvent(); stopReplay(); load({ fit: true }); } });
+    box.append(b);
+  }
+}
+
+/* ---------- today so far, key levels, since your last visit ---------- */
+function curPrice() { const t = ticker[prefs.pair]; return lastPrice[prefs.pair] ?? (t && t.price) ?? (main && main.candles.length ? main.candles[main.candles.length - 1].c : null); }
+function renderToday() {
+  const grid = $('td-grid'); grid.textContent = '';
+  const d = daily && daily.pair === prefs.pair ? todaySoFar(daily.candles, now()) : null;
+  if (!d) { $('td-words').textContent = daily ? 'Today\'s daily candle has not started yet.' : 'Needs the daily candles.'; $('td-dot').hidden = true; return; }
+  const q = quoteOf(prefs.pair), row = (k, ...v) => grid.append(h('div', null, h('dt', null, k), h('dd', null, ...v)));
+  row('Open', fmtP(d.open, q)); row('High', fmtP(d.high, q)); row('Low', fmtP(d.low, q));
+  row('Now', fmtP(d.last, q), ' ', h('span', { class: d.change >= 0 ? 'mn-up' : 'mn-down' }, F.pct(d.change, 1)));
+  row('Volume', `${F.big(d.volume)} DOGE`, d.volVsUsual != null ? h('small', null, `${d.volVsUsual.toFixed(1)}× usual for this time of day`) : '');
+  $('td-dot').hidden = false; $('td-dot').style.left = (d.pos * 100).toFixed(1) + '%';
+  $('td-words').textContent = todayWords(d) + ` The dot shows where the price sits between today's low and high.`;
+}
+function renderLevels() {
+  const ul = $('kl-list'); ul.textContent = '';
+  const price = curPrice();
+  if (!daily || daily.pair !== prefs.pair || !(price > 0)) { ul.append(h('li', { class: 'mn-empty' }, 'Needs the daily candles.')); return; }
+  const q = quoteOf(prefs.pair); let nowShown = false;
+  for (const lv of keyLevels(daily.candles, price)) {
+    if (!nowShown && lv.price < price) { ul.append(h('li', { class: 'mn-lv-now' }, h('span', null, 'Price now'), h('span', { class: 'p' }, fmtP(price, q)), h('span', null, ''))); nowShown = true; }
+    ul.append(h('li', null, h('span', null, lv.name, lv.t ? h('small', null, F.dateUTC(lv.t)) : null), h('span', { class: 'p' }, fmtP(lv.price, q)), h('span', { class: 'd ' + (lv.dist >= 0 ? 'mn-up' : 'mn-down') }, F.pct(lv.dist, 1))));
+  }
+  if (!nowShown) ul.append(h('li', { class: 'mn-lv-now' }, h('span', null, 'Price now'), h('span', { class: 'p' }, fmtP(price, q)), h('span', null, '')));
+}
+let sinceShown = false;
+function renderSince() {
+  const price = curPrice(); if (!(price > 0) || sinceShown || !ticker[prefs.pair]) return;
+  sinceShown = true;
+  const r = sinceLastVisit(dev.get('visit'), { t: now(), price, pair: prefs.pair });
+  dev.set('visit', r.next);
+  const el = $('mn-since');
+  if (r.show) { el.hidden = false; el.textContent = `Since your last visit (${agoWords(r.age)}): ${fmtP(r.from)} then, ${fmtP(price)} now, ${F.pct(r.change, 1)}.`; }
+}
+addEventListener('pagehide', () => { const price = curPrice(); if (price > 0) dev.set('visit', sinceLastVisit(dev.get('visit'), { t: now(), price, pair: prefs.pair }).next); });
+
+/* ---------- BTC and ETH sparklines in the watchlist ---------- */
+let sparks = {};
+async function loadSparks() {
+  for (const [asset, sym] of [['BTC', 'BTCUSDT'], ['ETH', 'ETHUSDT']]) {
+    try { const r = await market.other(asset, '1d', 'binance'); if (r.ok) sparks[sym] = r.candles.slice(-30).map((k) => k.c); } catch { /* no line, just the numbers */ }
+  }
+  renderWatch();
+}
+function spark(sym) {
+  const pts = sparks[sym] ? sparkPoints(sparks[sym], 56, 18) : ''; if (!pts) return null;
+  const up = sparks[sym][sparks[sym].length - 1] >= sparks[sym][0];
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), pl = document.createElementNS(NS, 'polyline');
+  svg.setAttribute('viewBox', '0 0 56 18'); svg.setAttribute('class', 'mn-spark'); svg.setAttribute('aria-hidden', 'true');
+  pl.setAttribute('points', pts); pl.setAttribute('class', up ? 'up' : 'dn'); svg.append(pl); return svg;
+}
+
+/* ---------- the what-if Doge ---------- */
+const WI_DOGE = [
+  [1, 'dog-cheer.webp', 'such timing. very lucky. much wow.'],
+  [0.05, 'dog-cheer.webp', 'such timing. very lucky.'],
+  [-0.05, 'dog-point.webp', 'much flat. very sideways.'],
+  [-0.5, 'doge.webp', 'much ouch. hindsight is very 20/20.'],
+  [-Infinity, 'doge.webp', 'very ouch. such hindsight. wow.'],
+];
+function dogeReacts(pct) {
+  const [, img, line] = WI_DOGE.find(([min]) => pct >= min);
+  const el = $('wi-doge-img'), src = `../images/${img}?v=202612021730`;
+  if (!el.src.endsWith(src.slice(2))) el.src = src;
+  $('wi-say').textContent = line; $('wi-doge').hidden = false;
+}
+
+/* ---------- phones: the converter and what-if right after the chart ---------- */
+const narrow = matchMedia('(max-width: 719.98px)');
+function placeTools() {
+  const tools = $('mn-tools');
+  if (narrow.matches) { if (tools.previousElementSibling !== $('mn-helper')) $('mn-helper').after(tools); }
+  else if (tools.parentElement !== document.querySelector('.mn-left')) document.querySelector('.mn-left').append(tools);
+}
+narrow.addEventListener('change', placeTools);
+
+/* ---------- words: "?" buttons and the glossary ---------- */
+function addTermButtons(root) {
+  for (const sp of root.querySelectorAll('span[data-term]')) {
+    const id = sp.dataset.term, t = GLOSSARY[id]; if (!t) continue;
+    const b = h('button', { type: 'button', class: 'mn-q', 'data-term': id, 'aria-label': `What is ${t[0].replace(/ \(.*\)$/, '')}?`, 'aria-haspopup': 'dialog' }, '?');
+    sp.replaceWith(b);
+  }
+}
+let glossFrom = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.mn-q');
+  const pop = $('mn-gloss');
+  if (b) { e.preventDefault(); openGloss(b); return; }
+  if (!pop.hidden && !e.target.closest('#mn-gloss')) closeGloss(false);
+});
+function openGloss(b) {
+  const t = GLOSSARY[b.dataset.term]; if (!t) return;
+  const pop = $('mn-gloss'); glossFrom = b;
+  $('mn-gloss-h').textContent = t[0]; $('mn-gloss-t').textContent = t[1];
+  pop.hidden = false;
+  const r = b.getBoundingClientRect(), w = pop.offsetWidth, hh = pop.offsetHeight;
+  pop.style.left = Math.min(Math.max(8, r.left - w / 2), innerWidth - w - 8) + 'px';
+  pop.style.top = (r.bottom + hh + 12 < innerHeight ? r.bottom + 8 : Math.max(8, r.top - hh - 8)) + 'px';
+  $('mn-gloss-x').focus({ preventScroll: true });
+}
+function closeGloss(restore = true) { const pop = $('mn-gloss'); if (pop.hidden) return; pop.hidden = true; if (restore && glossFrom) glossFrom.focus({ preventScroll: true }); }
+$('mn-gloss-x').addEventListener('click', () => closeGloss(true));
+$('mn-gloss-all').addEventListener('click', () => closeGloss(false));
+addEventListener('scroll', () => closeGloss(false), { passive: true });
+function buildGlossary() {
+  const dl = $('mn-glosslist'); dl.textContent = '';
+  for (const [id, [name, text]] of Object.entries(GLOSSARY)) dl.append(h('div', { id: 'w-' + id }, h('dt', null, name), h('dd', null, text)));
+  addTermButtons(document);
+}
+
+/* ---------- the network section ---------- */
+let netOnScreen = false;
+function watchNetwork() {
+  const sec = $('network');
+  const seen = () => { renderChain(); loadChain(); loadChainHistory(); };
+  if (!('IntersectionObserver' in window)) { netOnScreen = true; return; }
+  new IntersectionObserver((list) => { const was = netOnScreen; netOnScreen = list.some((x) => x.isIntersecting); if (netOnScreen && !was) seen(); }, { rootMargin: '200px 0px' }).observe(sec);
+}
+let histRows = null;
+async function loadChainHistory() {
+  const r = await market.chainHistory();
+  if (!r.ok) { $('ch-t-tx-sum').textContent = 'needs Blockchair'; return; }
+  histRows = r.rows; renderTrends(); if (chainInfo) renderChain();
+}
+function renderTrends() {
+  if (!histRows || !histRows.length) return;
+  const ts = histRows.map((x) => x.t), lastOf = (a) => a[a.length - 1], med = (a) => St.median(a);
+  const defs = [
+    ['ch-t-tx', 'Transactions', histRows.map((x) => x.tx), COLORS.ma50, (v) => F.big(v, 0), (v) => F.int(v)],
+    ['ch-t-fee', 'Fees (DOGE)', histRows.map((x) => x.fees), COLORS.ma20, (v) => F.big(v, 0), (v) => F.int(v) + ' DOGE'],
+    ['ch-t-hash', 'Hashrate', histRows.map((x) => hashFromDifficulty(x.difficulty)), COLORS.ema, (v) => F.hashrate(v), (v) => F.hashrate(v)],
+  ];
+  for (const [id, name, v, color, axis, fmt] of defs) {
+    const ser = () => [{ name, t: ts, v, color, fill: 'rgba(255,255,255,.04)' }];
+    const g = lineChart($(id), ser(), { fmt: axis, dayTicks: true });
+    attachReadout($(id), $(id + '-read'), () => g, ser, (x) => fmt(x));
+    const ch = lastOf(v) / med(v) - 1;
+    $(id + '-sum').textContent = `${fmt(lastOf(v))} on ${F.dayMonth(lastOf(ts))}, ${Math.abs(ch) < 0.1 ? 'about the 30-day middle' : ch > 0 ? `${Math.round(ch * 100)}% above the 30-day middle` : `${Math.round(-ch * 100)}% below the 30-day middle`}.`;
+  }
+}
+addEventListener('resize', () => { if (histRows) renderTrends(); });
+
+/* ---------- weekday and hour (Other views) ---------- */
+async function renderPatterns() {
+  const src = $('pt-src');
+  if (!daily || daily.pair !== prefs.pair) { needDaily(src, 'This view'); return; }
+  viewsDone.patterns = true;
+  const wd = weekdayStats(daily.candles), tb = $('pt-wd'); tb.textContent = '';
+  const mx = Math.max(...wd.map((x) => Math.abs(x.mean || 0)), 1e-9);
+  for (const x of wd) {
+    const bar = h('span', { class: 'mn-pbar ' + (x.mean >= 0 ? 'up' : 'dn'), 'aria-hidden': 'true' }); bar.style.width = (Math.abs(x.mean) / mx * 100).toFixed(1) + '%';
+    tb.append(h('tr', null, h('th', { scope: 'row' }, WEEKDAYS[x.wd]), h('td', { class: 'mn-pcell' }, bar, h('span', { class: x.mean >= 0 ? 'mn-up' : 'mn-down' }, F.pct(x.mean, 2))), h('td', null, F.pct(x.median, 2)), h('td', null, Math.round(x.up * 100) + '%'), h('td', null, F.int(x.n))));
+  }
+  const best = wd.reduce((m, x) => (x.mean > m.mean ? x : m)), worst = wd.reduce((m, x) => (x.mean < m.mean ? x : m));
+  $('pt-wd-sum').textContent = `Since ${F.monthYear(daily.candles[0].t)}, the average ${WEEKDAYS[best.wd]} closed ${F.pct(best.mean, 2)} and the average ${WEEKDAYS[worst.wd]} ${F.pct(worst.mean, 2)}. The middle values (medians) are much closer to zero: a few big days pull the averages.`;
+  src.textContent = `${daily.pairLabel}, daily closes (UTC days), ${daily.adapter.credit}.`;
+  const r = await market.view('1h', { pair: prefs.pair, prefer: daily.adapter.id });
+  const box = $('pt-hr'); box.textContent = '';
+  if (!r.ok) { $('pt-hr-sum').textContent = 'The hour view needs hourly candles; they did not load.'; return; }
+  const hs = hourStats(r.candles), mz = Math.max(...hs.map((x) => x.size || 0), 1e-9);
+  for (const x of hs) {
+    const col = h('div', { class: 'mn-hcol', title: `${String(x.h).padStart(2, '0')}:00 UTC: average ${F.pct(x.mean, 2)}, average size ${F.pct(x.size, 2).replace('+', '')}, ${x.n} hours` });
+    const bar = h('i', { class: x.mean >= 0 ? 'up' : 'dn' }); bar.style.height = ((x.size / mz) * 100).toFixed(1) + '%';
+    col.append(bar, h('span', null, x.h % 3 === 0 ? String(x.h).padStart(2, '0') : ''));
+    col.addEventListener('pointerenter', () => { $('pt-hr-read').textContent = col.title; });
+    box.append(col);
+  }
+  const busy = hs.reduce((m, x) => (x.size > m.size ? x : m)), calm = hs.reduce((m, x) => (x.size < m.size ? x : m));
+  $('pt-hr-sum').textContent = `Bar height: how big the average hourly move was (either way); colour: whether the average was up or down. Over the last ${F.int(r.candles.length)} hours, the liveliest hour was ${String(busy.h).padStart(2, '0')}:00 UTC (${F.pct(busy.size, 2).replace('+', '')}) and the calmest ${String(calm.h).padStart(2, '0')}:00 (${F.pct(calm.size, 2).replace('+', '')}). Only a few weeks of hours: small samples.`;
+  src.textContent += ` Hours: ${r.pairLabel}, ${r.adapter.credit}.`;
+}
+
+/* ---------- keyboard shortcuts sheet and the tour ---------- */
+const sheet = $('mn-keys-sheet');
+function openKeys() { closeMenus(); if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', ''); }
+$('mn-keysbtn').addEventListener('click', openKeys);
+const tour = new Tour($('mn-tour'), { reduced: reduceMotion, onEnd: (skipped) => { $('mn-live').textContent = skipped ? 'Tour skipped. "Show the tour" is in the ··· menu.' : 'Tour done. Much learn.'; } });
+$('mn-tourbtn').addEventListener('click', () => { closeMenus(); startTour('menu'); });
+function startTour(how) { if (tour.open) return; markTourSeen(dev, how); requestAnimationFrame(() => tour.start()); }
+function maybeTour() { if (shouldShowTour(dev) && !tour.open) startTour('first'); }
+
 /* ---------- refresh, politely; pause when hidden ---------- */
 let lastRefresh = now();
 async function refresh() {
@@ -1193,15 +1510,16 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('resize', () => { if (book || bookDeep) drawDepth(bookDeep || book); if (prefs.view === 'returns') { viewsDone.returns = false; renderView(); } });
 
 /* ---------- start ---------- */
-applyPrefs(); applyPanels(); applyLayout(); renderAlerts(); updateDrawButtons(); showJokes(); renderWatch();
+applyPrefs(); applyPanels(); applyLayout(); renderAlerts(); updateDrawButtons(); updateShareLink(); renderWatch(); renderConvert(); placeTools(); buildGlossary(); watchNetwork();
 selectTab(prefs.view);
 try { history.replaceState(null, '', encodeHash(prefs)); } catch { /* sandboxed */ }
 (async () => {
   await load({ fit: true });
   loadEvents(); startFeed();
   await loadTickers();
-  loadBook(); loadTape(); loadChain();
+  loadBook(); loadTape(); loadChain(); loadSparks();
 })();
+setTimeout(maybeTour, 1500);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => chart.invalidate());
 // for the capture and test scripts only: draw timings and the requests made (no data leaves the page)
-window.__moon = { chart, market, feed, cells, get main() { return main; }, get current() { return main; }, get prefs() { return prefs; }, get book() { return book; }, get tape() { return tape; }, setMoon, get moonOn() { return moonOn; }, shareLines: () => shareLines(), get alerts() { return alerts; }, get drawings() { return drawings; } };
+window.__moon = { chart, market, feed, cells, get main() { return main; }, get current() { return main; }, get prefs() { return prefs; }, get book() { return book; }, get tape() { return tape; }, setMoon, get moonOn() { return moonOn; }, shareLines: () => shareLines(), get alerts() { return alerts; }, get drawings() { return drawings; }, setRanges, get rangesOn() { return rangesOn; }, get ranges() { return rangesRes; }, get tour() { return tour; } };
