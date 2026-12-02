@@ -1,0 +1,585 @@
+{
+ "about": "Dated Dogecoin events for /moon/. Every entry was read at its source on the date in 'checked'. Descriptions are neutral facts; the page shows the price on that day from its own market data and never says an event moved the price.",
+ "categories": {
+  "chain": "Network and rewards",
+  "software": "Software releases",
+  "markets": "Markets and listings",
+  "culture": "Community and culture",
+  "statements": "Public statements and news"
+ },
+ "dropped": [
+  {
+   "what": "Dogecoin Core 1.14.0, 1.14.4 and 1.14.6 releases",
+   "why": "the GitHub release pages show day and month but not the year, and the asset list could not be read (rate limited); not guessed"
+  },
+  {
+   "what": "Kimchi the Shiba Inu rings the Nasdaq bell (18 Feb 2026)",
+   "why": "only found in an exchange's news feed, not a primary source or major outlet"
+  },
+  {
+   "what": "Doge4Water wells in Kenya (March 2014)",
+   "why": "the source gives the month only"
+  },
+  {
+   "what": "December 2021 statement that Tesla would accept DOGE",
+   "why": "the source read covers the January 2022 start only; kept that one"
+  }
+ ],
+ "events": [
+  {
+   "id": "launch",
+   "date": "2013-12-06",
+   "category": "chain",
+   "title": "Dogecoin launches",
+   "text": "The Dogecoin network started with its first (genesis) block on 6 December 2013.",
+   "sources": [
+    {
+     "title": "History of Dogecoin",
+     "url": "https://dogecoin.com/dogepedia/articles/history-of-dogecoin/",
+     "publisher": "Dogecoin Foundation (Dogepedia)"
+    },
+    {
+     "title": "Dogecoin Core source: network rules (src/chainparams.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/chainparams.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "bobsled",
+   "date": "2014-01-22",
+   "category": "culture",
+   "title": "Doge sends a bobsled team",
+   "text": "Dogecoin users raised about $30,000 toward the Jamaican bobsled team's trip to the Sochi Winter Olympics, NPR reported.",
+   "sources": [
+    {
+     "title": "Wow: Dogecoin, other donors send Jamaican bobsled team to Sochi",
+     "url": "https://www.npr.org/sections/thetwo-way/2014/01/22/265060754/wow-dogecoin-other-donors-send-jamaican-bobsled-team-to-sochi",
+     "publisher": "NPR"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-100k",
+   "date": "2014-02-14",
+   "category": "chain",
+   "title": "Block 100,000: smaller random rewards",
+   "text": "From block 100,000 the random block reward range halved, to between 1 and 500,000 DOGE.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 100,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/100000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-145k",
+   "date": "2014-03-17",
+   "category": "chain",
+   "title": "Block 145,000: fixed rewards",
+   "text": "From block 145,000 block rewards stopped being random: 250,000 DOGE per block, and a new difficulty adjustment (DigiShield) took over.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Dogecoin Core source: network rules (src/chainparams.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/chainparams.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 145,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/145000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-200k",
+   "date": "2014-04-28",
+   "category": "chain",
+   "title": "Block 200,000: reward halves",
+   "text": "From block 200,000 each block paid 125,000 DOGE.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 200,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/200000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "dogecar",
+   "date": "2014-05-04",
+   "category": "culture",
+   "title": "The Dogecar races at Talladega",
+   "text": "NASCAR driver Josh Wise raced at Talladega in a car paid for by a Dogecoin community fundraiser of over 60 million DOGE.",
+   "sources": [
+    {
+     "title": "Doge at 'Dega: Dogecoin sponsors race car",
+     "url": "https://www.npr.org/sections/alltechconsidered/2014/05/01/308569803/doge-at-dega-dogecoin-sponsors-race-car",
+     "publisher": "NPR"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-300k",
+   "date": "2014-07-15",
+   "category": "chain",
+   "title": "Block 300,000: reward halves",
+   "text": "From block 300,000 each block paid 62,500 DOGE.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 300,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/300000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "v1-8",
+   "date": "2014-08-24",
+   "category": "software",
+   "title": "Dogecoin 1.8 released",
+   "text": "Version 1.8 added merged mining from block 371,337; every node had to upgrade before the switch.",
+   "sources": [
+    {
+     "title": "Dogecoin 1.8 release",
+     "url": "https://github.com/dogecoin/dogecoin/releases/tag/v1.8.0",
+     "publisher": "Dogecoin Core on GitHub"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "auxpow",
+   "date": "2014-09-11",
+   "category": "chain",
+   "title": "Merged mining starts",
+   "text": "From block 371,337 the network accepts merged-mined (AuxPoW) blocks, so miners can mine Dogecoin together with another chain.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: network rules (src/chainparams.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/chainparams.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 371,337 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/371337",
+     "publisher": "Blockchair"
+    },
+    {
+     "title": "Dogecoin 1.8 release notes",
+     "url": "https://github.com/dogecoin/dogecoin/releases/tag/v1.8.0",
+     "publisher": "Dogecoin Core on GitHub"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-400k",
+   "date": "2014-10-02",
+   "category": "chain",
+   "title": "Block 400,000: reward halves",
+   "text": "From block 400,000 each block paid 31,250 DOGE.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 400,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/400000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-500k",
+   "date": "2014-12-14",
+   "category": "chain",
+   "title": "Block 500,000: reward halves",
+   "text": "From block 500,000 each block paid 15,625 DOGE.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 500,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/500000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "block-600k",
+   "date": "2015-02-25",
+   "category": "chain",
+   "title": "Block 600,000: 10,000 DOGE per block",
+   "text": "From block 600,000 every block pays a fixed 10,000 DOGE, with no further halvings.",
+   "sources": [
+    {
+     "title": "Dogecoin Core source: block reward rules (src/dogecoin.cpp)",
+     "url": "https://raw.githubusercontent.com/dogecoin/dogecoin/master/src/dogecoin.cpp",
+     "publisher": "Dogecoin Core on GitHub"
+    },
+    {
+     "title": "Block 600,000 (block data)",
+     "url": "https://api.blockchair.com/dogecoin/raw/block/600000",
+     "publisher": "Blockchair"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "v1-10",
+   "date": "2015-11-10",
+   "category": "software",
+   "title": "Dogecoin Core 1.10.0 released",
+   "text": "A rebuild on Bitcoin Core 0.11 with faster syncing, watch-only addresses and block pruning.",
+   "sources": [
+    {
+     "title": "Dogecoin Core 1.10.0 release",
+     "url": "https://github.com/dogecoin/dogecoin/releases/tag/v1.10.0",
+     "publisher": "Dogecoin Core on GitHub"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "cap-1b",
+   "date": "2018-01-04",
+   "category": "markets",
+   "title": "Market value passes $1 billion",
+   "text": "CoinDesk reported that Dogecoin's total market value had passed $1 billion, citing CoinMarketCap data.",
+   "sources": [
+    {
+     "title": "Dogecoin market cap hits $1 billion, to its creator's dismay",
+     "url": "https://www.coindesk.com/markets/2018/01/04/dogecoin-market-cap-hits-1-billion-to-its-creators-dismay/",
+     "publisher": "CoinDesk"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "binance",
+   "date": "2019-07-05",
+   "category": "markets",
+   "title": "Binance lists DOGE",
+   "text": "Binance opened DOGE trading against BTC, BNB and three dollar stablecoins. The chart's Binance history starts here.",
+   "sources": [
+    {
+     "title": "Dogecoin price surges 37% following Binance listing announcement",
+     "url": "https://www.coindesk.com/markets/2019/07/05/dogecoin-price-surges-37-following-binance-listing-announcement/",
+     "publisher": "CoinDesk"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "one-word",
+   "date": "2020-12-20",
+   "category": "statements",
+   "title": "\"One word: Doge\"",
+   "text": "Elon Musk posted \"One word: Doge\" on Twitter.",
+   "sources": [
+    {
+     "title": "Elon Musk's bitcoin and Dogecoin tweets",
+     "url": "https://fortune.com/2020/12/21/elon-musk-bitcoin-dogecoin-tweets/",
+     "publisher": "Fortune"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "wsb",
+   "date": "2021-01-28",
+   "category": "culture",
+   "title": "Retail traders turn to DOGE",
+   "text": "During the January 2021 retail trading wave centred on GameStop, social-media traders promoted DOGE, CoinDesk reported.",
+   "sources": [
+    {
+     "title": "WallStreetBets fever hits Dogecoin",
+     "url": "https://www.coindesk.com/markets/2021/01/28/wallstreetbets-fever-hits-dogecoin-price-soars-142/",
+     "publisher": "CoinDesk"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "peoples-crypto",
+   "date": "2021-02-04",
+   "category": "statements",
+   "title": "\"The people's crypto\"",
+   "text": "Elon Musk posted \"Dogecoin is the people's crypto\" on Twitter.",
+   "sources": [
+    {
+     "title": "Elon Musk back on Twitter, turns his attention to dogecoin",
+     "url": "https://www.thejakartapost.com/news/2021/02/04/elon-musk-back-on-twitter-turns-his-attention-to-dogecoin.html",
+     "publisher": "The Jakarta Post"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "doge-day",
+   "date": "2021-04-20",
+   "category": "culture",
+   "title": "#DogeDay",
+   "text": "Fans promoted 20 April (4/20) as \"Doge Day\" and the #DogeDay hashtag trended on Twitter.",
+   "sources": [
+    {
+     "title": "High day: Dogecoin is smoking on #DogeDay",
+     "url": "https://www.aljazeera.com/economy/2021/4/20/high-day-dogecoin-smokes-competition-on-4",
+     "publisher": "Al Jazeera (Bloomberg)"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "snl",
+   "date": "2021-05-08",
+   "category": "statements",
+   "title": "Dogecoin on Saturday Night Live",
+   "text": "Elon Musk hosted Saturday Night Live and talked about Dogecoin on the show.",
+   "sources": [
+    {
+     "title": "Dogecoin price after Elon Musk's SNL appearance",
+     "url": "https://fortune.com/2021/05/09/dogecoin-price-stock-buy-elon-musk-snl-host/",
+     "publisher": "Fortune"
+    },
+    {
+     "title": "Dogecoin plunges during Elon Musk's SNL appearance",
+     "url": "https://www.nbcnews.com/news/us-news/dogecoin-plunges-nearly-30-percent-during-elon-musk-s-snl-n1266774",
+     "publisher": "NBC News"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "coinbase-pro",
+   "date": "2021-06-03",
+   "category": "markets",
+   "title": "DOGE on Coinbase Pro",
+   "text": "Coinbase said DOGE trading on Coinbase Pro would begin on or after 9 a.m. Pacific time on 3 June 2021.",
+   "sources": [
+    {
+     "title": "Coinbase Pro opens to dogecoin",
+     "url": "https://www.cnbc.com/2021/06/01/coinbase-pro-opens-to-dogecoin-after-currencys-6000percent-gain-this-year.html",
+     "publisher": "CNBC"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "foundation",
+   "date": "2021-08-17",
+   "category": "culture",
+   "title": "Dogecoin Foundation returns",
+   "text": "The dormant Dogecoin Foundation was re-established, with Vitalik Buterin and Jared Birchall among its advisers.",
+   "sources": [
+    {
+     "title": "Dogecoin Foundation returns with Ethereum's Buterin as adviser",
+     "url": "https://www.coindesk.com/markets/2021/08/17/dogecoin-foundation-returns-with-ethereums-buterin-as-adviser/",
+     "publisher": "CoinDesk"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "tesla-merch",
+   "date": "2022-01-14",
+   "category": "markets",
+   "title": "Tesla takes DOGE for some merchandise",
+   "text": "Tesla's online store began accepting Dogecoin for a few merchandise items.",
+   "sources": [
+    {
+     "title": "Tesla starts only accepting Dogecoin for some of its merch",
+     "url": "https://electrek.co/2022/01/14/tesla-starts-only-accepting-dogecoin-cryptocurrency-for-some-of-its-merch/",
+     "publisher": "Electrek"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "twitter-deal",
+   "date": "2022-10-27",
+   "category": "statements",
+   "title": "Musk completes Twitter purchase",
+   "text": "Elon Musk completed his purchase of Twitter, according to an SEC filing.",
+   "sources": [
+    {
+     "title": "Elon Musk finally closes deal to purchase Twitter",
+     "url": "https://hotfix.coindesk.com/business/2022/10/28/elon-musk-finally-closes-deal-to-purchase-twitter-cnbc-reports",
+     "publisher": "CoinDesk"
+    },
+    {
+     "title": "Dogecoin soars as Musk's Twitter acquisition nears",
+     "url": "https://fortune.com/2022/10/27/dogecoin-soars-elon-musk-twitter-acquisition/",
+     "publisher": "Fortune"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "twitter-logo",
+   "date": "2023-04-03",
+   "category": "culture",
+   "title": "Twitter's logo becomes Doge",
+   "text": "Twitter's website replaced its blue bird logo with the Shiba Inu image associated with Dogecoin.",
+   "sources": [
+    {
+     "title": "Why Twitter changed its logo to the Dogecoin dog",
+     "url": "https://theweek.com/news/technology/960339/why-twitter-changed-its-logo-to-a-dogecoin-dog",
+     "publisher": "The Week"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "kabosu",
+   "date": "2024-05-24",
+   "category": "culture",
+   "title": "Kabosu dies",
+   "text": "Kabosu, the Shiba Inu in the photo behind the Doge meme, died, her owner Atsuko Sato announced.",
+   "sources": [
+    {
+     "title": "The dog that inspired the 'Doge' meme has died",
+     "url": "https://www.npr.org/2024/05/24/nx-s1-4978803/dogecoin-shiba-inu-meme-dies",
+     "publisher": "NPR"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "gov-doge",
+   "date": "2024-11-12",
+   "category": "statements",
+   "title": "A \"Department of Government Efficiency\"",
+   "text": "Donald Trump, then president-elect, said Elon Musk and Vivek Ramaswamy would lead a new advisory group called the Department of Government Efficiency, or DOGE.",
+   "sources": [
+    {
+     "title": "Trump picks Musk and Ramaswamy for government efficiency panel",
+     "url": "https://fortune.com/2024/11/12/trump-musk-ramaswamy-government-efficiency-doge-dogecoin/",
+     "publisher": "Fortune (Bloomberg)"
+    },
+    {
+     "title": "Trump announces Musk and Ramaswamy will lead outside advisory group",
+     "url": "https://www.pbs.org/newshour/politics/trump-announces-musk-and-ramaswamy-will-lead-outside-advisory-group-department-of-government-efficiency",
+     "publisher": "PBS NewsHour"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "v1-14-9",
+   "date": "2024-12-01",
+   "category": "software",
+   "title": "Dogecoin Core 1.14.9 released",
+   "text": "A minor release fixing bugs inherited from Bitcoin and Namecoin code; all users were urged to upgrade.",
+   "sources": [
+    {
+     "title": "Dogecoin Core 1.14.9 release",
+     "url": "https://github.com/dogecoin/dogecoin/releases/tag/v1.14.9",
+     "publisher": "Dogecoin Core on GitHub"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "treasury",
+   "date": "2025-09-02",
+   "category": "markets",
+   "title": "A company Dogecoin treasury",
+   "text": "CleanCore Solutions and House of Doge announced a $175 million offering to fund a company treasury that holds Dogecoin.",
+   "sources": [
+    {
+     "title": "CleanCore Solutions and House of Doge launch 'official' Dogecoin treasury",
+     "url": "https://www.theblock.co/news/business/2025-09-02-cleancore-solutions-and-house-of-doge-launch-official-dogecoin-treasury-with-175-million-offering-369086",
+     "publisher": "The Block"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "etf-doje",
+   "date": "2025-09-18",
+   "category": "markets",
+   "title": "DOGE ETF starts trading (DOJE)",
+   "text": "The REX-Osprey DOGE ETF, ticker DOJE, began trading on Cboe BZX in the US.",
+   "sources": [
+    {
+     "title": "Dogecoin and XRP ETFs launch",
+     "url": "https://fortune.com/crypto/2025/09/18/dogecoin-xrp-etf-rex-osprey-sec-rule-change-exchanges",
+     "publisher": "Fortune"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "etf-gdog",
+   "date": "2025-11-24",
+   "category": "markets",
+   "title": "Grayscale Dogecoin ETF (GDOG)",
+   "text": "The Grayscale Dogecoin Trust ETF, ticker GDOG, began trading on NYSE Arca.",
+   "sources": [
+    {
+     "title": "Launch of Grayscale Dogecoin ETF",
+     "url": "https://www.theblock.co/post/379979/dogecoins-wall-street-glow-up-continues-with-launch-of-grayscale-dogecoin-etf",
+     "publisher": "The Block"
+    }
+   ],
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "etf-tdog",
+   "date": "2026-01-22",
+   "category": "markets",
+   "title": "21Shares Dogecoin ETF (TDOG)",
+   "text": "Nasdaq listed the 21Shares Dogecoin ETF, ticker TDOG.",
+   "sources": [
+    {
+     "title": "Nasdaq to begin listing 21Shares Dogecoin ETF",
+     "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETP2026-08",
+     "publisher": "Nasdaq Trader"
+    },
+    {
+     "title": "Dogecoin gets another ETF",
+     "url": "https://www.theblock.co/news/regulation/2026-01-23-dogecoin-another-etf-wall-street-memecoin-appetite-remains-muted-386770",
+     "publisher": "The Block"
+    }
+   ],
+   "checked": "2026-12-01"
+  }
+ ]
+}

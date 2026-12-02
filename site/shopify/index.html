@@ -22,18 +22,18 @@
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/shopify/">
-<link rel="icon" href="../images/favicon.png?v=202612011741">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612011741">
+<link rel="icon" href="../images/favicon.png?v=202612012048">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612012048">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612011741">
-<link rel="stylesheet" href="../ui.css?v=202612011741">
-<link rel="stylesheet" href="../docs.css?v=202612011741">
-<link rel="stylesheet" href="../product.css?v=202612011741">
-<link rel="stylesheet" href="../apps.css?v=202612011741">
-<link rel="stylesheet" href="shopify.css?v=202612011741">
+<link rel="stylesheet" href="../styles.css?v=202612012048">
+<link rel="stylesheet" href="../ui.css?v=202612012048">
+<link rel="stylesheet" href="../docs.css?v=202612012048">
+<link rel="stylesheet" href="../product.css?v=202612012048">
+<link rel="stylesheet" href="../apps.css?v=202612012048">
+<link rel="stylesheet" href="shopify.css?v=202612012048">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Accept Dogecoin in a Shopify store", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "name": "Make your Shopify text"}, {"@type": "HowToStep", "name": "Add the payment method"}, {"@type": "HowToStep", "name": "Paste the three texts"}, {"@type": "HowToStep", "name": "Add the pay button to the order email"}, {"@type": "HowToStep", "name": "Place a test order"}, {"@type": "HowToStep", "name": "See the payment arrive"}, {"@type": "HowToStep", "name": "Mark the order as paid"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing from us. Shopify says it does not charge third-party transaction fees for manual payments. Customers pay the normal Dogecoin network fee."}}, {"@type": "Question", "name": "Why is there no Dogecoin app for Shopify here?", "acceptedAnswer": {"@type": "Answer", "text": "Payment apps for Shopify checkout are by invitation only, need a partner review and a revenue share agreement, and must run their own servers. DogeJS is a set of static pages that never holds money, so it uses Shopify's manual payment method instead."}}, {"@type": "Question", "name": "Can the order be marked as paid automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. With a manual payment method you mark each order as paid yourself, after you see the coins arrive."}}, {"@type": "Question", "name": "Can I put a pay button on the thank-you page?", "acceptedAnswer": {"@type": "Answer", "text": "Only with an app block, such as Shopify's Checkout Blocks app. Older scripts on the order status page no longer run. The payment instructions and the order email need no app, so this guide uses those."}}, {"@type": "Question", "name": "Which currencies work?", "acceptedAnswer": {"@type": "Answer", "text": "The payment page can price an order in US, Canadian and Australian dollars, euros and pounds. For another currency the texts give your address, and the customer works out the DOGE amount."}}, {"@type": "Question", "name": "What if a customer pays too little or too much?", "acceptedAnswer": {"@type": "Answer", "text": "You decide, as with any payment. Reply to the order email to ask for the rest, or send the extra back from your wallet."}}, {"@type": "Question", "name": "Where does the DOGE price come from?", "acceptedAnswer": {"@type": "Answer", "text": "From CoinGecko, read in the customer's browser when they open the payment page. The page shows the price and the time it was read."}}, {"@type": "Question", "name": "Is my address safe to share?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An address can only receive. Never paste a private key or recovery words anywhere; this page clears them if you do."}}]}</script>
 </head>
@@ -42,7 +42,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612011741" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612012048" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -61,6 +61,8 @@
                 <li><a href="../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
                 <li><a href="../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
                 <li><a href="../shopify/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
+                <li><a href="../swap/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="nav-txt"><span class="nav-t">Everything to Doge</span><span class="nav-d">Swap other coins into Dogecoin</span></span></a></li>
+                <li><a href="../moon/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span class="nav-txt"><span class="nav-t">Moon Predictor</span><span class="nav-d">A real Dogecoin chart, with jokes</span></span></a></li>
               </ul>
             </div>
           </details>
@@ -99,12 +101,12 @@
 <p class="pr-note">Takes about five minutes. No app to install, no fees, no account with us.</p>
 </div>
 <div class="pr-hero-vis"><div class="sh-marks" role="img" aria-label="The Dogecoin coin and the Shopify logo side by side">
-<img class="sh-mark-coin" src="../images/coin.svg?v=202612011741" alt="" width="128" height="128">
+<img class="sh-mark-coin" src="../images/coin.svg?v=202612012048" alt="" width="128" height="128">
 <span class="sh-plus" aria-hidden="true">+</span>
-<img class="sh-mark-shopify" src="../images/brand/shopify-logo.webp?v=202612011741" alt="" width="771" height="225">
+<img class="sh-mark-shopify" src="../images/brand/shopify-logo.webp?v=202612012048" alt="" width="771" height="225">
 </div></div></div></section>
 
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011741" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Shopify adds Dogecoin as a payment method you write yourself. You paste three short texts, and you mark each order as paid when the coins arrive.</p><a class="pr-says-go" href="#setup">Make my texts</a></div></aside></div>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612012048" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Shopify adds Dogecoin as a payment method you write yourself. You paste three short texts, and you mark each order as paid when the coins arrive.</p><a class="pr-says-go" href="#setup">Make my texts</a></div></aside></div>
 
 <section class="pr-sec sh-setup" id="setup" aria-labelledby="h-setup"><div class="u-wrap" data-fx-flow="shopify" data-fx-done="sh-outs" data-fx-finish="Show my texts" data-fx-doge="../images/doge-helper.webp?v=202612011234">
 <div class="pr-head"><p class="u-eyebrow">Set it up</p><h2 id="h-setup">Make your Shopify text</h2><p class="u-lead">Paste your address, pick your store currency, then copy each text into Shopify.</p></div>
@@ -173,18 +175,18 @@
 <div class="sh-st"><h4>Add the pay button to the email</h4><p class="sh-rec"><span class="u-tag plain">Recommended</span></p><p>Open the Order confirmation email, click Edit code and paste the email code near the top of the Email body (HTML). Click Save.</p></div></li>
 <li><div class="sh-vis" aria-hidden="true"><div class="sh-win"><i></i><i></i><i></i></div><div class="sh-checkout"><span class="sh-r"><i></i>Credit card</span><span class="sh-r on"><i></i>Dogecoin (DOGE)</span><span class="sh-btnm">Complete order</span></div></div>
 <div class="sh-st"><h4>Place a test order</h4><p>Buy something small in your own shop and choose Dogecoin. Check the thank-you page and the email, then pay a small order or cancel it.</p></div></li>
-<li><div class="sh-vis" aria-hidden="true"><div class="sh-win"><i></i><i></i><i></i></div><div class="sh-arrive"><span class="sh-coin"><img src="../images/coin.svg?v=202612011741" alt="" width="28" height="28" loading="lazy"></span><span><b>+531.25 DOGE</b><small>Received just now</small></span></div></div>
+<li><div class="sh-vis" aria-hidden="true"><div class="sh-win"><i></i><i></i><i></i></div><div class="sh-arrive"><span class="sh-coin"><img src="../images/coin.svg?v=202612012048" alt="" width="28" height="28" loading="lazy"></span><span><b>+531.25 DOGE</b><small>Received just now</small></span></div></div>
 <div class="sh-st"><h4>See the payment arrive</h4><p>Watch your address in <a href="../watch/">DogeJS Watch</a> or in your own wallet. Each payment shows the amount and the time.</p></div></li>
 <li><div class="sh-vis" aria-hidden="true"><div class="sh-win"><i></i><i></i><i></i></div><div class="sh-path"><span>Orders</span><span>#1001</span><span>Collect payment</span><span class="hl">Mark as paid</span></div></div>
 <div class="sh-st"><h4>Mark the order as paid</h4><p>Open the order, click Collect payment, then Mark as paid. Now fulfil it as usual.</p></div></li>
 </ol>
-<aside class="pr-says sect" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612011741" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Use an address just for your shop. Then every payment you see there is an order.</p></div></aside>
+<aside class="pr-says sect" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612012048" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Use an address just for your shop. Then every payment you see there is an order.</p></div></aside>
 </div></section>
 
 <section class="pr-sec soft" id="day-to-day" aria-labelledby="h-day"><div class="u-wrap">
 <div class="pr-head"><p class="u-eyebrow">Day to day</p><h2 id="h-day">How an order goes</h2></div>
 <div class="pr-feats">
-<article class="pr-row"><div class="pr-row-vis"><div class="pr-pair"><div class="pr-phone"><img src="../images/shots/shopify-order.webp?v=202612011741" alt="The order page on a phone: Pay Corner Coffee with Dogecoin, with boxes for the order total and the order number and a Continue button." width="780" height="1688" loading="lazy"></div><div class="pr-phone"><img src="../images/shots/shopify-pay.webp?v=202612011741" alt="The payment page on a phone: Order #1001 from Corner Coffee, $42.50, the amount in DOGE, a QR code and a wallet button." width="780" height="1688" loading="lazy"></div></div></div>
+<article class="pr-row"><div class="pr-row-vis"><div class="pr-pair"><div class="pr-phone"><img src="../images/shots/shopify-order.webp?v=202612012048" alt="The order page on a phone: Pay Corner Coffee with Dogecoin, with boxes for the order total and the order number and a Continue button." width="780" height="1688" loading="lazy"></div><div class="pr-phone"><img src="../images/shots/shopify-pay.webp?v=202612012048" alt="The payment page on a phone: Order #1001 from Corner Coffee, $42.50, the amount in DOGE, a QR code and a wallet button." width="780" height="1688" loading="lazy"></div></div></div>
 <div class="pr-row-text"><p class="u-eyebrow">Your customer</p><h3>What your customer sees</h3><p>They choose Dogecoin at checkout and place the order. The thank-you page and the order email take them to a payment page for that order.</p>
 <ul class="pr-ticks"><li>The order total in your currency, worked out in DOGE at the current price</li><li>The order number on the page, so the payment is easy to match</li><li>A QR code and a button that opens their wallet app</li></ul></div></article>
 <article class="pr-row"><div class="pr-row-vis"><ol class="sh-flow" aria-label="What you do">
@@ -297,12 +299,12 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612011741" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612012048" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Apps</h2>
-        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li><li><a href="../shopify/" aria-current="page">Shopify</a></li></ul>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li><li><a href="../shopify/" aria-current="page">Shopify</a></li><li><a href="../swap/">Everything to Doge</a></li><li><a href="../moon/">Moon Predictor</a></li></ul>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Developers</h2>
@@ -321,8 +323,8 @@
   </div>
 </footer>
 
-<script src="../site.js?v=202612011741" defer></script>
-<script src="shopify.js?v=202612011741" defer></script>
-<script src="../forms.js?v=202612011741" defer></script>
+<script src="../site.js?v=202612012048" defer></script>
+<script src="shopify.js?v=202612012048" defer></script>
+<script src="../forms.js?v=202612012048" defer></script>
 </body>
 </html>
