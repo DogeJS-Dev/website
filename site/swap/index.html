@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://changenow.io; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://content-api.changenow.io; font-src 'self'; connect-src 'self' https://api.changenow.io; frame-src https://changenow.io; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Everything to Doge: swap your coins into Dogecoin | DogeJS</title>
-<meta name="description" content="Swap the crypto you have into Dogecoin, right on the page, with the ChangeNOW swap widget. A joke about Doge as the world currency, with a real swap. DogeJS never holds your coins or sees your address.">
+<meta name="description" content="Swap the crypto you have into Dogecoin, right on the page: pick a coin, pick an amount, paste your Dogecoin address. The swap is run by ChangeNOW. DogeJS never holds your coins.">
 <meta name="theme-color" content="#FDC606">
 <meta property="og:title" content="Everything to Doge: swap your coins into Dogecoin | DogeJS">
-<meta property="og:description" content="Swap the crypto you have into Dogecoin, right on the page, with the ChangeNOW swap widget. A joke about Doge as the world currency, with a real swap. DogeJS never holds your coins or sees your address.">
+<meta property="og:description" content="Swap the crypto you have into Dogecoin, right on the page: pick a coin, pick an amount, paste your Dogecoin address. The swap is run by ChangeNOW. DogeJS never holds your coins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dogejs.com/swap/">
 <meta property="og:site_name" content="DogeJS">
@@ -19,27 +19,28 @@
 <meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Everything to Doge: swap your coins into Dogecoin | DogeJS">
-<meta name="twitter:description" content="Swap the crypto you have into Dogecoin, right on the page, with the ChangeNOW swap widget. A joke about Doge as the world currency, with a real swap. DogeJS never holds your coins or sees your address.">
+<meta name="twitter:description" content="Swap the crypto you have into Dogecoin, right on the page: pick a coin, pick an amount, paste your Dogecoin address. The swap is run by ChangeNOW. DogeJS never holds your coins.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://dogejs.com/swap/">
-<link rel="icon" href="../images/favicon.png?v=202612021026">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612021026">
+<link rel="icon" href="../images/favicon.png?v=202612021404">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612021404">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="stylesheet" href="../styles.css?v=202612021026">
-<link rel="stylesheet" href="../ui.css?v=202612021026">
-<link rel="stylesheet" href="../docs.css?v=202612021026">
-<link rel="stylesheet" href="../product.css?v=202612021026">
-<link rel="stylesheet" href="swap.css?v=202612021026">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a real swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The coins you send and the DOGE you get are real. Only the \"world currency\" part is a joke."}}, {"@type": "Question", "name": "Which coins can I swap?", "acceptedAnswer": {"@type": "Answer", "text": "Hundreds. The list is ChangeNOW's and you pick from it in the swap. Some coins or pairs may not be offered where you are."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Not with DogeJS. ChangeNOW's swap asks for the address that gets the DOGE. It may ask you to verify your identity, and for people in some countries that check comes first."}}, {"@type": "Question", "name": "Why does nothing load until I press Start?", "acceptedAnswer": {"@type": "Answer", "text": "So that just reading this page tells no one else anything. The swap comes from changenow.io, so it loads only when you ask for it."}}]}</script>
+<link rel="stylesheet" href="../styles.css?v=202612021404">
+<link rel="stylesheet" href="../ui.css?v=202612021404">
+<link rel="stylesheet" href="../docs.css?v=202612021404">
+<link rel="stylesheet" href="../product.css?v=202612021404">
+<link rel="stylesheet" href="../apps.css?v=202612021404">
+<link rel="stylesheet" href="swap.css?v=202612021404">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a real swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The coins you send and the DOGE you get are real. Only the \"world currency\" part is a joke."}}, {"@type": "Question", "name": "Which coins can I swap?", "acceptedAnswer": {"@type": "Answer", "text": "Hundreds: the list is ChangeNOW's, with the icons ChangeNOW provides. Some coins or pairs may not be offered where you are, and the page says so when ChangeNOW can't swap one."}}, {"@type": "Question", "name": "Can I get something other than DOGE?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. Everything to Doge, after all: the coin you get is always DOGE on the Dogecoin network, so there is nothing to get wrong."}}, {"@type": "Question", "name": "Why does the network matter?", "acceptedAnswer": {"@type": "Answer", "text": "Some coins, such as USDT, live on several networks. Send on exactly the network the swap shows (for example \"USDT on Tron (TRC-20)\"): coins sent on another network are lost."}}, {"@type": "Question", "name": "What is a memo or destination tag?", "acceptedAnswer": {"@type": "Answer", "text": "A few coins, such as XRP and XLM, share one deposit address between many people and tell them apart by a memo or tag. When the swap shows one, you must add it when you send, or the coins cannot be matched to your swap."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Not with DogeJS. ChangeNOW may ask you to verify your identity, and for people in some countries that check comes first."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "The swap shows an estimate before you send, often a few minutes to an hour. It depends on the coin you send and how busy the networks are."}}, {"@type": "Question", "name": "Which address do I paste?", "acceptedAnswer": {"@type": "Answer", "text": "Your own Dogecoin address. It starts with D. If you have none yet, the DogeJS Wallet makes one on your device. Paper savings? See Vault."}}, {"@type": "Question", "name": "Something went wrong with my swap", "acceptedAnswer": {"@type": "Answer", "text": "Contact ChangeNOW's support with your exchange id. The status on this page and the link to ChangeNOW's own status page show where your swap is."}}]}</script>
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612021026" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612021404" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -90,83 +91,113 @@
 
 <main id="top" class="ui sw">
 
-<section class="pr-hero sw-hero" aria-labelledby="h-top"><div class="u-wrap pr-hero-in"><div class="pr-hero-text">
+<section class="sw-world-stage" id="swap" aria-labelledby="h-top">
+<div class="sw-scene" id="sw-stage" data-scene="pick" aria-hidden="true">
+<canvas class="sw-bg" id="sw-bg"></canvas>
+<span class="sw-st-rays"></span>
+<img class="sw-peek k1" src="../images/doge-bust.png?v=202612021404" alt="" width="295" height="360" loading="lazy" decoding="async">
+<img class="sw-peek k2" src="../images/doge-glasses.png?v=202612021404" alt="" width="228" height="265" loading="lazy" decoding="async">
+<img class="sw-peek k3" src="../images/dog-point.webp?v=202612021404" alt="" width="527" height="482" loading="lazy" decoding="async">
+<img class="sw-peek k4" src="../images/doge-helper.webp?v=202612021404" alt="" width="320" height="320" loading="lazy" decoding="async">
+<span class="sw-st-doge"><img src="../images/doge.webp?v=202612021404" alt="" width="333" height="406"></span>
+<span class="sw-st-out"><i></i><i></i><i></i></span>
+<span class="sw-st-orbit"><span class="sw-st-in"><span class="sw-st-coin"><span class="sw-st-tk" id="sw-st-tk">?</span><img id="sw-st-img" alt="" width="96" height="96" referrerpolicy="no-referrer" hidden></span></span></span>
+<span class="sw-tag t1">such conversion</span>
+<span class="sw-tag t2">very one coin</span>
+<span class="sw-tag t3">all roads lead to Doge</span>
+<span class="sw-tag t4">wow</span>
+<span class="sw-st-say" id="sw-st-say">such choice</span>
+<span class="sw-st-amt" id="sw-st-amt" hidden></span>
+<img class="sw-st-cheer" src="../images/dog-cheer.webp?v=202612021404" alt="" width="644" height="543" loading="lazy" decoding="async">
+</div>
+<div class="u-wrap sw-stage-in">
+<div class="sw-space" aria-hidden="true"></div>
+<div class="sw-intro">
 <p class="u-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Everything to Doge</p>
 <p class="sw-kicker">much announcement</p>
 <h1 id="h-top">Everything to Doge</h1>
-<p class="pr-promise">All coins become one coin. Swap the crypto you have into Dogecoin, right on this page. Such conversion. Very real.</p>
-<div class="pr-cta"><a class="u-btn" href="#swap">Swap to Doge</a><a class="u-btn alt" href="#how">How it works</a></div>
-<p class="pr-note">The world currency part is a joke. The swap is real, run by the swap service ChangeNOW.</p>
+<p class="sw-promise">All coins become one coin. Swap the crypto you have into Dogecoin, right here.</p>
+<p class="sw-joke">The world currency part is a joke. The swap is real, run by ChangeNOW.</p>
 </div>
-<div class="pr-hero-vis"><div class="sw-scene" id="sw-scene" role="img" aria-label="A drawing: coins of many colours swirl into one big coin with Doge's face on it.">
-<span class="sw-rays"></span>
-<span class="sw-o o1"><span class="sw-c k1">BTC</span></span>
-<span class="sw-o o2"><span class="sw-c k2">ETH</span></span>
-<span class="sw-o o3"><span class="sw-c k3">SOL</span></span>
-<span class="sw-o o4"><span class="sw-c k4">LTC</span></span>
-<span class="sw-o o5"><span class="sw-c k5">XMR</span></span>
-<span class="sw-o o6"><span class="sw-c k6">ADA</span></span>
-<span class="sw-o o7"><span class="sw-c k7">TRX</span></span>
-<span class="sw-o o8"><span class="sw-c k8">XRP</span></span>
-<span class="sw-o o9"><span class="sw-c k1">BNB</span></span>
-<span class="sw-o o10"><span class="sw-c k2">USDT</span></span>
-<span class="sw-o o11"><span class="sw-c k3">DOT</span></span>
-<span class="sw-o o12"><span class="sw-c k4">XLM</span></span>
-<span class="sw-core"><img src="../images/doge.webp?v=202612021026" alt="" width="333" height="406"></span>
-<span class="sw-say s1">such conversion</span>
-<span class="sw-say s2">very one coin</span>
-<span class="sw-say s3">all roads lead to Doge</span>
-<span class="sw-say s4">wow</span>
-</div></div></div></section>
+<div class="sw-app" id="sw-app" data-step="coin">
+<div class="u-card sw-card" id="sw-card" hidden>
+<div class="fx-g-top"><div class="fx-g-bar" id="sw-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Step 1 of 4"><i id="sw-fill"></i></div><span class="fx-g-count" id="sw-count" aria-hidden="true">1 of 4</span></div>
+<div class="fx-g-doge sw-doge" id="sw-doge" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612021404" alt="" width="72" height="72"><p class="fx-g-say" id="sw-say">What are you turning into Doge?</p></div>
+<p class="ap-sr" id="sw-live" role="status" aria-live="polite"></p>
 
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021026" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Hear ye, hear ye! By order of me, all coins are now Doge. Well, only the ones you swap. Much democracy.</p><a class="pr-says-go" href="#swap">Start converting</a></div></aside></div>
+<div class="sw-step" id="sw-s-coin" role="group" aria-labelledby="sw-h-coin">
+<h3 class="sw-h ap-sr" id="sw-h-coin" tabindex="-1">What are you turning into Doge?</h3>
+<div class="fx-field sw-search"><label class="ap-sr" for="sw-q">Search coins</label><div class="fx-control" data-i="search"><input type="search" id="sw-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search: Bitcoin, USDT, Solana" aria-describedby="sw-q-n"></div><p class="u-help" id="sw-q-n" role="status"></p></div>
+<div class="sw-load" id="sw-coins-state" role="status"></div>
+<div id="sw-coins" hidden>
+<div id="sw-pop-wrap"><h4 class="sw-sub" id="sw-pop-h">Popular</h4><ul class="sw-tiles" id="sw-pop" aria-labelledby="sw-pop-h"></ul></div>
+<h4 class="sw-sub" id="sw-all-h">All coins</h4>
+<ul class="sw-list" id="sw-all" aria-labelledby="sw-all-h"></ul>
+<button type="button" class="u-btn alt sw-more" id="sw-more" hidden>Show all coins</button>
+</div>
+<p class="sw-pickmsg" id="sw-pickmsg" role="alert"></p>
+<p class="sw-fixed"><span class="sw-fixed-ic" aria-hidden="true"><img src="../images/doge.webp?v=202612021404" alt="" width="333" height="406"></span><span><b>You get: DOGE, on the Dogecoin network.</b> Everything here turns into Dogecoin. That part is fixed.</span></p>
+</div>
 
-<section class="pr-sec" id="swap" aria-labelledby="h-swap"><div class="u-wrap">
-<div class="pr-head"><p class="u-eyebrow">The swap</p><h2 id="h-swap">Turn your coins into Dogecoin</h2><p class="u-lead">Pick the coin you have, see how much DOGE you get, then paste your own Dogecoin address. ChangeNOW does the swap.</p></div>
-<div class="sw-swap">
-<div class="sw-stage" id="sw-stage">
-<div class="sw-prev" id="sw-prev">
-<div class="sw-prev-art">
-<span class="sw-pi"><span class="sw-pc any" aria-hidden="true"><b>?</b></span><span class="sw-pl">Any coin you have</span></span>
-<svg class="sw-prev-arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M4 12h52M46 4l10 8-10 8"/></svg><span class="sw-vh"> to </span>
-<span class="sw-pi"><span class="sw-pc doge" aria-hidden="true"><img src="../images/doge.webp?v=202612021026" alt="" width="333" height="406"></span><span class="sw-pl">Dogecoin (DOGE)</span></span>
+<div class="sw-step" id="sw-s-amount" role="group" aria-labelledby="sw-h-amount" hidden>
+<h3 class="sw-h ap-sr" id="sw-h-amount" tabindex="-1">How much are you swapping?</h3>
+<div class="sw-chosen" data-sw-chosen></div>
+<div class="fx-field sw-amt-f" data-fx-strict><label class="fx-lab" for="sw-amt"><span>Amount of <span data-sw-tk>coin</span> you send</span></label><div class="fx-control is-big sw-amtc"><span class="sw-amt-ic" id="sw-amt-ic"></span><input type="text" id="sw-amt" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="sw-amt-state sw-min"><span class="sw-unit" data-sw-tk aria-hidden="true">coin</span></div><p class="u-help ap-state" id="sw-amt-state" role="status" aria-live="polite"></p></div>
+<p class="sw-min" id="sw-min"></p>
+<div class="sw-est" id="sw-est"><p class="sw-est-l">You get about</p><p class="sw-est-n"><b id="sw-est-v" aria-live="polite">&mdash;</b> <span>DOGE</span></p><p class="sw-est-t" id="sw-est-t"></p></div>
+<p class="sw-warn" id="sw-est-warn" role="status" hidden></p>
+<p class="sw-fine">&ldquo;About&rdquo;, because the final amount depends on the rate when your deposit arrives.</p>
 </div>
-<button type="button" class="u-btn sw-go" id="sw-start" hidden>Start the swap</button>
-<p class="sw-go-note" id="sw-start-note" hidden>This opens the swap service ChangeNOW inside this page. Until you press it, nothing here loads from ChangeNOW.</p>
-<p class="sw-prev-cap">A picture by DogeJS. The real swap form appears here.</p>
+
+<div class="sw-step" id="sw-s-addr" role="group" aria-labelledby="sw-h-addr" hidden>
+<h3 class="sw-h ap-sr" id="sw-h-addr" tabindex="-1">Where should your Doge go?</h3>
+<div class="fx-field" data-fx-addr><label class="fx-lab" for="sw-to">Your Dogecoin address</label><div class="fx-control" data-i="wallet"><input type="text" id="sw-to" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Starts with D" maxlength="100" aria-describedby="sw-to-state"><span class="fx-tools"><button type="button" class="fx-tool" data-i="paste" data-fx-paste hidden aria-label="Paste the address from the clipboard" data-fx-paste-fail="This browser would not paste here. Press and hold in the box, then Paste."><span class="fx-tl">Paste</span></button><button type="button" class="fx-tool" data-i="scan" data-fx-scan hidden aria-label="Scan an address QR code with the camera" data-fx-scan-title="Point the camera at your address QR code" data-fx-scan-cancel="Cancel" data-fx-scan-none="That code is not a Dogecoin address." data-fx-scan-nocam="The camera could not be opened. Paste the address instead."><span class="fx-tl">Scan</span></button></span><span class="fx-mark" aria-hidden="true"></span></div><p class="u-help ap-state" id="sw-to-state" role="status" aria-live="polite"></p></div>
+<p class="sw-noaddr">No address yet? <a href="../wallet/">Get the DogeJS Wallet</a>. It makes one in a minute, on your own device.</p>
+<div class="fx-field sw-ref-f" data-fx-strict><label class="fx-lab" for="sw-ref"><span>Refund address for your <span data-sw-coinfull>coin</span></span> <span class="fx-opt">optional</span></label><div class="fx-control" data-i="wallet"><input type="text" id="sw-ref" class="fx-mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your own address for this coin" maxlength="200" aria-describedby="sw-ref-state"><span class="fx-tools"><button type="button" class="fx-tool" data-i="paste" data-fx-paste hidden aria-label="Paste the refund address from the clipboard" data-fx-paste-fail="This browser would not paste here. Press and hold in the box, then Paste."><span class="fx-tl">Paste</span></button></span><span class="fx-mark" aria-hidden="true"></span></div><p class="u-help ap-state" id="sw-ref-state" role="status" aria-live="polite"></p></div>
 </div>
-<div class="sw-live" id="sw-live" hidden>
+
+<div class="sw-step" id="sw-s-review" role="group" aria-labelledby="sw-h-review" hidden>
+<h3 class="sw-h ap-sr" id="sw-h-review" tabindex="-1">Check your swap</h3>
+<dl class="sw-review" id="sw-rev"></dl>
+<ul class="sw-sure">
+<li>Swaps cannot be undone. Check the coin, the network and your address.</li>
+<li>The rate can move a little until your deposit arrives, so the DOGE you get can differ from the estimate.</li>
+<li>ChangeNOW may ask you to prove who you are, and does not serve some countries.</li>
+</ul>
+<p class="sw-err" id="sw-create-err" role="alert" tabindex="-1" hidden></p>
+</div>
+
+<div class="sw-step sw-dep" id="sw-s-deposit" hidden><div id="sw-dep"></div></div>
+
+<div class="sw-step" id="sw-s-widget" role="group" aria-labelledby="sw-h-widget" hidden>
+<h3 class="sw-h sw-wh" id="sw-h-widget" tabindex="-1">Last step: ChangeNOW&rsquo;s form</h3>
+<p class="sw-w-note" id="sw-w-note"></p>
 <p class="sw-live-bar"><span>Swap by ChangeNOW</span><a href="https://changenow.io/exchange?from=btc&amp;to=doge" target="_blank" rel="noopener" data-sw-out>Open on changenow.io<span class="sw-vh"> (opens in a new tab)</span></a></p>
 <div class="sw-frame" id="sw-frame"></div>
 <p class="sw-status" id="sw-status" role="status"></p>
+<button type="button" class="ap-textbtn sw-w-back" id="sw-w-back">Back to my choices</button>
 </div>
-<p class="sw-terms">Swaps run under ChangeNOW's <a href="https://changenow.io/terms-of-use/changenow-terms" target="_blank" rel="noopener">terms of use<span class="sw-vh"> (opens in a new tab)</span></a> and <a href="https://changenow.io/privacy-policy" target="_blank" rel="noopener">privacy policy<span class="sw-vh"> (opens in a new tab)</span></a>. Rather go there? <a href="https://changenow.io/exchange?from=btc&amp;to=doge" target="_blank" rel="noopener" data-sw-out>Open the same swap on changenow.io<span class="sw-vh"> (opens in a new tab)</span></a>.</p>
+
+<div class="fx-g-nav sw-nav" id="sw-nav"><button type="button" class="u-btn alt fx-g-back" id="sw-back" hidden>Back</button><button type="button" class="u-btn fx-go fx-g-next" id="sw-next" disabled aria-disabled="true">Next</button></div>
+</div>
+<p class="sw-nojs" id="sw-nojs">This swap needs JavaScript. You can also <a href="https://changenow.io/exchange?from=btc&amp;to=doge" target="_blank" rel="noopener">swap on changenow.io<span class="sw-vh"> (opens in a new tab)</span></a>.</p>
+<p class="sw-terms">Swaps run under ChangeNOW's <a href="https://changenow.io/terms-of-use/changenow-terms" target="_blank" rel="noopener">terms of use<span class="sw-vh"> (opens in a new tab)</span></a> and <a href="https://changenow.io/privacy-policy" target="_blank" rel="noopener">privacy policy<span class="sw-vh"> (opens in a new tab)</span></a>. Rather go there? <a href="https://changenow.io/exchange?from=btc&amp;to=doge" target="_blank" rel="noopener" data-sw-out>Open the swap on changenow.io<span class="sw-vh"> (opens in a new tab)</span></a>.</p>
 <p class="sw-earn" data-sw-earn hidden>DogeJS may earn a small commission from ChangeNOW when you swap here. What you pay is the rate the swap shows you; DogeJS adds nothing on top.</p>
+<div class="sw-past" id="sw-past" hidden><h3 class="sw-past-h">Earlier swaps on this device (<span id="sw-past-n">0</span>)</h3><ul id="sw-past-l"></ul><button type="button" class="ap-textbtn" id="sw-past-forget">Forget them on this device</button></div>
 </div>
-<aside class="sw-side" aria-labelledby="h-check">
-<h3 id="h-check">Before you send</h3>
-<ul class="sw-checks">
-<li><span class="sw-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>You get: DOGE on the Dogecoin network</b>Not a DOGE token on another network.</span></li>
-<li><span class="sw-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Your own address, starting with D</b>Paste it into the swap. DogeJS never sees it.</span></li>
-<li><span class="sw-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Keep the exchange ID</b>The swap shows it. You need it if you ask ChangeNOW for help.</span></li>
-</ul>
-<div class="sw-need">
-<img src="../images/coin.svg?v=202612021026" alt="" width="40" height="40" loading="lazy">
-<p><b>Need a Dogecoin address?</b> <a href="../wallet/">Get the DogeJS Wallet</a>. It makes one in a minute, on your own device.</p>
 </div>
-</aside>
-</div>
-</div></section>
+<button type="button" class="sw-calm" id="sw-calm" aria-pressed="false" hidden><span class="sw-calm-i" aria-hidden="true"></span>Calm mode</button>
+</section>
 
 <section class="pr-sec soft" id="how" aria-labelledby="h-how"><div class="u-wrap">
 <div class="pr-head"><p class="u-eyebrow">How it works</p><h2 id="h-how">Three steps to the one true coin</h2></div>
 <ol class="pr-steps sw-steps">
 <li><div class="pr-step-vis sw-art t1" aria-hidden="true"><svg viewBox="0 0 120 80"><circle class="p" cx="26" cy="44" r="13"/><circle class="b" cx="60" cy="36" r="15"/><circle class="g" cx="94" cy="44" r="13"/><circle class="c d" cx="60" cy="36" r="21"/><text class="t" x="26" y="47.5">A</text><text class="t" x="60" y="40">B</text><text class="t" x="94" y="47.5">C</text><path class="w" d="M66 48v17l4.5-4.2 3.3 6.8 3.6-1.7-3.3-6.6h6.2z"/></svg></div>
-<h3>Pick a coin and an amount</h3><p>The swap shows how much DOGE you get for it.</p></li>
+<h3>Pick a coin and an amount</h3><p>See about how much DOGE you get, then paste your Dogecoin address.</p></li>
 <li><div class="pr-step-vis sw-art t2" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="d" d="M30 46q26-36 52-8"/><path d="M76 33l7 5-8 3"/><circle class="o" cx="24" cy="52" r="12"/><text class="t" x="24" y="56">E</text><path class="w" d="M80 40h28v30H80z"/><path class="k" d="M87 47h14v3H87z"/><path d="M86 58h16M86 63h10"/></svg></div>
-<h3>Send it to the address shown</h3><p>Send your coins to the address the swap service gives you.</p></li>
+<h3>Send it to the address shown</h3><p>ChangeNOW gives you a deposit address. Send exactly the amount shown, on the network shown.</p></li>
 <li><div class="pr-step-vis sw-art t3" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="w" d="M44 6h32a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z"/><path d="M54 12h12"/><use href="#sw-coin" x="47" y="26" width="26" height="26"/><path d="M50 60h20"/><path d="M90 18l4-4M94 30h6M88 8V3M30 18l-4-4M26 30h-6M32 8V3"/></svg></div>
-<h3>Dogecoin arrives</h3><p>The DOGE lands in your own wallet. Wow.</p></li>
+<h3>Dogecoin arrives</h3><p>Watch the swap here until the DOGE lands in your own wallet. Wow.</p></li>
 </ol>
 <svg class="sw-sprite" aria-hidden="true" focusable="false"><symbol id="sw-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6" fill="#FDC606" stroke="#2F220C" stroke-width="2"/><path d="M9.4 7.2h2.8a4.8 4.8 0 0 1 0 9.6H9.4zM7.6 12h4.6" fill="none" stroke="#2F220C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 </div></section>
@@ -176,10 +207,10 @@
 <div class="sw-world-in">
 <div class="sw-meter" id="sw-meter">
 <p class="sw-meter-lab" id="sw-meter-lab">Coins converted to the one true coin on this page today</p>
-<p class="sw-meter-val" aria-labelledby="sw-meter-lab"><output id="sw-meter-out" for="sw-more">wow</output></p>
+<p class="sw-meter-val" aria-labelledby="sw-meter-lab"><output id="sw-meter-out" for="sw-wow">wow</output></p>
 <div class="sw-meter-bar" aria-hidden="true"><span id="sw-meter-fill"></span></div>
 <p class="sw-meter-note">A joke counter. It counts in wows, made up by your own browser, and measures nothing real.</p>
-<div class="sw-meter-do"><button type="button" class="u-btn accent" id="sw-more">Add more wow</button><a class="u-btn alt" id="sw-share" href="https://x.com/intent/post?text=Everything%20to%20Doge.%20Such%20conversion%2C%20very%20one%20coin.%20wow&amp;url=https%3A%2F%2Fdogejs.com%2Fswap%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Share on X<span class="sw-vh"> (opens in a new tab)</span></a></div>
+<div class="sw-meter-do"><button type="button" class="u-btn accent" id="sw-wow">Add more wow</button><a class="u-btn alt" id="sw-share" href="https://x.com/intent/post?text=Everything%20to%20Doge.%20Such%20conversion%2C%20very%20one%20coin.%20wow&amp;url=https%3A%2F%2Fdogejs.com%2Fswap%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Share on X<span class="sw-vh"> (opens in a new tab)</span></a></div>
 </div>
 <ul class="sw-quotes">
 <li><b>All roads lead to Doge.</b><span>Ancient proverb, invented today</span></li>
@@ -188,73 +219,77 @@
 <li><b>Pay in Doge, smile in Doge.</b><span>The whole economic plan</span></li>
 </ul>
 </div>
-<aside class="pr-says r sw-says2" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021026" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Is Doge the world currency yet? Not yet. But on this page, yes. Much pretend. Very fun.</p></div></aside>
+<aside class="pr-says r sw-says2" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021404" alt="" width="56" height="56" loading="lazy" decoding="async"><div class="pr-says-b"><p>Is Doge the world currency yet? Not yet. But on this page, yes. Much pretend. Very fun.</p></div></aside>
 </div></section>
 
 <section class="pr-sec soft" id="good-to-know" aria-labelledby="h-good"><div class="u-wrap">
 <div class="pr-head"><p class="u-eyebrow">Honest notes</p><h2 id="h-good">Good to know</h2></div>
 <ul class="sw-notes">
-<li><h3>ChangeNOW does the swap</h3><p>The swap is carried out by ChangeNOW, an independent company, not by DogeJS. This page only shows ChangeNOW's public swap widget.</p></li>
-<li><h3>We never see your coins</h3><p>DogeJS never holds or sees your coins, your address or your swap. Before you press Start, this page loads nothing from ChangeNOW. After that, your browser talks to changenow.io under its <a href="https://changenow.io/privacy-policy" target="_blank" rel="noopener">privacy policy<span class="sw-vh"> (opens in a new tab)</span></a>.</p></li>
-<li><h3>Their rate, fees and limits</h3><p>The rate, fees, minimum amounts, checks and timing are ChangeNOW's, and the swap shows them before you send. With the standard rate, the DOGE you get can differ a little from the estimate.</p></li>
-<li><h3>Swaps cannot be undone</h3><p>Crypto payments are final, and so is a finished swap. Check the coin, the network and your address before you send.</p></li>
-<li><h3>Not in every country</h3><p>ChangeNOW's <a href="https://changenow.io/terms-of-use/changenow-terms" target="_blank" rel="noopener">terms<span class="sw-vh"> (opens in a new tab)</span></a> leave out some countries, such as the United Kingdom, India and Russia, and the United States except with a ChangeNOW Pro account. People in others, such as the EU, Canada and Australia, must pass an identity check first, and any swap can be stopped for one.</p></li>
-<li><h3>Help with a swap</h3><p>Ask <a href="https://changenow.io/contact" target="_blank" rel="noopener">ChangeNOW's support<span class="sw-vh"> (opens in a new tab)</span></a> at support@changenow.io and give them your exchange ID. DogeJS cannot see, change or refund a swap.</p></li>
+<li><h3>ChangeNOW does the swap</h3><p>The swap is carried out by ChangeNOW, an independent company, not by DogeJS. While a swap runs, ChangeNOW holds the coins. This page shows the deposit details and the status that ChangeNOW&rsquo;s own service gives it.</p></li>
+<li><h3>We never hold your coins</h3><p>DogeJS has no server in the middle: your browser talks to ChangeNOW directly, and DogeJS never holds your coins. Your swap&rsquo;s id and addresses are kept on this device only, so you can come back to it.</p></li>
+<li><h3>ChangeNOW sees your visit</h3><p>To show the coins, their icons, minimums and estimates, this page asks ChangeNOW (api.changenow.io and content-api.changenow.io) as soon as it opens, so ChangeNOW sees your IP address, under its <a href="https://changenow.io/privacy-policy" target="_blank" rel="noopener">privacy policy<span class="sw-vh"> (opens in a new tab)</span></a>. Nothing else on this page loads from other sites, and there is no tracking.</p></li>
+<li><h3>Their rate, fees and limits</h3><p>The rate, fees, minimum amounts, checks and timing are ChangeNOW&rsquo;s. Fees are already in the estimate. With this kind of swap the rate can move until your deposit arrives, so the DOGE you get can differ a little from the estimate.</p></li>
+<li><h3>Swaps cannot be undone</h3><p>Crypto payments are final, and so is a finished swap. Check the coin, the network, the memo (where there is one) and your address before you send.</p></li>
+<li><h3>Not in every country</h3><p>ChangeNOW&rsquo;s <a href="https://changenow.io/terms-of-use/changenow-terms" target="_blank" rel="noopener">terms<span class="sw-vh"> (opens in a new tab)</span></a> leave out some countries, such as the United Kingdom, India and Russia, and the United States except with a ChangeNOW Pro account. People in others, such as the EU, Canada and Australia, must pass an identity check first, and any swap can be stopped for one.</p></li>
+<li><h3>Help with a swap</h3><p>Keep your exchange id. Ask <a href="https://changenow.io/contact" target="_blank" rel="noopener">ChangeNOW&rsquo;s support<span class="sw-vh"> (opens in a new tab)</span></a> at support@changenow.io and give them that id. Support is theirs: DogeJS cannot see, change or refund a swap.</p></li>
 <li><h3>For fun, not advice</h3><p>The world currency talk on this page is a joke. Nothing here is financial advice, and prices can go down as well as up.</p></li>
-<li><h3>Names</h3><p>ChangeNOW is a trademark of its owner. DogeJS is an independent project, not affiliated with or endorsed by ChangeNOW, and only uses its public widget.<span data-sw-earn hidden> DogeJS may earn a small commission from ChangeNOW on swaps started here, paid by ChangeNOW out of the rate you see.</span></p></li>
+<li><h3>Names</h3><p>ChangeNOW is a trademark of its owner, and the coin icons are ChangeNOW&rsquo;s, loaded from its site. DogeJS is an independent project, not affiliated with or endorsed by ChangeNOW, and uses its public service.<span data-sw-earn hidden> DogeJS may earn a small commission from ChangeNOW on swaps started here, paid by ChangeNOW out of the rate you see.</span></p></li>
 </ul>
 </div></section>
 
 <section class="pr-sec" id="faq" aria-labelledby="h-faq"><div class="u-wrap"><div class="pr-head"><p class="u-eyebrow">Questions</p><h2 id="h-faq">Asked often</h2></div><div class="pr-faq">
 <details><summary>Is this a real swap?</summary><div><p>Yes. The coins you send and the DOGE you get are real. Only the "world currency" part is a joke.</p></div></details>
-<details><summary>Which coins can I swap?</summary><div><p>Hundreds. The list is ChangeNOW's and you pick from it in the swap. Some coins or pairs may not be offered where you are.</p></div></details>
-<details><summary>Can I get something other than DOGE?</summary><div><p>The swap lets you change the coin you get, but this page starts on Dogecoin. Everything to Doge, after all.</p></div></details>
-<details><summary>Do I need an account?</summary><div><p>Not with DogeJS. ChangeNOW's swap asks for the address that gets the DOGE. It may ask you to verify your identity, and for people in some countries that check comes first.</p></div></details>
-<details><summary>How long does it take?</summary><div><p>The swap shows an estimated time before you send. It depends on the coin you send and how busy the networks are.</p></div></details>
+<details><summary>Which coins can I swap?</summary><div><p>Hundreds: the list is ChangeNOW's, with the icons ChangeNOW provides. Some coins or pairs may not be offered where you are, and the page says so when ChangeNOW can't swap one.</p></div></details>
+<details><summary>Can I get something other than DOGE?</summary><div><p>Not here. Everything to Doge, after all: the coin you get is always DOGE on the Dogecoin network, so there is nothing to get wrong.</p></div></details>
+<details><summary>Why does the network matter?</summary><div><p>Some coins, such as USDT, live on several networks. Send on exactly the network the swap shows (for example "USDT on Tron (TRC-20)"): coins sent on another network are lost.</p></div></details>
+<details><summary>What is a memo or destination tag?</summary><div><p>A few coins, such as XRP and XLM, share one deposit address between many people and tell them apart by a memo or tag. When the swap shows one, you must add it when you send, or the coins cannot be matched to your swap.</p></div></details>
+<details><summary>Do I need an account?</summary><div><p>Not with DogeJS. ChangeNOW may ask you to verify your identity, and for people in some countries that check comes first.</p></div></details>
+<details><summary>How long does it take?</summary><div><p>The swap shows an estimate before you send, often a few minutes to an hour. It depends on the coin you send and how busy the networks are.</p></div></details>
 <details><summary>Which address do I paste?</summary><div><p>Your own Dogecoin address. It starts with D. If you have none yet, the <a href="../wallet/">DogeJS Wallet</a> makes one on your device. Paper savings? See <a href="../vault/">Vault</a>.</p></div></details>
-<details><summary>Why does nothing load until I press Start?</summary><div><p>So that just reading this page tells no one else anything. The swap comes from changenow.io, so it loads only when you ask for it.</p></div></details>
-<details><summary>Something went wrong with my swap</summary><div><p>Contact <a href="https://changenow.io/contact" target="_blank" rel="noopener">ChangeNOW's support<span class="sw-vh"> (opens in a new tab)</span></a> with your exchange ID. You can also check a swap's status with "Check tx status" in the swap.</p></div></details>
+<details><summary>Something went wrong with my swap</summary><div><p>Contact <a href="https://changenow.io/contact" target="_blank" rel="noopener">ChangeNOW&rsquo;s support<span class="sw-vh"> (opens in a new tab)</span></a> with your exchange id. The status on this page and the link to ChangeNOW&rsquo;s own status page show where your swap is.</p></div></details>
 </div></div></section>
 
 <section class="pr-band" aria-labelledby="h-band"><div class="u-wrap"><h2 id="h-band">Got your Doge? Such next step.</h2><p>Keep it in a wallet, save it on paper, or spend it in shops that take Dogecoin.</p><div class="pr-cta"><a class="u-btn accent" href="../wallet/">Get the Wallet</a><a class="u-btn alt" href="../vault/">Vault</a><a class="u-btn alt" href="../map/">Where to spend</a></div></div></section>
 
-<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>How this page is built</h2><p>A static page, ChangeNOW's public widget loaded on request, one config file and no API key.</p></div></div>
+<div class="y-devhead" id="docs"><div class="u-wrap"><p class="u-eyebrow">For developers</p><h2>How this page is built</h2><p>A static page and one config file. The browser talks to ChangeNOW&rsquo;s public API directly; there is no DogeJS server in the middle.</p></div></div>
 <div class="u-wrap u-doc">
-<nav class="u-docnav" aria-label="On this page"><a href="#d-embed">The embed</a><a href="#d-config">Config file</a><a href="#d-steps">Swap window</a><a href="#d-nokey">No API key</a><a href="#d-privacy">Requests</a></nav>
+<nav class="u-docnav" aria-label="On this page"><a href="#d-config">Config file</a><a href="#d-api">Requests</a><a href="#d-flow">The two paths</a><a href="#d-doge">Why Doge is fixed</a><a href="#d-safe">Checks</a></nav>
 <div class="u-prose">
-<section id="d-embed"><h2>The embed</h2>
-<p>When you press Start the swap, <code>swap.js</code> adds ChangeNOW's exchange widget as an iframe. Nothing from changenow.io is in the page before that.</p>
-<div class="u-code"><div class="bar"><span>The widget address this page uses</span></div><pre tabindex="0"><code>https://changenow.io/embeds/exchange-widget/v2/widget.html
-  ?from=btc&amp;to=doge&amp;amount=0.01&amp;lang=en-US&amp;locales=false
-  &amp;primaryColor=8A5A00&amp;backgroundColor=FFFFFF&amp;darkMode=false
-  &amp;logo=true&amp;FAQ=false&amp;horizontal=false&amp;link_id=</code></pre></div>
-<div class="u-tablewrap stack"><table><thead><tr><th>Parameter</th><th>Here</th><th>Meaning</th></tr></thead><tbody>
-<tr><td data-label="Parameter"><code>from</code></td><td data-label="Here"><code>btc</code></td><td data-label="Meaning">The coin you send, at the start. The visitor can change it.</td></tr>
-<tr><td data-label="Parameter"><code>to</code></td><td data-label="Here"><code>doge</code></td><td data-label="Meaning">The coin you get. <code>doge</code> is Dogecoin on its own network (the widget reports network <code>doge</code>). The visitor can still change it.</td></tr>
-<tr><td data-label="Parameter"><code>amount</code></td><td data-label="Here"><code>0.01</code></td><td data-label="Meaning">The starting amount of the coin you send.</td></tr>
-<tr><td data-label="Parameter"><code>primaryColor</code>, <code>backgroundColor</code>, <code>darkMode</code></td><td data-label="Here"><code>8A5A00</code>, <code>FFFFFF</code>, <code>false</code></td><td data-label="Meaning">Colours, hex without #. A dark gold keeps the white button text readable.</td></tr>
-<tr><td data-label="Parameter"><code>logo</code>, <code>FAQ</code>, <code>locales</code>, <code>horizontal</code>, <code>lang</code></td><td data-label="Here"><code>true</code>, <code>false</code>, <code>false</code>, <code>false</code>, <code>en-US</code></td><td data-label="Meaning">ChangeNOW's logo shown; no FAQ, no language menu; the upright layout; English.</td></tr>
-<tr><td data-label="Parameter"><code>link_id</code></td><td data-label="Here">from <code>config.js</code></td><td data-label="Meaning">The partner link id, empty unless set.</td></tr>
-</tbody></table></div>
-<p>The iframe has <code>sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"</code>, the least the widget works with (tested: without <code>allow-same-origin</code> it cannot load its coin list), plus a title and <code>referrerpolicy="strict-origin-when-cross-origin"</code>.</p>
-</section>
 <section id="d-config"><h2>The config file</h2>
-<p><code>/swap/config.js</code> holds one setting, <code>linkId</code>, empty by default. With it empty the swap works as normal. With a valid id (letters, digits, <code>-</code> and <code>_</code>), it is sent as <code>link_id</code> to the widget, the swap window and the changenow.io link, and the page shows the lines marked <code>data-sw-earn</code>.</p>
+<p><code>/swap/config.js</code> holds two settings, both empty by default:</p>
 <div class="u-code"><div class="bar"><span>config.js</span></div><pre tabindex="0"><code>window.DOGEJS_SWAP_CONFIG = {
-  linkId: ''
+  linkId: '',
+  apiKey: ''
 };</code></pre></div>
-</section>
-<section id="d-steps"><h2>The swap window</h2>
-<p>When the visitor presses Exchange in the widget, the widget asks the page to open ChangeNOW's full-screen swap window (<code>stepper.html</code>). ChangeNOW's own snippet does this with <code>stepper-connector.js</code>. This page does the same job in <code>swap.js</code> instead, so that no script from another site runs in our page, and it only listens to messages that come from the widget's own frame on <code>https://changenow.io</code>. It passes the same fields, adds a Close button of its own, and closes when the swap window says so.</p>
-</section>
-<section id="d-nokey"><h2>Why there is no API key</h2>
-<p>ChangeNOW's exchange API needs a key, and a key in a public web page is no longer a secret. The widget needs no key and no server: rates, addresses and swaps all happen between the visitor's browser and ChangeNOW. DogeJS stays a set of static files that never touches money.</p>
-</section>
-<section id="d-privacy"><h2>Requests</h2>
 <ul>
-<li>Before Start: only this site. The page has a content security policy that allows frames from <code>https://changenow.io</code> only and nothing else from other sites.</li>
-<li>After Start: the widget page comes from changenow.io; it then loads its own data from api.changenow.io and content-api.changenow.io, and its own analytics. Those are ChangeNOW's choice, under its privacy policy.</li>
-<li>If the frame is blocked, the page says so and offers the same swap on changenow.io in a new tab.</li>
+<li><code>apiKey</code>: the partner API key from ChangeNOW&rsquo;s Partner Dashboard (Profile settings). With it, the page creates the swap itself and shows its own deposit screen and live status. Without it, or when ChangeNOW refuses the key, rate-limits it (HTTP 429) or cannot be reached, the last step uses ChangeNOW&rsquo;s widget instead, filled in with the visitor&rsquo;s choices. The key is public in the page; ChangeNOW&rsquo;s documentation says to ask for a separate private key in that case, so that the list of the key&rsquo;s transactions stays private.</li>
+<li><code>linkId</code>: the partner link id for the widget path and the changenow.io links (letters, digits, <code>-</code> and <code>_</code>).</li>
+</ul>
+</section>
+<section id="d-api"><h2>Requests</h2>
+<p>Only to ChangeNOW, from the visitor&rsquo;s browser. The content security policy allows exactly these hosts: <code>connect-src https://api.changenow.io</code>, <code>img-src https://content-api.changenow.io</code> (coin icons), <code>frame-src https://changenow.io</code> (the widget path).</p>
+<div class="u-tablewrap stack"><table><thead><tr><th>When</th><th>Request</th><th>Key</th></tr></thead><tbody>
+<tr><td data-label="When">On load</td><td data-label="Request"><code>GET /v2/exchange/currencies?active=true&amp;flow=standard</code></td><td data-label="Key">no</td></tr>
+<tr><td data-label="When">A coin is picked</td><td data-label="Request"><code>GET /v2/exchange/range</code> (minimum and maximum); without a key, or if the key is refused or rate-limited: <code>GET /v2/exchange/min-amount</code></td><td data-label="Key">yes / no</td></tr>
+<tr><td data-label="When">An amount is typed (after a pause)</td><td data-label="Request"><code>GET /v2/exchange/estimated-amount</code> (standard flow); without a usable key: <code>GET /v1/exchange-amount/{amount}/{from}_doge</code></td><td data-label="Key">yes / no</td></tr>
+<tr><td data-label="When">An address is typed</td><td data-label="Request"><code>GET /v2/validate/address?currency={network}&amp;address</code></td><td data-label="Key">no</td></tr>
+<tr><td data-label="When">&ldquo;Make it Doge&rdquo;, with a key</td><td data-label="Request"><code>POST /v2/exchange</code> (standard flow, <code>toCurrency=doge</code>, <code>toNetwork=doge</code>)</td><td data-label="Key">yes</td></tr>
+<tr><td data-label="When">While a swap runs, with a key</td><td data-label="Request"><code>GET /v2/exchange/by-id?id</code> every 10 s (30 s after half an hour, paused while the tab is hidden, stopped at a final status)</td><td data-label="Key">yes</td></tr>
+<tr><td data-label="When">&ldquo;Make it Doge&rdquo;, without a key</td><td data-label="Request">ChangeNOW&rsquo;s widget in a frame, prefilled: <code>from</code>, <code>fromNetwork</code>, <code>to=doge</code>, <code>toNetwork=doge</code>, <code>amount</code>, <code>address</code>, <code>link_id</code></td><td data-label="Key">no</td></tr>
+</tbody></table></div>
+<p>Icons are the <code>image</code> URLs from the currencies answer, loaded from content-api.changenow.io; none are copied into this site. If one does not load, the page shows a plain coin with the ticker.</p>
+</section>
+<section id="d-flow"><h2>The two paths</h2>
+<p>With a key, the page shows the amount, the deposit address (with a QR code) and, for coins that need one, the memo or destination tag with a tick box the visitor must check first. The swap&rsquo;s id and public details are kept in <code>localStorage</code> (<code>dogejs.swap.current</code>) so a reload or a later visit picks it up; the key itself is never stored. The stage&rsquo;s Calm mode choice is kept as <code>dogejs.swap.calm</code>. Without a key, or if ChangeNOW refuses it, the widget takes the last step. It is ChangeNOW&rsquo;s own form, so there the visitor could still change the coins; the page fills it in and asks them to check it says DOGE. When the widget opens its full-screen swap window, <code>swap.js</code> does the job of ChangeNOW&rsquo;s <code>stepper-connector.js</code>, accepting messages only from the widget&rsquo;s own frames on <code>https://changenow.io</code>.</p>
+</section>
+<section id="d-doge"><h2>Why Doge is fixed</h2>
+<p>Everything goes into one coin, so the visitor only picks what they send. Fixing the coin they get also fixes its network: <code>doge</code> on the <code>doge</code> network is Dogecoin itself, not a DOGE token on another chain, and the address check below only accepts Dogecoin main-network addresses.</p>
+</section>
+<section id="d-safe"><h2>Checks</h2>
+<ul>
+<li>The Dogecoin address is checked on the page with DogeJS&rsquo;s own library (base58check, main network) and then with ChangeNOW&rsquo;s validation endpoint.</li>
+<li>Every API answer is checked before use. The page refuses to show a deposit address if ChangeNOW&rsquo;s answer names another payout address, another coin or network, or lacks a memo the coin needs.</li>
+<li>Addresses and memos are shown in full, in a fixed-width font, as text. The groups of four are separate boxes with nothing between them, so a copy is exactly the original.</li>
 </ul>
 </section>
 </div>
@@ -274,7 +309,7 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612021026" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612021404" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -298,8 +333,8 @@
   </div>
 </footer>
 
-<script src="../site.js?v=202612021026" defer></script>
-<script src="config.js?v=202612021026" defer></script>
-<script src="swap.js?v=202612021026" defer></script>
+<script src="../site.js?v=202612021404" defer></script>
+<script src="config.js?v=202612021404" defer></script>
+<script src="swap.js?v=202612021404" defer></script>
 </body>
 </html>
