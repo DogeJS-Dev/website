@@ -1,4 +1,4 @@
-import { HELPERS, HELPER_DEFAULTS } from './helpers.js?v=202612021445';
+import { HELPERS, HELPER_DEFAULTS } from './helpers.js?v=202612021611';
 // Doge Moon: settings kept on this device, the shareable link (#...), drawings and alerts. Storage that is full,
 // blocked or broken never stops the page: everything falls back to memory for this visit.
 
