@@ -1,9 +1,9 @@
 // Example stage for /node/. Three tabs. The first two run the real verification code of @dogejs/node
 // (bundled in ../lib/node-verify.js) on real Dogecoin mainnet block headers. The third is a simulated sync.
-import { merkleBranch, checkMerkleBranch, hashPair, hexToHash, hashToHex } from '../lib/node-verify.js?v=202612021404';
-import { BLOCKS } from './node-data.js?v=202612021404';
-import { verifyRaw } from './node-verify-run.js?v=202612021404';
-import { $, h, clear, kv, setCode, initTabs, fmtInt, short, colorStaticCode, modal, verdict, card, copyButton, toHex } from './d2-kit.js?v=202612021404';
+import { merkleBranch, checkMerkleBranch, hashPair, hexToHash, hashToHex } from '../lib/node-verify.js?v=202612021445';
+import { BLOCKS } from './node-data.js?v=202612021445';
+import { verifyRaw } from './node-verify-run.js?v=202612021445';
+import { $, h, clear, kv, setCode, initTabs, fmtInt, short, colorStaticCode, modal, verdict, card, copyButton, toHex } from './d2-kit.js?v=202612021445';
 
 const doneBtn = (m) => { const b = h('button', { type: 'button', class: 'u-btn sm accent', text: 'Done' }); b.addEventListener('click', m.close); return b; };
 

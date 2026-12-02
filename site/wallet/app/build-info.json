@@ -1,7 +1,7 @@
 {
   "name": "@dogejs/wallet",
-  "version": "0.15.1",
-  "buildHash": "bc0f59462178b6a6094ac3cf09de2e7d97d5a4894bcf5da990d027662feedbaf",
+  "version": "0.15.2",
+  "buildHash": "90328f194220e34f591087845b8a9a8370fb958e69c91597c47015dc335faf7f",
   "buildHashRule": "SHA-256 of the sorted lines \"<sha256>  <path>\\n\" (sha256sum format) for every file listed in \"files\". sw.js, SHA256SUMS and build-info.json are not included; sw.js embeds buildHash.",
   "verify": "cd wallet/app && sha256sum -c SHA256SUMS   (then compare buildHash with the value published in the DogeJS repository)",
   "files": {
@@ -9,13 +9,13 @@
       "bytes": 17003,
       "sha256": "1d382e944912e92d5e89181ad44fb7306700de36f3c48ce7123f4ca24a0c5482"
     },
-    "app-8589d7aeb1e1.js": {
-      "bytes": 728817,
-      "sha256": "8589d7aeb1e16f24210a66a7f1a45cb4788c2a1561521928d19ea6837dadda84"
+    "app-76d203daf06a.css": {
+      "bytes": 61571,
+      "sha256": "76d203daf06a806201b322b0127caac0a6594cdba0b06c72536381c78e793db5"
     },
-    "app-cb97b36b022f.css": {
-      "bytes": 61612,
-      "sha256": "cb97b36b022f4c34bbc1a2b7979f104fe8116c84b4b5584770fdbf79ff2e4880"
+    "app-ab8e3150acee.js": {
+      "bytes": 728817,
+      "sha256": "ab8e3150aceefc50a0d5f420f77f6f6ba5b44d2e9b34502dea67564bf982b890"
     },
     "icons/coin-128.png": {
       "bytes": 19428,
@@ -51,7 +51,7 @@
     },
     "index.html": {
       "bytes": 4039,
-      "sha256": "5316e369f487697b9d7bf6020123caa4f7758e0ee377a94bb777be3dc69d8ff5"
+      "sha256": "25db72b750a0829e6bb2b814ee5ef13bbb40f2fb1dd0416bfbc35d1890b683ff"
     },
     "locales/ar-b33ab461d915.json": {
       "bytes": 161002,
@@ -112,11 +112,11 @@
   },
   "sw.js": {
     "bytes": 9901,
-    "sha256": "6c3a1627e204954c0d4d0513b522027f520f83f134a55ba4e1e22fa3314651be"
+    "sha256": "66e71c97e1e9074df2d710580369159d76e2e4237d297eb1e672571fb0e033a0"
   },
   "subresourceIntegrity": {
-    "app-8589d7aeb1e1.js": "sha384-qwgQUJlHM1W60h6Bqdx8onwdVMtUDIzPebuXQtuYFyx84x4IptCq9FtienWMYisH",
-    "app-cb97b36b022f.css": "sha384-yU5cRAZl/SEWAnA1606bXdUgWwRlZd9+9YEkIg/w7Ksg8OF/QilmzUr8MxKZfeIM"
+    "app-ab8e3150acee.js": "sha384-u6KadHaRbf/2GI9fYOD4iM8UZsfXQq+/NkiV4DQLU0+g9OhmFsFAXE80ZWW1ri7O",
+    "app-76d203daf06a.css": "sha384-0tpx01fDOiHC6YFChg25nx3cHBlw8TmRxvsGudf22nExBwyV21DIbHPXbKGE0NTb"
   },
   "verifyWorker": {
     "path": "verify-worker-bc4ef4794f39.js",

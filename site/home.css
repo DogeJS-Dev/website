@@ -253,3 +253,23 @@
 .ui .hm-moon-fine{margin:18px auto 0;text-align:center;color:#7C869A;font-size:13px}
 @media(max-width:760px){.ui .hm-moon{padding:64px 0 56px}.ui .hm-moon-shot{border-radius:12px}.ui .hm-moon-ticks{flex-direction:column;align-items:center}}
 @media(prefers-reduced-motion:reduce){.ui .hm-moon-btn{transition:none}}
+
+/* Home: Everything to Doge feature (bright, like the swap page's stage) */
+.ui .hm-swap{background:radial-gradient(120% 140% at 20% 50%,#FFE27A 0%,#FDC606 55%,#F3B800 100%);color:#2F220C;padding:88px 0;overflow:hidden}
+.ui .hm-swap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.ui .hm-swap-tag{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:8px;background:#2F220C;color:#FDC606;font:700 13px/1.2 ui-monospace,Menlo,monospace;transform:rotate(-2deg)}
+.ui .hm-swap h2{margin:0 0 14px;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.04em}
+.ui .hm-swap-lead{margin:0 0 20px;font-size:clamp(17px,1.5vw,20px);line-height:1.45;font-weight:600;max-width:34ch}
+.ui .hm-swap-ticks{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:10px;font-size:16px;font-weight:600}
+.ui .hm-swap-ticks li{display:flex;align-items:center;gap:10px}
+.ui .hm-swap-ticks li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:#2F220C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' fill='none' stroke='%23FDC606' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ui .hm-swap-cta{margin:0}
+.ui .hm-swap-btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#2F220C;color:#FFFBEF;font:800 18px/1 var(--body);text-decoration:none;box-shadow:0 6px 0 rgba(47,34,12,.35);transition:transform .12s,box-shadow .12s}
+.ui .hm-swap-btn:hover{transform:translateY(2px) rotate(-1deg);box-shadow:0 4px 0 rgba(47,34,12,.35)}
+.ui .hm-swap-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ui .hm-swap-shot{display:block;border:3px solid #2F220C;border-radius:20px;overflow:hidden;box-shadow:10px 10px 0 #2F220C;transform:rotate(1deg);transition:transform .15s}
+.ui .hm-swap-shot:hover{transform:rotate(0)}
+.ui .hm-swap-shot img{display:block;width:100%;height:auto}
+.ui .hm-swap-shot:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:900px){.ui .hm-swap{padding:64px 0}.ui .hm-swap-grid{grid-template-columns:1fr;gap:32px}.ui .hm-swap-shot{box-shadow:6px 6px 0 #2F220C;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.ui .hm-swap-btn,.ui .hm-swap-shot{transition:none}.ui .hm-swap-shot{transform:none}}
