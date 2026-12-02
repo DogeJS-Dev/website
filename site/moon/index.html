@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Doge Moon Predictor: a live Dogecoin chart, with jokes | DogeJS</title>
-<meta name="description" content="A full-screen Dogecoin chart with real exchange candles, network stats and dated events, plus a clearly labelled Moon Predictor joke. Not financial advice.">
-<meta name="theme-color" content="#0E1116">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://data-api.binance.vision https://api.exchange.coinbase.com https://api.coingecko.com https://api.blockchair.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta property="og:title" content="Doge Moon Predictor | DogeJS">
-<meta property="og:description" content="A full-screen Dogecoin chart with real exchange candles, network stats and dated events, plus a clearly labelled Moon Predictor joke.">
+<title>Dogecoin price: live chart, order book and study tools | Doge Moon | DogeJS</title>
+<meta name="description" content="Watch the Dogecoin price live: candles from 1 minute to all history, order book and trades, plain-words study panels, returns, cycles, on-chain numbers and dated events. Free, no sign-up. Not financial advice.">
+<meta name="theme-color" content="#0B0F14">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://data-api.binance.vision wss://data-stream.binance.vision https://api.exchange.coinbase.com https://api.coingecko.com https://api.blockchair.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta property="og:title" content="Doge Moon: the Dogecoin price, live | DogeJS">
+<meta property="og:description" content="A dark, full-screen Dogecoin price terminal: live candles, order book, trades, plain-words study panels, returns, cycles and on-chain numbers. Jokes clearly labelled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dogejs.com/moon/">
 <meta property="og:site_name" content="DogeJS">
@@ -18,32 +19,32 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Doge Moon Predictor | DogeJS">
-<meta name="twitter:description" content="A full-screen Dogecoin chart with real exchange candles, network stats and dated events, plus a clearly labelled Moon Predictor joke.">
+<meta name="twitter:title" content="Doge Moon: the Dogecoin price, live | DogeJS">
+<meta name="twitter:description" content="A dark, full-screen Dogecoin price terminal: live candles, order book, trades, plain-words study panels, returns, cycles and on-chain numbers. Jokes clearly labelled.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://dogejs.com/moon/">
-<link rel="icon" href="../images/favicon.png?v=202612012048">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612012048">
+<link rel="icon" href="../images/favicon.png?v=202612020003">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612020003">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612012048">
-<link rel="stylesheet" href="../ui.css?v=202612012048">
-<link rel="stylesheet" href="../product.css?v=202612012048">
-<link rel="stylesheet" href="moon.css?v=202612012048">
-<link rel="modulepreload" href="chart.js?v=202612012048">
-<link rel="modulepreload" href="data.js?v=202612012048">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Doge Moon Predictor","url":"https://dogejs.com/moon/","description":"A full-screen Dogecoin chart with real exchange candles, network stats and dated events, plus a clearly labelled Moon Predictor joke.","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","softwareVersion":"0.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a price prediction?","acceptedAnswer":{"@type":"Answer","text":"No. The chart shows what already happened, from exchange data. The Moon Predictor is a joke about the real Moon and predicts nothing about Dogecoin. Nothing here is financial advice."}},{"@type":"Question","name":"Where does the price come from?","acceptedAnswer":{"@type":"Answer","text":"From Binance (DOGE/USDT) in your own browser. If Binance does not answer, from Coinbase Exchange (DOGE/USD), and as a last resort from CoinGecko. The source and the time of the last update are always shown under the chart."}},{"@type":"Question","name":"Why does the chart start in July 2019?","acceptedAnswer":{"@type":"Answer","text":"That is when Binance listed DOGE, and Binance is the longest history we can show under terms that allow it. We found no 2013 to 2019 daily price file we are allowed to publish, so earlier events are listed under the chart instead."}}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202612020003">
+<link rel="stylesheet" href="moon.css?v=202612020003">
+<link rel="preload" as="image" href="../images/logo-light.png?v=202612020003">
+<link rel="modulepreload" href="chart.js?v=202612020003">
+<link rel="modulepreload" href="data.js?v=202612020003">
+<link rel="modulepreload" href="study.js?v=202612020003">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Doge Moon","url":"https://dogejs.com/moon/","description":"A dark, full-screen Dogecoin price terminal: live candles, order book, trades, plain-words study panels, returns, cycles and on-chain numbers. Jokes clearly labelled. Not financial advice.","applicationCategory":"FinanceApplication","operatingSystem":"Any modern web browser","softwareVersion":"0.2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this a price prediction?","acceptedAnswer":{"@type":"Answer","text":"No. Everything on the chart and in the panels describes what already happened, from exchange and chain data. Moon mode and the Moon Predictor are jokes, labelled as jokes. Nothing here is financial advice."}},{"@type":"Question","name":"Where does the price come from?","acceptedAnswer":{"@type":"Answer","text":"From Binance's public market data (DOGE/USDT, DOGE/BTC, DOGE/EUR) straight to your browser. DOGE/USD comes from Coinbase Exchange. If those do not answer, CoinGecko is the last resort. The source is always named under the chart."}},{"@type":"Question","name":"Why does the chart start in July 2019?","acceptedAnswer":{"@type":"Answer","text":"That is when Binance listed DOGE/USDT, the longest history we can show under terms that allow it."}}]}</script>
 </head>
-<body>
+<body class="moon-dark">
 
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612012048" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612020003" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -63,7 +64,7 @@
                 <li><a href="../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
                 <li><a href="../shopify/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
                 <li><a href="../swap/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="nav-txt"><span class="nav-t">Everything to Doge</span><span class="nav-d">Swap other coins into Dogecoin</span></span></a></li>
-                <li><a href="../moon/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span class="nav-txt"><span class="nav-t">Moon Predictor</span><span class="nav-d">A real Dogecoin chart, with jokes</span></span></a></li>
+                <li><a href="../moon/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span class="nav-txt"><span class="nav-t">Doge Moon</span><span class="nav-d">Live Dogecoin price, chart and study tools</span></span></a></li>
               </ul>
             </div>
           </details>
@@ -92,204 +93,531 @@
   </div>
 </header>
 
-<main id="top" class="ui mn-page">
+<main id="top" class="mn-page">
+<h1 class="mn-vh">Dogecoin price: live chart, order book and study tools</h1>
 
-<section class="mn-intro" aria-labelledby="mn-h1"><div class="mn-intro-in">
-<p class="u-crumbs mn-crumbs"><a href="../">DogeJS</a> / <a href="../#apps">All apps</a> / Moon Predictor</p>
-<h1 id="mn-h1">Doge Moon Predictor</h1>
-<p class="mn-lede">A real Dogecoin chart from exchange and network data, with a few <span class="mn-jk">jokes</span> on top. The chart is serious. The jokes are labelled, and one switch hides them.</p>
-</div></section>
-
-<section class="mn-app" id="mn-app" data-theme="dark" aria-label="Dogecoin chart" data-sources="binance coinbase coingecko">
-  <div class="mn-bar">
-    <div class="mn-sym" aria-live="off">
-      <span class="mn-coin" aria-hidden="true"></span>
-      <span class="mn-pair" id="mn-pair">DOGE</span>
-      <span class="mn-last" id="mn-last">&ndash;</span>
-      <span class="mn-chg" id="mn-chg"></span>
+<section class="mn-term" id="mn-app" aria-label="Dogecoin price terminal">
+  <div class="mn-top">
+    <div class="mn-pairbox">
+      <img class="mn-coin" src="../images/coin.png?v=202612020003" alt="" width="36" height="36">
+      <label class="mn-vh" for="mn-pair">Pair</label>
+      <select id="mn-pair" class="mn-pairsel">
+        <option value="DOGE/USDT">DOGE/USDT</option>
+        <option value="DOGE/USD">DOGE/USD</option>
+        <option value="DOGE/BTC">DOGE/BTC</option>
+        <option value="DOGE/EUR">DOGE/EUR</option>
+      </select>
     </div>
-    <div class="mn-tf" role="group" aria-label="Time frame">
-      <button type="button" data-view="1h" aria-pressed="false">1h</button><button type="button" data-view="4h" aria-pressed="false">4h</button><button type="button" data-view="1d" aria-pressed="true">1D</button><button type="button" data-view="1w" aria-pressed="false">1W</button><button type="button" data-view="all" aria-pressed="false">All</button>
-    </div>
-    <div class="mn-tools">
-      <details class="mn-menu" id="mn-ind">
-        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><span>Indicators</span></summary>
-        <div class="mn-pop-menu" role="group" aria-label="Indicators">
-          <label><input type="checkbox" data-opt="ma20" checked> <i class="sw ma20"></i>MA 20</label>
-          <label><input type="checkbox" data-opt="ma50" checked> <i class="sw ma50"></i>MA 50</label>
-          <label><input type="checkbox" data-opt="ma200"> <i class="sw ma200"></i>MA 200</label>
-          <label><input type="checkbox" data-opt="volume" checked> Volume</label>
-          <label><input type="checkbox" data-opt="rsi"> RSI (14)</label>
-          <label><input type="checkbox" data-opt="dd"> Drawdown from peak</label>
-          <label><input type="checkbox" data-opt="pins" checked> Event pins</label>
+    <p class="mn-px" aria-live="off"><span class="mn-price" id="mn-price">&ndash;</span><span class="mn-pxsub"><span class="mn-chg" id="mn-chg"></span><span class="mn-livedot" id="mn-livedot" title="Live trades stream"></span></span></p>
+    <dl class="mn-tstats">
+      <div><dt>24h high</dt><dd id="tb-high">&ndash;</dd></div>
+      <div><dt>24h low</dt><dd id="tb-low">&ndash;</dd></div>
+      <div><dt>24h volume</dt><dd id="tb-vol">&ndash;</dd></div>
+      <div><dt>Market cap <span class="mn-est">estimate</span></dt><dd id="tb-cap">&ndash;</dd></div>
+    </dl>
+    <div class="mn-topact">
+      <div class="mn-seg" role="group" aria-label="Charts on screen">
+        <button type="button" data-layout="1" aria-pressed="true" title="One chart"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/></svg><span class="mn-vh">1 chart</span></button><button type="button" data-layout="2" aria-pressed="false" title="Two charts"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="6.5" height="13" rx="1.5"/><rect x="11" y="3.5" width="6.5" height="13" rx="1.5"/></svg><span class="mn-vh">2 charts</span></button><button type="button" data-layout="4" aria-pressed="false" title="Four charts"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="6.5" height="6.5" rx="1.2"/><rect x="11" y="3" width="6.5" height="6.5" rx="1.2"/><rect x="2.5" y="10.5" width="6.5" height="6.5" rx="1.2"/><rect x="11" y="10.5" width="6.5" height="6.5" rx="1.2"/></svg><span class="mn-vh">4 charts</span></button>
+      </div>
+      <details class="mn-menu right" id="mn-panels">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg><span>Panels</span></summary>
+        <div class="mn-pop-menu" role="group" aria-label="Show or hide panels">
+          <label><input type="checkbox" data-panel-opt="watch"> Watchlist</label>
+          <label><input type="checkbox" data-panel-opt="info"> About Dogecoin</label>
+          <label><input type="checkbox" data-panel-opt="helper"> Doge helper</label>
+          <label><input type="checkbox" data-panel-opt="study"> Study panels</label>
+          <label><input type="checkbox" data-panel-opt="book"> Order book and depth</label>
+          <label><input type="checkbox" data-panel-opt="sizes"> Price by trade size</label>
+          <label><input type="checkbox" data-panel-opt="tape"> Live trades</label>
+          <label><input type="checkbox" data-panel-opt="get"> Get Dogecoin</label>
+          <label><input type="checkbox" data-panel-opt="views"> Other views</label>
+          <label><input type="checkbox" data-panel-opt="fun"> Fun corner</label>
+          <p class="mn-menu-note">Remembered on this device.</p>
         </div>
       </details>
-      <button type="button" class="mn-btn" id="mn-log" aria-pressed="false" title="Logarithmic price scale">Log</button>
+      <button type="button" class="mn-moonbtn" id="mn-moon" aria-pressed="false" data-joke><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>Moon</span></button>
       <button type="button" class="mn-switch" id="mn-serious" role="switch" aria-checked="false"><span class="mn-knob" aria-hidden="true"></span>Serious mode</button>
       <details class="mn-menu right" id="mn-more">
-        <summary aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="mn-more-t">More</span></summary>
+        <summary aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary>
         <div class="mn-pop-menu" role="group" aria-label="More">
-          <button type="button" id="mn-share-img">Save chart image</button>
-          <a id="mn-share-x" href="https://x.com/intent/post" target="_blank" rel="noopener">Post on X<span class="mn-vh"> (opens in a new tab)</span></a>
-          <button type="button" id="mn-csv">Download data (CSV)</button>
-          <button type="button" id="mn-theme">Light theme</button>
+          <button type="button" id="mn-csv">Download chart data (CSV)</button>
           <label class="mn-sel">Market data
-            <select id="mn-source"><option value="auto">Automatic</option><option value="binance">Binance (DOGE/USDT)</option><option value="coinbase">Coinbase (DOGE/USD)</option><option value="coingecko">CoinGecko (DOGE/USD)</option></select>
+            <select id="mn-source"><option value="auto">Automatic (best available)</option><option value="binance">Binance</option><option value="coinbase">Coinbase Exchange</option><option value="coingecko">CoinGecko</option></select>
           </label>
-          <button type="button" id="mn-forget">Clear data saved on this device</button>
+          <button type="button" id="mn-forget">Clear everything saved on this device</button>
+          <a href="#sources">Sources and their terms</a>
         </div>
       </details>
     </div>
   </div>
 
-  <div class="mn-main">
-    <div class="mn-chartcol">
-      <p class="mn-readout" id="mn-readout" aria-hidden="true"></p>
-      <div class="mn-chartwrap">
-        <div class="mn-chart" id="mn-chart" tabindex="0" role="group" aria-roledescription="chart" aria-label="Dogecoin price chart. Arrow keys move between candles, plus and minus zoom." aria-describedby="mn-summary"></div>
-        <div class="mn-state" id="mn-state" hidden>
-          <p class="mn-state-t" id="mn-state-t">Loading market data&hellip;</p>
-          <p class="mn-state-d" id="mn-state-d"></p>
-          <button type="button" class="mn-btn" id="mn-retry" hidden>Try again</button>
+  <div class="mn-grid">
+    <div class="mn-left" role="region" aria-label="Pairs and coin facts">
+      <section class="mn-card" data-panel="watch" aria-labelledby="h-watch">
+        <h2 id="h-watch">Watchlist</h2>
+        <ul class="mn-watch" id="mn-watch" aria-label="Pairs"></ul>
+        <p class="mn-card-src" id="watch-src"></p>
+      </section>
+      <section class="mn-card mn-info" data-panel="info" aria-labelledby="h-info">
+        <h2 id="h-info"><img src="../images/coin.png?v=202612020003" alt="" width="22" height="22">Dogecoin <span class="mn-tick">DOGE</span></h2>
+        <p class="mn-info-d">Started as a joke in December 2013 and became one of the oldest cryptocurrencies still in daily use. Proof of work, merged-mined with Litecoin since 2014.</p>
+        <dl class="mn-kv">
+          <div><dt>Block time</dt><dd>about 1 minute</dd></div>
+          <div><dt>Reward</dt><dd>10,000 DOGE a block, fixed</dd></div>
+          <div><dt>New coins a year</dt><dd>about 5.256 billion</dd></div>
+          <div><dt>Coins now</dt><dd id="in-supply">&ndash;</dd></div>
+          <div><dt>Block height</dt><dd id="in-height">&ndash;</dd></div>
+          <div><dt>Highest price <span class="mn-hint" id="in-ath-note"></span></dt><dd id="in-ath">&ndash;</dd></div>
+        </dl>
+        <p class="mn-info-links"><a href="https://dogecoin.com/">dogecoin.com</a> &middot; <a href="https://github.com/dogecoin/dogecoin">Dogecoin Core</a> &middot; <a href="https://blockchair.com/dogecoin">Explorer</a></p>
+      </section>
+    </div>
+
+    <div class="mn-center">
+      <div class="mn-toolbar" role="toolbar" aria-label="Chart tools" id="mn-toolbar">
+        <div class="mn-tf" role="group" aria-label="Time frame" id="mn-tf">
+          <button type="button" data-tf="1m" aria-pressed="false">1m</button><button type="button" data-tf="5m" aria-pressed="false">5m</button><button type="button" data-tf="15m" aria-pressed="false">15m</button><button type="button" data-tf="1h" aria-pressed="false">1h</button><button type="button" data-tf="4h" aria-pressed="false">4h</button><button type="button" data-tf="1d" aria-pressed="true">1D</button><button type="button" data-tf="1w" aria-pressed="false">1W</button><button type="button" data-tf="all" aria-pressed="false">All</button>
         </div>
-        <div class="mn-evpop" id="mn-evpop" role="dialog" aria-labelledby="mn-evpop-h" hidden>
-          <button type="button" class="mn-x" id="mn-evpop-x" aria-label="Close">&times;</button>
-          <p class="mn-evpop-meta" id="mn-evpop-meta"></p>
-          <h2 class="mn-evpop-h" id="mn-evpop-h"></h2>
-          <p id="mn-evpop-t"></p>
-          <p class="mn-evpop-px" id="mn-evpop-px"></p>
-          <ul class="mn-evpop-src" id="mn-evpop-src" aria-label="Sources"></ul>
+        <label class="mn-vh" for="mn-type">Chart type</label>
+        <select id="mn-type" class="mn-tsel" title="Chart type"><option value="candles">Candles</option><option value="ha">Heikin-Ashi</option><option value="line">Line</option><option value="area">Area</option></select>
+        <button type="button" class="mn-tb" id="mn-log" aria-pressed="false" title="Logarithmic price scale">Log</button>
+        <details class="mn-menu" id="mn-ind">
+          <summary class="mn-tb" aria-label="Indicators"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><span>Indicators</span></summary>
+          <div class="mn-pop-menu mn-pop-ind" role="group" aria-label="Indicators">
+            <p class="mn-menu-h">On the price</p>
+            <label><input type="checkbox" data-ind="ma20"> <i class="sw" data-c="ma20"></i>MA 20</label>
+            <label><input type="checkbox" data-ind="ma50"> <i class="sw" data-c="ma50"></i>MA 50</label>
+            <label><input type="checkbox" data-ind="ma200"> <i class="sw" data-c="ma200"></i>MA 200</label>
+            <label><input type="checkbox" data-ind="ema"> <i class="sw" data-c="ema"></i>EMA 21</label>
+            <label><input type="checkbox" data-ind="bb"> <i class="sw" data-c="bb"></i>Bollinger bands (20, 2)</label>
+            <label><input type="checkbox" data-ind="vwap"> <i class="sw" data-c="vwap"></i>VWAP (daily, intraday charts)</label>
+            <label><input type="checkbox" data-ind="volume"> Volume with its 20-candle average</label>
+            <label><input type="checkbox" data-ind="pins"> Event pins</label>
+            <p class="mn-menu-h">Below the chart</p>
+            <label><input type="checkbox" data-ind="rsi"> RSI (14)</label>
+            <label><input type="checkbox" data-ind="macd"> MACD (12, 26, 9)</label>
+            <label><input type="checkbox" data-ind="atr"> ATR (14)</label>
+            <label><input type="checkbox" data-ind="dd"> Drawdown from the highest close</label>
+            <a class="mn-menu-link" href="#maths">How each one is worked out</a>
+          </div>
+        </details>
+        <span class="mn-tbsep" aria-hidden="true"></span>
+        <details class="mn-menu" id="mn-cmp">
+          <summary class="mn-tb" aria-label="Compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 9-9"/><path d="M3 12l5 2 4-4 9 3" opacity=".55"/></svg><span class="mn-opt">Compare</span></summary>
+          <div class="mn-pop-menu" role="group" aria-label="Compare">
+            <label><input type="checkbox" data-cmp="BTC"> <i class="sw" data-c="BTC"></i>Bitcoin (BTC)</label>
+            <label><input type="checkbox" data-cmp="ETH"> <i class="sw" data-c="ETH"></i>Ether (ETH)</label>
+            <p class="mn-menu-note">Drawn as % change from the left edge of the chart, starting at the same point as DOGE, in dollars.</p>
+          </div>
+        </details>
+        <details class="mn-menu" id="mn-alert">
+          <summary class="mn-tb" aria-label="Alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="mn-opt">Alert</span></summary>
+          <div class="mn-pop-menu mn-pop-alert" role="group" aria-labelledby="mn-alert-h">
+            <p class="mn-menu-h" id="mn-alert-h">Price alert</p>
+            <form class="mn-alertform" id="mn-alertform">
+              <label class="mn-vh" for="mn-alert-dir">When the price goes</label>
+              <select id="mn-alert-dir"><option value="above">Above</option><option value="below">Below</option></select>
+              <label class="mn-vh" for="mn-alert-level">Price</label>
+              <input id="mn-alert-level" inputmode="decimal" autocomplete="off" placeholder="0.0000">
+              <button type="submit" class="mn-btn">Add</button>
+            </form>
+            <p class="mn-alert-msg" id="mn-alert-msg" role="status"></p>
+            <ul class="mn-alertlist" id="mn-alertlist"></ul>
+            <p class="mn-menu-note">Alerts only work while this page is open in a tab. They are kept on this device.</p>
+          </div>
+        </details>
+        <button type="button" class="mn-tb" id="mn-replaybtn" aria-pressed="false" aria-label="Replay" title="Replay history candle by candle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/><path d="M10 9l5 3-5 3z"/></svg><span class="mn-opt">Replay</span></button>
+        <details class="mn-menu right" id="mn-share">
+          <summary class="mn-tb" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg><span class="mn-opt">Share</span></summary>
+          <div class="mn-pop-menu" role="group" aria-label="Share">
+            <button type="button" id="mn-share-img">Save chart image</button>
+            <button type="button" id="mn-share-link">Copy link to this chart</button>
+            <a id="mn-share-x" href="https://x.com/intent/post" target="_blank" rel="noopener">Post on X<span class="mn-vh"> (opens in a new tab)</span></a>
+            <p class="mn-menu-note" id="mn-share-msg" role="status"></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="mn-replay" id="mn-replay" hidden>
+        <span class="mn-replay-h">Replay</span>
+        <label for="mn-replay-date">From</label>
+        <input type="date" id="mn-replay-date">
+        <button type="button" class="mn-tb" id="mn-rp-back" title="One candle back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="mn-vh">One candle back</span></button>
+        <button type="button" class="mn-tb" id="mn-rp-play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Play</span></button>
+        <button type="button" class="mn-tb" id="mn-rp-fwd" title="One candle forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="mn-vh">One candle forward</span></button>
+        <label class="mn-vh" for="mn-rp-speed">Speed</label>
+        <select id="mn-rp-speed"><option value="600">Slow</option><option value="250" selected>Normal</option><option value="80">Fast</option></select>
+        <span class="mn-replay-at" id="mn-replay-at" aria-live="polite"></span>
+        <button type="button" class="mn-tb" id="mn-rp-exit">Back to now</button>
+      </div>
+
+      <div class="mn-charts" id="mn-charts" data-layout="1">
+        <div class="mn-cell mn-cell-main">
+          <p class="mn-readout" id="mn-readout" aria-hidden="true"></p>
+          <div class="mn-mainrow">
+            <div class="mn-draw" role="toolbar" aria-orientation="vertical" aria-label="Drawing tools">
+              <button type="button" class="mn-tb" data-tool="level" aria-pressed="false" title="Horizontal level (click the chart, or Enter at the selected candle)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><circle cx="12" cy="12" r="2"/></svg><span class="mn-vh">Level</span></button>
+              <button type="button" class="mn-tb" data-tool="trend" aria-pressed="false" title="Trend line (drag, or click two points)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.8"/><circle cx="20" cy="5" r="1.8"/></svg><span class="mn-vh">Trend line</span></button>
+              <button type="button" class="mn-tb" data-tool="measure" aria-pressed="false" title="Measure % and time (drag, or click two points)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8M4 20h12"/><path d="M8 16l10-10M14 6h4v4"/></svg><span class="mn-vh">Measure</span></button>
+              <button type="button" class="mn-tb" data-tool="note" aria-pressed="false" title="Text note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12H9l-4 4z"/></svg><span class="mn-vh">Note</span></button>
+              <button type="button" class="mn-tb" id="mn-undo" title="Undo the last drawing change (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg><span class="mn-vh">Undo</span></button>
+              <button type="button" class="mn-tb" id="mn-del" title="Delete the selected drawing (Delete), or all drawings on this pair" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span class="mn-vh">Delete drawing</span></button>
+            </div>
+          <div class="mn-chartwrap">
+            <div class="mn-chart" id="mn-chart" tabindex="0" role="group" aria-roledescription="chart" aria-label="Dogecoin price chart. Arrow keys move between candles, plus and minus zoom, square brackets jump between events." aria-describedby="mn-summary"></div>
+            <div class="mn-state" id="mn-state" hidden>
+              <p class="mn-state-t" id="mn-state-t">Loading market data&hellip;</p>
+              <p class="mn-state-d" id="mn-state-d"></p>
+              <button type="button" class="mn-btn" id="mn-retry" hidden>Try again</button>
+            </div>
+            <div class="mn-evpop" id="mn-evpop" role="dialog" aria-labelledby="mn-evpop-h" hidden>
+              <button type="button" class="mn-x" id="mn-evpop-x" aria-label="Close">&times;</button>
+              <p class="mn-evpop-meta" id="mn-evpop-meta"></p>
+              <h2 class="mn-evpop-h" id="mn-evpop-h"></h2>
+              <p id="mn-evpop-t"></p>
+              <p class="mn-evpop-px" id="mn-evpop-px"></p>
+              <ul class="mn-evpop-src" id="mn-evpop-src" aria-label="Sources"></ul>
+            </div>
+            <form class="mn-notebox" id="mn-notebox" hidden>
+              <label for="mn-note-text">Note text</label>
+              <input id="mn-note-text" maxlength="80" autocomplete="off">
+              <button type="submit" class="mn-btn">Add note</button>
+              <button type="button" class="mn-btn ghost" id="mn-note-cancel">Cancel</button>
+            </form>
+            <div class="mn-celebrate" id="mn-celebrate" aria-hidden="true" data-joke></div>
+          </div>
+          </div>
         </div>
+        <div class="mn-cell" data-cell="1" hidden><div class="mn-cellbar"><span class="mn-cellpair"></span><div class="mn-ctf" role="group" aria-label="Time frame, chart 2"></div></div><div class="mn-chart mn-mini" tabindex="0" role="img" aria-label="Chart 2"></div></div>
+        <div class="mn-cell" data-cell="2" hidden><div class="mn-cellbar"><span class="mn-cellpair"></span><div class="mn-ctf" role="group" aria-label="Time frame, chart 3"></div></div><div class="mn-chart mn-mini" tabindex="0" role="img" aria-label="Chart 3"></div></div>
+        <div class="mn-cell" data-cell="3" hidden><div class="mn-cellbar"><span class="mn-cellpair"></span><div class="mn-ctf" role="group" aria-label="Time frame, chart 4"></div></div><div class="mn-chart mn-mini" tabindex="0" role="img" aria-label="Chart 4"></div></div>
       </div>
       <div class="mn-foot">
         <p class="mn-src" id="mn-src">Connecting&hellip;</p>
-        <p class="mn-keys">Keys: <kbd>&larr;</kbd><kbd>&rarr;</kbd> candles &middot; <kbd>+</kbd><kbd>&minus;</kbd> zoom &middot; <kbd>[</kbd><kbd>]</kbd> events &middot; <kbd>Home</kbd><kbd>End</kbd></p>
+        <p class="mn-keys">Keys: <kbd>&larr;</kbd><kbd>&rarr;</kbd> candles &middot; <kbd>+</kbd><kbd>&minus;</kbd> zoom &middot; <kbd>[</kbd><kbd>]</kbd> events &middot; <kbd>Enter</kbd> place a drawing &middot; <kbd>Del</kbd> delete</p>
       </div>
       <p class="mn-vh" id="mn-summary"></p>
       <p class="mn-vh" id="mn-live" aria-live="polite"></p>
+
+      <section class="mn-helper" data-panel="helper" aria-label="Doge says">
+        <div class="mn-helper-art" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612020003" alt="" width="84" height="84"><img class="mn-helper-coin" src="../images/coin.png?v=202612020003" alt="" width="30" height="30"></div>
+        <div class="mn-helper-b">
+          <p class="mn-say" id="mn-say">Doge is still reading the chart. Much loading.</p>
+          <p class="mn-say-sub" id="mn-say-sub"></p>
+        </div>
+      </section>
+
+      <div class="mn-study" data-panel="study">
+        <section class="mn-col" aria-labelledby="h-doing">
+          <h2 id="h-doing">What the chart is doing</h2>
+          <article class="mn-scard">
+            <h3>Direction right now</h3>
+            <p class="mn-big" id="sd-dir">&ndash;</p>
+            <ul class="mn-checks" id="sd-checks"></ul>
+            <p class="mn-fine" data-fixed>This describes the chart as it is. It is not a signal to buy or sell.</p>
+          </article>
+          <article class="mn-scard"><h3>Trend</h3><p id="sd-trend">&ndash;</p><p class="mn-fine" data-fixed>This describes the chart as it is. It is not a signal to buy or sell.</p></article>
+          <article class="mn-scard"><h3>Momentum (RSI 14)</h3><div class="mn-meter" aria-hidden="true"><span class="mn-meter-z"></span><i id="sd-mom-dot"></i></div><p id="sd-mom">&ndash;</p><p class="mn-fine" data-fixed>This describes the chart as it is. It is not a signal to buy or sell.</p></article>
+          <article class="mn-scard"><h3>Position in its recent range</h3><div class="mn-range" aria-hidden="true"><i id="sd-range-dot"></i></div><p id="sd-range">&ndash;</p><p class="mn-fine" data-fixed>This describes the chart as it is. It is not a signal to buy or sell.</p></article>
+          <article class="mn-scard"><h3>Volatility</h3><p id="sd-vol">&ndash;</p><p class="mn-fine" data-fixed>This describes the chart as it is. It is not a signal to buy or sell.</p></article>
+        </section>
+        <section class="mn-col" aria-labelledby="h-onchart">
+          <h2 id="h-onchart">On the chart</h2>
+          <p class="mn-coltip">From the candles in view. Switch each one on or off on the chart.</p>
+          <ul class="mn-marks" id="mn-marks"></ul>
+        </section>
+        <section class="mn-col" aria-labelledby="h-numbers">
+          <h2 id="h-numbers">The numbers, in plain words</h2>
+          <dl class="mn-plain" id="mn-plain"></dl>
+        </section>
+      </div>
     </div>
 
-    <div class="mn-rail">
-      <section class="mn-card" aria-labelledby="mn-h-market">
-        <h2 id="mn-h-market">Market</h2>
-        <dl class="mn-stats">
-          <div><dt>Price</dt><dd id="st-price">&ndash;</dd></div>
-          <div><dt>24h change</dt><dd id="st-chg">&ndash;</dd></div>
-          <div><dt>24h volume</dt><dd id="st-vol">&ndash;</dd></div>
-          <div><dt>24h range</dt><dd id="st-range">&ndash;</dd></div>
-          <div><dt>Highest price <span class="mn-hint" id="st-ath-note"></span></dt><dd id="st-ath">&ndash;</dd></div>
-          <div><dt>From that high</dt><dd id="st-fromath">&ndash;</dd></div>
-        </dl>
-        <p class="mn-card-src" id="st-src"></p>
-      </section>
-      <section class="mn-card" aria-labelledby="mn-h-net">
-        <h2 id="mn-h-net">Network</h2>
-        <dl class="mn-stats">
-          <div><dt>Block height</dt><dd id="nw-height">&ndash;</dd></div>
-          <div><dt>Transactions, 24h</dt><dd id="nw-tx">&ndash;</dd></div>
-          <div><dt>Hashrate, 24h</dt><dd id="nw-hash">&ndash;</dd></div>
-          <div><dt>Difficulty</dt><dd id="nw-diff">&ndash;</dd></div>
-          <div><dt>Coins in existence</dt><dd id="nw-supply">&ndash;</dd></div>
-          <div><dt>Average fee, 24h</dt><dd id="nw-fee">&ndash;</dd></div>
-        </dl>
-        <p class="mn-card-src" id="nw-src"></p>
-      </section>
-      <section class="mn-card mn-jokecard" data-joke aria-labelledby="mn-h-moon">
-        <p class="mn-tag">Joke</p>
-        <h2 id="mn-h-moon">Moon Predictor</h2>
-        <div class="mn-moonrow">
-          <svg class="mn-moon" id="mn-moon" viewBox="0 0 100 100" role="img" aria-labelledby="mn-moon-label">
-            <title id="mn-moon-label">The Moon tonight</title>
-            <circle cx="50" cy="50" r="40" class="mn-moon-dark"/>
-            <path id="mn-moon-lit" class="mn-moon-lit" d=""/>
-            <circle cx="50" cy="50" r="40" class="mn-moon-rim"/>
-          </svg>
-          <svg class="mn-rocket" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 6c10 10 14 24 12 40H18C16 30 20 16 30 6z"/><circle cx="30" cy="28" r="5"/><path d="M18 40l-8 12 9-2M42 40l8 12-9-2"/><path class="mn-flame" d="M24 50c0 8 6 16 6 16s6-8 6-16"/></svg>
+    <div class="mn-right" role="region" aria-label="Market activity">
+      <section class="mn-card mn-bookcard" data-panel="book" aria-labelledby="h-book">
+        <h2 id="h-book">Order book <span class="mn-count" id="bk-pair"></span></h2>
+        <div id="bk-body">
+          <dl class="mn-bkstats">
+            <div><dt>Spread</dt><dd id="bk-spread">&ndash;</dd></div>
+            <div><dt>Mid price</dt><dd id="bk-mid">&ndash;</dd></div>
+            <div><dt>Within 1%: bids</dt><dd id="bk-bid1">&ndash;</dd></div>
+            <div><dt>Within 1%: asks</dt><dd id="bk-ask1">&ndash;</dd></div>
+          </dl>
+          <div class="mn-ladder" id="bk-ladder" role="table" aria-label="Order book, best 10 prices each side"></div>
+          <canvas class="mn-depth" id="bk-depth" role="img" aria-label="Depth chart: how much DOGE is waiting to be bought and sold within 2% of the mid price"></canvas>
         </div>
-        <p class="mn-forecast" id="mn-forecast"></p>
-        <p class="mn-aside" id="mn-aside"></p>
-        <p class="mn-phase" id="mn-phase"></p>
-        <div class="mn-wow">
-          <p class="mn-wow-h">Much Wow Index <strong id="mn-wow-v">&ndash;</strong> <span id="mn-wow-w"></span></p>
-          <p class="mn-formula" id="mn-wow-f"></p>
-        </div>
-        <p class="mn-fortune" id="mn-fortune"></p>
-        <p class="mn-calm">The jokes are jokes. Nothing here is financial advice.</p>
+        <p class="mn-card-src" id="bk-src"></p>
       </section>
-      <section class="mn-card mn-events" aria-labelledby="mn-h-ev">
-        <h2 id="mn-h-ev">Events <span class="mn-count" id="mn-ev-count"></span></h2>
-        <fieldset class="mn-cats"><legend class="mn-vh">Show event types</legend></fieldset>
-        <ol class="mn-evlist" id="mn-evlist"></ol>
+      <section class="mn-card" data-panel="sizes" aria-labelledby="h-sizes">
+        <h2 id="h-sizes">Price by trade size</h2>
+        <p class="mn-card-d">What an instant order of this size would have averaged against the book right now (before fees). Bigger orders reach further into the book.</p>
+        <div class="mn-tablewrap"><table class="mn-table mn-sizes"><thead><tr><th scope="col">DOGE</th><th scope="col">Buying averages</th><th scope="col">Selling averages</th></tr></thead><tbody id="sz-body"></tbody></table></div>
+        <p class="mn-card-src" id="sz-src"></p>
+      </section>
+      <section class="mn-card mn-tapecard" data-panel="tape" aria-labelledby="h-tape">
+        <h2 id="h-tape">Live trades</h2>
+        <div class="mn-tape-h" aria-hidden="true"><span>Time</span><span>Price</span><span>DOGE</span></div>
+        <ol class="mn-tape" id="mn-tape" aria-label="Most recent trades, newest first"></ol>
+        <p class="mn-card-src" id="tp-src"></p>
+      </section>
+      <section class="mn-card mn-getcard" data-panel="get" aria-labelledby="h-get">
+        <h2 id="h-get">Get Dogecoin</h2>
+        <p>This page only shows prices. To hold or get DOGE:</p>
+        <p class="mn-getlinks"><a class="mn-btn" href="../swap/">Swap other coins into DOGE</a><a class="mn-btn ghost" href="../wallet/">Open a free wallet</a></p>
       </section>
     </div>
   </div>
 </section>
 
-<div class="u-wrap mn-says-wrap"><div class="pr-says in" role="note" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612012048" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Drag to move, pinch or scroll to zoom, tap a coloured pin to read what happened that day.</p></div></div></div>
+<section class="mn-views" id="views" data-panel="views" aria-labelledby="h-views">
+  <div class="mn-wrap">
+    <div class="mn-views-head">
+      <h2 id="h-views">Other views</h2>
+      <p class="mn-views-d">What already happened, in other shapes. None of it says what happens next.</p>
+    </div>
+    <div class="mn-tabs" role="tablist" aria-labelledby="h-views" id="mn-tabs">
+      <button type="button" role="tab" id="tab-returns" aria-controls="pv-returns" aria-selected="true" data-view="returns">Returns</button>
+      <button type="button" role="tab" id="tab-cycles" aria-controls="pv-cycles" aria-selected="false" tabindex="-1" data-view="cycles">Cycles and drawdowns</button>
+      <button type="button" role="tab" id="tab-vsbtc" aria-controls="pv-vsbtc" aria-selected="false" tabindex="-1" data-view="vsbtc">DOGE vs BTC</button>
+      <button type="button" role="tab" id="tab-chain" aria-controls="pv-chain" aria-selected="false" tabindex="-1" data-view="chain">On-chain today</button>
+      <button type="button" role="tab" id="tab-convert" aria-controls="pv-convert" aria-selected="false" tabindex="-1" data-view="convert">Converter and what if</button>
+      <button type="button" role="tab" id="tab-events" aria-controls="pv-events" aria-selected="false" tabindex="-1" data-view="events">Events</button>
+    </div>
 
-<section class="pr-sec mn-about" id="about" aria-labelledby="h-about"><div class="u-wrap">
-<div class="pr-head left"><p class="u-eyebrow">About this page</p><h2 id="h-about">What is real, and what is a joke</h2>
-<p class="u-lead">Everything on the chart and in the Market and Network boxes comes from the sources below and is shown as it arrives. Everything marked <span class="mn-jk">Joke</span> is silly on purpose.</p></div>
-<div class="mn-two">
-  <div class="mn-box"><h3>Real</h3><ul class="pr-ticks">
-    <li>Candles (open, high, low, close, volume) from an exchange, straight to your browser.</li>
-    <li>Network numbers from the Dogecoin chain, via Blockchair.</li>
-    <li>Moving averages, RSI and drawdown, worked out from those candles in your browser.</li>
-    <li>Event pins: dated facts, each with the source we read, and the closing price that day from the chart's own data.</li>
-    <li>The Moon's phase: real astronomy, checked against the US Naval Observatory's tables.</li>
-  </ul></div>
-  <div class="mn-box mn-box-joke"><h3>Jokes</h3><ul class="pr-ticks">
-    <li>"Doge is 83% to the moon": the Moon's phase, nothing to do with Dogecoin.</li>
-    <li>The Much Wow Index: vowels in the date plus block-height digits. The formula is shown so nobody mistakes it for analysis.</li>
-    <li>The daily Doge fortune.</li>
-    <li>The pink notes on the chart ("such dip", "very candle", "much volume") and the arrow to a moon that is not to scale.</li>
-  </ul><p class="u-small">All of them sit in pink, carry a Joke label, and disappear with <strong>Serious mode</strong>.</p></div>
-</div>
+    <div class="mn-panel" role="tabpanel" id="pv-returns" aria-labelledby="tab-returns" tabindex="0">
+      <div class="mn-pv-stack">
+        <div>
+          <h3>Daily change, day by day</h3>
+          <div class="mn-years" role="group" aria-label="Year" id="rt-years"></div>
+          <canvas class="mn-cal" id="rt-cal" role="img" aria-label="Calendar of daily changes"></canvas>
+          <p class="mn-pv-read" id="rt-read">Point at a day to read it.</p>
+          <p class="mn-legend"><span class="mn-lg dn"></span>down <span class="mn-lg up"></span>up, stronger colour = bigger move (10% or more is full colour)</p>
+        </div>
+        <div>
+          <h3>Month by month</h3>
+          <div id="rt-table"></div>
+          <p class="mn-fine">Each month: its last daily close against the last close of the month before. Averages are plain means of the years shown. This is what happened, not what will happen.</p>
+        </div>
+      </div>
+      <p class="mn-pv-src" id="rt-src"></p>
+    </div>
 
-<h3 class="mn-h3" id="sources">Sources and their terms</h3>
-<div class="u-tablewrap"><table class="mn-table">
-<thead><tr><th scope="col">Source</th><th scope="col">What it gives</th><th scope="col">Terms, in short</th></tr></thead>
-<tbody>
-<tr><td><a href="https://data.binance.vision/">Binance Vision</a><br><span class="u-small">data-api.binance.vision</span></td><td>DOGE/USDT candles from 5 July 2019 (1 hour, 4 hours, 1 day). First choice.</td><td>Binance's public market data is licensed CC BY-NC-SA 4.0 for non-commercial uses, including non-monetized open educational projects, with credit to Binance Vision. This page is free, carries no ads, and the data goes from Binance to your browser.</td></tr>
-<tr><td><a href="https://exchange.coinbase.com/">Coinbase Exchange</a><br><span class="u-small">api.exchange.coinbase.com</span></td><td>DOGE/USD candles from 3 June 2021. Used only when Binance does not answer.</td><td>Coinbase's <a href="https://www.coinbase.com/legal/market_data">market data terms</a>. Its API documentation asks that candles are not polled often; this page asks at most once a minute.</td></tr>
-<tr><td><a href="https://www.coingecko.com/">CoinGecko</a><br><span class="u-small">api.coingecko.com</span></td><td>Daily or hourly prices for the last year, no open, high or low (drawn as a line). Last resort.</td><td>The <a href="https://www.coingecko.com/en/api_terms">API terms</a> ask for the words "Powered by CoinGecko", shown under the chart whenever it is used, and for saved data to be refreshed within 24 hours.</td></tr>
-<tr><td><a href="https://blockchair.com/dogecoin">Blockchair</a><br><span class="u-small">api.blockchair.com</span></td><td>Block height, transactions, hashrate, difficulty and fees for the last 24 hours.</td><td>Free without a key for non-commercial use up to 1,440 requests a day (<a href="https://blockchair.com/api/docs">API documentation</a>). This page asks once every 10 minutes.</td></tr>
-</tbody></table></div>
-<p class="u-small mn-note">Not used: Kraken and OKX. Kraken's terms give permission "only for your own benefit" and ask for written consent before third-party apps use its content; OKX's terms say its services may not be copied, transmitted or published. So this page never contacts them.</p>
-<p class="u-small mn-note"><strong>Why the chart starts in July 2019.</strong> That is when Binance listed DOGE. We looked for a 2013 to 2019 daily price history whose terms let us publish it and found none, so we do not ship one. Events from before the chart are listed in the Events box with "before the chart".</p>
-<p class="u-small mn-note"><strong>Privacy.</strong> Your browser asks these four services directly, so they see your IP address, as with any website. Nothing is sent to DogeJS. Your settings and a copy of the candles are kept in this browser so the chart opens fast next time; "Clear data saved on this device" in the More menu removes them.</p>
+    <div class="mn-panel" role="tabpanel" id="pv-cycles" aria-labelledby="tab-cycles" tabindex="0" hidden>
+      <div class="mn-pv-grid">
+        <div>
+          <h3>Below the highest close</h3>
+          <p class="mn-pv-sum" id="cy-sum"></p>
+          <canvas class="mn-mini-chart" id="cy-dd" role="img" aria-label="Drawdown from the highest close so far"></canvas>
+          <p class="mn-pv-read" id="cy-dd-read"></p>
+          <h3>How lively it has been</h3>
+          <p class="mn-pv-sum" id="cy-vol-sum"></p>
+          <canvas class="mn-mini-chart" id="cy-vol" role="img" aria-label="Rolling 30-day volatility, yearly terms"></canvas>
+          <p class="mn-pv-read" id="cy-vol-read"></p>
+        </div>
+        <div id="cy-tables"></div>
+      </div>
+      <p class="mn-pv-src" id="cy-src"></p>
+    </div>
 
-<h3 class="mn-h3" id="maths">How the numbers are worked out</h3>
-<dl class="mn-formulas">
-  <div><dt>Moving average (MA 20, 50, 200)</dt><dd>The average closing price of the last <var>n</var> candles: MA<sub>n</sub> = (close<sub>1</sub> + &hellip; + close<sub>n</sub>) / <var>n</var>. Starts once <var>n</var> candles exist.</dd></div>
-  <div><dt>RSI (14)</dt><dd>Wilder's relative strength index. Average gain and loss over the first 14 changes, then each new average = (previous &times; 13 + today) / 14. RSI = 100 &minus; 100 / (1 + average gain / average loss). Lines at 30 and 70.</dd></div>
-  <div><dt>Drawdown from peak</dt><dd>How far each close is below the highest close before it: close / highest close so far &minus; 1. 0% means a new peak.</dd></div>
-  <div><dt>Highest price and "from that high"</dt><dd>The highest high in the loaded history of the source shown (Binance: since 5 July 2019), and today's price / that high &minus; 1. Other sites may show a different high from older or other exchanges.</dd></div>
-  <div><dt>24h change, volume and range</dt><dd>From the last 24 hourly candles: last close / first open &minus; 1, the sum of their volume, their lowest low and highest high.</dd></div>
-  <div><dt>Log scale</dt><dd>The price axis spaces equal percentage moves equally: y = (log price &minus; log low) / (log high &minus; log low) of the pane height. Useful for long histories.</dd></div>
-  <div><dt>4-hour and weekly candles</dt><dd>When a source has no candle of that length, its hourly or daily candles are merged: first open, highest high, lowest low, last close, summed volume. Weeks start on Monday 00:00 UTC, like Binance's own.</dd></div>
-  <div><dt>Coins in existence</dt><dd>An estimate from the block height and Dogecoin Core's reward rules: random rewards up to block 144,999 counted at their average, then fixed rewards halving every 100,000 blocks, then 10,000 DOGE per block from block 600,000.</dd></div>
-</dl>
+    <div class="mn-panel" role="tabpanel" id="pv-vsbtc" aria-labelledby="tab-vsbtc" tabindex="0" hidden>
+      <div class="mn-pv-grid">
+        <div>
+          <h3>DOGE priced in bitcoin</h3>
+          <p class="mn-pv-sum" id="vb-sum"></p>
+          <canvas class="mn-mini-chart" id="vb-ratio" role="img" aria-label="DOGE/BTC daily close in satoshis, log scale"></canvas>
+          <p class="mn-pv-read" id="vb-ratio-read"></p>
+        </div>
+        <div>
+          <h3>Do they move together?</h3>
+          <p class="mn-pv-sum" id="vb-corr-sum"></p>
+          <canvas class="mn-mini-chart" id="vb-corr" role="img" aria-label="Rolling 90-day correlation of daily changes, DOGE and BTC"></canvas>
+          <p class="mn-pv-read" id="vb-corr-read"></p>
+          <p class="mn-fine">Correlation of daily log changes over the last 90 days: 1 means they always moved the same way, 0 no link, &minus;1 opposite ways.</p>
+        </div>
+      </div>
+      <p class="mn-pv-src" id="vb-src"></p>
+    </div>
 
-<h3 class="mn-h3" id="events-how">How events are chosen</h3>
-<p class="mn-p">Each pin is a dated fact with at least one source that we read ourselves: Dogecoin Core's own code and release pages, block data, or major news outlets. Descriptions are neutral; we never say an event moved the price. Instead each pin shows the closing price that day from the chart's data, so you can look for yourself. People are named only where the event is something they publicly did or said, with no pictures, and nobody on this page endorses DogeJS. The full list, with sources and the date we checked them, is in <a href="events.json">events.json</a>.</p>
-<div class="pr-says in r" role="note" aria-label="Doge says, again"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612012048" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Switch on Serious mode and every joke goes away. The chart stays exactly the same.</p></div></div>
-</div></section>
+    <div class="mn-panel" role="tabpanel" id="pv-chain" aria-labelledby="tab-chain" tabindex="0" hidden>
+      <div class="mn-chain">
+        <div class="mn-clock">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="mn-clock-bg"/><circle cx="60" cy="60" r="52" class="mn-clock-fg" id="ch-ring"/></svg>
+          <div class="mn-clock-in"><span class="mn-clock-t" id="ch-elapsed">&ndash;</span><span class="mn-clock-l">since the last block</span></div>
+        </div>
+        <div class="mn-clock-txt">
+          <h3>Next block</h3>
+          <p id="ch-clock-words">Dogecoin aims for one block a minute. Blocks are found at random, so gaps of a few minutes are normal.</p>
+          <p class="mn-fine">The clock counts up from the time of the newest block Blockchair reported; it refreshes every 2 minutes while this view is open.</p>
+        </div>
+      </div>
+      <dl class="mn-chaingrid" id="ch-grid">
+        <div><dt>Block height</dt><dd id="ch-height">&ndash;</dd></div>
+        <div><dt>Blocks, 24h</dt><dd id="ch-blocks">&ndash;</dd></div>
+        <div><dt>Transactions, 24h</dt><dd id="ch-tx">&ndash;</dd></div>
+        <div><dt>Fees, 24h</dt><dd id="ch-fees">&ndash;</dd></div>
+        <div><dt>Waiting (mempool)</dt><dd id="ch-mempool">&ndash;</dd></div>
+        <div><dt>Hashrate, 24h</dt><dd id="ch-hash">&ndash;</dd></div>
+        <div><dt>Difficulty</dt><dd id="ch-diff">&ndash;</dd></div>
+        <div><dt>Coins in existence <span class="mn-est">estimate</span></dt><dd id="ch-supply">&ndash;</dd></div>
+        <div><dt>New coins a year</dt><dd id="ch-new">&ndash;</dd></div>
+        <div><dt>Largest transaction, 24h</dt><dd id="ch-largest">&ndash;</dd></div>
+      </dl>
+      <p class="mn-p" id="ch-inflation"></p>
+      <p class="mn-fine" id="ch-budget"></p>
+      <p class="mn-pv-src" id="ch-src"></p>
+    </div>
 
-<section class="pr-sec soft" id="faq" aria-labelledby="h-faq"><div class="u-wrap"><div class="pr-head"><p class="u-eyebrow">Questions</p><h2 id="h-faq">Good to know</h2></div><div class="pr-faq">
-<details><summary>Is this a price prediction?</summary><div><p>No. The chart shows what already happened, from exchange data. The Moon Predictor is a joke about the real Moon and predicts nothing about Dogecoin. Nothing here is financial advice.</p></div></details>
-<details><summary>Where does the price come from?</summary><div><p>From Binance (DOGE/USDT) in your own browser. If Binance does not answer, from Coinbase Exchange (DOGE/USD), and as a last resort from CoinGecko. The source and the time of the last update are always shown under the chart. You can pick one yourself under More.</p></div></details>
-<details><summary>Why USDT on Binance and USD on Coinbase?</summary><div><p>Binance trades DOGE against USDT, a dollar stablecoin; Coinbase trades it against US dollars. The two prices are usually within a fraction of a percent of each other, but they are different markets, so the pair is always named.</p></div></details>
-<details><summary>Why does the chart start in July 2019?</summary><div><p>That is when Binance listed DOGE, and Binance is the longest history we can show under terms that allow it. We found no 2013 to 2019 daily price file we are allowed to publish, so earlier events are listed in the Events box instead.</p></div></details>
-<details><summary>How often does it update?</summary><div><p>The newest candle once a minute while the page is open and visible, the network numbers every 10 minutes. Long history is fetched once and kept in your browser.</p></div></details>
-<details><summary>What if the data does not load?</summary><div><p>Some networks and countries block exchange websites. The page then shows the last data it saved on this device, says how old it is, and tries again every minute. If it has nothing saved, it says so; it never shows made-up numbers.</p></div></details>
-<details><summary>How do I hide the jokes?</summary><div><p>Turn on Serious mode at the top of the chart. Every joke goes, the chart and numbers stay, and the page remembers your choice.</p></div></details>
-</div></div></section>
+    <div class="mn-panel" role="tabpanel" id="pv-convert" aria-labelledby="tab-convert" tabindex="0" hidden>
+      <div class="mn-pv-grid">
+        <div>
+          <h3>Converter</h3>
+          <form class="mn-conv" id="cv-form">
+            <label for="cv-amount">Amount</label>
+            <input id="cv-amount" inputmode="decimal" value="1000" autocomplete="off">
+            <label for="cv-from">From</label>
+            <select id="cv-from"><option>DOGE</option><option>USD</option><option>EUR</option><option>BTC</option></select>
+          </form>
+          <ul class="mn-convout" id="cv-out" aria-live="polite"></ul>
+          <p class="mn-fine" id="cv-rates"></p>
+        </div>
+        <div>
+          <h3>What if?</h3>
+          <form class="mn-whatif" id="wi-form">
+            <label for="wi-amount">If you had put in</label>
+            <span class="mn-inrow"><span id="wi-cur">$</span><input id="wi-amount" inputmode="decimal" value="100" autocomplete="off"></span>
+            <label for="wi-date">on</label>
+            <input type="date" id="wi-date">
+          </form>
+          <div class="mn-presets" role="group" aria-label="Example days" id="wi-presets"></div>
+          <div class="mn-wiout" id="wi-out" aria-live="polite"></div>
+          <p class="mn-fine">Worked out from the chart's own daily closes (UTC days), before any fees or taxes. Picking days afterwards is easy; living through them is not. Good and bad days are both here on purpose.</p>
+        </div>
+      </div>
+    </div>
 
-<div class="u-wrap mn-endnote"><p class="mn-calm">The jokes are jokes. Nothing here is financial advice.</p></div>
+    <div class="mn-panel" role="tabpanel" id="pv-events" aria-labelledby="tab-events" tabindex="0" hidden>
+      <fieldset class="mn-cats"><legend>Show event types</legend></fieldset>
+      <ol class="mn-timeline" id="mn-evlist"></ol>
+      <p class="mn-fine">Dated facts with the sources we read. The price shown is the close that day from the chart's own data. We never say an event moved the price.</p>
+    </div>
+  </div>
+</section>
 
+<section class="mn-fun" id="fun" data-panel="fun" data-joke aria-labelledby="h-fun">
+  <div class="mn-wrap mn-fun-in">
+    <div class="mn-fun-head"><p class="mn-tag">Fun corner</p><h2 id="h-fun">Much wow, very science</h2></div>
+    <div class="mn-fungrid">
+      <article class="mn-funcard">
+        <h3>Moon Predictor <span class="mn-tag sm">Joke</span></h3>
+        <div class="mn-moonrow">
+          <svg class="mn-moonsvg" viewBox="0 0 100 100" role="img" aria-labelledby="mn-moon-label">
+            <title id="mn-moon-label">The Moon tonight</title>
+            <circle cx="50" cy="50" r="40" class="mn-moon-dark"/>
+            <path id="mn-moon-lit" class="mn-moon-lit" d=""/>
+            <circle cx="50" cy="50" r="40" class="mn-moon-rim"/>
+          </svg>
+          <div>
+            <p class="mn-forecast" id="mn-forecast"></p>
+            <p class="mn-aside" id="mn-aside"></p>
+          </div>
+        </div>
+        <p class="mn-phase" id="mn-phase"></p>
+      </article>
+      <article class="mn-funcard">
+        <h3>Much Wow Index <span class="mn-tag sm">Joke</span></h3>
+        <p class="mn-wow-h"><strong id="mn-wow-v">&ndash;</strong> <span id="mn-wow-w"></span></p>
+        <p class="mn-formula" id="mn-wow-f"></p>
+      </article>
+      <article class="mn-funcard">
+        <h3>Today's Doge fortune <span class="mn-tag sm">Joke</span></h3>
+        <p class="mn-fortune" id="mn-fortune"></p>
+        <p class="mn-fine">Also here: the pink notes above the chart, the tiny "wow" when a candle closes green, and the Moon button at the top. Serious mode hides all of it.</p>
+      </article>
+    </div>
+    <p class="mn-calm">The jokes are jokes. Nothing here is financial advice.</p>
+  </div>
+</section>
+
+<section class="mn-doc" id="sources" aria-labelledby="h-sources">
+  <div class="mn-wrap">
+    <h2 id="h-sources">Sources and their terms</h2>
+    <p class="mn-p">Every number on this page comes from one of these services, straight to your browser. The source is named under the chart and in each panel. Nothing is made up when a source is missing: the panel says which source it needs.</p>
+    <div class="mn-tablewrap"><table class="mn-table mn-srctable">
+      <thead><tr><th scope="col">Source</th><th scope="col">What it gives here</th><th scope="col">Terms, in short</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://data.binance.vision/">Binance Vision</a><br><span class="mn-small">data-api.binance.vision<br>data-stream.binance.vision</span></td><td>DOGE/USDT (from 5 July 2019), DOGE/BTC and DOGE/EUR candles from 1 minute to 1 day; BTC and ETH for Compare; 24-hour tickers; the order book, depth and live trades (public market-data stream). First choice.</td><td>Binance's public market data is licensed CC BY-NC-SA 4.0 for non-commercial uses, which include non-monetized open educational projects, with credit to Binance Vision and the same licence for anything shared from it. This page is free, carries no ads, sells nothing and sends the data from Binance to your browser. Binance does not endorse this page.</td></tr>
+        <tr><td><a href="https://exchange.coinbase.com/">Coinbase Exchange</a><br><span class="mn-small">api.exchange.coinbase.com</span></td><td>DOGE/USD (and DOGE/EUR, DOGE/BTC when Binance does not answer) candles from June 2021 and the 24-hour DOGE/USD numbers. No order book or trades from Coinbase.</td><td>Coinbase's <a href="https://www.coinbase.com/legal/market_data">market data terms</a>. Its API documentation asks that candles are not polled often; this page asks at most once a minute.</td></tr>
+        <tr><td><a href="https://www.coingecko.com/">CoinGecko</a><br><span class="mn-small">api.coingecko.com</span></td><td>Last resort: daily or hourly prices for the last year (no open, high or low, so drawn as a line) and 24-hour prices.</td><td>The <a href="https://www.coingecko.com/en/api_terms">API terms</a> ask for the words "Powered by CoinGecko", shown whenever it is used, and for saved data to be refreshed within 24 hours.</td></tr>
+        <tr><td><a href="https://blockchair.com/dogecoin">Blockchair</a><br><span class="mn-small">api.blockchair.com</span></td><td>Block height and time, transactions, fees, mempool, hashrate, difficulty and the largest transaction of the last 24 hours.</td><td>Free without a key for non-commercial use up to 1,440 requests a day (<a href="https://blockchair.com/api/docs">API documentation</a>). This page asks once every 10 minutes, or every 2 minutes while "On-chain today" is open: at most 720 a day, half the free limit.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mn-small mn-note">Not used: Kraken and OKX. Kraken's terms give permission "only for your own benefit" and ask for written consent before third-party apps use its content; OKX's terms say its services may not be copied, transmitted or published. So this page never contacts them.</p>
+    <p class="mn-small mn-note"><strong>Why the chart starts in July 2019.</strong> That is when Binance listed DOGE/USDT. We found no 2013 to 2019 daily price history whose terms let us publish it, so events from before then are listed with "before the chart".</p>
+    <p class="mn-small mn-note"><strong>Privacy.</strong> Your browser asks these services directly, so they see your IP address, as with any website. Nothing is sent to DogeJS. Settings, drawings, alerts and a copy of the candles are kept in this browser so the page opens fast next time; "Clear everything saved on this device" in the &middot;&middot;&middot; menu removes them.</p>
+    <p class="mn-calm">The jokes are jokes. Nothing here is financial advice.</p>
+
+    <h2 id="maths">How the numbers are worked out</h2>
+    <p class="mn-p">Everything is worked out in your browser from the candles shown. Each indicator at a candle uses only that candle and the ones before it.</p>
+    <dl class="mn-formulas">
+      <div><dt>Moving averages (MA 20, 50, 200)</dt><dd>The average close of the last <var>n</var> candles: (close<sub>1</sub> + &hellip; + close<sub>n</sub>) / <var>n</var>.</dd></div>
+      <div><dt>EMA 21</dt><dd>Starts as the plain average of the first 21 closes, then EMA = close &times; <var>k</var> + previous EMA &times; (1 &minus; <var>k</var>), with <var>k</var> = 2 / (21 + 1).</dd></div>
+      <div><dt>Bollinger bands (20, 2)</dt><dd>Middle = MA 20. Upper and lower = middle &plusmn; 2 &times; the standard deviation of the same 20 closes (population form, divided by 20).</dd></div>
+      <div><dt>VWAP</dt><dd>Volume-weighted average price since 00:00 UTC each day: sum of (typical price &times; volume) / sum of volume, typical price = (high + low + close) / 3. Shown on intraday charts only.</dd></div>
+      <div><dt>Volume average</dt><dd>MA 20 of the volume bars.</dd></div>
+      <div><dt>RSI (14)</dt><dd>Wilder's relative strength index. Average gain and loss over the first 14 changes, then each new average = (previous &times; 13 + latest) / 14. RSI = 100 &minus; 100 / (1 + average gain / average loss).</dd></div>
+      <div><dt>MACD (12, 26, 9)</dt><dd>MACD line = EMA 12 &minus; EMA 26 of the closes. Signal = EMA 9 of the MACD line. Bars = MACD &minus; signal.</dd></div>
+      <div><dt>ATR (14)</dt><dd>True range = the largest of high &minus; low, |high &minus; previous close|, |low &minus; previous close|. ATR starts as the plain average of the first 14, then (previous &times; 13 + latest) / 14.</dd></div>
+      <div><dt>Drawdown</dt><dd>How far each close is below the highest close before it: close / highest close so far &minus; 1. 0% means a new high.</dd></div>
+      <div><dt>Heikin-Ashi</dt><dd>Close = (open + high + low + close) / 4; open = (previous HA open + previous HA close) / 2; high and low include both. Smooths the candles; the real prices are in the readout.</dd></div>
+      <div><dt>Compare</dt><dd>Each other coin's change since the left edge of the view, drawn from the same starting point as DOGE: value = DOGE's first close in view &times; (1 + the other coin's change since then).</dd></div>
+      <div><dt>Direction right now</dt><dd>Five checks on the newest candle: close above MA 20; MA 20 above MA 50; MA 20 higher than 5 candles ago; close higher than 5 candles ago; average volume of the last 5 candles above that of the 20 before, while the close is higher than 5 candles ago. 4 or 5 = going up, 0 or 1 = going down, 2 or 3 = sideways.</dd></div>
+      <div><dt>Trend</dt><dd>Close above MA 50 and MA 50 higher than 10 candles ago = uptrend; below and lower = downtrend; otherwise no clear trend.</dd></div>
+      <div><dt>Position in range</dt><dd>(close &minus; lowest low) / (highest high &minus; lowest low) over the last 50 candles.</dd></div>
+      <div><dt>Volatility in words</dt><dd>ATR 14 as a share of the close, against its median over the last 100 candles: under 0.75&times; calm, over 1.33&times; lively, otherwise normal.</dd></div>
+      <div><dt>H, L, N and the arrows</dt><dd>H = highest high in view, L = lowest low in view, N = newest close in view. Arrows join them in time order; each label is the later price / the earlier price &minus; 1.</dd></div>
+      <div><dt>Biggest move, busiest candle, longest run</dt><dd>The candle with the largest |close / open &minus; 1|; the candle with the most volume (and how many times the average in view); the most candles in a row that closed above (green) or below (red) their open.</dd></div>
+      <div><dt>24h numbers</dt><dd>From the exchange's own 24-hour ticker. "Normal volume" compares it with the median daily volume of the last 30 complete days. The $100 example is 100 &times; (1 + 24h change).</dd></div>
+      <div><dt>7, 30, 90 days and 1 year</dt><dd>Price now / the daily close that many days before the newest daily candle &minus; 1.</dd></div>
+      <div><dt>Highest price and cycle low</dt><dd>The highest high in this source's daily history (Binance: since 5 July 2019) and the lowest low since that day. Other sites may show other numbers from other exchanges.</dd></div>
+      <div><dt>Market cap (estimate)</dt><dd>Price &times; coins in existence (below).</dd></div>
+      <div><dt>Coins in existence</dt><dd>An estimate from the block height and Dogecoin Core's reward rules: random rewards up to block 144,999 counted at their average, fixed rewards halving every 100,000 blocks after that, then 10,000 DOGE a block from block 600,000. Lost coins are not subtracted.</dd></div>
+      <div><dt>New coins a year</dt><dd>10,000 DOGE &times; about 525,600 blocks = about 5.256 billion. The amount is fixed, so as a share of all coins it gets smaller every year.</dd></div>
+      <div><dt>Order book numbers</dt><dd>Spread = best ask &minus; best bid; mid = their average; "within 1%" adds up the DOGE waiting at prices within 1% of the mid. Price by trade size walks the book level by level: total paid / DOGE filled.</dd></div>
+      <div><dt>Returns, rises and falls</dt><dd>Daily change = close / previous close &minus; 1. Largest rises and falls: for every day, the best later close within 90 days; the biggest that do not overlap.</dd></div>
+      <div><dt>Volatility (Cycles view)</dt><dd>Standard deviation of the last 30 daily log changes &times; &radic;365.</dd></div>
+      <div><dt>Correlation</dt><dd>Pearson correlation of daily log changes of DOGE/USDT and BTC/USDT over the last 90 days.</dd></div>
+      <div><dt>What if</dt><dd>Amount / that day's close = DOGE; DOGE &times; price now = value now.</dd></div>
+      <div><dt>Log scale</dt><dd>Equal percentage moves take equal space: y = (log price &minus; log low) / (log high &minus; log low) of the pane height.</dd></div>
+    </dl>
+
+    <h2 id="events-how">How events are chosen</h2>
+    <p class="mn-p">Each pin is a dated fact with at least one source we read ourselves: Dogecoin Core's own code and release pages, block data, or major news outlets. Descriptions are neutral; we never say an event moved the price. Each pin shows the closing price that day from the chart's data, so you can look for yourself. People are named only for what they publicly did or said, and nobody on this page endorses DogeJS. The full list, with sources and the date we checked them, is in <a href="events.json">events.json</a>.</p>
+
+    <h2 id="faq">Good to know</h2>
+    <div class="mn-faq">
+      <details><summary>Is this a price prediction?</summary><p>No. The chart and every panel describe what already happened, from exchange and chain data. Moon mode and the Moon Predictor are jokes, labelled as jokes, and Serious mode hides them. Nothing here is financial advice.</p></details>
+      <details><summary>Where does the price come from?</summary><p>From Binance's public market data (DOGE/USDT, DOGE/BTC, DOGE/EUR) straight to your browser; DOGE/USD from Coinbase Exchange. If those do not answer, CoinGecko is the last resort. The source and the time of the last update are always under the chart; you can pick one yourself in the &middot;&middot;&middot; menu.</p></details>
+      <details><summary>Why USDT on Binance and USD on Coinbase?</summary><p>Binance trades DOGE against USDT, a dollar stablecoin; Coinbase trades it against US dollars. The prices are usually within a fraction of a percent, but they are different markets, so the pair is always named.</p></details>
+      <details><summary>How live is it?</summary><p>With Binance pairs, trades arrive as they happen over a websocket and move the newest candle. Candles are also checked once a minute, the order book every second, network numbers every 10 minutes (every 2 while On-chain is open). When the tab is hidden the stream pauses and picks up again when you come back.</p></details>
+      <details><summary>Do alerts work when the page is closed?</summary><p>No. Alerts are checked by this page while it is open in a tab. If the price crossed while it was closed, the alert fires when you open the page again.</p></details>
+      <details><summary>What if the data does not load?</summary><p>Some networks and countries block exchange websites. The page then shows the last data it saved on this device and says how old it is, or tries the next source. Each panel says which source it needs; it never shows made-up numbers.</p></details>
+      <details><summary>How do I hide the jokes?</summary><p>Turn on Serious mode at the top. Every joke goes, including the Moon button; the chart and numbers stay, and the page remembers your choice.</p></details>
+    </div>
+
+    <h2 id="dev">For developers</h2>
+    <ul class="mn-devlist">
+      <li>Plain ES modules, no library, no build step: <code>data.js</code> (sources, with the one-line source order at the top), <code>chart.js</code> (canvas renderer), <code>indicators.js</code> and <code>study.js</code> (the maths and the plain words), <code>book.js</code> (order book and the stream), <code>moonmode.js</code> (the joke, with its stamp).</li>
+      <li>Shareable links keep the pair, time frame, chart type and indicators in the address after <code>#</code>, for example <code>#pair=DOGE-USDT&amp;tf=1h&amp;type=candles&amp;ind=ma20.bb.rsi</code>. Moon mode is never part of a link.</li>
+      <li>"Download chart data" gives the candles in view with every indicator as CSV.</li>
+      <li>The page contacts only the five hosts in the table above; its Content Security Policy allows nothing else.</li>
+    </ul>
+    <p class="mn-calm">The jokes are jokes. Nothing here is financial advice.</p>
+  </div>
+</section>
+
+<div class="mn-toasts" id="mn-toasts" aria-live="polite"></div>
 </main>
-<script type="module" src="app.js?v=202612012048"></script>
+<script type="module" src="app.js?v=202612020003"></script>
 
 <div class="artband" role="presentation"></div>
 
@@ -301,12 +629,12 @@
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612012048" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612020003" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Apps</h2>
-        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li><li><a href="../shopify/">Shopify</a></li><li><a href="../swap/">Everything to Doge</a></li><li><a href="../moon/" aria-current="page">Moon Predictor</a></li></ul>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li><li><a href="../shopify/">Shopify</a></li><li><a href="../swap/">Everything to Doge</a></li><li><a href="../moon/" aria-current="page">Doge Moon</a></li></ul>
       </div>
       <div class="foot-col">
         <h2 class="foot-h">Developers</h2>
@@ -325,6 +653,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=202612012048" defer></script>
+<script src="../site.js?v=202612020003" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Doge Moon Predictor: THE JOKES. Everything in this file is silly on purpose and is shown with a "Joke" label.
-// Rules kept here: no price targets, no dates for prices, no buy/sell words, no countdown to any price, no
+// Rules kept here: no price goals, no dates for prices, no buy/sell words, no countdown to any price, no
 // "AI prediction". The inputs are real (the Moon, the calendar, the block height); the conclusions are nonsense.
 
 /** "Moon is 83% full. Doge is therefore 83% to the moon." */

@@ -53,15 +53,15 @@ export function phaseName(e) {
   return 'Waning crescent';
 }
 
-/** The next time after `from` when the elongation equals target (0 new, 90 first quarter, 180 full, 270 last quarter). */
-export function nextPhase(target, from = Date.now()) {
+/** The next time after `from` when the elongation equals goal angle (0 new, 90 first quarter, 180 full, 270 last quarter). */
+export function nextPhase(goal, from = Date.now()) {
   const rate = 360 / SYNODIC; // degrees per day, on average
-  const gap = (t) => { const d = norm(target - elongation(t)); return d; };
+  const gap = (t) => { const d = norm(goal - elongation(t)); return d; };
   // first estimate from the mean motion, then refine with the secant method on the signed difference
   let t = from + (gap(from) / rate) * 86400000;
   if (t - from < 60000) t += SYNODIC * 86400000; // already there: the next one
   for (let i = 0; i < 8; i++) {
-    let d = norm(elongation(t) - target); if (d > 180) d -= 360; // signed: + means we passed it
+    let d = norm(elongation(t) - goal); if (d > 180) d -= 360; // signed: + means we passed it
     const step = (d / 12.19) * 86400000; // the Moon moves about 12.19 degrees a day relative to the Sun
     t -= step;
     if (Math.abs(step) < 1000) break;
