@@ -1,22 +1,22 @@
 // Doge Moon: the page. Wires the charts, the data sources, the live stream, the study panels, the other views, the
 // drawings, alerts, replay, sharing and the jokes together. Text from data files and APIs goes in with textContent only.
-import { Chart, CATEGORY_MARK, CATEGORY_COLOR, COLORS, span as spanText } from './chart.js?v=202612022033';
-import { Market, ADAPTERS, PAIRS, PAIR_IDS, VIEWS, STEP, STREAM_URL, CHAIN_EVERY } from './data.js?v=202612022033';
-import { sma, ema, rsi, macd, atr, bollinger, vwap, heikinAshi, drawdown, smaValues, indexAt, applyTrade, bucketFor, alignByTime, logReturns, rollingCorrelation, rollingVolatility } from './indicators.js?v=202612022033';
-import * as St from './study.js?v=202612022033';
-import { parseDepth, bookStats, averageFill, depthCurve, parseTrade, parseMini, LiveFeed } from './book.js?v=202612022033';
-import { cleanPrefs, encodeHash, decodeHash, deviceStore, cleanDrawings, cleanAlerts, PAIR_KEYS } from './state.js?v=202612022033';
-import { MOON_STAMP } from './moonmode.js?v=202612022033';
-import { moonPhase } from './astro.js?v=202612022033';
-import { annotationTargets } from './jokes.js?v=202612022033';
-import { h, lineChart, attachReadout, drawCalendar, monthTable, movesTable } from './views.js?v=202612022033';
-import * as F from './format.js?v=202612022033';
-import * as Hp from './helpers.js?v=202612022033';
-import { pastRanges, rangeWords, similarWords, RANGES_LABEL, RANGES_NOTE, RANGES_DOGE } from './ranges.js?v=202612022033';
-import { todaySoFar, todayWords, keyLevels, weekdayStats, hourStats, WEEKDAYS, frameSummary, sinceLastVisit, agoWords, sparkPoints } from './extras.js?v=202612022033';
-import { GLOSSARY } from './glossary.js?v=202612022033';
-import { Tour, shouldShowTour, markTourSeen } from './tour.js?v=202612022033';
-import { hashFromDifficulty } from './data.js?v=202612022033';
+import { Chart, CATEGORY_MARK, CATEGORY_COLOR, COLORS, span as spanText } from './chart.js?v=202612022116';
+import { Market, ADAPTERS, PAIRS, PAIR_IDS, VIEWS, STEP, STREAM_URL, CHAIN_EVERY } from './data.js?v=202612022116';
+import { sma, ema, rsi, macd, atr, bollinger, vwap, heikinAshi, drawdown, smaValues, indexAt, applyTrade, bucketFor, alignByTime, logReturns, rollingCorrelation, rollingVolatility } from './indicators.js?v=202612022116';
+import * as St from './study.js?v=202612022116';
+import { parseDepth, bookStats, averageFill, depthCurve, parseTrade, parseMini, LiveFeed } from './book.js?v=202612022116';
+import { cleanPrefs, encodeHash, decodeHash, deviceStore, cleanDrawings, cleanAlerts, PAIR_KEYS } from './state.js?v=202612022116';
+import { MOON_STAMP } from './moonmode.js?v=202612022116';
+import { moonPhase } from './astro.js?v=202612022116';
+import { annotationTargets } from './jokes.js?v=202612022116';
+import { h, lineChart, attachReadout, drawCalendar, monthTable, movesTable } from './views.js?v=202612022116';
+import * as F from './format.js?v=202612022116';
+import * as Hp from './helpers.js?v=202612022116';
+import { pastRanges, rangeWords, similarWords, RANGES_LABEL, RANGES_NOTE, RANGES_DOGE } from './ranges.js?v=202612022116';
+import { todaySoFar, todayWords, keyLevels, weekdayStats, hourStats, WEEKDAYS, frameSummary, sinceLastVisit, agoWords, sparkPoints } from './extras.js?v=202612022116';
+import { GLOSSARY } from './glossary.js?v=202612022116';
+import { Tour, shouldShowTour, markTourSeen } from './tour.js?v=202612022116';
+import { hashFromDifficulty } from './data.js?v=202612022116';
 
 const $ = (id) => document.getElementById(id);
 const DAY = 86400000;

@@ -1,0 +1,123 @@
+/* Home page: movement for "Everything to Doge", "Doge on X" and "Watch Doge. Much chart."
+   Decoration only (aria-hidden), transform/opacity animations, all off with prefers-reduced-motion. */
+
+/* ---------- Everything to Doge: turning rays, other coins fly in and become Doge ---------- */
+.ui .hm-swap{position:relative;isolation:isolate}
+.ui .hm-swap>.u-wrap{position:relative;z-index:2}
+.ui .hmo-swap-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ui .hmo-rays{position:absolute;left:68%;top:50%;width:1700px;height:1700px;margin:-850px 0 0 -850px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.20) 0 9deg,rgba(255,255,255,0) 9deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 78%);mask-image:radial-gradient(closest-side,#000 20%,transparent 78%);animation:hmo-spin 70s linear infinite}
+@keyframes hmo-spin{to{transform:rotate(360deg)}}
+.ui .hmo-c{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--body);font-style:normal;color:#fff;background:#8C8472;border:3px solid #2F220C;box-shadow:3px 3px 0 #2F220C;opacity:0;animation:hmo-fly-in 7s cubic-bezier(.5,0,.6,1) infinite}
+.ui .hmo-c.c1{background:#F7931A;--x0:38vw;--y0:8%;animation-delay:0s}
+.ui .hmo-c.c2{background:#627EEA;--x0:44vw;--y0:86%;animation-delay:-1.4s}
+.ui .hmo-c.c3{background:#26A17B;--x0:96vw;--y0:10%;animation-delay:-2.8s}
+.ui .hmo-c.c4{background:#9945FF;--x0:98vw;--y0:84%;animation-delay:-4.2s}
+.ui .hmo-c.c5{background:#3B3B3B;--x0:70vw;--y0:-6%;animation-delay:-5.6s}
+/* each coin starts at its own corner, spins toward the middle of the picture, shrinks and turns gold */
+@keyframes hmo-fly-in{
+  0%{opacity:0;transform:translate(var(--x0),calc(var(--y0) * 5.2)) scale(.6) rotate(0)}
+  12%{opacity:1;transform:translate(var(--x0),calc(var(--y0) * 5.2)) scale(1) rotate(40deg)}
+  70%{opacity:1;filter:none}
+  92%{opacity:1;transform:translate(68vw,250px) scale(.35) rotate(520deg);filter:sepia(1) saturate(6) hue-rotate(-12deg) brightness(1.15)}
+  100%{opacity:0;transform:translate(68vw,250px) scale(.1) rotate(600deg)}
+}
+.ui .hmo-d{position:absolute;width:74px;height:74px;filter:drop-shadow(3px 4px 0 rgba(47,34,12,.55))}
+.ui .hmo-d.d1{right:3%;top:9%;animation:hmo-bob 5s ease-in-out infinite}
+.ui .hmo-d.d2{left:43%;bottom:8%;width:54px;height:54px;animation:hmo-bob 6s -2s ease-in-out infinite}
+@keyframes hmo-bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+.ui .hmo-w{position:absolute;font:700 22px/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;color:#2F220C;text-shadow:2px 2px 0 rgba(255,255,255,.6);animation:hmo-wig 4s ease-in-out infinite}
+.ui .hmo-w.w1{right:7%;bottom:7%;rotate:-6deg}
+.ui .hmo-w.w2{left:40%;top:9%;rotate:8deg;color:#B4136A;animation-delay:-2s}
+@keyframes hmo-wig{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.07)}}
+.ui .hm-swap-tag{animation:hmo-tag 3.2s ease-in-out infinite}
+@keyframes hmo-tag{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.05)}}
+.ui .hm-swap-shot{animation:hmo-float 6s ease-in-out infinite}
+@keyframes hmo-float{0%,100%{transform:rotate(1deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-10px)}}
+.ui .hm-swap-shot:hover{animation-play-state:paused}
+@media(max-width:900px){.ui .hmo-c,.ui .hmo-w.w2,.ui .hmo-d.d2{display:none}.ui .hmo-rays{left:50%;top:72%}.ui .hmo-d.d1{top:auto;bottom:3%;right:4%;width:56px;height:56px}.ui .hmo-w.w1{bottom:auto;top:3%;right:5%;font-size:18px}}
+
+/* ---------- Doge on X: the X floats, the coin rocks, tip coins orbit, sparks twinkle ---------- */
+.ui .hm-x-glow{animation:hmo-pulse 4.5s ease-in-out infinite}
+@keyframes hmo-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.ui .hm-x-logo{animation:hmo-x-float 7s ease-in-out infinite}
+@keyframes hmo-x-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-2.5deg)}}
+.ui .hm-x-coin{animation:hmo-x-coin 5s ease-in-out infinite}
+@keyframes hmo-x-coin{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(9px) rotate(6deg)}}
+.ui .hmo-x-orbit{left:50%;top:50%;width:0;height:0;animation:hmo-spin 16s linear infinite}
+.ui .hmo-x-orbit i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE98A,#FDC606 60%,#B98D14);box-shadow:0 0 14px rgba(253,198,6,.55)}
+.ui .hmo-x-orbit i::after{content:"Ð";position:absolute;inset:0;display:grid;place-items:center;font:800 14px/1 var(--body);color:#5B4300}
+.ui .hmo-x-orbit i:nth-child(1){transform:rotate(0) translateX(245px)}
+.ui .hmo-x-orbit i:nth-child(2){transform:rotate(120deg) translateX(245px);width:18px;height:18px;margin:-9px}
+.ui .hmo-x-orbit i:nth-child(2)::after{font-size:10px}
+.ui .hmo-x-orbit i:nth-child(3){transform:rotate(240deg) translateX(245px)}
+.ui .hmo-x-spark{width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:hmo-twinkle 2.6s ease-in-out infinite}
+.ui .hmo-x-spark.s1{left:2%;top:14%}
+.ui .hmo-x-spark.s2{left:80%;top:2%;animation-delay:-.7s;background:#FDC606}
+.ui .hmo-x-spark.s3{left:92%;top:62%;animation-delay:-1.4s}
+.ui .hmo-x-spark.s4{left:12%;top:66%;animation-delay:-2s;background:#FDC606;width:10px;height:10px}
+@keyframes hmo-twinkle{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1.2) rotate(90deg);opacity:1}}
+.ui .hm-x-chips li{animation:hmo-chip 5s ease-in-out infinite}
+.ui .hm-x-chips li:nth-child(2n){animation-delay:-1.2s}
+.ui .hm-x-chips li:nth-child(3n){animation-delay:-2.6s}
+@keyframes hmo-chip{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:900px){.ui .hmo-x-orbit i:nth-child(1){transform:rotate(0) translateX(170px)}.ui .hmo-x-orbit i:nth-child(2){transform:rotate(120deg) translateX(170px)}.ui .hmo-x-orbit i:nth-child(3){transform:rotate(240deg) translateX(170px)}}
+
+/* ---------- Watch Doge: stars, a moon, and the rocket doge blasting up to it ---------- */
+.ui .hm-moon{position:relative;isolation:isolate}
+.ui .hm-moon>.u-wrap{position:relative;z-index:2}
+.ui .hmo-sky{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ui .hmo-stars{position:absolute;inset:0;background-repeat:repeat;animation:hmo-stars 5s ease-in-out infinite}
+.ui .hmo-stars.a{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 130px 90px,#cfe0ff 60%,transparent),radial-gradient(2px 2px at 210px 160px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 300px 50px,#ffe9a8 60%,transparent);background-size:340px 220px}
+.ui .hmo-stars.b{background-image:radial-gradient(1.4px 1.4px at 70px 140px,#fff 60%,transparent),radial-gradient(2px 2px at 180px 20px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 260px 110px,#cfe0ff 60%,transparent);background-size:290px 190px;animation-delay:-2.5s}
+@keyframes hmo-stars{0%,100%{opacity:.25}50%{opacity:.9}}
+.ui .hmo-moon{position:absolute;right:max(4%,calc(50% - 600px));top:54px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF6D2,#F5D76E 55%,#D9B13A);box-shadow:0 0 0 10px rgba(245,215,110,.08),0 0 70px 14px rgba(245,215,110,.35);animation:hmo-moon 6s ease-in-out infinite}
+.ui .hmo-moon i{position:absolute;border-radius:50%;background:rgba(160,120,20,.28);box-shadow:inset 2px 2px 0 rgba(120,85,10,.25)}
+.ui .hmo-moon i:nth-child(1){left:22%;top:50%;width:26%;height:26%}
+.ui .hmo-moon i:nth-child(2){left:58%;top:24%;width:17%;height:17%}
+.ui .hmo-moon i:nth-child(3){left:60%;top:62%;width:12%;height:12%}
+@keyframes hmo-moon{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+/* the rocket: starts low on the left, blasts up and across to the moon, shrinking as it gets far away */
+.ui .hmo-fly{position:absolute;left:0;top:0;width:84px;transform-origin:50% 50%;animation:hmo-blast 9s cubic-bezier(.55,.05,.45,1) infinite}
+.ui .hmo-fly img{display:block;width:100%;height:auto;position:relative;z-index:2;animation:hmo-shake .14s linear infinite}
+.ui .hmo-trail{position:absolute;z-index:1;left:-8%;top:74%;width:46%;height:230%;border-radius:50% 50% 50% 50%/12% 12% 88% 88%;background:linear-gradient(to bottom,rgba(255,236,150,.95),rgba(255,140,40,.75) 30%,rgba(255,80,40,.25) 65%,rgba(255,80,40,0));transform-origin:50% 0;transform:rotate(27deg);filter:blur(3px);animation:hmo-flame .22s ease-in-out infinite alternate}
+@keyframes hmo-flame{from{opacity:.75;height:200%}to{opacity:1;height:250%}}
+@keyframes hmo-shake{0%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(-1px,1px)}}
+@keyframes hmo-blast{
+  0%{transform:translate(calc(50vw - 560px),620px) rotate(8deg) scale(1.05);opacity:0}
+  8%{opacity:1}
+  30%{transform:translate(calc(50vw - 420px),430px) rotate(10deg) scale(1)}
+  62%{transform:translate(calc(50vw + 180px),200px) rotate(34deg) scale(.8);opacity:1}
+  84%{transform:translate(calc(50vw + 455px),105px) rotate(40deg) scale(.34);opacity:1}
+  90%,100%{transform:translate(calc(50vw + 478px),98px) rotate(40deg) scale(.1);opacity:0}
+}
+/* a little flash on the moon when the rocket lands, and a shooting star now and then */
+.ui .hmo-moon::after{content:"wow";position:absolute;left:50%;top:-34px;translate:-50% 0;font:700 20px/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;color:#FFE98A;opacity:0;animation:hmo-wow 9s linear infinite}
+@keyframes hmo-wow{0%,84%{opacity:0;transform:translateY(8px) scale(.6)}88%{opacity:1;transform:translateY(0) scale(1.15)}96%{opacity:1;transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+.ui .hmo-shoot{position:absolute;left:12%;top:70px;width:120px;height:2px;border-radius:2px;background:linear-gradient(to right,rgba(255,255,255,0),#fff);opacity:0;rotate:18deg;animation:hmo-shoot 11s ease-in infinite 3s}
+@keyframes hmo-shoot{0%,90%{opacity:0;transform:translateX(0)}92%{opacity:1}100%{opacity:0;transform:translateX(420px)}}
+.ui .hm-moon-shot{animation:hmo-shot 7s ease-in-out infinite}
+@keyframes hmo-shot{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ui .hm-moon-dot{animation:hmo-live 1.6s ease-in-out infinite}
+@keyframes hmo-live{0%,100%{box-shadow:0 0 0 4px rgba(46,204,143,.18)}50%{box-shadow:0 0 0 9px rgba(46,204,143,0)}}
+@media(max-width:1100px){
+  .ui .hmo-moon{width:84px;height:84px;top:22px;right:14px}
+  .ui .hmo-moon::after{font-size:15px;top:auto;bottom:-22px}
+  .ui .hmo-fly{width:56px}
+  @keyframes hmo-blast{
+    0%{transform:translate(-10px,560px) rotate(-6deg) scale(1);opacity:0}
+    8%{opacity:1}
+    45%{transform:translate(8vw,300px) rotate(4deg) scale(.95)}
+    84%{transform:translate(calc(100vw - 104px),66px) rotate(38deg) scale(.4);opacity:1}
+    90%,100%{transform:translate(calc(100vw - 86px),58px) rotate(38deg) scale(.1);opacity:0}
+  }
+}
+
+@media(max-width:560px){.ui .hmo-moon{width:58px;height:58px;top:8px;right:8px}.ui .hmo-fly{width:46px}}
+
+@media(prefers-reduced-motion:reduce){
+  .ui .hmo-rays,.ui .hmo-d,.ui .hmo-w,.ui .hm-swap-tag,.ui .hm-swap-shot,.ui .hm-x-glow,.ui .hm-x-logo,.ui .hm-x-coin,.ui .hmo-x-orbit,.ui .hm-x-chips li,.ui .hmo-stars,.ui .hmo-moon,.ui .hm-moon-shot,.ui .hm-moon-dot,.ui .hmo-fly img,.ui .hmo-trail{animation:none}
+  .ui .hmo-c,.ui .hmo-x-spark,.ui .hmo-shoot,.ui .hmo-moon::after{display:none}
+  .ui .hmo-stars{opacity:.6}
+  .ui .hmo-fly{animation:none;transform:translate(calc(50vw + 330px),150px) rotate(36deg) scale(.6)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:1100px){.ui .hmo-fly{transform:translate(calc(100vw - 190px),96px) rotate(36deg) scale(.7)}}
