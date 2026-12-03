@@ -9,8 +9,8 @@ export const SOURCE_ORDER = ['binance', 'coinbase', 'coingecko'];
 // Market class tries the sources in order, keeps what it got in memory and in localStorage (with the time it was
 // fetched), fetches long history once, then only asks for the newest candles, at most once a minute per series.
 // Nothing is logged to the console: a blocked or offline host is a normal state here, said on the page in words.
-import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612031128';
-import { supplyAt } from './study.js?v=202612031128';
+import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612031304';
+import { supplyAt } from './study.js?v=202612031304';
 export { supplyAt };
 
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;

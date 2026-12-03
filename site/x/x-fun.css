@@ -1,0 +1,263 @@
+/* Doge on X page: extra life for the hero and the "Six simple tools" cards.
+   Everything uses the xf- prefix. Card rollovers run on :hover, :focus-within, :active
+   and on .xf-play (added by x-fun.js on touch screens when a card scrolls into view).
+   Only transform and opacity are animated. Reduced motion: no motion, cards look finished. */
+.ui.xh{--xf-ink:#2F220C;--xf-comic:"Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;
+  --xf-pink:#C2187E;--xf-green:#118A45;--xf-blue:#1666C5;--xf-red:#D2381B;--xf-purple:#7B3FC4;
+  --xf-spring:cubic-bezier(.3,1.7,.5,1)}
+
+/* ================= hero ================= */
+.ui .xh-hero .xh-copy>*{animation:xf-up .7s cubic-bezier(.2,.8,.3,1) both}
+.ui .xh-hero .xh-copy>:nth-child(2){animation-delay:.08s}
+.ui .xh-hero .xh-copy>:nth-child(3){animation-delay:.16s}
+.ui .xh-hero .xh-copy>:nth-child(4){animation-delay:.24s}
+.ui .xh-hero .xh-art .xk-stage{animation:xf-zoom .9s .1s var(--xf-spring) both}
+@keyframes xf-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes xf-zoom{from{opacity:0;transform:scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
+
+.ui .xh-hero .xk-glow{animation:xf-pulse 4.5s ease-in-out infinite}
+@keyframes xf-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7}}
+.ui .xh-hero .xk-logo{animation:xf-float 7s ease-in-out infinite}
+@keyframes xf-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-2.5deg)}}
+.ui .xh-hero .xk-coin{animation:xf-rock 5s ease-in-out infinite}
+@keyframes xf-rock{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(9px) rotate(6deg)}}
+
+.ui .xf-orbit{left:50%;top:50%;width:0;height:0;animation:xf-spin 16s linear infinite}
+.ui .xf-orbit i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFE98A,#FDC606 60%,#B98D14);box-shadow:0 0 14px rgba(253,198,6,.55)}
+.ui .xf-orbit i::after{content:"Ð";position:absolute;inset:0;display:grid;place-items:center;font:800 14px/1 var(--body);color:#5B4300}
+.ui .xf-orbit i:nth-child(1){transform:rotate(0) translateX(240px)}
+.ui .xf-orbit i:nth-child(2){transform:rotate(120deg) translateX(240px);width:18px;height:18px;margin:-9px}
+.ui .xf-orbit i:nth-child(2)::after{font-size:10px}
+.ui .xf-orbit i:nth-child(3){transform:rotate(240deg) translateX(240px)}
+@keyframes xf-spin{to{transform:rotate(360deg)}}
+
+.ui .xf-spark{width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:xf-twinkle 2.6s ease-in-out infinite}
+.ui .xf-spark.s1{left:2%;top:14%}
+.ui .xf-spark.s2{left:84%;top:0;animation-delay:-.7s;background:#FDC606}
+.ui .xf-spark.s3{left:93%;top:60%;animation-delay:-1.4s}
+.ui .xf-spark.s4{left:14%;top:64%;animation-delay:-2s;background:#FDC606;width:10px;height:10px}
+.ui .xf-spark.s5{left:46%;top:-4%;animation-delay:-1s;width:9px;height:9px}
+@keyframes xf-twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* Doge-speak that pops in and out around the art */
+.ui .xf-say{font:700 clamp(16px,1.7vw,21px)/1 var(--xf-comic);white-space:nowrap;opacity:0;animation:xf-say 7.5s ease-in-out infinite}
+.ui .xf-say.a{left:-8%;top:30%;color:#FF8FD0;--r:-9deg}
+.ui .xf-say.b{left:12%;top:95%;color:#8FD3FF;--r:6deg;animation-delay:2.5s}
+.ui .xf-say.c{left:40%;top:-6%;color:#9BE7B0;--r:-4deg;animation-delay:5s}
+@keyframes xf-say{0%,4%{opacity:0;transform:scale(.3) rotate(var(--r))}9%{opacity:1;transform:scale(1.15) rotate(var(--r))}13%,30%{opacity:1;transform:scale(1) rotate(var(--r)) translateY(0)}38%,100%{opacity:0;transform:scale(1) rotate(var(--r)) translateY(-14px)}}
+
+/* pop buttons (same look as the home page) */
+.ui .xf-pop{--pop-bg:#2F220C;--pop-fg:#FFFBEF;--pop-sh:rgba(47,34,12,.35);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--pop-bg);color:var(--pop-fg);font:800 18px/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--pop-sh);transition:transform .12s,box-shadow .12s,background-color .12s}
+.ui .xf-pop:hover{transform:translateY(2px) rotate(-1deg);box-shadow:0 4px 0 var(--pop-sh)}
+.ui .xf-pop:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pop-sh)}
+.ui .xh-hero .xf-pop:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:999px}
+.ui .xf-pop--yellow{--pop-bg:#FDC606;--pop-fg:#2F220C;--pop-sh:#B98D14}
+.ui .xf-pop--ghost{--pop-bg:transparent;--pop-fg:#fff;box-shadow:inset 0 0 0 2.5px #fff}
+.ui .xf-pop--ghost:hover,.ui .xf-pop--ghost:active{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2.5px #fff}
+.ui .xh-hero .xh-btns{gap:14px}
+
+/* bobbing chips */
+.ui .xf-chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+.ui .xf-chips li{animation:xf-chip 5s ease-in-out infinite}
+.ui .xf-chips li:nth-child(2n){animation-delay:-1.2s}
+.ui .xf-chips li:nth-child(3n){animation-delay:-2.6s}
+@keyframes xf-chip{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ui .xf-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #5C4A2A;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background-color .15s,border-color .15s}
+.ui .xf-chips a:hover{background:#2E2410;border-color:var(--accent)}
+.ui .xf-chips a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+@media (max-width:900px){
+  .ui .xf-orbit i:nth-child(1){transform:rotate(0) translateX(165px)}
+  .ui .xf-orbit i:nth-child(2){transform:rotate(120deg) translateX(165px)}
+  .ui .xf-orbit i:nth-child(3){transform:rotate(240deg) translateX(165px)}
+}
+@media (max-width:560px){
+  .ui .xf-orbit i:nth-child(1){transform:rotate(0) translateX(150px)}
+  .ui .xf-orbit i:nth-child(2){transform:rotate(120deg) translateX(150px)}
+  .ui .xf-orbit i:nth-child(3){transform:rotate(240deg) translateX(150px)}
+  .ui .xf-say.a{left:-4%}
+  .ui .xh-hero .xh-btns .xf-pop{flex:1 1 auto;padding:0 22px;font-size:17px}
+  .ui .xf-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui .xf-chips a{display:flex;justify-content:center;padding:0 10px;font-size:14.5px;text-align:center}
+}
+
+/* ================= six tool cards ================= */
+.ui .xh-card.xf-card{border:2px solid var(--xf-ink);border-radius:22px;box-shadow:0 6px 0 var(--xf-ink);
+  transition:transform .3s var(--xf-spring),box-shadow .3s var(--xf-spring);-webkit-tap-highlight-color:transparent}
+.ui .xf-card:is(:hover,:focus-within){transform:translateY(-5px);box-shadow:0 11px 0 var(--xf-ink)}
+.ui .xf-card:active{transform:translateY(2px);box-shadow:0 3px 0 var(--xf-ink);transition-duration:.08s}
+.ui .xf-card .shot{position:relative;border-bottom:2px solid var(--xf-ink)}
+.ui .xf-card .shot>img{transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.ui .xf-card:is(:hover,:focus-within,.xf-play) .shot>img{transform:scale(1.04)}
+.ui .xf-card .body a:focus-visible{outline:3px solid var(--xf-blue);outline-offset:3px}
+
+.ui .xf-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ui .xf-fx>*{position:absolute}
+.ui .xf-fx img{max-width:none}
+.ui .xf-fx svg{display:block;width:100%;height:100%;overflow:visible}
+.ui .xf-w{font:700 19px/1 var(--xf-comic);font-style:normal;white-space:nowrap;letter-spacing:0;
+  padding:4px 11px 5px;background:#fff;border:2px solid var(--xf-ink);border-radius:999px;box-shadow:0 3px 0 var(--xf-ink);
+  opacity:0;transform:scale(.2) rotate(var(--r,0deg))}
+.ui .xf-sp{width:16px;height:16px;background:var(--c,#fff);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0}
+@keyframes xf-word{0%{opacity:0;transform:scale(.2) rotate(var(--r,0deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+@keyframes xf-tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+
+/* ---- 1 tip jar: jar slides up, three coins drop in, the jar wobbles ---- */
+.ui .xf-jar{right:7%;bottom:6%;width:88px;height:106px;transform-origin:50% 100%;opacity:0;transform:translateY(120%)}
+.ui .xf-jar svg{position:absolute;inset:0}
+.ui .xf-card .shot .xf-jc{position:absolute;left:25px;width:38px;height:38px;opacity:0;transform:translateY(-150px) rotate(-90deg);filter:drop-shadow(0 2px 0 rgba(47,34,12,.35))}
+.ui .xf-jc.j1{bottom:9px;--d:.4s}
+.ui .xf-card .shot .xf-jc.j2{bottom:22px;left:33px;--d:.8s;--e:14deg}
+.ui .xf-card .shot .xf-jc.j3{bottom:35px;left:19px;--d:1.2s;--e:-12deg}
+.ui .xf-c1 .xf-w.w1{left:5%;top:8%;font-size:22px;color:var(--xf-pink);--r:-8deg}
+.ui .xf-c1 .xf-w.w2{left:44%;top:56%;color:var(--xf-green);--r:10deg}
+.ui .xf-c1 .xf-sp.s1{right:4%;top:30%;--c:#FDC606}
+.ui .xf-c1 .xf-sp.s2{right:30%;bottom:16%;--c:#fff}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-jar{animation:xf-jar 1.9s cubic-bezier(.3,1.3,.5,1) both}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-jc{animation:xf-drop .55s var(--d) cubic-bezier(.5,0,.6,1.4) both}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-w.w1{animation:xf-word .5s .3s var(--xf-spring) both}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-w.w2{animation:xf-word .5s 1.5s var(--xf-spring) both}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-sp{animation:xf-tw 1.2s 1.3s ease-in-out infinite backwards}
+.ui .xf-c1:is(:hover,:focus-within,:active,.xf-play) .xf-sp.s2{animation-delay:1.7s}
+@keyframes xf-jar{
+  0%{opacity:0;transform:translateY(120%)}
+  18%{opacity:1;transform:translateY(0)}
+  50%{transform:rotate(0) scale(1,1)}
+  53%{transform:rotate(-6deg) scale(1.06,.92)}
+  58%{transform:rotate(3deg) scale(1,1)}
+  71%{transform:rotate(0) scale(1,1)}
+  74%{transform:rotate(6deg) scale(1.06,.92)}
+  79%{transform:rotate(-3deg) scale(1,1)}
+  92%{transform:rotate(-7deg) scale(1.08,.9)}
+  97%{transform:rotate(3deg) scale(1,1)}
+  100%{opacity:1;transform:rotate(0) scale(1,1)}}
+@keyframes xf-drop{0%{opacity:0;transform:translateY(-150px) rotate(-90deg)}25%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--e,0deg))}}
+
+/* ---- 2 prove your address: green tick stamps down, a signature writes itself ---- */
+.ui .xf-stamp{right:9%;top:16%;width:88px;height:88px;opacity:0;transform:scale(2.6) rotate(-35deg);filter:drop-shadow(0 4px 0 rgba(47,34,12,.4))}
+.ui .xf-ripple{right:9%;top:16%;width:88px;height:88px;border:4px solid var(--xf-green);border-radius:50%;opacity:0}
+.ui .xf-sig{left:6%;bottom:9%;width:150px;height:46px;padding:5px 10px;background:#fff;border:2px solid var(--xf-ink);border-radius:12px;box-shadow:0 3px 0 var(--xf-ink);opacity:0;transform:translateY(20px)}
+.ui .xf-sig-in{display:block;width:100%;height:100%;overflow:hidden;transform:translateX(-100%)}
+.ui .xf-sig-in svg{transform:translateX(100%)}
+.ui .xf-c2 .xf-w.w1{right:4%;top:64%;font-size:22px;color:var(--xf-green);--r:-6deg}
+.ui .xf-c2 .xf-w.w2{left:8%;top:10%;color:var(--xf-blue);--r:7deg}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-stamp{animation:xf-stamp .55s .1s cubic-bezier(.6,0,.4,1.3) both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-ripple{animation:xf-ripple .7s .55s ease-out both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .shot>img{animation:xf-thud .3s .55s ease-out both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-sig{animation:xf-sig 1.3s .75s cubic-bezier(.2,.8,.3,1) both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-sig-in,.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-sig-in svg{animation:xf-write 1s 1s cubic-bezier(.45,0,.55,1) both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-w.w1{animation:xf-word .5s .7s var(--xf-spring) both}
+.ui .xf-c2:is(:hover,:focus-within,:active,.xf-play) .xf-w.w2{animation:xf-word .5s 1.7s var(--xf-spring) both}
+@keyframes xf-stamp{0%{opacity:0;transform:scale(2.6) rotate(-35deg)}70%{opacity:1;transform:scale(.88) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-10deg)}}
+@keyframes xf-ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes xf-thud{0%{transform:scale(1.04) translateY(0)}35%{transform:scale(1.04) translateY(3px)}100%{transform:scale(1.04) translateY(0)}}
+@keyframes xf-sig{0%{opacity:0;transform:translateY(20px) rotate(0)}30%,100%{opacity:1;transform:translateY(0) rotate(-3deg)}}
+@keyframes xf-write{to{transform:translateX(0)}}
+
+/* ---- 3 price it in DOGE: coffee steams, the price ticks up like a counter ---- */
+.ui .xf-cup{left:7%;bottom:8%;width:66px;height:58px;opacity:0;transform:translateY(30px)}
+.ui .xf-cup .st{position:absolute;top:-28px;width:10px;height:26px;opacity:0;filter:drop-shadow(0 0 1.5px rgba(47,34,12,.8))}
+.ui .xf-cup .s1{left:14px}.ui .xf-cup .s2{left:24px;--d:.4s}.ui .xf-cup .s3{left:34px;--d:.8s}
+.ui .xf-tick{left:calc(7% + 76px);bottom:12%;display:flex;align-items:center;gap:1px;height:46px;padding:0 12px 0 10px;background:var(--xf-ink);color:#FDC606;border-radius:12px;box-shadow:0 4px 0 #B98D14;font:800 30px/1 var(--body);opacity:0;transform:translateY(30px) scale(.8)}
+.ui .xf-tick b{font-weight:800;margin-right:5px}
+.ui .xf-reel{display:block;height:34px;overflow:hidden;font-variant-numeric:tabular-nums}
+.ui .xf-reel>span{display:block;line-height:34px;text-align:center}
+.ui .xf-card .shot .xf-up{width:26px;height:26px;left:calc(7% + 150px);bottom:30%;opacity:0}
+.ui .xf-card .shot .xf-up.u2{left:calc(7% + 112px);--d:1.6s}
+.ui .xf-c3 .xf-w.w1{right:4%;top:38%;font-size:20px;color:var(--xf-red);--r:-6deg}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-cup{animation:xf-rise .45s var(--xf-spring) both}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-cup .st{animation:xf-steam 1.6s calc(var(--d,0s) + .3s) ease-out infinite backwards}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-tick{animation:xf-rise2 .45s .12s var(--xf-spring) both}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-reel.r1>span{animation:xf-r1 1.1s .4s cubic-bezier(.2,.7,.3,1) both}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-reel.r2>span{animation:xf-r2 1.4s .4s cubic-bezier(.2,.7,.3,1) both}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-up{animation:xf-coinup 1s var(--d,1.4s) ease-out both}
+.ui .xf-c3:is(:hover,:focus-within,:active,.xf-play) .xf-w.w1{animation:xf-word .5s 1.75s var(--xf-spring) both}
+@keyframes xf-rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes xf-rise2{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes xf-steam{0%{opacity:0;transform:translateY(8px) scaleY(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scaleY(1.2) rotate(12deg)}}
+@keyframes xf-r1{from{transform:translateY(0)}to{transform:translateY(-170px)}}
+@keyframes xf-r2{from{transform:translateY(0)}to{transform:translateY(-544px)}}
+@keyframes xf-coinup{0%{opacity:0;transform:translateY(10px) scale(.4) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1) rotate(200deg)}}
+
+/* ---- 4 doge-speak maker: the meme tilts and words burst out ---- */
+.ui .xf-c4 .xf-w{font-size:20px}
+.ui .xf-c4 .xf-w.a{left:3%;top:5%;font-size:24px;color:var(--xf-pink);--r:-12deg;--d:.05s}
+.ui .xf-c4 .xf-w.b{right:3%;top:16%;color:var(--xf-green);--r:8deg;--d:.25s}
+.ui .xf-c4 .xf-w.c{left:4%;top:44%;color:var(--xf-blue);--r:-5deg;--d:.45s}
+.ui .xf-c4 .xf-w.d{right:4%;top:50%;color:var(--xf-red);--r:10deg;--d:.65s}
+.ui .xf-c4 .xf-w.e{left:34%;bottom:6%;font-size:24px;color:var(--xf-purple);--r:-4deg;--d:.85s}
+.ui .xf-c4 .xf-sp.s1{left:40%;top:12%;--c:#FDC606;--d:.3s}
+.ui .xf-c4 .xf-sp.s2{right:12%;bottom:22%;--c:#fff;--d:.7s}
+.ui .xf-c4 .xf-sp.s3{left:4%;top:8%;--c:#fff;--d:1s}
+.ui .xf-c4:is(:hover,:focus-within,:active,.xf-play) .shot>img{animation:xf-tilt 1.1s cubic-bezier(.3,1.3,.5,1) both}
+.ui .xf-c4 .shot{background:#FFF3C4}
+.ui .xf-c4:is(:hover,:focus-within,:active,.xf-play) .xf-w{animation:xf-word .55s var(--d) var(--xf-spring) both}
+.ui .xf-c4:is(:hover,:focus-within,:active,.xf-play) .xf-sp{animation:xf-tw 1.2s var(--d) ease-in-out infinite backwards}
+@keyframes xf-tilt{0%{transform:scale(1) rotate(0);opacity:1}40%{transform:scale(1.07) rotate(-3deg)}70%{transform:scale(1.05) rotate(1.5deg)}100%{transform:scale(1.06) rotate(-1deg);opacity:.55}}
+
+/* ---- 5 header and avatar: a mini profile card flips over, the coin avatar spins ---- */
+.ui .xf-flip{right:7%;bottom:9%;width:150px;height:96px;perspective:500px;opacity:0;transform:translateY(24px)}
+.ui .xf-face{position:absolute;inset:0;border:2px solid var(--xf-ink);border-radius:12px;box-shadow:0 4px 0 var(--xf-ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.ui .xf-face.fr{background:#fff;transform:rotateY(180deg)}
+.ui .xf-face.bk{background:#FDC606;display:grid;place-items:center;transform:rotateY(0)}
+.ui .xf-face.bk b{font:800 44px/1 var(--body);color:var(--xf-ink)}
+.ui .xf-ban{left:0;right:0;top:0;height:40px;position:absolute;background:#FDC606 radial-gradient(circle,rgba(255,255,255,.55) 1.6px,transparent 2px) 0 0/9px 9px;border-bottom:2px solid var(--xf-ink)}
+.ui .xf-av{position:absolute;left:10px;top:20px;width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--xf-ink);overflow:hidden}
+.ui .xf-card .shot .xf-av img{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+.ui .xf-ln{position:absolute;left:12px;height:6px;border-radius:4px;background:#D9CDAE}
+.ui .xf-ln.l1{top:68px;width:58px;background:var(--xf-ink)}
+.ui .xf-ln.l2{top:80px;width:84px}
+.ui .xf-btn{position:absolute;right:9px;top:48px;padding:3px 10px;border-radius:999px;background:var(--xf-ink);color:#FDC606;font:800 12px/1.3 var(--body)}
+.ui .xf-c5 .xf-w.w1{left:5%;top:6%;font-size:22px;color:var(--xf-blue);--r:-7deg}
+.ui .xf-c5 .xf-w.w2{left:5%;bottom:8%;color:var(--xf-pink);--r:9deg}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-flip{animation:xf-rise .4s var(--xf-spring) both}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-face.fr{animation:xf-flipfr .8s .45s cubic-bezier(.4,1.5,.5,1) both}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-face.bk{animation:xf-flipbk .8s .45s cubic-bezier(.4,1.5,.5,1) both}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-av img{animation:xf-spin 2.4s 1.1s linear infinite}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-btn{animation:xf-bump .5s 1.4s var(--xf-spring) both}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-w.w1{animation:xf-word .5s .3s var(--xf-spring) both}
+.ui .xf-c5:is(:hover,:focus-within,:active,.xf-play) .xf-w.w2{animation:xf-word .5s 1.4s var(--xf-spring) both}
+@keyframes xf-flipfr{from{transform:rotateY(180deg)}to{transform:rotateY(360deg)}}
+@keyframes xf-flipbk{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes xf-bump{0%{transform:scale(1)}50%{transform:scale(1.3) rotate(-6deg)}100%{transform:scale(1)}}
+
+/* ---- 6 giveaway picker: names spin like a slot machine, one wins ---- */
+.ui .xf-slot{left:50%;top:50%;width:176px;height:44px;margin:-22px 0 0 -88px;background:#fff;border:2.5px solid var(--xf-ink);border-radius:12px;box-shadow:0 4px 0 var(--xf-ink);overflow:hidden;opacity:0;transform:scale(.6)}
+.ui .xf-win{position:absolute;inset:0;background:#FDC606;opacity:0}
+.ui .xf-names{position:relative;display:block}
+.ui .xf-names span{display:block;height:39px;line-height:39px;text-align:center;font:800 17px/39px var(--body);color:var(--xf-ink);white-space:nowrap}
+.ui .xf-crown{left:50%;top:50%;width:46px;height:34px;margin:-62px 0 0 -23px;opacity:0;transform:translateY(-20px) scale(.4)}
+.ui .xf-conf{left:50%;top:50%;width:0;height:0}
+.ui .xf-conf i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0}
+.ui .xf-conf i:nth-child(1){--c:#C2187E;--x:-110px;--y:-50px;--r:220deg}
+.ui .xf-conf i:nth-child(2){--c:#1666C5;--x:100px;--y:-56px;--r:-200deg}
+.ui .xf-conf i:nth-child(3){--c:#118A45;--x:-130px;--y:20px;--r:160deg}
+.ui .xf-conf i:nth-child(4){--c:#FDC606;--x:124px;--y:26px;--r:-260deg}
+.ui .xf-conf i:nth-child(5){--c:#D2381B;--x:-60px;--y:-70px;--r:300deg}
+.ui .xf-conf i:nth-child(6){--c:#7B3FC4;--x:60px;--y:-74px;--r:-140deg}
+.ui .xf-conf i:nth-child(7){--c:#1666C5;--x:-84px;--y:56px;--r:200deg}
+.ui .xf-conf i:nth-child(8){--c:#C2187E;--x:90px;--y:60px;--r:-220deg}
+.ui .xf-c6 .xf-w.w1{right:4%;bottom:8%;font-size:22px;color:var(--xf-purple);--r:-6deg}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-slot{animation:xf-slot 1.8s both}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-names{animation:xf-names 1.3s .2s cubic-bezier(.3,.5,.25,1) both}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-win{animation:xf-fade .25s 1.5s both}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-crown{animation:xf-crown .5s 1.55s var(--xf-spring) both}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-conf i{animation:xf-conf 1s 1.5s cubic-bezier(.2,.8,.3,1) forwards}
+.ui .xf-c6:is(:hover,:focus-within,:active,.xf-play) .xf-w.w1{animation:xf-word .5s 1.8s var(--xf-spring) both}
+@keyframes xf-slot{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}80%{transform:scale(1)}88%{transform:scale(1.16) rotate(-3deg)}100%{opacity:1;transform:scale(1.08) rotate(-2deg)}}
+@keyframes xf-names{from{transform:translateY(0)}to{transform:translateY(-507px)}}
+@keyframes xf-fade{from{opacity:0}to{opacity:1}}
+@keyframes xf-crown{from{opacity:0;transform:translateY(-20px) scale(.4)}to{opacity:1;transform:rotate(-8deg)}}
+@keyframes xf-conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* ================= reduced motion ================= */
+@media (prefers-reduced-motion:reduce){
+  .ui .xh-hero .xh-copy>*,.ui .xh-hero .xh-art .xk-stage,.ui .xh-hero .xk-glow,.ui .xh-hero .xk-logo,.ui .xh-hero .xk-coin,
+  .ui .xf-orbit,.ui .xf-chips li{animation:none}
+  .ui .xf-spark,.ui .xf-say,.ui .xf-orbit{display:none}
+  .ui .xf-pop,.ui .xh-card.xf-card,.ui .xf-card .shot>img{transition:none}
+  .ui .xf-pop:hover,.ui .xf-pop:active,.ui .xf-card:is(:hover,:focus-within,:active),.ui .xf-card .shot>img{transform:none}
+  .ui .xf-card:is(:hover,:focus-within) .shot>img{animation:none}
+  .ui .xf-fx{display:none}
+}

@@ -1,0 +1,177 @@
+/* Home page: the hero (three doges), "What do you want to do?" (#pick) and "More ways to get paid" (#get-paid).
+   Linked from inside the hero. Decoration is aria-hidden; motion is transform/opacity only and stops with
+   prefers-reduced-motion. home-hero.js adds the pointer parallax (--mx/--my on .hero) and the hover "boop". */
+
+/* ================= Hero ================= */
+.hero{--hh-deep:#2F220C}
+/* each doge sits in a wrapper: wrapper = parallax (translate) + hover reaction (transform); img = idle (transform) + entrance (scale/opacity) */
+.hero .hh-dog{position:absolute;display:block;z-index:1;--d:10;translate:calc(var(--mx,0) * var(--d) * 1px) calc(var(--my,0) * var(--d) * 1px);transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.hero .hh-dog>.dog{position:relative;left:0;top:0;display:block;width:100%;height:auto}
+.hero .hh-cheer{left:0;top:42.295%;width:38.517%;--d:14}
+.hero .hh-shout{left:62.919%;top:0;width:37.081%;--d:-9}
+.hero .hh-point{left:68.481%;top:48.778%;width:31.519%;--d:18;z-index:2}
+
+/* idle: staggered, calm */
+.hero .dog.cheer{transform-origin:45% 100%;animation:hh-in .8s cubic-bezier(.34,1.56,.64,1) .35s both,hh-cheer 3.2s ease-in-out .9s infinite}
+.hero .dog.shout{transform-origin:100% 45%;animation:hh-in .8s cubic-bezier(.34,1.56,.64,1) .55s both,hh-shout 4.2s ease-in-out 1.2s infinite}
+.hero .dog.point{transform-origin:100% 100%;animation:hh-in .8s cubic-bezier(.34,1.56,.64,1) .75s both,hh-poke 3.6s ease-in-out 1.6s infinite}
+@keyframes hh-in{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+/* cheer: sways like a happy dance, with a little hop every other beat */
+@keyframes hh-cheer{0%,100%{transform:rotate(-1.6deg)}20%{transform:rotate(0) translateY(-2.2%)}30%{transform:rotate(.6deg) translateY(0)}50%{transform:rotate(1.6deg)}75%{transform:rotate(0)}}
+/* shout: breathes in, then the megaphone shakes */
+@keyframes hh-shout{0%,48%,100%{transform:rotate(0) scale(1)}40%{transform:rotate(1.2deg) scale(.99)}56%{transform:rotate(-2.2deg) scale(1.015)}62%{transform:rotate(.9deg)}68%{transform:rotate(-1.8deg) scale(1.01)}74%{transform:rotate(.5deg)}82%{transform:rotate(-.6deg)}}
+/* point: gentle bob, then two pokes at the words */
+@keyframes hh-poke{0%,100%{transform:translate(0,0)}30%{transform:translate(0,-1.4%)}55%{transform:translate(0,0)}64%{transform:translate(-2.6%,-1.4%) rotate(-1deg)}70%{transform:translate(0,0)}77%{transform:translate(-1.8%,-1%)}84%{transform:translate(0,0)}}
+
+/* hover reactions (class added by home-hero.js) */
+.hero .hh-cheer.is-boop{animation:hh-jump .75s cubic-bezier(.3,.7,.4,1)}
+.hero .hh-shout.is-boop{animation:hh-blast .75s ease-in-out}
+.hero .hh-point.is-boop{animation:hh-jab .75s ease-in-out}
+@keyframes hh-jump{0%{transform:none}18%{transform:translateY(3%) scale(1.04,.95)}45%{transform:translateY(-12%) rotate(-3deg) scale(.97,1.04)}70%{transform:translateY(0) scale(1.03,.97)}85%{transform:translateY(-2%)}100%{transform:none}}
+@keyframes hh-blast{0%,100%{transform:none}15%{transform:rotate(-4deg) scale(1.05)}30%{transform:rotate(3deg) scale(1.06)}45%{transform:rotate(-3deg) scale(1.05)}60%{transform:rotate(2deg) scale(1.03)}80%{transform:rotate(-1deg)}}
+@keyframes hh-jab{0%,100%{transform:none}25%{transform:translate(-8%,-3%) rotate(-4deg)}40%{transform:translate(-1%,0)}60%{transform:translate(-6%,-2%) rotate(-3deg)}80%{transform:translate(0,0)}}
+
+/* the Doge-speak word a doge pops on hover */
+.hero .hh-say{position:absolute;z-index:3;padding:.32em .7em .4em;border:3px solid var(--hh-deep);border-radius:14px;background:#fff;color:var(--hh-deep);font:700 clamp(15px,1.75vw,26px)/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;white-space:nowrap;box-shadow:4px 4px 0 var(--hh-deep);pointer-events:none;opacity:0;scale:.4}
+.hero .hh-cheer .hh-say{left:50%;top:19%;rotate:-7deg;background:#FF8CC2}
+.hero .hh-shout .hh-say{left:-8%;top:70%;rotate:6deg;background:#7BE3C3}
+.hero .hh-point .hh-say{left:-4%;top:-10%;rotate:-5deg;background:#fff}
+.hero .hh-dog.is-boop .hh-say{animation:hh-say 1.3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes hh-say{0%{opacity:0;scale:.4;translate:0 10px}22%{opacity:1;scale:1.1;translate:0 -6px}35%,75%{opacity:1;scale:1;translate:0 -10px}100%{opacity:0;scale:.9;translate:0 -26px}}
+
+/* three Doge coins in the sky: float and spin, spin fast on hover */
+.hero .hh-coin{position:absolute;z-index:0;display:block;--d:24;translate:calc(var(--mx,0) * var(--d) * 1px) calc(var(--my,0) * var(--d) * 1px);transition:translate .6s cubic-bezier(.2,.8,.2,1);animation:hh-in .6s cubic-bezier(.34,1.56,.64,1) var(--in,1s) both}
+.hero .hh-coin img{display:block;width:100%;height:auto;filter:drop-shadow(3px 4px 0 rgba(47,34,12,.28));animation:hh-coin 5.5s ease-in-out var(--dl,0s) infinite}
+.hero .hh-coin.k1{left:44%;top:63%;width:5%;--in:.95s;--dl:-1s;--d:26}
+.hero .hh-coin.k2{left:58.5%;top:47%;width:4%;--in:1.1s;--dl:-3s;--d:-20}
+.hero .hh-coin.k3{left:54%;top:84%;width:3.4%;--in:1.25s;--dl:-2s;--d:32}
+@keyframes hh-coin{0%,100%{transform:translateY(0) rotateY(0)}25%{transform:translateY(-14%) rotateY(0)}45%{transform:translateY(-22%) rotateY(180deg)}55%{transform:translateY(-18%) rotateY(360deg)}75%{transform:translateY(-6%) rotateY(360deg)}}
+.hero .hh-coin.is-boop img{animation:hh-coin-boop .8s cubic-bezier(.3,.7,.4,1)}
+@keyframes hh-coin-boop{0%{transform:none}50%{transform:translateY(-60%) rotateY(540deg) scale(1.15)}100%{transform:translateY(0) rotateY(720deg)}}
+.hero .bark{pointer-events:none;z-index:3}
+
+/* copy: rises in once, line by line; leaves the doges hoverable around the text */
+.hero .hero-copy{pointer-events:none;z-index:2}
+.hero .hero-copy>*{pointer-events:auto;animation:hh-up .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .hero-copy>:nth-child(1){animation-delay:.05s}
+.hero .hero-copy>:nth-child(2){animation-delay:.12s}
+.hero .hero-copy>:nth-child(3){animation-delay:.22s}
+.hero .hero-copy>:nth-child(4){animation-delay:.32s}
+@keyframes hh-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* buttons: the page's hm-pop family (home.css scopes it to .ui, so the hero gets its own copy here) */
+.hero .btns{gap:16px 14px;margin-top:.4vw}
+.hero .hm-pop{--pop-bg:#2F220C;--pop-fg:#FFFBEF;--pop-sh:#9A6B00;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--pop-bg);color:var(--pop-fg);font:800 max(17px,1.3vw)/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--pop-sh);transition:transform .12s,box-shadow .12s,background-color .12s}
+.hero .hm-pop:hover{transform:translateY(2px) rotate(-1.5deg);box-shadow:0 4px 0 var(--pop-sh)}
+.hero .hm-pop:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pop-sh)}
+.hero .hm-pop:focus-visible{outline:3px solid #2F220C;outline-offset:4px;box-shadow:0 6px 0 var(--pop-sh),0 0 0 8px #fff}
+.hero .hm-pop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.hero .hm-pop:hover svg{transform:translateX(4px)}
+/* quieter: cream pill with an ink outline and the same squash */
+.hero .hm-pop--ghost{--pop-bg:#FFFBEF;--pop-fg:#2F220C;--pop-sh:#2F220C;box-shadow:inset 0 0 0 2.5px #2F220C,0 6px 0 var(--pop-sh)}
+.hero .hm-pop--ghost:hover{background:#fff;box-shadow:inset 0 0 0 2.5px #2F220C,0 4px 0 var(--pop-sh)}
+.hero .hm-pop--ghost:active{box-shadow:inset 0 0 0 2.5px #2F220C,0 1px 0 var(--pop-sh)}
+.hero .hm-pop--ghost:focus-visible{box-shadow:inset 0 0 0 2.5px #2F220C,0 6px 0 var(--pop-sh),0 0 0 8px #fff}
+
+@media (max-width:900px){
+  .hero .hh-say{border-width:2px;box-shadow:3px 3px 0 var(--hh-deep);font-size:14px}
+  .hero .hh-coin.k3{display:none}
+  .hero .hero-copy>*{animation-duration:.45s}
+}
+@media (max-width:520px){
+  .hero .btns{flex-direction:column;align-items:stretch}
+  .hero .hm-pop{font-size:17px}
+  /* phones: lighter idle, no parallax */
+  .hero .hh-dog,.hero .hh-coin{translate:none;transition:none}
+  .hero .dog.cheer{animation-duration:.8s,4s}
+  .hero .dog.shout{animation-duration:.8s,5.2s}
+  .hero .dog.point{animation-duration:.8s,4.6s}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .hh-dog,.hero .hh-coin{translate:none;transition:none;animation:none}
+  .hero .dog.cheer,.hero .dog.shout,.hero .dog.point,.hero .hh-coin img,.hero .hero-copy>*,.hero .hh-say{animation:none}
+  .hero .hm-pop,.hero .hm-pop svg{transition:none}
+  .hero .hm-pop:hover,.hero .hm-pop:active,.hero .hm-pop:hover svg{transform:none}
+}
+
+/* ================= What do you want to do? (#pick): hero yellow, white hard-shadow cards ================= */
+.ui .hm-pick{position:relative;isolation:isolate;overflow:hidden;background:#FDC606;padding:56px 0 72px}
+.ui .hm-pick>.u-wrap{position:relative;z-index:1}
+.ui .hk-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ui .hk-rays{position:absolute;right:-420px;top:-520px;width:1200px;height:1200px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 8deg,rgba(255,255,255,0) 8deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 15%,transparent 75%);mask-image:radial-gradient(closest-side,#000 15%,transparent 75%);animation:hk-spin 90s linear infinite}
+@keyframes hk-spin{to{transform:rotate(360deg)}}
+.ui .hk-wow{position:absolute;font:700 clamp(18px,1.9vw,26px)/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;color:#2F220C;white-space:nowrap;animation:hm-bob 6s ease-in-out infinite}
+.ui .hk-wow.w1{right:7%;top:42px;rotate:6deg;color:#fff;text-shadow:2px 2px 0 #2F220C}
+.ui .hk-wow.w2{right:26%;top:62px;rotate:-5deg;animation-delay:-3s}
+.ui .hm-pick-doge{border-color:#2F220C;background:#fff;box-shadow:4px 4px 0 #2F220C}
+.ui .hm-pick-say{border-width:3px;box-shadow:4px 4px 0 #2F220C}
+.ui .hm-pick-say::before{left:-12px;border-width:3px}
+.ui .hm-pick-t{border:2.5px solid #2F220C;background:#FFFBEF;box-shadow:5px 5px 0 #2F220C;transition:transform .18s cubic-bezier(.3,.7,.4,1.4),box-shadow .18s ease,background-color .16s ease}
+.ui .hm-pick-art{border:2px solid #2F220C}
+.ui .hm-pick-t:hover{border-color:#2F220C;background:#fff;box-shadow:8px 9px 0 #2F220C;transform:translate(-3px,-5px) rotate(-1.2deg)}
+.ui .hm-pick-t:nth-child(even):hover{transform:translate(-3px,-5px) rotate(1.2deg)}
+.ui .hm-pick-t:hover .hm-pick-art svg{transform:scale(1.08) rotate(-3deg)}
+.ui .hm-pick-t:hover .hm-pick-go{transform:translateX(3px)}
+.ui .hm-pick-t:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2F220C}
+.ui .hm-pick-t:focus-visible{outline:3px solid #2F220C;outline-offset:4px;box-shadow:5px 5px 0 #2F220C,0 0 0 9px #fff}
+.ui .hm-pick-t[aria-expanded="true"]{background:#fff;box-shadow:5px 5px 0 #2F220C}
+.ui .hm-pick-p{border-width:2.5px;background:#FFFBEF;box-shadow:5px 5px 0 #2F220C}
+.ui .hm-pick-p::before{background:#FFFBEF;border-width:2.5px}
+.ui .hm-pick-p a{border-color:#EADFB8}
+.ui .hm-pick-p a:hover{border-color:#2F220C}
+@media (max-width:720px){
+  .ui .hm-pick{padding:40px 0 52px}
+  .ui .hk-wow.w2{display:none}
+  .ui .hk-wow.w1{right:5%;top:10px;font-size:16px}
+  .ui .hm-pick-t{box-shadow:4px 4px 0 #2F220C}
+}
+@media (max-width:374px){.ui .hm-pick-art{border-width:1.5px}}
+@media (prefers-reduced-motion:reduce){
+  .ui .hk-rays,.ui .hk-wow{animation:none}
+  .ui .hm-pick-t:hover,.ui .hm-pick-t:nth-child(even):hover,.ui .hm-pick-t:active{transform:none}
+}
+
+/* ================= More ways to get paid (#get-paid): a hot pink world ================= */
+.ui .hp-paid{--hp-deep:#5A0F33;position:relative;isolation:isolate;overflow:hidden;color:#2F220C;padding:96px 0 104px;background:radial-gradient(120% 140% at 82% 20%,#FF9FCB 0%,#FF6FB0 50%,#F2559B 100%)}
+.ui .hp-paid>.u-wrap{position:relative;z-index:2}
+.ui .hp-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ui .hp-rays{position:absolute;left:80%;top:12%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.18) 0 8deg,rgba(255,255,255,0) 8deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 15%,transparent 72%);mask-image:radial-gradient(closest-side,#000 15%,transparent 72%);animation:hk-spin 80s linear infinite reverse}
+.ui .hp-coin{position:absolute;height:auto;filter:drop-shadow(3px 4px 0 rgba(90,15,51,.35));animation:hp-flip 6s ease-in-out infinite}
+.ui .hp-coin.c1{width:92px;right:6%;top:40px;rotate:12deg}
+.ui .hp-coin.c2{width:58px;right:24%;top:92px;rotate:-10deg;animation-delay:-2s}
+.ui .hp-coin.c3{width:70px;left:-14px;bottom:60px;rotate:-14deg;animation-delay:-4s}
+@keyframes hp-flip{0%,100%{transform:translateY(0) rotateY(0)}40%{transform:translateY(-14px) rotateY(0)}55%{transform:translateY(-18px) rotateY(360deg)}}
+.ui .hp-wow{position:absolute;font:700 clamp(18px,1.9vw,26px)/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;white-space:nowrap;color:#fff;text-shadow:2px 2px 0 var(--hp-deep);animation:hm-bob 6s ease-in-out infinite}
+.ui .hp-wow.w1{right:13%;top:150px;rotate:-6deg;animation-delay:-1s}
+.ui .hp-wow.w2{left:44%;top:58px;rotate:5deg;color:#FDC606;animation-delay:-3s}
+.ui .hp-wow.w3{right:3%;bottom:34px;rotate:-4deg;color:#2F220C;text-shadow:2px 2px 0 #FFC2DE;animation-delay:-4.5s}
+.ui .hp-tag{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:8px;background:#2F220C;color:#FF9FCB;font:700 13px/1.2 ui-monospace,Menlo,monospace;transform:rotate(-2deg)}
+.ui .hp-paid .u-head{margin-bottom:44px}
+.ui .hp-paid h2{color:#2F220C;font-size:clamp(36px,4.6vw,58px);line-height:1;letter-spacing:-.04em}
+.ui .hp-paid .u-card{border:3px solid #2F220C;border-radius:20px;background:#FFFBEF;box-shadow:8px 8px 0 #2F220C;transition:transform .18s cubic-bezier(.3,.7,.4,1.4),box-shadow .18s ease}
+.ui .hp-paid .u-product .shot{background:#FFE3F0;border-bottom:3px solid #2F220C}
+.ui .hp-paid .u-product .body p{color:#5C4A2A}
+.ui .hp-paid .hm-ic{background:#FF6FB0;color:#2F220C;border:2px solid #2F220C}
+.ui .hp-paid .u-link{align-self:flex-start;min-height:48px;margin-top:auto;padding:0 20px;border-radius:999px;background:#2F220C;color:#FFFBEF;box-shadow:0 4px 0 #F2559B;transition:transform .12s,box-shadow .12s}
+.ui .hp-paid .hm-cards{align-items:stretch}
+.ui .hp-paid .u-product .body{gap:8px}
+.ui .hp-paid .u-product .body .u-link{margin-top:auto}
+.ui .hp-paid a.u-card:hover{border-color:#2F220C;transform:translate(-4px,-6px) rotate(-1deg);box-shadow:12px 14px 0 #2F220C}
+.ui .hp-paid a.u-card:nth-child(2):hover{transform:translate(-4px,-6px) rotate(1deg)}
+.ui .hp-paid a.u-card:hover .u-link{transform:translateY(2px) rotate(-1.5deg);box-shadow:0 2px 0 #F2559B}
+.ui .hp-paid a.u-card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #2F220C}
+.ui .hp-paid a.u-card:focus-visible{outline:3px solid #2F220C;outline-offset:4px;box-shadow:8px 8px 0 #2F220C,0 0 0 9px #fff}
+@media (max-width:760px){
+  .ui .hp-paid{padding:60px 0 72px}
+  .ui .hp-coin.c1{width:60px;right:4%;top:22px}
+  .ui .hp-coin.c2,.ui .hp-wow.w2{display:none}
+  .ui .hp-coin.c3{width:48px;bottom:24px}
+  .ui .hp-wow.w1{right:6%;top:96px;font-size:17px}
+  .ui .hp-wow.w3{bottom:18px;font-size:17px}
+  .ui .hp-paid .u-card{box-shadow:6px 6px 0 #2F220C}
+}
+@media (prefers-reduced-motion:reduce){
+  .ui .hp-rays,.ui .hp-coin,.ui .hp-wow{animation:none}
+  .ui .hp-paid .u-card,.ui .hp-paid .u-link{transition:none}
+  .ui .hp-paid a.u-card:hover,.ui .hp-paid a.u-card:nth-child(2):hover,.ui .hp-paid a.u-card:active,.ui .hp-paid a.u-card:hover .u-link{transform:none}
+}

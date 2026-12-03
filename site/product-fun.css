@@ -1,0 +1,115 @@
+/* Fun hero for the Wallet and Shop product pages (wallet/index.html, shop/index.html), siblings of the home page
+   features (#wallet: orange world, #apps: purple world). Only the hero changes; the rest of each page uses product.css.
+   Markup: <section class="pr-hero pf-hero pf-hero--wallet|--shop"> with p.pr-app.pf-app (tilted icon sticker + .pf-tag
+   Doge-speak chip), .pr-cta.pf-btns > a.pf-pop (+ --yellow / --ghost), and .pr-hero-vis.pf-vis holding the decor
+   (.pf-sun or .pf-rays, img.pf-coin c1..c3, span.pf-wow w1..w2, all aria-hidden) before the existing device frames.
+   pf-pop is a copy of home.css hm-pop. Motion: transform/translate/rotate/opacity only, none with reduced motion. */
+
+/* Pop buttons (copy of hm-pop) */
+.ui .pf-pop{--pop-bg:#2F220C;--pop-fg:#FFFBEF;--pop-sh:rgba(47,34,12,.35);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--pop-bg);color:var(--pop-fg);font:800 18px/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--pop-sh);transition:transform .12s,box-shadow .12s,background-color .12s}
+.ui .pf-pop:hover{transform:translateY(2px) rotate(-1deg);box-shadow:0 4px 0 var(--pop-sh)}
+.ui .pf-pop:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pop-sh)}
+.ui .pf-pop:focus-visible{outline:3px solid var(--pop-ring,#2F220C);outline-offset:4px;border-radius:999px}
+.ui .pf-pop--yellow{--pop-bg:#FDC606;--pop-fg:#2F220C;--pop-sh:#B98D14}
+.ui .pf-pop--ghost{--pop-bg:transparent;--pop-fg:currentColor;box-shadow:inset 0 0 0 2.5px currentColor}
+.ui .pf-pop--ghost:hover,.ui .pf-pop--ghost:active{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2.5px currentColor}
+.ui .pf-btns{gap:16px 14px;margin-top:30px}
+
+/* The hero: coloured world right under the cream header, soft curved bottom into the page */
+.ui .pf-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:0;padding:44px 0 92px;border-radius:0 0 50% 50%/0 0 56px 56px}
+.ui .pf-hero::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:10px;background:linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,0));pointer-events:none}
+.ui .pf-hero .pr-hero-in{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:44px}
+.ui .pf-hero h1{margin:0;font-size:clamp(38px,4.8vw,60px);line-height:1;letter-spacing:-.04em}
+.ui .pf-hero .pr-promise{font-size:clamp(17.5px,1.55vw,20px);line-height:1.5;font-weight:600;margin-top:18px;max-width:31em}
+.ui .pf-hero .pr-note{font-weight:600}
+.ui .pf-hero .u-crumbs{margin-bottom:22px;font-weight:500}
+.ui .pf-hero .u-crumbs a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ui .pf-hero .u-crumbs a:hover{text-decoration-thickness:2.5px}
+.ui .pf-hero .u-crumbs a:focus-visible{outline:3px solid var(--pf-ring);outline-offset:3px;border-radius:4px}
+
+/* App icon sticker and Doge-speak tag */
+.ui .pf-app{display:flex;align-items:center;gap:16px;margin:0 0 22px;color:inherit}
+.ui .pf-app img{flex:none;width:60px;height:60px;border-radius:16px;border:3px solid var(--pf-deep);box-shadow:4px 4px 0 var(--pf-deep);transform:rotate(-5deg)}
+.ui .pf-app-t{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.ui .pf-tag{display:inline-block;padding:5px 12px;border-radius:8px;font:700 13px/1.2 ui-monospace,Menlo,monospace;transform:rotate(-2deg)}
+.ui .pf-app-n{font:700 15.5px/1.25 var(--body)}
+.ui .pf-app-n small{display:block;font:500 13.5px/1.3 var(--body);color:inherit;opacity:.88}
+
+/* Decor */
+.ui .pf-vis{position:relative;z-index:0}
+.ui .pf-coin{position:absolute;z-index:3;height:auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25));animation:pf-bob 5s ease-in-out infinite;pointer-events:none}
+.ui .pf-wow{position:absolute;z-index:4;font:700 clamp(17px,1.8vw,24px)/1 "Comic Sans MS","Comic Neue","Chalkboard SE","Comic Relief",cursive;white-space:nowrap;animation:pf-bob 6s ease-in-out infinite;pointer-events:none}
+@keyframes pf-bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* Wallet: orange world, dark brown ink */
+.ui .pf-hero--wallet{--pf-deep:#2F220C;--pf-ring:#2F220C;color:#2F220C;background:radial-gradient(120% 140% at 76% 50%,#FFC27E 0%,#FF9B45 50%,#F07A1C 100%)}
+.ui .pf-hero--wallet h1,.ui .pf-hero--wallet .pr-promise,.ui .pf-hero--wallet .u-crumbs,.ui .pf-hero--wallet .pr-note{color:#2F220C}
+.ui .pf-hero--wallet .pf-tag{background:#2F220C;color:#FFC27E}
+.ui .pf-hero--wallet .pf-pop--ghost{color:#2F220C}
+.ui .pf-hero--wallet .pf-pop--ghost:hover{background:rgba(255,255,255,.3)}
+.ui .pf-sun{position:absolute;z-index:-1;left:50%;top:50%;width:96%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#FFE7C4 0%,#FFD49C 62%,rgba(255,212,156,0) 100%);pointer-events:none}
+.ui .pf-sun::after{content:"";position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 6deg,rgba(255,255,255,0) 6deg 16deg);-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
+.ui .pf-hero--wallet .pr-pair{position:relative;z-index:1;padding:8px 18px 18px 0}
+.ui .pf-hero--wallet .pr-phone{border:8px solid #1E180E;border-radius:34px;box-shadow:10px 10px 0 rgba(47,34,12,.9);rotate:-4deg;animation:pf-bob 7s ease-in-out infinite}
+.ui .pf-hero--wallet .pr-phone+.pr-phone{rotate:5deg;animation-delay:-2.5s}
+.ui .pf-hero--wallet .pf-coin.c1{width:68px;left:2%;bottom:8%;rotate:-12deg;animation-delay:-1.2s}
+.ui .pf-hero--wallet .pf-coin.c2{width:52px;left:47%;top:-3%;rotate:10deg;animation-delay:-3s}
+.ui .pf-hero--wallet .pf-coin.c3{width:44px;right:1%;bottom:-2%;rotate:-6deg;animation-delay:-2.2s}
+.ui .pf-hero--wallet .pf-wow{color:#2F220C;text-shadow:2px 2px 0 #FFE7C4}
+.ui .pf-hero--wallet .pf-wow.w1{left:-2%;top:-1%;rotate:-8deg;animation-delay:-2s}
+.ui .pf-hero--wallet .pf-wow.w2{right:-2%;top:6%;rotate:6deg;color:#fff;text-shadow:2px 2px 0 #2F220C;animation-delay:-4s}
+
+/* Shop: purple world, cream text, yellow accents */
+.ui .pf-hero--shop{--pf-deep:#2A0B5E;--pf-ring:#fff;color:#F3EAFF;background:radial-gradient(120% 140% at 78% 50%,#8D4BF2 0%,#6A26D6 48%,#4A139E 100%)}
+.ui .pf-hero--shop h1{color:#FFFBEF}
+.ui .pf-hero--shop .pr-promise{color:#F3EAFF}
+.ui .pf-hero--shop .u-crumbs,.ui .pf-hero--shop .pr-note{color:#E6DAFF}
+.ui .pf-hero--shop .u-crumbs a{color:#FFFBEF}
+.ui .pf-hero--shop .pf-app-n{color:#FFFBEF}
+.ui .pf-hero--shop .pf-tag{background:#FDC606;color:#2F220C}
+.ui .pf-hero--shop .pf-pop{--pop-sh:var(--pf-deep);--pop-ring:#fff}
+.ui .pf-hero--shop .pf-pop--ghost{color:#FFFBEF}
+.ui .pf-rays{position:absolute;z-index:-1;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.09) 0 7deg,rgba(255,255,255,0) 7deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 100%);mask-image:radial-gradient(closest-side,#000 20%,transparent 100%);pointer-events:none}
+.ui .pf-hero--shop .pr-duo{position:relative;z-index:1;padding:18px 0 46px}
+.ui .pf-hero--shop .pr-tablet{border:12px solid #1E180E;outline:3px solid var(--pf-deep);box-shadow:12px 12px 0 var(--pf-deep);rotate:-2deg}
+.ui .pf-hero--shop .pr-duo>.pr-phone{border-color:#1E180E;outline:3px solid var(--pf-deep);box-shadow:9px 9px 0 var(--pf-deep);rotate:5deg;animation:pf-bob 6s ease-in-out -1s infinite}
+.ui .pf-hero--shop .pf-coin.c1{width:76px;left:-5%;top:-6%;rotate:-14deg}
+.ui .pf-hero--shop .pf-coin.c2{width:50px;right:3%;top:-6%;rotate:12deg;animation-delay:-1.6s}
+.ui .pf-hero--shop .pf-coin.c3{width:42px;left:44%;bottom:0;rotate:-6deg;animation-delay:-3.2s}
+.ui .pf-hero--shop .pf-wow{color:#FDC606;text-shadow:2px 2px 0 var(--pf-deep)}
+.ui .pf-hero--shop .pf-wow.w1{left:16%;top:-4%;rotate:-6deg;animation-delay:-2s}
+.ui .pf-hero--shop .pf-wow.w2{left:24%;bottom:2%;color:#fff;rotate:4deg;animation-delay:-4s}
+
+/* The "Doge says" bubble right under the wallet hero: a little more air below the curve */
+.ui .pf-hero+.pr-says-wrap{padding-top:44px}
+
+@media (max-width:980px){
+  .ui .pf-hero .pr-hero-in{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ui .pf-hero .pr-hero-vis{max-width:640px;width:100%;margin:0 auto}
+}
+@media (max-width:760px){
+  .ui .pf-hero{padding:28px 0 64px;border-radius:0 0 50% 50%/0 0 32px 32px}
+  .ui .pf-hero--wallet{background:radial-gradient(130% 70% at 50% 85%,#FFC27E 0%,#FF9B45 50%,#F07A1C 100%)}
+  .ui .pf-hero--shop{background:radial-gradient(130% 70% at 50% 85%,#8D4BF2 0%,#6A26D6 48%,#4A139E 100%)}
+  .ui .pf-app{gap:14px;margin-bottom:18px}
+  .ui .pf-app img{width:52px;height:52px;border-radius:14px}
+  .ui .pf-btns{flex-direction:column;align-items:stretch;margin-top:26px}
+  .ui .pf-hero--wallet .pr-pair{padding:6px 10px 10px 0}
+  .ui .pf-hero--wallet .pr-phone{border-width:6px;border-radius:26px;box-shadow:6px 6px 0 rgba(47,34,12,.9)}
+  .ui .pf-hero--wallet .pf-coin.c1{width:46px}
+  .ui .pf-hero--wallet .pf-coin.c2{width:38px}
+  .ui .pf-hero--shop .pr-duo{padding:10px 0 30px}
+  .ui .pf-hero--shop .pr-tablet{border-width:7px;outline-width:2px;box-shadow:7px 7px 0 var(--pf-deep)}
+  .ui .pf-hero--shop .pr-duo>.pr-phone{border-width:5px;outline-width:2px;box-shadow:5px 5px 0 var(--pf-deep)}
+  .ui .pf-hero--shop .pf-coin.c1{width:50px}
+  .ui .pf-hero--shop .pf-coin.c2{width:36px}
+  .ui .pf-coin.c3{display:none}
+  /* Lighter on phones: only the coins and words bob, the device pictures stay put */
+  .ui .pf-hero .pr-phone{animation:none}
+  .ui .pf-hero+.pr-says-wrap{padding-top:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ui .pf-pop{transition:none}
+  .ui .pf-pop:hover,.ui .pf-pop:active{transform:none}
+  .ui .pf-coin,.ui .pf-wow,.ui .pf-hero .pr-phone{animation:none}
+}
