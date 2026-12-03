@@ -1,7 +1,7 @@
 // Doge Moon: the "Other views" (returns calendar and table, cycles and drawdowns, DOGE vs BTC, weekday and hour) and
 // the small canvas line charts they and the network trends use. DOM is built with createElement and textContent only.
-import { makeScale, ticks } from './indicators.js?v=202612021611';
-import * as F from './format.js?v=202612021611';
+import { makeScale, ticks } from './indicators.js?v=202612021653';
+import * as F from './format.js?v=202612021653';
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DAY = 86400000;
