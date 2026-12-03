@@ -4,9 +4,9 @@ import {
   HDNode, generateMnemonic, testnet, TransactionBuilder, buildSweep, signInputs, formatDoge, parseDoge, parseKoinu,
   multisigScript, p2shScriptForRedeemScript, p2shAddressFromScript, combineMultisigInput, inspectMultisigInput, verifyInput,
   createTxFile, serializeTxFile, parseTxFile, addTxFileSignatures, KOINU_PER_DOGE,
-} from '../lib/core.js?v=202612030843';
-import { $, h, clear, kv, head, setCode } from './d2-kit.js?v=202612030843';
-import { demo, makeCoins, describeError } from './core-common.js?v=202612030843';
+} from '../lib/core.js?v=202612031128';
+import { $, h, clear, kv, head, setCode } from './d2-kit.js?v=202612031128';
+import { demo, makeCoins, describeError } from './core-common.js?v=202612031128';
 
 const q = (s) => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 

@@ -9,8 +9,8 @@ export const SOURCE_ORDER = ['binance', 'coinbase', 'coingecko'];
 // Market class tries the sources in order, keeps what it got in memory and in localStorage (with the time it was
 // fetched), fetches long history once, then only asks for the newest candles, at most once a minute per series.
 // Nothing is logged to the console: a blocked or offline host is a normal state here, said on the page in words.
-import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612030843';
-import { supplyAt } from './study.js?v=202612030843';
+import { mergeCandles, resample, bucket4h, bucketWeek, last24h } from './indicators.js?v=202612031128';
+import { supplyAt } from './study.js?v=202612031128';
 export { supplyAt };
 
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;
@@ -178,7 +178,7 @@ export const TICKERS = {
 /* ---------- the chain: Blockchair ---------- */
 // https://blockchair.com/api/docs  (GET /dogecoin/stats). Free without a key for up to 1440 requests a day.
 export const CHAIN_URL = 'https://api.blockchair.com/dogecoin/stats';
-export const CHAIN_EVERY = { open: 2 * MIN, closed: 10 * MIN };
+export const CHAIN_EVERY = { open: 10 * MIN, closed: 30 * MIN }; // gentle on Blockchair: its free allowance is shared with the wallet on the same connection
 /** 30 days of daily network history from Blockchair's blocks table, grouped by date: transactions, fees and the average
  *  difficulty. Its documented price ("request cost") is 2 for the blocks table + 1 for the date filter + 10 for each of
  *  the three sums/averages = 33 of the 1,440 free daily points. Asked at most once a day per device, and only when the
@@ -474,7 +474,7 @@ export class Market {
     }
   }
 
-  /** Chain numbers from Blockchair, kept for `every` ms (2 minutes while the network section is on screen, else 10). */
+  /** Chain numbers from Blockchair, kept for `every` ms (10 minutes while the network section is on screen, else 30). */
   async chain({ force = false, every = CHAIN_EVERY.closed } = {}) {
     const saved = this.chainMem || this.db.get('chain');
     if (saved && !force && this.now() - saved.at < every) { this.chainMem = saved; return { ok: true, ...saved }; }

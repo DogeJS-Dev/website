@@ -1,8 +1,8 @@
 // Demo for /signin/. <doge-signin> comes from ../signin.js (a classic script).
 // The "Demo wallet" row exists only on this page: a testnet key made here with ../lib/core.js.
 // The key is never shown, sent or stored.
-import { generatePrivateKey, getPublicKey, p2pkhAddress, encodeWif, getNetwork, signMessage } from '../lib/core.js?v=202612030843';
-import { $, esc, modal } from '../buttons/kit.js?v=202612030843';
+import { generatePrivateKey, getPublicKey, p2pkhAddress, encodeWif, getNetwork, signMessage } from '../lib/core.js?v=202612031128';
+import { $, esc, modal } from '../buttons/kit.js?v=202612031128';
 
 const STYLES = [
   { note: 'Ink, large', attrs: { 'button-style': 'solid', 'button-size': 'lg' } },

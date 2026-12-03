@@ -3,7 +3,7 @@
 import {
   HDNode, generateMnemonic, bip44Path, testnet, mainnet, addressToScript, parseDoge,
   encodeTransactionHex, getTxid, DogeError, p2pkhAddress,
-} from '../lib/core.js?v=202612030843';
+} from '../lib/core.js?v=202612031128';
 
 let cached = null;
 
