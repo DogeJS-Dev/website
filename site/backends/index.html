@@ -15,15 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@_dogejs">
 <link rel="canonical" href="https://dogejs.com/backends/">
-<link rel="icon" href="../images/favicon.png?v=202612022138">
+<link rel="icon" href="../images/favicon.png?v=202612030843">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612022138">
-<link rel="stylesheet" href="../ui.css?v=202612022138">
-<link rel="stylesheet" href="../docs.css?v=202612022138">
-<link rel="stylesheet" href="../product.css?v=202612022138">
-<link rel="stylesheet" href="../demos/dev-docs.css?v=202612022138">
+<link rel="stylesheet" href="../styles.css?v=202612030843">
+<link rel="stylesheet" href="../ui.css?v=202612030843">
+<link rel="stylesheet" href="../docs.css?v=202612030843">
+<link rel="stylesheet" href="../product.css?v=202612030843">
+<link rel="stylesheet" href="../demos/dev-docs.css?v=202612030843">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -56,7 +56,7 @@
 <meta name="twitter:title" content="Backends: chain data and payment detection | DogeJS">
 <meta name="twitter:description" content="@dogejs/backends reads Dogecoin data from an indexer or a node you choose, cross-checks servers, and watches an address for payments.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022138">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612030843">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/backends/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Backends", "item": "https://dogejs.com/backends/"}]}]}</script>
 </head>
@@ -65,7 +65,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022138" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612030843" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -125,20 +125,20 @@
       <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
       <p class="pr-note">npm install @dogejs/backends. No runtime dependencies. You choose the servers: there is no default one.</p>
     </div>
-    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-backends-esplora.webp?v=202612022138" alt="A run example: an Esplora backend giving a balance and history, and refusing a server on the wrong network." width="1440" height="1120"></div></div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-backends-esplora.webp?v=202612030843" alt="A run example: an Esplora backend giving a balance and history, and refusing a server on the wrong network." width="1440" height="1120"></div></div>
   </div>
 </section>
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Install it from Quick start and point it at your own server.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612030843" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Install it from Quick start and point it at your own server.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
 
 
 <section class="pr-sec" id="features" aria-labelledby="h-feat">
   <div class="u-wrap">
     <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
     <div class="pr-feats">
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-watch.webp?v=202612022138" alt="A run example watching an address for a payment, with the events it printed." width="1440" height="1500" loading="lazy"></div></div><div class="pr-row-text"><h3>Watch an address for a payment</h3><p>Say how much you expect and how many confirmations you need. You get events as the payment is seen, confirmed or moved by a reorg.</p><ul class="pr-ticks"><li>detected, confirmation, confirmed and reorged events</li><li>Retries after errors with a delay you can read</li><li>Stops when it is paid enough</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-fallback.webp?v=202612022138" alt="A run example of fallback and quorum across servers, with the output." width="1440" height="1310" loading="lazy"></div></div><div class="pr-row-text"><h3>Ask several servers and compare</h3><p>Fallback tries the next server when one fails. Quorum asks several and only answers when enough of them agree.</p><ul class="pr-ticks"><li>One bad server cannot decide the answer</li><li>Works across indexers and nodes</li><li>A mismatch is reported with the groups of answers</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Fallback is for outages and quorum is for trust: fallback tries the next server, quorum answers only when enough of them agree.</p></div></aside></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-rpc.webp?v=202612022138" alt="A run example of the Core JSON-RPC backend, with the output." width="1440" height="1404" loading="lazy"></div></div><div class="pr-row-text"><h3>Your own node</h3><p>Talk to your own Dogecoin Core through its JSON-RPC. Read the tip height, the network and fee estimates with the same calls as the other backends.</p><ul class="pr-ticks"><li>Exact wallet amounts through callExact</li><li>Your server stays yours</li><li>The RPC login stays in your own code</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-budget.webp?v=202612022138" alt="A run example of public services and the request budget, with the output." width="1440" height="1358" loading="lazy"></div></div><div class="pr-row-text"><h3>Free public services, with a budget</h3><p>Clients for BlockCypher and Blockchair count your requests against the free limits, so a busy page does not get blocked.</p><ul class="pr-ticks"><li>Free limits tracked: 3 a second, 100 an hour, 1000 a day</li><li>Read how many requests are left at any time</li><li>Move to your own server when you outgrow them</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-watch.webp?v=202612030843" alt="A run example watching an address for a payment, with the events it printed." width="1440" height="1500" loading="lazy"></div></div><div class="pr-row-text"><h3>Watch an address for a payment</h3><p>Say how much you expect and how many confirmations you need. You get events as the payment is seen, confirmed or moved by a reorg.</p><ul class="pr-ticks"><li>detected, confirmation, confirmed and reorged events</li><li>Retries after errors with a delay you can read</li><li>Stops when it is paid enough</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-fallback.webp?v=202612030843" alt="A run example of fallback and quorum across servers, with the output." width="1440" height="1310" loading="lazy"></div></div><div class="pr-row-text"><h3>Ask several servers and compare</h3><p>Fallback tries the next server when one fails. Quorum asks several and only answers when enough of them agree.</p><ul class="pr-ticks"><li>One bad server cannot decide the answer</li><li>Works across indexers and nodes</li><li>A mismatch is reported with the groups of answers</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612030843" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Fallback is for outages and quorum is for trust: fallback tries the next server, quorum answers only when enough of them agree.</p></div></aside></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-rpc.webp?v=202612030843" alt="A run example of the Core JSON-RPC backend, with the output." width="1440" height="1404" loading="lazy"></div></div><div class="pr-row-text"><h3>Your own node</h3><p>Talk to your own Dogecoin Core through its JSON-RPC. Read the tip height, the network and fee estimates with the same calls as the other backends.</p><ul class="pr-ticks"><li>Exact wallet amounts through callExact</li><li>Your server stays yours</li><li>The RPC login stays in your own code</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-backends-budget.webp?v=202612030843" alt="A run example of public services and the request budget, with the output." width="1440" height="1358" loading="lazy"></div></div><div class="pr-row-text"><h3>Free public services, with a budget</h3><p>Clients for BlockCypher and Blockchair count your requests against the free limits, so a busy page does not get blocked.</p><ul class="pr-ticks"><li>Free limits tracked: 3 a second, 100 an hour, 1000 a day</li><li>Read how many requests are left at any time</li><li>Move to your own server when you outgrow them</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -163,7 +163,7 @@
 
       <section id="quick-start">
         <h2>Quick start</h2>
-        <p>Install the package. It has no runtime dependencies and runs in browsers and in Node 20 or later.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Not sure which backend to pick? An Esplora-style indexer you control is the place to start, with a second one behind a FallbackBackend for quorum.</p></div></aside>
+        <p>Install the package. It has no runtime dependencies and runs in browsers and in Node 20 or later.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612030843" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Not sure which backend to pick? An Esplora-style indexer you control is the place to start, with a second one behind a FallbackBackend for quorum.</p></div></aside>
         <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre tabindex="0"><code>npm install @dogejs/backends</code></pre></div>
         <p>Point a backend at your own indexer, check which network it serves, then wait for a payment.</p>
         <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code class="js">import { EsploraBackend, assertNetwork, watchAddress } from '@dogejs/backends';
@@ -196,7 +196,7 @@ watcher.on('error', (e) => console.log('retrying in', e.retryInMs, 'ms'));</code
         <h2>Examples</h2>
 
         <h3>A payment, event by event</h3>
-        <p>For one payment to an address with <code>confirmations: 2</code>, <code>watchAddress</code> emits these events in this order.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Say how much you expect and how many confirmations you need, and the watcher stops itself when the payment is enough.</p></div></aside>
+        <p>For one payment to an address with <code>confirmations: 2</code>, <code>watchAddress</code> emits these events in this order.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612030843" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Say how much you expect and how many confirmations you need, and the watcher stops itself when the payment is enough.</p></div></aside>
         <div class="u-card flat">
           <ol class="d2-tl">
             <li class="on"><strong>detected</strong><span class="d2-ev">The payment is in the mempool. <code>amountKoinu</code>, <code>totalKoinu</code> and <code>satisfied</code> say whether it is enough.</span></li>
@@ -574,7 +574,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022138" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612030843" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -597,17 +597,17 @@ npm test</code></pre></div>
     <div class="foot-end">
       <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
       <div class="foot-follow">
-        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612030843" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         <a class="foot-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
       </div>
     </div>
   </div>
 <a class="tipfab" href="../t/#1.WyJtIiwiREpLWllmcXd2RTNkc1ppWVVwWFUxS1N5NDltTmhiUFNQTCIsIlRpcCBEb2dlSlMiLCJEb2dlSlMgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UuIFRpcHMga2VlcCBpdCBnb2luZy4gbXVjaCB0aGFua3MhIiwiIiwiMTAiLCI1MCIsIjI1MCIsImdvbGQiLCJEIiwwLCIiXXO4L9E" aria-label="Tip the DogeJS project in Dogecoin">
-  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
+  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612030843" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
   <span class="tipfab-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><b>Tip</b></span>
 </a>
 </footer>
 
-<script src="../site.js?v=202612022138" defer></script>
+<script src="../site.js?v=202612030843" defer></script>
 </body>
 </html>

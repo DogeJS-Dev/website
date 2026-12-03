@@ -1,9 +1,9 @@
 // The two examples in the docs of /cli/: a command builder and a payout CSV checker.
 // Both run in the browser only. Nothing is sent anywhere, and no secret can be typed into the builder.
 // The CSV rules are ported from packages/cli/src/csv.ts. Address and amount checks use @dogejs/core.
-import { DISCARD_THRESHOLD, MAX_MONEY, decodeAddress, parseDoge, formatDoge, mainnet, testnet, decodeWif, HDNode, validateMnemonic, englishWordlist } from '../lib/core.js?v=202612022138';
-import { COMMANDS, KEY_SOURCES } from './cli-spec.js?v=202612022138';
-import { $, h, clear, modal, copyButton, verdict, card, mark } from './d2-kit.js?v=202612022138';
+import { DISCARD_THRESHOLD, MAX_MONEY, decodeAddress, parseDoge, formatDoge, mainnet, testnet, decodeWif, HDNode, validateMnemonic, englishWordlist } from '../lib/core.js?v=202612030843';
+import { COMMANDS, KEY_SOURCES } from './cli-spec.js?v=202612030843';
+import { $, h, clear, modal, copyButton, verdict, card, mark } from './d2-kit.js?v=202612030843';
 
 /* ---------- Command builder ---------- */
 const B58 = /^[1-9A-HJ-NP-Za-km-z]+$/;
