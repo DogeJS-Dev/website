@@ -3,7 +3,7 @@
 // header parsing, the scrypt proof of work, compact target maths and the AuxPoW check.
 // It runs inside a Web Worker (node-verify-worker.js) so the page never freezes.
 // If a Worker cannot start, the page imports this file and runs it on the main thread instead.
-import * as V from '../lib/node-verify.js?v=202612022116';
+import * as V from '../lib/node-verify.js?v=202612022138';
 
 // The ten steps of CAuxPow::check, in the order the package runs them (auxpow.ts, from Core's auxpow.cpp:80-161).
 export const AUXPOW_STEPS = [

@@ -13,16 +13,17 @@
 <meta property="og:site_name" content="DogeJS">
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@_dogejs">
 <link rel="canonical" href="https://dogejs.com/node/">
-<link rel="icon" href="../images/favicon.png?v=202612022116">
+<link rel="icon" href="../images/favicon.png?v=202612022138">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612022116">
-<link rel="stylesheet" href="../ui.css?v=202612022116">
-<link rel="stylesheet" href="../docs.css?v=202612022116">
-<link rel="stylesheet" href="../product.css?v=202612022116">
-<link rel="stylesheet" href="../demos/dev-docs.css?v=202612022116">
+<link rel="stylesheet" href="../styles.css?v=202612022138">
+<link rel="stylesheet" href="../ui.css?v=202612022138">
+<link rel="stylesheet" href="../docs.css?v=202612022138">
+<link rel="stylesheet" href="../product.css?v=202612022138">
+<link rel="stylesheet" href="../demos/dev-docs.css?v=202612022138">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -53,7 +54,7 @@
 <meta name="twitter:title" content="Light node: check Dogecoin headers yourself | DogeJS">
 <meta name="twitter:description" content="@dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022116">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022138">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/node/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Light node", "item": "https://dogejs.com/node/"}]}]}</script>
 </head>
@@ -62,7 +63,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022116" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022138" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -122,19 +123,19 @@
       <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
       <p class="pr-note">Syncing needs Node 20 or later. The header checks also run in a browser or a worker.</p>
     </div>
-    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-node-verify.webp?v=202612022116" alt="A run example verifying real mainnet block headers, with the output." width="1440" height="1310"></div></div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-node-verify.webp?v=202612022138" alt="A run example verifying real mainnet block headers, with the output." width="1440" height="1310"></div></div>
   </div>
 </section>
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Build it and sync your first headers from Quick start.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Build it and sync your first headers from Quick start.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
 
 
 <section class="pr-sec" id="features" aria-labelledby="h-feat">
   <div class="u-wrap">
     <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
     <div class="pr-feats">
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-node-chain.webp?v=202612022116" alt="A run example showing the chain parameters, with the output." width="1440" height="1262" loading="lazy"></div></div><div class="pr-row-text"><h3>Chain parameters for each network</h3><p>Ports, genesis blocks and checkpoints for mainnet, testnet and regtest, and which difficulty rule applies at a given height.</p><ul class="pr-ticks"><li>Mainnet, testnet and regtest</li><li>Genesis block and last checkpoint for each</li><li>DigiShield or the older retarget, by height</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-node-cli.webp?v=202612022116" alt="A terminal session: the node syncing headers from a fake regtest peer, its status, and a transaction proof checked." width="1440" height="904" loading="lazy"></div></div><div class="pr-row-text"><h3>Sync from the command line</h3><p>Start the node, let it download and verify headers, then ask for its status or verify a transaction proof.</p><ul class="pr-ticks"><li>Shows height, tip and chain work</li><li>verify-proof checks a transaction against your verified chain</li><li>Try it with no network using the bundled fake peer</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>No real network handy? Try the sync against the bundled fake peer first.</p></div></aside></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-node-code.webp?v=202612022116" alt="Code that verifies a real mainnet block header and its proof of work." width="1040" height="774" loading="lazy"></div></div><div class="pr-row-text"><h3>Use the checks in your own code</h3><p>The pure checks need no sockets: verify a header chain or a Merkle proof in a script, a browser or a worker.</p><ul class="pr-ticks"><li>verifyHeaderChain and verifyMerkleBlockProof</li><li>AuxPoW (merged mining) proofs are checked too</li><li>Plain functions, nothing stored</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-node-chain.webp?v=202612022138" alt="A run example showing the chain parameters, with the output." width="1440" height="1262" loading="lazy"></div></div><div class="pr-row-text"><h3>Chain parameters for each network</h3><p>Ports, genesis blocks and checkpoints for mainnet, testnet and regtest, and which difficulty rule applies at a given height.</p><ul class="pr-ticks"><li>Mainnet, testnet and regtest</li><li>Genesis block and last checkpoint for each</li><li>DigiShield or the older retarget, by height</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-node-cli.webp?v=202612022138" alt="A terminal session: the node syncing headers from a fake regtest peer, its status, and a transaction proof checked." width="1440" height="904" loading="lazy"></div></div><div class="pr-row-text"><h3>Sync from the command line</h3><p>Start the node, let it download and verify headers, then ask for its status or verify a transaction proof.</p><ul class="pr-ticks"><li>Shows height, tip and chain work</li><li>verify-proof checks a transaction against your verified chain</li><li>Try it with no network using the bundled fake peer</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>No real network handy? Try the sync against the bundled fake peer first.</p></div></aside></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-node-code.webp?v=202612022138" alt="Code that verifies a real mainnet block header and its proof of work." width="1040" height="774" loading="lazy"></div></div><div class="pr-row-text"><h3>Use the checks in your own code</h3><p>The pure checks need no sockets: verify a header chain or a Merkle proof in a script, a browser or a worker.</p><ul class="pr-ticks"><li>verifyHeaderChain and verifyMerkleBlockProof</li><li>AuxPoW (merged mining) proofs are checked too</li><li>Plain functions, nothing stored</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -160,7 +161,7 @@
 
       <section id="quick-start">
         <h2>Quick start</h2>
-        <p>Build the package, then sync headers. Syncing needs Node.js 20 or later, because browsers cannot open the raw TCP connections that Dogecoin peers use.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Syncing needs Node 20 or later, but the header checks themselves also run in a browser or a worker.</p></div></aside>
+        <p>Build the package, then sync headers. Syncing needs Node.js 20 or later, because browsers cannot open the raw TCP connections that Dogecoin peers use.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Syncing needs Node 20 or later, but the header checks themselves also run in a browser or a worker.</p></div></aside>
         <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre tabindex="0"><code>npm run build
 node dist/cli.mjs sync                 # testnet, DNS seeds, until Ctrl-C
 node dist/cli.mjs status
@@ -218,7 +219,7 @@ if (!result.ok) console.log(result.code, result.reason);</code></pre></div>
       <section id="examples">
         <h2>Examples</h2>
         <h3>Three difficulty eras on mainnet</h3>
-        <p>Each era uses a different rule. Verify a real block from each with the run example below.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The first run example uses real mainnet headers from the blocks around 371,336, where merged mining began.</p></div></aside>
+        <p>Each era uses a different rule. Verify a real block from each with the run example below.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The first run example uses real mainnet headers from the blocks around 371,336, where merged mining began.</p></div></aside>
         <ol class="d2-hl">
           <li><span class="d2-range">0 to 144,999</span><h4>Early rules</h4><p>The difficulty retargets every 240 blocks.</p></li>
           <li><span class="d2-range">145,000 to 371,336</span><h4>DigiShield</h4><p>The difficulty adjusts every block.</p></li>
@@ -381,7 +382,7 @@ INVALID: Malformed proof: Unexpected end of data.
 </section>
 <section id="auxpow">
 <h2>AuxPoW in plain words</h2>
-<p>Since block 371,337 Dogecoin is merge-mined with Litecoin. A miner solves a Litecoin block whose coinbase contains a commitment to the Dogecoin block; that solved parent block is the proof of work. So an AuxPoW header carries a proof next to its 80 bytes: the parent block header, the path linking the coinbase to the parent, and the path linking the Dogecoin hash to the coinbase. The node checks all three. If only the 80 bytes are available, the header is reported <code>unchecked</code> and never as passed (see the strict flag in the reference).</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Merged mining in one line: the proof of work for a Dogecoin block is a solved Litecoin block that points at it. Wow, shared effort.</p></div></aside>
+<p>Since block 371,337 Dogecoin is merge-mined with Litecoin. A miner solves a Litecoin block whose coinbase contains a commitment to the Dogecoin block; that solved parent block is the proof of work. So an AuxPoW header carries a proof next to its 80 bytes: the parent block header, the path linking the coinbase to the parent, and the path linking the Dogecoin hash to the coinbase. The node checks all three. If only the 80 bytes are available, the header is reported <code>unchecked</code> and never as passed (see the strict flag in the reference).</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Merged mining in one line: the proof of work for a Dogecoin block is a solved Litecoin block that points at it. Wow, shared effort.</p></div></aside>
 </section>
 <section id="limits">
 <h2>Limits</h2>
@@ -424,7 +425,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022116" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022138" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -447,17 +448,17 @@ npm test</code></pre></div>
     <div class="foot-end">
       <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
       <div class="foot-follow">
-        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         <a class="foot-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
       </div>
     </div>
   </div>
 <a class="tipfab" href="../t/#1.WyJtIiwiREpLWllmcXd2RTNkc1ppWVVwWFUxS1N5NDltTmhiUFNQTCIsIlRpcCBEb2dlSlMiLCJEb2dlSlMgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UuIFRpcHMga2VlcCBpdCBnb2luZy4gbXVjaCB0aGFua3MhIiwiIiwiMTAiLCI1MCIsIjI1MCIsImdvbGQiLCJEIiwwLCIiXXO4L9E" aria-label="Tip the DogeJS project in Dogecoin">
-  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022116" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
+  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
   <span class="tipfab-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><b>Tip</b></span>
 </a>
 </footer>
 
-<script src="../site.js?v=202612022116" defer></script>
+<script src="../site.js?v=202612022138" defer></script>
 </body>
 </html>

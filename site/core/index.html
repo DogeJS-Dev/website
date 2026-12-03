@@ -13,16 +13,17 @@
 <meta property="og:site_name" content="DogeJS">
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@_dogejs">
 <link rel="canonical" href="https://dogejs.com/core/">
-<link rel="icon" href="../images/favicon.png?v=202612022116">
+<link rel="icon" href="../images/favicon.png?v=202612022138">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612022116">
-<link rel="stylesheet" href="../ui.css?v=202612022116">
-<link rel="stylesheet" href="../docs.css?v=202612022116">
-<link rel="stylesheet" href="../product.css?v=202612022116">
-<link rel="stylesheet" href="../demos/dev-docs.css?v=202612022116">
+<link rel="stylesheet" href="../styles.css?v=202612022138">
+<link rel="stylesheet" href="../ui.css?v=202612022138">
+<link rel="stylesheet" href="../docs.css?v=202612022138">
+<link rel="stylesheet" href="../product.css?v=202612022138">
+<link rel="stylesheet" href="../demos/dev-docs.css?v=202612022138">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -55,7 +56,7 @@
 <meta name="twitter:title" content="Core SDK: keys, wallets and transactions | DogeJS">
 <meta name="twitter:description" content="@dogejs/core 0.4.0 makes Dogecoin keys, HD wallets and addresses, signs messages, and builds, signs and checks transactions.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022116">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022138">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/core/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Core SDK", "item": "https://dogejs.com/core/"}]}]}</script>
 </head>
@@ -64,7 +65,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022116" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022138" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -124,20 +125,20 @@
       <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
       <p class="pr-note">npm install @dogejs/core. Browsers and Node 20 or later, plain ES modules, no server.</p>
     </div>
-    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-core-keys.webp?v=202612022116" alt="A run example: keys and an HD wallet, three derived addresses and the output they printed." width="1440" height="1262"></div></div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/z-core-keys.webp?v=202612022138" alt="A run example: keys and an HD wallet, three derived addresses and the output they printed." width="1440" height="1262"></div></div>
   </div>
 </section>
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? The install line is waiting in Quick start.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? The install line is waiting in Quick start.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
 
 
 <section class="pr-sec" id="features" aria-labelledby="h-feat">
   <div class="u-wrap">
     <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
     <div class="pr-feats">
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-validate.webp?v=202612022116" alt="A run example validating addresses: a mainnet address, a testnet address, one with a typo and plain text, with the output." width="1440" height="1262" loading="lazy"></div></div><div class="pr-row-text"><h3>Check an address before you use it</h3><p>Addresses carry a checksum. The library tells you whether one is valid, which network it belongs to and what kind it is.</p><ul class="pr-ticks"><li>One changed character fails the checksum</li><li>Mainnet and testnet addresses are told apart</li><li>Plain functions you can call anywhere</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-message.webp?v=202612022116" alt="A run example signing and verifying a message, with the output: verifies true, other message false." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Sign a message and verify it</h3><p>Prove you control an address by signing a message. Anyone can check the signature, and a changed message fails.</p><ul class="pr-ticks"><li>Signatures are 88 base64 characters</li><li>Recover the signer from the signature</li><li>The same format wallets use</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Signatures are 88 base64 characters, the same format wallets use, so you can check one that a wallet made.</p></div></aside></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-payment.webp?v=202612022116" alt="A run example that builds and signs a payment, with the transaction it printed." width="1440" height="1166" loading="lazy"></div></div><div class="pr-row-text"><h3>Build and sign a payment</h3><p>Give the builder your coins, the recipient and a change address. It works out the fee and signs. Amounts are exact whole numbers, never floats.</p><ul class="pr-ticks"><li>Choose who pays the fee, or sweep everything</li><li>Amounts are bigint koinu</li><li>Runs on the test network first</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-multisig.webp?v=202612022116" alt="A run example of a 2-of-3 multisig: signatures added one at a time, with the output." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig and PSBT files</h3><p>Build a 2-of-3 vault, let each cosigner sign their own copy and combine them. PSBT files and transaction files carry the same transactions to other tools.</p><ul class="pr-ticks"><li>Count signatures and see who is still missing</li><li>PSBT version 0, with SegWit fields refused</li><li>Transaction files carry a checksum</li></ul><aside class="pr-says in r" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Each cosigner signs their own copy, then you combine them. Wow, nobody shares a key.</p></div></aside></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-validate.webp?v=202612022138" alt="A run example validating addresses: a mainnet address, a testnet address, one with a typo and plain text, with the output." width="1440" height="1262" loading="lazy"></div></div><div class="pr-row-text"><h3>Check an address before you use it</h3><p>Addresses carry a checksum. The library tells you whether one is valid, which network it belongs to and what kind it is.</p><ul class="pr-ticks"><li>One changed character fails the checksum</li><li>Mainnet and testnet addresses are told apart</li><li>Plain functions you can call anywhere</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-message.webp?v=202612022138" alt="A run example signing and verifying a message, with the output: verifies true, other message false." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Sign a message and verify it</h3><p>Prove you control an address by signing a message. Anyone can check the signature, and a changed message fails.</p><ul class="pr-ticks"><li>Signatures are 88 base64 characters</li><li>Recover the signer from the signature</li><li>The same format wallets use</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Signatures are 88 base64 characters, the same format wallets use, so you can check one that a wallet made.</p></div></aside></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-payment.webp?v=202612022138" alt="A run example that builds and signs a payment, with the transaction it printed." width="1440" height="1166" loading="lazy"></div></div><div class="pr-row-text"><h3>Build and sign a payment</h3><p>Give the builder your coins, the recipient and a change address. It works out the fee and signs. Amounts are exact whole numbers, never floats.</p><ul class="pr-ticks"><li>Choose who pays the fee, or sweep everything</li><li>Amounts are bigint koinu</li><li>Runs on the test network first</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/z-core-multisig.webp?v=202612022138" alt="A run example of a 2-of-3 multisig: signatures added one at a time, with the output." width="1440" height="1214" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig and PSBT files</h3><p>Build a 2-of-3 vault, let each cosigner sign their own copy and combine them. PSBT files and transaction files carry the same transactions to other tools.</p><ul class="pr-ticks"><li>Count signatures and see who is still missing</li><li>PSBT version 0, with SegWit fields refused</li><li>Transaction files carry a checksum</li></ul><aside class="pr-says in r" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Each cosigner signs their own copy, then you combine them. Wow, nobody shares a key.</p></div></aside></div></article>
     </div>
   </div>
 </section>
@@ -199,7 +200,7 @@ root.wipe();</code></pre></div>
         <h2>Examples</h2>
 
         <h3>Who pays the fee</h3>
-        <p>By default you pay the fee on top. With <code>subtractFeeFrom</code> the recipient pays it, and <code>buildSweep</code> sends everything to one address.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Amounts are exact: bigint koinu, 100,000,000 to a DOGE, never floats.</p></div></aside>
+        <p>By default you pay the fee on top. With <code>subtractFeeFrom</code> the recipient pays it, and <code>buildSweep</code> sends everything to one address.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Amounts are exact: bigint koinu, 100,000,000 to a DOGE, never floats.</p></div></aside>
         <div class="u-code"><div class="bar"><span>JavaScript</span><button type="button">Copy</button></div><pre tabindex="0"><code><span class="k">import</span> { TransactionBuilder, buildSweep, formatDoge, parseDoge, testnet } <span class="k">from</span> <span class="s">'@dogejs/core'</span>;
 
 <span class="c">// coins: two made-up coins, 6 and 4 DOGE, each with its prevTxHex</span>
@@ -367,7 +368,7 @@ const tx = extractPsbtTransaction(done.psbt);      // verified, ready to broadca
       </section>
 <section id="run-examples">
 <h2>Run examples</h2>
-<p>Each example below was run now against the built package, on testnet, and the output is what it printed. They share one helper that makes a funding transaction the way a backend would hand you one:</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Try these on testnet first, where coins have no value. Very good for practice.</p></div></aside><div class="u-code"><div class="bar"><span>JavaScript (common.mjs)</span><button type="button">Copy</button></div><pre tabindex="0"><code>// Shared helper for the examples: makes a "funding" transaction (a coin that pays `address`), the way a chain backend would hand you one.
+<p>Each example below was run now against the built package, on testnet, and the output is what it printed. They share one helper that makes a funding transaction the way a backend would hand you one:</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>Try these on testnet first, where coins have no value. Very good for practice.</p></div></aside><div class="u-code"><div class="bar"><span>JavaScript (common.mjs)</span><button type="button">Copy</button></div><pre tabindex="0"><code>// Shared helper for the examples: makes a "funding" transaction (a coin that pays `address`), the way a chain backend would hand you one.
 import { TransactionBuilder, addressToScript, signInputs, encodeTransactionHex, getTxid, parseDoge, testnet } from '@dogejs/core';
 
 export function fund(address, fromKeyWif, fromAddress, doge = '10') {
@@ -636,7 +637,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022116" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022138" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -659,17 +660,17 @@ npm test</code></pre></div>
     <div class="foot-end">
       <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
       <div class="foot-follow">
-        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022116" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         <a class="foot-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
       </div>
     </div>
   </div>
 <a class="tipfab" href="../t/#1.WyJtIiwiREpLWllmcXd2RTNkc1ppWVVwWFUxS1N5NDltTmhiUFNQTCIsIlRpcCBEb2dlSlMiLCJEb2dlSlMgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UuIFRpcHMga2VlcCBpdCBnb2luZy4gbXVjaCB0aGFua3MhIiwiIiwiMTAiLCI1MCIsIjI1MCIsImdvbGQiLCJEIiwwLCIiXXO4L9E" aria-label="Tip the DogeJS project in Dogecoin">
-  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022116" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
+  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022138" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
   <span class="tipfab-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><b>Tip</b></span>
 </a>
 </footer>
 
-<script src="../site.js?v=202612022116" defer></script>
+<script src="../site.js?v=202612022138" defer></script>
 </body>
 </html>
