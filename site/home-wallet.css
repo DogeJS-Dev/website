@@ -1,13 +1,38 @@
-/* Home page: the Wallet section (round AE) and the single Watch card under "Keep an eye on any address".
-   Linked from inside the section (index.html body). The Shop section has its copy on the left and its devices on
-   the right; the Wallet mirrors it: three wallet phones on the left on a warm orange glow (the app icon's colours),
-   the copy on the right. One picture (home-wallet-app.webp, made by tools/capture/wallet_main.py homesec). */
-.ui .hm-wallet{padding:96px 0 104px;overflow:hidden;background:radial-gradient(60% 70% at 24% 55%,rgba(255,140,0,.2),rgba(255,140,0,0) 70%),var(--bg)}
-.ui .hm-wallet-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
-.ui .hm-wallet h2{font-size:clamp(34px,4.4vw,52px);line-height:1.04}
-.ui .hm-wallet-art{position:relative;margin:0 -24px 0 -40px}
-.ui .hm-wallet-art img{display:block;width:100%;height:auto}
-.ui .hm-wallet .hm-app img{box-shadow:0 1px 2px rgba(160,70,0,.18),0 8px 20px rgba(160,70,0,.22)}
+/* Home page: the Wallet section and the single Watch card under "Keep an eye on any address".
+   Linked from inside the section (index.html body). Shared pieces (hm-pop buttons, hm-ticks, hm-coin, hm-wow,
+   hm-badge, hm-tag) live in home.css. Wallet is an orange world (the app icon's colours): three wallet phones on
+   the left (home-wallet-app.webp, made by tools/capture/wallet_main.py homesec) tilted on a hard shadow over a
+   peach sun, the copy on the right. */
+.ui .hm-wallet{--wl-deep:#2F220C;position:relative;padding:96px 0 104px;overflow:hidden;isolation:isolate;color:#2F220C;background:radial-gradient(120% 140% at 24% 50%,#FFC27E 0%,#FF9B45 50%,#F07A1C 100%)}
+.ui .hm-wallet-grid{display:grid;grid-template-columns:minmax(0,6.4fr) minmax(0,5.6fr);gap:40px;align-items:center}
+.ui .hm-wallet h2{margin:0 0 16px;font-size:clamp(36px,4.2vw,54px);line-height:1;letter-spacing:-.04em}
+.ui .hm-wallet .hm-tag{background:#2F220C;color:#FFC27E}
+.ui .hm-wallet .hm-ticks{--tick-bg:#2F220C;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' fill='none' stroke='%23FFB066' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ui .hm-wallet .hm-pop--ghost{color:#2F220C}
+.ui .hm-wallet .hm-pop--ghost:hover{background:rgba(255,255,255,.3)}
+.ui .hm-wallet-art{position:relative;margin:0 -16px 0 -40px;padding:2% 0}
+.ui .hm-wallet-sun{position:absolute;z-index:-1;left:50%;top:50%;width:88%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#FFE7C4 0%,#FFD49C 62%,rgba(255,212,156,0) 100%)}
+.ui .hm-wallet-sun::after{content:"";position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 6deg,rgba(255,255,255,0) 6deg 16deg);-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
+.ui .hm-wallet-phones{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(10px 10px 0 rgba(47,34,12,.9));rotate:-3deg;animation:hm-bob 7s ease-in-out infinite}
+.ui .hm-wallet .hm-badge{right:4%;top:0;background:#FFF1B3}
+.ui .hm-wallet .hm-badge img{width:140%;left:-20%;top:4%}
+.ui .hm-wallet .hm-coin.c1{width:11%;left:6%;bottom:6%;rotate:-12deg;animation-delay:-1.2s}
+.ui .hm-wallet .hm-coin.c2{width:8%;left:44%;top:-2%;rotate:10deg;animation-delay:-3s}
+.ui .hm-wallet .hm-wow{color:#2F220C;text-shadow:2px 2px 0 #FFE7C4}
+.ui .hm-wallet .hm-wow.w1{left:4%;top:6%;rotate:-8deg;animation-delay:-2s}
+.ui .hm-wallet .hm-wow.w2{right:6%;bottom:4%;rotate:6deg;color:#fff;text-shadow:2px 2px 0 #2F220C;animation-delay:-4s}
+@media (max-width:980px){
+  .ui .hm-wallet-grid{grid-template-columns:1fr;gap:40px}
+  .ui .hm-wallet-copy{order:-1}
+  .ui .hm-wallet-art{max-width:720px;margin:0 auto;width:100%}
+}
+@media (max-width:620px){
+  .ui .hm-wallet{padding:64px 0 76px}
+  .ui .hm-wallet-art{padding:8% 0 6%;margin:0 -14px;width:auto}
+  .ui .hm-wallet-phones{filter:drop-shadow(6px 6px 0 rgba(47,34,12,.9))}
+  .ui .hm-wallet .hm-badge{width:72px;border-width:2px;box-shadow:3px 3px 0 var(--ink);right:0;top:0}
+}
+@media (prefers-reduced-motion:reduce){.ui .hm-wallet-phones{animation:none}}
 
 /* Watch on its own: one wide card, picture beside the words. */
 .ui .hm-cards.c1{grid-template-columns:minmax(0,1fr)}
@@ -18,17 +43,8 @@
 .ui .hm-watch-wide .body p{font-size:16.5px}
 .ui .hm-watch-wide .u-link{margin-top:8px}
 
-@media (max-width:980px){
-  .ui .hm-wallet-grid{grid-template-columns:1fr;gap:40px}
-  .ui .hm-wallet-copy{order:-1;max-width:640px}
-  .ui .hm-wallet-art{max-width:720px;margin:0 auto}
-}
 @media (max-width:760px){
   .ui .hm-watch-wide .u-card{grid-template-columns:1fr}
   .ui .hm-watch-wide .shot{border-right:0;border-bottom:1px solid var(--line)}
   .ui .hm-watch-wide .body{padding:20px 22px 22px}
-}
-@media (max-width:620px){
-  .ui .hm-wallet{padding:64px 0 72px;background:radial-gradient(90% 40% at 50% 78%,rgba(255,140,0,.15),rgba(255,140,0,0) 70%),var(--bg)}
-  .ui .hm-wallet-art{margin:0 -8px}
 }

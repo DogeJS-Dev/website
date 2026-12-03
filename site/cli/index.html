@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://dogejs.com/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dogejs.com/cli/">
-<link rel="icon" href="../images/favicon.png?v=202612021653">
+<link rel="icon" href="../images/favicon.png?v=202612022033">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../styles.css?v=202612021653">
-<link rel="stylesheet" href="../ui.css?v=202612021653">
-<link rel="stylesheet" href="../docs.css?v=202612021653">
-<link rel="stylesheet" href="../product.css?v=202612021653">
+<link rel="stylesheet" href="../styles.css?v=202612022033">
+<link rel="stylesheet" href="../ui.css?v=202612022033">
+<link rel="stylesheet" href="../docs.css?v=202612022033">
+<link rel="stylesheet" href="../product.css?v=202612022033">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -47,7 +47,7 @@
 <meta name="twitter:title" content="CLI: payouts, sweeps, offline signing | DogeJS">
 <meta name="twitter:description" content="@dogejs/cli is a command-line tool for Dogecoin: batch payouts, sweeps, offline signing and multisig. Testnet by default.">
 <meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
-<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612021653">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612022033">
 <link rel="manifest" href="../site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://dogejs.com/cli/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DogeJS", "item": "https://dogejs.com/"}, {"@type": "ListItem", "position": 2, "name": "Command-line tools", "item": "https://dogejs.com/cli/"}]}]}</script>
 </head>
@@ -56,7 +56,7 @@
 <a class="skip" href="#top">Skip to content</a>
 <header class="top" id="site-top">
   <div class="wrap nav-bar">
-    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612021653" alt="DogeJS" width="900" height="300"></a>
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612022033" alt="DogeJS" width="900" height="300"></a>
     <nav class="mainnav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
@@ -116,19 +116,19 @@
       <div class="pr-cta"><a class="u-btn" href="#quick-start">Install</a><a class="u-btn alt" href="#docs">Read the docs</a></div>
       <p class="pr-note">Node 20 or later. It starts on testnet, and does a dry run unless you add --broadcast.</p>
     </div>
-    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/y-cli-payout.webp?v=202612021653" alt="A terminal: a new key, a payout CSV with two payments, and dogejs payout showing the payout plan as a dry run." width="1248" height="950"></div></div>
+    <div class="pr-hero-vis"><div class="pr-term"><img src="../images/shots/y-cli-payout.webp?v=202612022033" alt="A terminal: a new key, a payout CSV with two payments, and dogejs payout showing the payout plan as a dry run." width="1248" height="950"></div></div>
   </div>
 </section>
-<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021653" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Build it from Quick start and try a dry run on testnet.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
+<div class="u-wrap pr-says-wrap"><aside class="pr-says top" aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022033" alt="" width="72" height="72" loading="lazy" decoding="async"><div class="pr-says-b"><p>Like this? Build it from Quick start and try a dry run on testnet.</p><a class="pr-says-go" href="#quick-start">Go to Quick start</a></div></aside></div>
 
 
 <section class="pr-sec" id="features" aria-labelledby="h-feat">
   <div class="u-wrap">
     <div class="pr-head"><h2 id="h-feat">What it does</h2></div>
     <div class="pr-feats">
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-offline.webp?v=202612021653" alt="A terminal: dogejs key new, then dogejs build, writing an unsigned transaction and showing its summary." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Make keys and build on one machine</h3><p>Keep the private key on an offline machine. Build an unsigned transaction where you can see the chain, and carry it over as a file.</p><ul class="pr-ticks"><li>The key goes to a file with restricted access, never to the screen</li><li>Reads unspent coins from your own indexer</li><li>A summary and the fee are shown before anything is signed</li></ul></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-psbt.webp?v=202612021653" alt="A terminal: dogejs psbt create, inspect and sign, with the summary of outputs and fee." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Share a PSBT with other wallets</h3><p>Turn a transaction file into a PSBT and back, inspect it and sign it with the same rules as the sign command.</p><ul class="pr-ticks"><li>Inspect shows the outputs, change and fee</li><li>Previous transactions are required for signing</li><li>Base64 text, or hex with a flag</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021653" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>It starts on testnet and does a dry run unless you add --broadcast. Mainnet needs --network mainnet and a typed confirmation. Such careful.</p></div></aside></div></article>
-      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-multisig.webp?v=202612021653" alt="A terminal: dogejs multisig create with three public keys, then dogejs build from the descriptor, showing the unsigned transaction." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig from the terminal</h3><p>Create a 2-of-3 address from three public keys, then build a spend from it that each cosigner signs.</p><ul class="pr-ticks"><li>Every cosigner checks that the address matches</li><li>Reads coins and previous transactions from your backend</li><li>Nothing is sent unless you add --broadcast</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-offline.webp?v=202612022033" alt="A terminal: dogejs key new, then dogejs build, writing an unsigned transaction and showing its summary." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Make keys and build on one machine</h3><p>Keep the private key on an offline machine. Build an unsigned transaction where you can see the chain, and carry it over as a file.</p><ul class="pr-ticks"><li>The key goes to a file with restricted access, never to the screen</li><li>Reads unspent coins from your own indexer</li><li>A summary and the fee are shown before anything is signed</li></ul></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-psbt.webp?v=202612022033" alt="A terminal: dogejs psbt create, inspect and sign, with the summary of outputs and fee." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Share a PSBT with other wallets</h3><p>Turn a transaction file into a PSBT and back, inspect it and sign it with the same rules as the sign command.</p><ul class="pr-ticks"><li>Inspect shows the outputs, change and fee</li><li>Previous transactions are required for signing</li><li>Base64 text, or hex with a flag</li></ul><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022033" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>It starts on testnet and does a dry run unless you add --broadcast. Mainnet needs --network mainnet and a typed confirmation. Such careful.</p></div></aside></div></article>
+      <article class="pr-row"><div class="pr-row-vis"><div class="pr-term"><img src="../images/shots/y-cli-multisig.webp?v=202612022033" alt="A terminal: dogejs multisig create with three public keys, then dogejs build from the descriptor, showing the unsigned transaction." width="1248" height="950" loading="lazy"></div></div><div class="pr-row-text"><h3>Multisig from the terminal</h3><p>Create a 2-of-3 address from three public keys, then build a spend from it that each cosigner signs.</p><ul class="pr-ticks"><li>Every cosigner checks that the address matches</li><li>Reads coins and previous transactions from your backend</li><li>Nothing is sent unless you add --broadcast</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -153,7 +153,7 @@
 
       <section id="quick-start">
         <h2>Quick start</h2>
-        <p>Build the tool from the repository. It needs Node 20 or later and produces one standalone file.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021653" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The build is one standalone file, so it is simple to put on an offline machine.</p></div></aside>
+        <p>Build the tool from the repository. It needs Node 20 or later and produces one standalone file.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022033" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The build is one standalone file, so it is simple to put on an offline machine.</p></div></aside>
         <div class="u-code"><div class="bar"><span>Shell</span><button type="button">Copy</button></div><pre tabindex="0"><code>npm install --no-fund --no-audit     # at the repository root
 cd packages/cli &amp;&amp; npm run build     # writes dist/cli.mjs
 node dist/cli.mjs --help</code></pre></div>
@@ -298,7 +298,7 @@ dogejs psbt convert final.psbt.txt --out signed.json             # a transaction
 </section>
 <section id="payout-csv">
 <h2>Payout CSV format</h2>
-<p>One header line and one payment per row: <code>address,amount,label</code>. The amount is a decimal DOGE string. The whole file is checked before anything happens; any problem stops the run with exit code 4 and nothing is done.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612021653" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The whole payout file is checked before anything happens. One bad row stops the run and nothing is sent.</p></div></aside><div class="u-code"><div class="bar"><span>CSV</span><button type="button">Copy</button></div><pre tabindex="0"><code>address,amount,label
+<p>One header line and one payment per row: <code>address,amount,label</code>. The amount is a decimal DOGE string. The whole file is checked before anything happens; any problem stops the run with exit code 4 and nothing is done.</p><aside class="pr-says in " aria-label="Doge says"><img class="pr-says-av" src="../images/doge-helper.webp?v=202612022033" alt="" width="44" height="44" loading="lazy" decoding="async"><div class="pr-says-b"><p>The whole payout file is checked before anything happens. One bad row stops the run and nothing is sent.</p></div></aside><div class="u-code"><div class="bar"><span>CSV</span><button type="button">Copy</button></div><pre tabindex="0"><code>address,amount,label
 nqnpdodJAV4gmyWQtMGfazwd5wV5xguuHv,10,Alice
 nbmQN6E5YboY9W3cV3X34GZekVjnBHceJL,2.5,Bob</code></pre></div><p>See <code>dogejs payout</code> above for the flags.</p>
 </section>
@@ -722,7 +722,7 @@ npm test</code></pre></div>
     </div>
     <nav class="foot-map" id="site-map" aria-label="Site map">
       <div class="foot-col foot-about">
-        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612021653" alt="" width="34" height="34">DogeJS</a>
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612022033" alt="" width="34" height="34">DogeJS</a>
         <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
       </div>
       <div class="foot-col">
@@ -745,17 +745,17 @@ npm test</code></pre></div>
     <div class="foot-end">
       <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
       <div class="foot-follow">
-        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612021653" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612022033" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
         <a class="foot-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
       </div>
     </div>
   </div>
 <a class="tipfab" href="../t/#1.WyJtIiwiREpLWllmcXd2RTNkc1ppWVVwWFUxS1N5NDltTmhiUFNQTCIsIlRpcCBEb2dlSlMiLCJEb2dlSlMgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UuIFRpcHMga2VlcCBpdCBnb2luZy4gbXVjaCB0aGFua3MhIiwiIiwiMTAiLCI1MCIsIjI1MCIsImdvbGQiLCJEIiwwLCIiXXO4L9E" aria-label="Tip the DogeJS project in Dogecoin">
-  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612021653" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
+  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612022033" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
   <span class="tipfab-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><b>Tip</b></span>
 </a>
 </footer>
 
-<script src="../site.js?v=202612021653" defer></script>
+<script src="../site.js?v=202612022033" defer></script>
 </body>
 </html>

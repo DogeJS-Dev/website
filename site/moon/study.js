@@ -1,7 +1,7 @@
 // Doge Moon: the study panels in plain words. Pure functions, no DOM; every formula here is written out on the page
 // ("How the numbers are worked out") and checked by hand in tools/moon-tests. Wording is calm and describes what the
 // data shows. Nothing here says what anyone should do.
-import { sma, rsi, atr, indexAt, drawdown } from './indicators.js?v=202612021653';
+import { sma, rsi, atr, indexAt, drawdown } from './indicators.js?v=202612022033';
 
 const DAY = 86400000;
 export const NOT_A_SIGNAL = 'This describes the chart as it is. It is not a signal to buy or sell.';

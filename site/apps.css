@@ -79,7 +79,8 @@
 .ui .dn-trust{margin:10px 0 0;font-size:15px;color:var(--dn-muted,var(--muted))}
 .ui .dn-trust .ap-pop{width:min(340px,calc(100vw - 64px))}
 /* makers: the one-line pointer to the verified list */
-.ui .ap-getv{display:flex;align-items:flex-start;gap:8px}
+.ui .ap-getv{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px 14px;border:1px solid #9AD3B4;border-radius:12px;background:#F1FAF5;color:#0F5132}
+.ui .ap-getv a{color:#0F5132;font-weight:700}
 .ui .ap-getv .ap-verified-ck{margin-top:3px}
 @media print{.ui .ap-pop,.ui .ap-why{display:none!important}}
 

@@ -1,0 +1,323 @@
+/* "The wider Dogecoin world" on the home page (index.html, inside #dogecoin).
+   Nine cards with the owner's pictures (images/world/), each with its own rollover.
+   Everything here uses the hw- prefix. Rollovers run on :hover, :focus-visible, :active, and on .hw-play
+   (added by home-world.js once when a card scrolls into view on touch screens).
+   Only transform and opacity are animated. prefers-reduced-motion turns all of it off. */
+
+.ui .hw{
+  --hw-comic:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+  --hw-pink:#C2187E; --hw-green:#118A45; --hw-blue:#1666C5; --hw-red:#D2381B; --hw-purple:#7B3FC4;
+  position:relative;isolation:isolate;overflow:hidden;
+  margin-top:72px;padding:60px 40px 36px;border-radius:32px;
+  background:radial-gradient(120% 70% at 50% 0%,#FFE88A 0%,#FFF3C4 45%,#FFFAE8 100%);
+  border:2px solid var(--ink);
+}
+.ui .hw-sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ---------- section heading ---------- */
+.ui .hw-head{position:relative;text-align:center;padding:4px 0 8px}
+.ui .hw-burst{
+  position:absolute;z-index:-2;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;
+  background:repeating-conic-gradient(from 0deg,rgba(253,198,6,.30) 0deg 7deg,rgba(255,255,255,0) 7deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 14%,transparent 46%);mask:radial-gradient(circle,#000 0,#000 14%,transparent 46%);
+  animation:hw-spin 90s linear infinite;pointer-events:none;
+}
+.ui .hw-floaty{position:absolute;inset:-40px -20px;z-index:-1;pointer-events:none}
+.ui .hw-floaty svg{position:absolute;width:34px;height:34px;filter:drop-shadow(0 3px 0 rgba(47,34,12,.18));animation:hw-float 6s ease-in-out infinite}
+.ui .hw-floaty .f1{left:4%;top:18%;width:44px;height:44px;--r:-14deg}
+.ui .hw-floaty .f2{left:15%;top:72%;width:26px;height:26px;animation-delay:-2s;--r:10deg}
+.ui .hw-floaty .f3{right:6%;top:12%;width:38px;height:38px;animation-delay:-4s;--r:12deg}
+.ui .hw-floaty .f4{right:17%;top:70%;width:28px;height:28px;animation-delay:-1s;--r:-8deg}
+.ui .hw-floaty .f5{left:27%;top:4%;width:22px;height:22px;animation-delay:-3s;--r:20deg}
+.ui .hw-floaty .f6{right:29%;top:2%;width:20px;height:20px;animation-delay:-5s;--r:-20deg}
+.ui .hw-title{font-family:var(--display);font-weight:900;font-size:clamp(34px,5.2vw,60px);line-height:1.02;letter-spacing:-0.035em;color:var(--ink);margin:0}
+.ui .hw-speak{display:inline-block;margin-top:14px;font:700 clamp(19px,2.2vw,24px)/1.3 var(--hw-comic);color:var(--hw-pink);transform:rotate(-2deg);letter-spacing:0}
+.ui .hw-wow{margin-top:14px;font:700 14px/1 var(--hw-comic);color:var(--ink)}
+.ui .hw-wow{display:block}
+.ui .hw-wow b{display:inline-block;min-width:2.2em;padding:5px 9px;margin-left:4px;border:2px solid var(--ink);border-radius:999px;background:var(--accent);font-weight:700}
+.ui .hw-wow b.hw-bump{animation:hw-bump .45s cubic-bezier(.3,1.8,.5,1)}
+
+/* ---------- grid and cards ---------- */
+.ui .hw-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ui .hw-grid>li{min-width:0}
+.ui .hw-card{
+  position:relative;display:flex;flex-direction:column;height:100%;
+  background:#fff;border:2px solid var(--ink);border-radius:24px;
+  color:var(--text);text-decoration:none;
+  box-shadow:0 6px 0 var(--ink);
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s cubic-bezier(.3,1.6,.5,1);
+  -webkit-tap-highlight-color:transparent;
+}
+.ui .hw-card:is(:hover,:focus-visible){transform:translateY(-5px);box-shadow:0 11px 0 var(--ink)}
+.ui .hw-card:active{transform:translateY(2px);box-shadow:0 3px 0 var(--ink);transition-duration:.08s}
+.ui .hw-card:focus-visible{outline:4px solid var(--hw-blue);outline-offset:4px;border-radius:24px}
+
+.ui .hw-art{
+  position:relative;display:grid;place-items:center;height:226px;overflow:hidden;
+  border-bottom:2px solid var(--ink);border-radius:22px 22px 0 0;
+  background:var(--hw-bg,#FFF3C4);grid-template-columns:minmax(0,1fr);
+}
+.ui .hw-art>*{grid-area:1/1}
+.ui .hw-pic{position:relative;z-index:2;display:block;width:auto;height:178px;max-width:84%;object-fit:contain;transform-origin:50% 60%}
+.ui .hw-tx{display:flex;flex-direction:column;padding:18px 22px 22px}
+.ui .hw-name{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-0.02em;color:var(--ink)}
+.ui .hw-url{margin-top:5px;font:600 13px/1.4 var(--mono);color:var(--accent-deep);overflow-wrap:break-word}
+.ui .hw-line{margin-top:9px;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.ui .hw-ext{position:absolute;z-index:6;top:12px;right:12px;width:36px;height:36px;padding:8px;border:2px solid var(--ink);border-radius:50%;background:#fff;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.ui .hw-card:is(:hover,:focus-visible) .hw-ext{transform:translate(2px,-2px) rotate(-8deg) scale(1.08)}
+
+/* the little Doge-speak tag each card shows on rollover */
+.ui .hw-tag{
+  position:absolute;z-index:7;right:12px;bottom:12px;align-self:end;justify-self:end;
+  padding:3px 12px 4px;border:2px solid var(--ink);border-radius:999px;background:#fff;
+  font:700 16px/1.2 var(--hw-comic);color:var(--hw-tc,var(--hw-pink));white-space:nowrap;
+  opacity:0;transform:scale(.3) rotate(-14deg);transform-origin:100% 100%;
+}
+.ui .hw-card:is(:hover,:focus-visible,:active,.hw-play) .hw-tag{animation:hw-tag .5s .35s cubic-bezier(.3,1.7,.5,1) both}
+
+/* the random word that pops where the pointer enters (made by home-world.js) */
+.ui .hw-pop{position:absolute;z-index:9;left:0;top:0;pointer-events:none;white-space:nowrap;
+  font:700 20px/1 var(--hw-comic);color:var(--c,var(--hw-pink));
+  text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;
+  animation:hw-rise 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+
+/* ---------- 1 Dogecoin: head tilt and a burst of Doge-speak ---------- */
+.ui .hw-c1{--hw-bg:radial-gradient(circle at 50% 55%,#FFF9DC 0,#FFE27A 75%)}
+.ui .hw-c1 .hw-pic{height:168px}
+.ui .hw-words{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ui .hw-words i{position:absolute;font:700 19px/1 var(--hw-comic);font-style:normal;white-space:nowrap;
+  text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;opacity:0;transform:scale(.2) rotate(var(--r))}
+.ui .hw-words .a{left:7%;top:12%;font-size:28px;color:var(--hw-pink);--r:-12deg;--d:.05s}
+.ui .hw-words .b{left:31%;top:2%;color:var(--hw-green);--r:8deg;--d:.2s}
+.ui .hw-words .c{left:5%;bottom:13%;color:var(--hw-blue);--r:-6deg;--d:.35s}
+.ui .hw-words .d{right:5%;bottom:24%;color:var(--hw-red);--r:10deg;--d:.5s}
+.ui .hw-words .e{left:40%;bottom:5%;font-size:16px;color:var(--hw-purple);--r:-4deg;--d:.65s}
+.ui .hw-c1:is(:hover,:focus-visible,:active,.hw-play) .hw-words i{animation:hw-word .6s var(--d) cubic-bezier(.3,1.7,.5,1) both}
+.ui .hw-c1:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-tilthead 1.1s cubic-bezier(.3,1.3,.5,1) both}
+
+/* ---------- 2 Dogepedia: book wobbles, pages and sparkles fly out ---------- */
+.ui .hw-c2{--hw-bg:#F9F9F9;--hw-tc:var(--hw-blue)}
+.ui .hw-c2 .hw-pic{height:200px;max-width:92%;transform-origin:50% 95%}
+.ui .hw-pages{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ui .hw-pages i{position:absolute;left:52%;top:38%;width:30px;height:38px;margin:-19px 0 0 -15px;border:2px solid var(--ink);border-radius:3px;
+  background:#fff repeating-linear-gradient(#fff 0 7px,#C9BFA6 7px 9px) 5px 6px/18px 26px no-repeat;opacity:0}
+.ui .hw-pages .p1{--x:-110px;--y:-70px;--r:-40deg;--d:.15s}
+.ui .hw-pages .p2{--x:115px;--y:-60px;--r:35deg;--d:.35s}
+.ui .hw-pages .p3{--x:-20px;--y:-105px;--r:-15deg;--d:.55s}
+.ui .hw-pages b{position:absolute;font-size:24px;line-height:1;font-weight:400;opacity:0;transform:scale(0)}
+.ui .hw-pages .s1{left:16%;top:20%;color:#F2B600;--d:.2s}
+.ui .hw-pages .s2{right:14%;top:30%;color:var(--hw-pink);font-size:18px;--d:.5s}
+.ui .hw-pages .s3{left:22%;bottom:18%;color:var(--hw-blue);font-size:16px;--d:.8s}
+.ui .hw-c2:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-wobble .9s ease-in-out both}
+.ui .hw-c2:is(:hover,:focus-visible,:active,.hw-play) .hw-pages i{animation:hw-page 1.5s var(--d) cubic-bezier(.2,.7,.4,1) infinite backwards}
+.ui .hw-c2:is(:hover,:focus-visible,:active,.hw-play) .hw-pages b{animation:hw-twinkle 1.2s var(--d) ease-in-out infinite backwards}
+
+/* ---------- 3 Foundation: the seal spins, stamps down, dust puffs ---------- */
+.ui .hw-c3{--hw-bg:radial-gradient(circle at 50% 50%,#FFFFFF 0,#FFEBD6 70%);--hw-tc:#9A4B17}
+.ui .hw-c3 .hw-pic{height:184px}
+.ui .hw-ring{position:relative;z-index:1;width:184px;height:184px;border:5px solid #D88A4E;border-radius:50%;opacity:0}
+.ui .hw-dust{position:relative;z-index:1;width:0;height:0}
+.ui .hw-dust i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#E8B48A;opacity:0}
+.ui .hw-dust i:nth-child(1){--a:20deg}.ui .hw-dust i:nth-child(2){--a:80deg}.ui .hw-dust i:nth-child(3){--a:140deg}
+.ui .hw-dust i:nth-child(4){--a:200deg}.ui .hw-dust i:nth-child(5){--a:260deg}.ui .hw-dust i:nth-child(6){--a:320deg}
+.ui .hw-c3:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-stamp 1.3s cubic-bezier(.45,0,.3,1) both}
+.ui .hw-c3:is(:hover,:focus-visible,:active,.hw-play) .hw-ring{animation:hw-ring .8s .78s ease-out both}
+.ui .hw-c3:is(:hover,:focus-visible,:active,.hw-play) .hw-dust i{animation:hw-dust .7s .78s ease-out both}
+
+/* ---------- 4 Core: the coin flips in 3D, then shines ---------- */
+.ui .hw-c4{--hw-bg:radial-gradient(circle at 50% 50%,#F4F9FF 0,#CFE3FB 75%);--hw-tc:var(--hw-blue)}
+.ui .hw-flip{position:relative;z-index:2;display:block;perspective:700px}
+.ui .hw-c4 .hw-pic{height:184px;max-width:none}
+.ui .hw-shine{position:absolute;inset:3%;border-radius:50%;overflow:hidden;pointer-events:none}
+.ui .hw-shine::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));transform:translateX(-160%) skewX(-12deg)}
+.ui .hw-c4:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-coinflip 1.25s cubic-bezier(.2,.75,.25,1) both}
+.ui .hw-c4:is(:hover,:focus-visible,:active,.hw-play) .hw-shine::before{animation:hw-shine .75s 1.1s ease-in-out both}
+
+/* ---------- 5 Libdogecoin: the card tilts after the pointer, code floats up ---------- */
+.ui .hw-c5{--hw-bg:radial-gradient(circle at 50% 40%,#FFFFFF 0,#D7F2DF 75%);--hw-tc:var(--hw-green)}
+.ui .hw-c5 .hw-pic{height:200px;align-self:end;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ui .hw-tilt:is(:hover,:focus-visible){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);transition:transform .14s ease-out,box-shadow .3s}
+.ui .hw-c5:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{transform:translate(var(--px,0px),calc(var(--py,0px) - 8px)) scale(1.07)}
+.ui .hw-code{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ui .hw-code i{position:absolute;bottom:-30px;font:700 22px/1 var(--mono);font-style:normal;color:var(--hw-green);opacity:0}
+.ui .hw-code .a{left:10%;--d:0s}
+.ui .hw-code .b{left:72%;--d:.35s;color:var(--ink)}
+.ui .hw-code .c{left:24%;--d:.8s;color:var(--hw-purple)}
+.ui .hw-code .d{left:84%;--d:1.1s;color:var(--hw-blue)}
+.ui .hw-code .e{left:60%;--d:.55s;color:var(--hw-red)}
+.ui .hw-c5:is(:hover,:focus-visible,:active,.hw-play) .hw-code i{animation:hw-codeup 1.6s var(--d) ease-out infinite backwards}
+.ui .hw-c5.hw-play{animation:hw-tiltdemo 1.4s ease-in-out both}
+
+/* ---------- 6 Forum: a speech bubble pops from the doge ---------- */
+.ui .hw-c6{--hw-bg:radial-gradient(circle at 60% 50%,#FFFFFF 0,#E6DAFF 75%);--hw-tc:var(--hw-purple)}
+.ui .hw-c6 .hw-pic{height:188px;justify-self:end;margin-right:12%;transform-origin:50% 100%}
+.ui .hw-bubble{position:relative;z-index:5;align-self:start;justify-self:start;margin:22px 0 0 16px;padding:8px 13px 9px;
+  border:2px solid var(--ink);border-radius:18px;background:#fff;
+  font:700 15px/1.25 var(--hw-comic);color:var(--ink);opacity:0;transform:scale(0);transform-origin:90% 110%}
+.ui .hw-bubble::after{content:"";position:absolute;right:16px;bottom:-11px;width:16px;height:16px;background:#fff;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) skew(12deg,12deg)}
+.ui .hw-say{display:block;opacity:0}
+.ui .hw-dots{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px}
+.ui .hw-dots i{width:9px;height:9px;border-radius:50%;background:var(--hw-purple)}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-hop .7s cubic-bezier(.3,1.4,.5,1) both}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-bubble{animation:hw-bubble .45s .2s cubic-bezier(.3,1.7,.5,1) both}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-dots{animation:hw-out .2s 1.05s both}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-dots i{animation:hw-dot .5s ease-in-out 3 alternate}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-dots i:nth-child(2){animation-delay:.15s}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-dots i:nth-child(3){animation-delay:.3s}
+.ui .hw-c6:is(:hover,:focus-visible,:active,.hw-play) .hw-say{animation:hw-in .25s 1.1s both}
+
+/* ---------- 7 Dogechain (our own drawing): blocks link up, the glass searches ---------- */
+.ui .hw-c7{--hw-bg:radial-gradient(circle at 50% 40%,#FFFFFF 0,#CDEFEA 75%);--hw-tc:#0E7C70}
+.ui .hw-chain{position:relative;z-index:2;display:block;width:86%;max-width:272px;height:auto;overflow:visible}
+.ui .hw-chain g{transform-box:fill-box;transform-origin:50% 50%}
+.ui .hw-chain .hw-mag{transform-origin:30% 30%}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .hw-blk{animation:hw-block .5s cubic-bezier(.3,1.7,.5,1) both}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .b2{animation-delay:.3s}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .b3{animation-delay:.6s}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .hw-lnk{animation:hw-link .35s .25s cubic-bezier(.3,1.7,.5,1) both}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .l2{animation-delay:.55s}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .hw-mag{animation:hw-search 2.4s .9s ease-in-out infinite}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .hw-cn{animation:hw-coinx 1s .2s ease-in-out infinite}
+.ui .hw-c7:is(:hover,:focus-visible,:active,.hw-play) .hw-spk path{transform-box:fill-box;transform-origin:50% 50%;animation:hw-twinkle 1s ease-in-out infinite}
+
+/* ---------- 8 MyDoge: rocket launch with a flame trail ---------- */
+.ui .hw-c8{--hw-bg:radial-gradient(circle at 70% 15%,#4A3A99 0,#1E1544 70%);--hw-tc:#C2187E}
+.ui .hw-stars{position:absolute;left:0;right:0;top:-96px;height:calc(100% + 96px);z-index:1;opacity:.9;
+  background-image:radial-gradient(1.6px 1.6px at 12px 18px,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 64px 40px,#FFE58A 98%,transparent),
+    radial-gradient(1.4px 1.4px at 38px 78px,#fff 98%,transparent),radial-gradient(1px 1px at 84px 70px,#cfc6ff 98%,transparent),radial-gradient(2px 2px at 88px 12px,#fff 98%,transparent);
+  background-size:96px 96px}
+.ui .hw-rocket{position:relative;z-index:3;display:block}
+.ui .hw-c8 .hw-pic{height:180px;max-width:none}
+.ui .hw-trail{position:absolute;z-index:-1;left:6%;top:82%;width:30px;height:120px;margin-left:-15px;border-radius:50% 50% 45% 45%;
+  background:linear-gradient(#FFF3A0,#FFB21A 30%,#FF5A1F 62%,rgba(255,60,40,0));transform-origin:50% 0;transform:rotate(38deg) scaleY(0);opacity:0}
+.ui .hw-smoke{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ui .hw-smoke i{position:absolute;bottom:-26px;width:58px;height:58px;border-radius:50%;background:#EDE7FF;opacity:0}
+.ui .hw-smoke i:nth-child(1){left:6%;--d:.25s}.ui .hw-smoke i:nth-child(2){left:24%;width:72px;height:72px;--d:.35s}
+.ui .hw-smoke i:nth-child(3){left:46%;--d:.3s}.ui .hw-smoke i:nth-child(4){left:16%;width:44px;height:44px;bottom:6px;--d:.45s}
+.ui .hw-c8:is(:hover,:focus-visible,:active,.hw-play) .hw-rocket{animation:hw-launch 2.3s cubic-bezier(.45,0,.4,1) both,hw-bob 1.6s 2.3s ease-in-out infinite}
+.ui .hw-c8:is(:hover,:focus-visible,:active,.hw-play) .hw-trail{animation:hw-flame 2.3s linear both,hw-flicker .18s 2.3s linear infinite alternate}
+.ui .hw-c8:is(:hover,:focus-visible,:active,.hw-play) .hw-stars{animation:hw-starfall .5s .6s linear infinite}
+.ui .hw-c8:is(:hover,:focus-visible,:active,.hw-play) .hw-smoke i{animation:hw-smoke 1.3s var(--d) ease-out both}
+
+/* ---------- 9 DogeOS: sunburst and a rain of coins ---------- */
+.ui .hw-c9{--hw-bg:radial-gradient(circle at 50% 50%,#FFFBEA 0,#FFE58C 80%);--hw-tc:#9A5B00}
+.ui .hw-c9 .hw-pic{height:186px}
+.ui .hw-sun{position:absolute;z-index:1;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.75) 0deg 9deg,rgba(255,255,255,0) 9deg 22.5deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 60%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 60%);opacity:.55;transform:scale(.8)}
+.ui .hw-rain{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ui .hw-rain svg{position:absolute;top:-40px;width:26px;height:26px;opacity:0}
+.ui .hw-rain .r1{left:8%;--d:0s;--t:1.3s}
+.ui .hw-rain .r2{left:22%;width:20px;height:20px;--d:.5s;--t:1.1s}
+.ui .hw-rain .r3{left:36%;width:30px;height:30px;--d:.25s;--t:1.5s}
+.ui .hw-rain .r4{left:50%;width:18px;height:18px;--d:.8s;--t:1.2s}
+.ui .hw-rain .r5{left:62%;--d:.1s;--t:1.4s}
+.ui .hw-rain .r6{left:74%;width:22px;height:22px;--d:.65s;--t:1.15s}
+.ui .hw-rain .r7{left:86%;width:30px;height:30px;--d:.4s;--t:1.6s}
+.ui .hw-rain .r8{left:92%;width:18px;height:18px;--d:.95s;--t:1.25s}
+.ui .hw-rain .r2,.ui .hw-rain .r5,.ui .hw-rain .r7{z-index:1}
+.ui .hw-c9:is(:hover,:focus-visible,:active,.hw-play) .hw-sun{animation:hw-sunspin 7s linear infinite;opacity:1}
+.ui .hw-c9:is(:hover,:focus-visible,:active,.hw-play) .hw-rain svg{animation:hw-rain var(--t) var(--d) linear infinite backwards}
+.ui .hw-c9:is(:hover,:focus-visible,:active,.hw-play) .hw-pic{animation:hw-glow 1.2s cubic-bezier(.3,1.4,.5,1) both}
+
+/* ---------- cards pop in one after another (only when home-world.js arms it) ---------- */
+.ui .hw-grid.hw-armed:not(.hw-in) .hw-card{opacity:0;transform:translateY(46px) scale(.9) rotate(-3deg)}
+.ui .hw-grid.hw-armed:not(.hw-in) li:nth-child(even) .hw-card{transform:translateY(46px) scale(.9) rotate(3deg)}
+.ui .hw-grid.hw-in:not(.hw-done) .hw-card{transition:opacity .45s ease calc(var(--i) * 85ms),transform .7s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * 85ms)}
+
+.ui .hw-note{position:relative;margin-top:30px;text-align:center;color:var(--muted)}
+
+/* ---------- keyframes ---------- */
+@keyframes hw-spin{to{transform:rotate(360deg)}}
+@keyframes hw-float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) * -1))}}
+@keyframes hw-bump{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(1)}}
+@keyframes hw-tag{from{opacity:0;transform:scale(.3) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
+@keyframes hw-rise{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--r))}20%{opacity:1;transform:translate(var(--x),calc(var(--y) - 10px)) scale(1.15) rotate(var(--r))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) - 46px)) scale(1) rotate(var(--r))}}
+@keyframes hw-word{0%{opacity:0;transform:scale(.2) rotate(var(--r))}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes hw-tilthead{0%{transform:none}25%{transform:rotate(-12deg) scale(1.06)}50%{transform:rotate(7deg) scale(1.06)}75%{transform:rotate(-4deg) scale(1.05)}100%{transform:rotate(-8deg) scale(1.05)}}
+@keyframes hw-wobble{0%,100%{transform:none}15%{transform:rotate(-7deg) scale(1.04)}35%{transform:rotate(6deg) scale(1.05)}55%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(2deg) scale(1.03)}}
+@keyframes hw-page{0%{opacity:0;transform:translate(0,10px) scale(.4) rotate(0)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}}
+@keyframes hw-twinkle{0%,100%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
+@keyframes hw-stamp{0%{transform:none}45%{transform:rotate(-330deg) scale(1.3)}60%{transform:rotate(-360deg) scale(.9)}72%{transform:rotate(-360deg) scale(1.05)}84%{transform:rotate(-360deg) scale(.98)}100%{transform:rotate(-360deg) scale(1)}}
+@keyframes hw-ring{0%{opacity:.8;transform:scale(.85)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes hw-dust{0%{opacity:.9;transform:rotate(var(--a)) translateY(-70px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-118px) scale(.3)}}
+@keyframes hw-coinflip{0%{transform:perspective(700px) rotateY(0)}70%{transform:perspective(700px) rotateY(740deg) scale(1.08)}85%{transform:perspective(700px) rotateY(712deg) scale(1.04)}100%{transform:perspective(700px) rotateY(720deg) scale(1.05)}}
+@keyframes hw-shine{from{transform:translateX(-160%) skewX(-12deg)}to{transform:translateX(330%) skewX(-12deg)}}
+@keyframes hw-codeup{0%{opacity:0;transform:translateY(0) rotate(-8deg)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-200px) rotate(10deg)}}
+@keyframes hw-tiltdemo{0%,100%{transform:none}30%{transform:perspective(900px) rotateY(9deg) rotateX(4deg)}65%{transform:perspective(900px) rotateY(-9deg) rotateX(-3deg)}}
+@keyframes hw-hop{0%{transform:none}30%{transform:translateY(-16px) rotate(-5deg)}55%{transform:translateY(0) scaleY(.94)}75%{transform:translateY(-5px) rotate(2deg)}100%{transform:none}}
+@keyframes hw-bubble{from{opacity:0;transform:scale(0) rotate(8deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes hw-dot{from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+@keyframes hw-out{to{opacity:0}}
+@keyframes hw-in{from{opacity:0}to{opacity:1}}
+@keyframes hw-block{0%{opacity:0;transform:translateY(-40px) scale(.5)}60%{opacity:1;transform:translateY(4px) scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes hw-link{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:none}}
+@keyframes hw-search{0%,100%{transform:none}30%{transform:translate(-88px,26px) rotate(-10deg)}60%{transform:translate(-172px,24px) rotate(6deg)}80%{transform:translate(-60px,6px)}}
+@keyframes hw-coinx{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}}
+@keyframes hw-launch{
+  0%{transform:none}
+  6%{transform:translate(-2px,1px) rotate(-1deg)}10%{transform:translate(2px,0) rotate(1deg)}14%{transform:translate(-2px,1px)}18%{transform:translate(2px,-1px)}22%{transform:translate(0,4px) scale(.97)}
+  48%{transform:translate(150px,-300px) scale(.8);opacity:1}
+  49%{transform:translate(150px,-300px) scale(.8);opacity:0}
+  50%{transform:translate(-150px,300px) scale(.8);opacity:0}
+  51%{opacity:1}
+  80%{transform:translate(0,-12px)}90%{transform:translate(0,4px)}100%{transform:none}}
+@keyframes hw-flame{0%,4%{opacity:0;transform:rotate(38deg) scaleY(0)}12%{opacity:1;transform:rotate(38deg) scaleY(.35)}20%{transform:rotate(38deg) scaleY(.5)}30%{transform:rotate(38deg) scaleY(1.5)}48%{opacity:1;transform:rotate(38deg) scaleY(1.7)}80%{transform:rotate(38deg) scaleY(.9)}100%{opacity:1;transform:rotate(38deg) scaleY(.45)}}
+@keyframes hw-flicker{from{opacity:1;transform:rotate(38deg) scaleY(.45)}to{opacity:.8;transform:rotate(36deg) scaleY(.6)}}
+@keyframes hw-bob{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+@keyframes hw-starfall{from{transform:translateY(0)}to{transform:translateY(96px)}}
+@keyframes hw-smoke{0%{opacity:0;transform:scale(.3)}30%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:translate(-14px,-20px) scale(1.6)}}
+@keyframes hw-sunspin{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1)}}
+@keyframes hw-rain{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(300px) rotate(400deg)}}
+@keyframes hw-glow{0%{transform:none}40%{transform:translateY(-12px) scale(1.1)}70%{transform:translateY(2px) scale(1.03)}100%{transform:translateY(-4px) scale(1.05)}}
+
+/* ---------- sizes ---------- */
+@media (max-width:980px){
+  .ui .hw{padding:48px 26px 30px}
+  .ui .hw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+}
+@media (max-width:600px){
+  .ui .hw{margin-top:56px;padding:40px 14px 24px;border-radius:24px}
+  .ui .hw-floaty .f2,.ui .hw-floaty .f4,.ui .hw-floaty .f5,.ui .hw-floaty .f6{display:none}
+  .ui .hw-floaty .f1{left:-2%;top:0}.ui .hw-floaty .f3{right:-2%;top:-4%}
+  .ui .hw-speak{font-size:18px}
+  .ui .hw-grid{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px}
+  .ui .hw-card{flex-direction:row;border-radius:20px}
+  .ui .hw-card:focus-visible{border-radius:20px}
+  .ui .hw-art{flex:none;width:44%;height:auto;min-height:168px;border-bottom:0;border-right:2px solid var(--ink);border-radius:18px 0 0 18px}
+  .ui .hw-pic,.ui .hw-c1 .hw-pic,.ui .hw-c3 .hw-pic,.ui .hw-c5 .hw-pic,.ui .hw-c9 .hw-pic,.ui .hw-c6 .hw-pic{height:120px}
+  .ui .hw-c2 .hw-pic{height:128px}
+  .ui .hw-c4 .hw-pic,.ui .hw-c8 .hw-pic{height:124px}
+  .ui .hw-c6 .hw-pic{margin-right:6%}
+  .ui .hw-ring{width:124px;height:124px}
+  .ui .hw-chain{width:92%}
+  .ui .hw-tx{flex:1;min-width:0;padding:14px 14px 16px;justify-content:center}
+  .ui .hw-name{font-size:18px;padding-right:38px}
+  .ui .hw-url{font-size:12px}
+  .ui .hw-line{font-size:14.5px;margin-top:6px}
+  .ui .hw-ext{top:10px;right:10px;width:30px;height:30px;padding:6px}
+  .ui .hw-tag{font-size:13px;padding:2px 9px 3px;right:8px;bottom:8px}
+  .ui .hw-words i{font-size:14px}.ui .hw-words .a{font-size:20px}.ui .hw-words .e{display:none}
+  .ui .hw-words .b{right:6%}
+  .ui .hw-bubble{margin:10px 0 0 8px;padding:5px 8px 6px;font-size:12px;border-radius:14px}
+  .ui .hw-bubble::after{right:10px;width:12px;height:12px;bottom:-8px}
+  .ui .hw-pages i{width:22px;height:28px;margin:-14px 0 0 -11px;background-size:12px 18px}
+  .ui .hw-pages .p1{--x:-50px;--y:-50px}.ui .hw-pages .p2{--x:50px;--y:-46px}.ui .hw-pages .p3{--x:-8px;--y:-70px}
+  .ui .hw-code i{font-size:17px}
+  .ui .hw-rain svg{width:18px;height:18px}
+  @keyframes hw-launch{
+    0%{transform:none}10%{transform:translate(2px,0) rotate(1deg)}18%{transform:translate(-2px,1px)}22%{transform:translate(0,3px) scale(.97)}
+    48%{transform:translate(90px,-200px) scale(.8);opacity:1}49%{transform:translate(90px,-200px) scale(.8);opacity:0}
+    50%{transform:translate(-90px,200px) scale(.8);opacity:0}51%{opacity:1}80%{transform:translate(0,-8px)}100%{transform:none}}
+}
+
+/* ---------- reduced motion: no movement at all, everything stays put and readable ---------- */
+@media (prefers-reduced-motion:reduce){
+  .ui .hw *,.ui .hw *::before,.ui .hw *::after{animation:none !important;transition:none !important}
+  .ui .hw-card,.ui .hw-card:is(:hover,:focus-visible,:active),.ui .hw-tilt:is(:hover,:focus-visible){transform:none !important}
+  .ui .hw-card:is(:hover,:focus-visible){box-shadow:0 6px 0 var(--ink);background:#FFFDF3}
+  .ui .hw-words,.ui .hw-pages,.ui .hw-ring,.ui .hw-dust,.ui .hw-shine,.ui .hw-code,.ui .hw-bubble,.ui .hw-smoke,.ui .hw-rain,.ui .hw-trail,.ui .hw-pop{display:none}
+  .ui .hw-pic,.ui .hw-c5 .hw-pic{transform:none !important}
+  .ui .hw-card:is(:hover,:focus-visible) .hw-tag{opacity:1;transform:rotate(-4deg)}
+  .ui .hw-card:is(:hover,:focus-visible) .hw-ext{transform:none}
+}

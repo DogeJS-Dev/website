@@ -1,8 +1,8 @@
 // Examples in the docs of /backends/: wrong-network detection and watching a sent transaction.
 // Both run the real @dogejs/backends code against a simulated chain ("Simulated").
-import { assertNetwork, watchTransaction } from '../lib/backends.js?v=202612021653';
-import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612021653';
-import { $, h, clear, kv, head, setCode } from './d2-kit.js?v=202612021653';
+import { assertNetwork, watchTransaction } from '../lib/backends.js?v=202612022033';
+import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612022033';
+import { $, h, clear, kv, head, setCode } from './d2-kit.js?v=202612022033';
 
 const ADDRESS = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
 const clock = (t0) => `+${((Date.now() - t0) / 1000).toFixed(1)}s`;

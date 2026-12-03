@@ -358,3 +358,17 @@
 @media (max-width:1060px){.ui .pr-paths-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ui .pr-paths{padding:28px 0 28px}.ui .pr-paths-list{grid-template-columns:1fr;gap:10px}.ui .pr-path-a{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:2px;padding:14px 16px}.ui .pr-path-i{grid-row:1/4;width:44px;height:44px;margin:0}.ui .pr-path-p{font-size:14px}.ui .pr-paths-lead{font-size:16px;margin-bottom:18px}}
 @media (prefers-reduced-motion:no-preference){.ui .pr-path-a:hover{transform:translateY(-2px)}}
+
+/* the optional "get verified" strip under the three steps (tip, donate, payment links) */
+.ui .pr-verify{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;max-width:980px;margin:36px auto 0;padding:20px 26px;border-radius:20px;border:1.5px solid #9AD3B4;background:#F1FAF5;color:var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.ui .pr-verify:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,81,50,.14)}
+.ui .pr-verify:focus-visible{outline:3px solid #198754;outline-offset:3px}
+.ui .pr-verify-badge{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 10px;border:1px solid #9AD3B4;border-radius:999px;background:#E7F6EE;color:#0F5132;font:700 15px var(--body)}
+.ui .pr-verify-badge i{width:20px;height:20px;border-radius:50%;background:#198754 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3l2.5 2.5 5-5.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.ui .pr-verify-tx{display:grid;gap:3px}
+.ui .pr-verify-tx strong{font:800 19px/1.25 var(--display);color:#0F5132}
+.ui .pr-verify-tx span{font-size:16px;color:var(--muted)}
+.ui .pr-verify-go{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#0F5132;white-space:nowrap}
+.ui .pr-verify-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.ui .pr-verify{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}.ui .pr-verify-badge{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.ui .pr-verify{transition:none}.ui .pr-verify:hover{transform:none}}
