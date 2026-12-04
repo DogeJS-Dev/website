@@ -424,3 +424,15 @@ header.top .nav-x svg{width:15px;height:15px;fill:currentColor;stroke:none;flex:
 @media(max-width:560px){.tipfab{right:12px;bottom:12px}.tipfab-btn{min-height:46px;padding:0 14px 0 12px;font-size:15px}.tipfab-say{display:none}}
 @media(prefers-reduced-motion:reduce){.tipfab-btn,.tipfab-say{transition:none}}
 @media print{.tipfab{display:none}}
+
+/* the featured item in the top menu: DogeLaunch */
+.nav-top.nav-launch{gap:7px;padding:0 14px 0 7px;background:linear-gradient(180deg,#FFEE8A,#FFD93B 50%,#F5B700);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-weight:800;transition:transform .12s,box-shadow .12s}
+.nav-top.nav-launch img{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);transition:transform .3s}
+.nav-top.nav-launch i{font-style:normal;padding:2px 7px;border-radius:999px;background:#FF6FB5;color:#2A0717;font-size:11px;font-weight:800;line-height:1.3;text-transform:uppercase;letter-spacing:.04em}
+.nav-top.nav-launch:hover{background:linear-gradient(180deg,#FFEE8A,#FFD93B 50%,#F5B700);transform:translateY(-1px) rotate(-1.5deg);box-shadow:0 4px 0 var(--ink)}
+.nav-top.nav-launch:hover img{transform:rotate(360deg)}
+.nav-top.nav-launch:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){.nav-top.nav-launch,.nav-top.nav-launch img{transition:none}.nav-top.nav-launch:hover{transform:none}.nav-top.nav-launch:hover img{transform:none}}
+.nav-top.nav-launch,.nav-top.nav-launch span{color:#2F220C!important}
+.nav-top.nav-launch,.nav-top.nav-launch:hover,.nav-top.nav-launch:focus-visible,.nav-top.nav-launch[aria-current="page"]{background:linear-gradient(180deg,#FFEE8A,#FFD93B 50%,#F5B700)!important;border-color:#2F220C!important;box-shadow:0 3px 0 #2F220C}
+.nav-top.nav-launch[aria-current="page"]::after{display:none}

@@ -446,3 +446,23 @@ body.os-dark .nav-panel a[aria-current="page"]{background:#252214}
 .os .os-logo{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:34px;line-height:1;color:#fff}
 .os .os-logo img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px rgba(253,198,6,.35),4px 4px 0 #0B0E1A;flex:none}
 @media (max-width:720px){.os .os-logo{font-size:26px}.os .os-logo img{width:44px;height:44px}.os .os-brand img{width:26px;height:26px}}
+
+/* the real screen in the hero frame, and the "look inside" gallery */
+.os .os-mock--shot{padding:0;overflow:hidden}
+.os .os-shotbar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#0F1530;border-bottom:1px solid #27325F}
+.os .os-shotbar i{width:11px;height:11px;border-radius:50%;background:#FF6FB5}
+.os .os-shotbar i:nth-child(2){background:#FFD93B}
+.os .os-shotbar i:nth-child(3){background:#3EF0B0}
+.os .os-shotbar span{margin:0 auto;padding:4px 16px;border-radius:8px;background:#141B38;color:#A3AEDA;font:500 12px/1.2 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os .os-shot{display:block;width:100%;height:auto}
+.os .os-mock--shot a{display:block}
+.os .os-mock--shot .os-sticker{z-index:3}
+.os .os-looks{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:22px;align-items:start;margin-top:34px}
+.os .os-lk{margin:0;border-radius:18px;overflow:hidden;background:#121935;box-shadow:0 0 0 1.5px #2C3870,8px 8px 0 #000;transition:transform .18s}
+.os .os-lk:hover{transform:translateY(-4px) rotate(-.6deg)}
+.os .os-lk img{display:block;width:100%;height:260px;object-fit:cover;object-position:top left}
+.os .os-lk figcaption{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.os .os-lk b{font:800 18px/1.2 'Montserrat','Arial Black',system-ui,sans-serif;color:#fff;letter-spacing:-.01em}
+.os .os-lk span{color:#A3AEDA;font-size:14.5px;line-height:1.45}
+@media(max-width:900px){.os .os-looks{grid-template-columns:1fr}.os .os-lk img{height:auto}}
+@media(prefers-reduced-motion:reduce){.os .os-lk{transition:none}.os .os-lk:hover{transform:none}}

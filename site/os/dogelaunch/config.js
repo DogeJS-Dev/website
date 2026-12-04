@@ -13,7 +13,13 @@ window.DOGELAUNCH_CONFIG = {
   rpc: 'https://rpc.testnet.dogeos.com/',
   explorer: 'https://dogeos-testnet.l2scan.co',
   faucet: 'https://faucet.testnet.dogeos.com',
-  park: '',
-  deployBlock: 0,
-  logRange: 10000
+  park: '0x6268d131FDa3d293Cb9b89e3758295f7ff1c20Fc',
+  deployBlock: 10035152,
+  logRange: 10000,
+  // the network's data-fee oracle: lets the page show the full fee of a transaction, not just the gas part
+  l1FeeOracle: '0x5300000000000000000000000000000000000002',
+  // Coins to keep off this page (their token addresses). They still exist on the network; this page just does not list them.
+  hidden: [],
+  // Coins to show without their picture and description.
+  noPicture: []
 };

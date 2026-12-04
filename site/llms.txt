@@ -8,6 +8,7 @@ Key facts:
 - DogeJS is an independent project. It is not part of the Dogecoin Foundation, Dogecoin Core, MyDoge, Shopify or X.
 - Apps work on the Dogecoin main network. Nothing needs an account or an install; the Wallet and Shop can be added to a phone's home screen.
 - A tip, donation or payment page can show a green Verified badge when its address is on the public list at https://github.com/DogeJS-Dev/verified .
+- DogeLaunch (https://dogejs.com/os/dogelaunch/) launches and swaps fun coins on DogeOS, an EVM network built on Dogecoin. It runs on the DogeOS testnet only: test coins with no value. Source: https://github.com/DogeJS-Dev/dogelaunch .
 - The swap page ("Everything to Doge") hands the swap itself to ChangeNOW. The price chart page includes a "Moon mode" that is a joke, not a prediction. Nothing on the site is financial advice.
 
 ## Apps
@@ -22,7 +23,7 @@ Key facts:
 - [Accept Dogecoin on Shopify in five minutes](https://dogejs.com/shopify/): A simple guide and a tiny helper to accept Dogecoin in a Shopify store with a manual payment method. No app to install, no fees, no account. Payments go straight to your wallet.
 - [Everything to Doge: swap your coins into Dogecoin](https://dogejs.com/swap/): Swap the crypto you have into Dogecoin, right on the page: pick a coin, pick an amount, paste your Dogecoin address. The swap is run by ChangeNOW. DogeJS never holds your coins.
 - [Dogecoin price: live chart, order book and study tools | Doge Moon](https://dogejs.com/moon/): Watch the Dogecoin price live: a full chart, order book and trades, with helper lines that explain what it is doing. Free, no sign-up. Not financial advice.
-- [DogeLaunch: a fun launchpad and swap for DogeOS](https://dogejs.com/os/): Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.
+- [DogeLaunch: a fun launchpad and swap for DogeOS](https://dogejs.com/os/): Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny launchpad and swap, live now on the DogeOS testnet with test coins.
 - [Get the green Verified badge](https://dogejs.com/verified/): Show that your Dogecoin tip, donation or payment page is really yours. Add your address to the public DogeJS verified list. Free, optional and open to everyone.
 
 ## Open an app

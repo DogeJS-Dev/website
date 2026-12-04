@@ -10,20 +10,26 @@
 <meta name="theme-color" content="#0A0E1C">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dogejs.com/os/dogelaunch/">
-<link rel="icon" href="../../images/favicon.png?v=202612032133">
-<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612032133">
+<link rel="icon" href="../../images/favicon.png?v=202612041441">
+<link rel="apple-touch-icon" href="../../images/icon-180.png?v=202612041441">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="app.css?v=202612032133">
+<link rel="stylesheet" href="app.css?v=202612041441">
 </head>
-<body class="dl" data-tab="coins">
+<body class="dl" data-tab="coins" data-view="trade">
 <a class="dl-skip" href="#dl-main">Skip to the coins</a>
 <header class="dl-bar">
-  <a class="dl-brand" href="../"><img src="../../images/dogelaunch-icon.webp?v=202612032133" alt="" width="32" height="32"><b class="dl-wm">Doge<i>Launch</i></b><span class="dl-vh"> home</span></a>
+  <a class="dl-brand" href="./"><img src="../../images/dogelaunch-icon.webp?v=202612041441" alt="" width="32" height="32"><b class="dl-wm">Doge<i>Launch</i></b><span class="dl-vh"> home</span></a>
+  <nav class="dl-nav" aria-label="Pages">
+    <a href="#trade" id="dl-nav-trade" aria-current="page">Trade</a>
+    <a href="#coins" id="dl-nav-coins">Coins</a>
+    <button type="button" id="dl-nav-about" aria-haspopup="dialog">About</button>
+  </nav>
   <label class="dl-search"><svg class="dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM16 16l4 4"/></svg><span class="dl-vh">Search coins by name, ticker or address</span><input id="dl-q" type="search" placeholder="Search coins" autocomplete="off" spellcheck="false"></label>
   <p class="dl-status" id="dl-status" role="status" aria-live="polite"><i class="dl-sdot" aria-hidden="true"></i><span id="dl-status-t">DogeOS testnet · test coins, no value</span></p>
+  <button type="button" class="dl-mute" id="dl-mute" aria-pressed="false"><i aria-hidden="true"></i><span>Sound on</span></button>
   <button type="button" class="dl-launch" id="dl-launch-btn" aria-label="Launch a coin"><span aria-hidden="true">+</span>Launch<span class="dl-lc">&nbsp;a coin</span></button>
   <button type="button" class="dl-pill" id="dl-pill" aria-haspopup="dialog"><svg class="dl-pic dl-pic--sm" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FDC606"/><path d="M12.5 9.5h3.7a6.5 6.5 0 0 1 0 13h-3.7zM10 16h6.5" fill="none" stroke="#2F220C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="dl-mono" id="dl-pill-t">Wallet</b><i class="dl-dot" id="dl-pill-dot" hidden></i></button>
 </header>
@@ -36,11 +42,21 @@
   <section class="dl-panel dl-chart" id="dl-chart" aria-label="Chart">
     <p class="dl-empty">Pick a coin on the left. Very choose.</p>
   </section>
-  <section class="dl-panel dl-swap" id="dl-swap" aria-label="Swap">
-    <h2 class="dl-swap-h">Swap</h2>
-  </section>
+  <div class="dl-right">
+    <section class="dl-panel dl-swap" id="dl-swap" aria-label="Swap">
+      <h2 class="dl-swap-h">Swap</h2>
+    </section>
+    <section class="dl-panel dl-tradesp" id="dl-trades" aria-label="Recent trades"></section>
+  </div>
 </main>
-<p class="dl-foot">Fun coins with no promised value. Testnet: test coins only. <a href="../">About DogeLaunch</a></p>
+<section class="dl-all" id="dl-all" aria-label="All coins" tabindex="-1" hidden></section>
+<footer class="dl-foot">
+  <p>Fun coins with no promised value. Testnet: test coins only. <a href="../">What is DogeOS?</a></p>
+  <div class="dl-follow">
+    <span class="dl-follow-say"><img src="../../images/doge-helper.webp?v=202612041441" alt="" width="40" height="40" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="dl-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <a class="dl-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
+  </div>
+</footer>
 
 <nav class="dl-tabbar" aria-label="Sections">
   <button type="button" data-tab="coins" aria-pressed="true"><svg class="dl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Coins</button>
@@ -51,7 +67,7 @@
 
 <div class="dl-closed" id="dl-closed" hidden>
   <div class="dl-closed-card">
-    <img src="../../images/dogelaunch-icon.webp?v=202612032133" alt="" width="72" height="72">
+    <img src="../../images/dogelaunch-icon.webp?v=202612041441" alt="" width="72" height="72">
     <h1>Opening soon on the DogeOS testnet</h1>
     <p>DogeLaunch is not open yet. Much wait, very soon.</p>
     <a class="dl-btn dl-btn--yel" href="../">Back to DogeLaunch</a>
@@ -59,7 +75,7 @@
 </div>
 
 <noscript><p class="dl-noscript">DogeLaunch needs JavaScript to talk to the DogeOS network.</p></noscript>
-<script src="config.js?v=202612032133"></script>
-<script type="module" src="app.js?v=202612032133"></script>
+<script src="config.js?v=202612041441"></script>
+<script type="module" src="app.js?v=202612041441"></script>
 </body>
 </html>
