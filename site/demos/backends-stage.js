@@ -1,8 +1,8 @@
 // Example stage for /backends/. Three tabs. The first two run the real @dogejs/backends code against a
 // simulated chain in this page ("Simulated"). The third makes a request only when you press the button.
-import { watchAddress, FallbackBackend, EsploraBackend, BackendError, assertNetwork } from '../lib/backends.js?v=202612031859';
-import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612031859';
-import { $, h, clear, kv, setCode, initTabs, colorStaticCode, modal, verdict, card, mark, setRow, choice, settingsButton, chips } from './d2-kit.js?v=202612031859';
+import { watchAddress, FallbackBackend, EsploraBackend, BackendError, assertNetwork } from '../lib/backends.js?v=202612032016';
+import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612032016';
+import { $, h, clear, kv, setCode, initTabs, colorStaticCode, modal, verdict, card, mark, setRow, choice, settingsButton, chips } from './d2-kit.js?v=202612032016';
 
 const ADDRESS = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
 const q = (s) => `'${s}'`;

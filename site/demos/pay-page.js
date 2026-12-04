@@ -1,8 +1,8 @@
 // Demo for /pay/. <doge-pay> comes from ../pay.js. Everything here runs in the page; the chain is simulated.
-import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612031859';
-import { decodeAddress, getNetwork } from '../lib/core.js?v=202612031859';
-import { $, esc, modal, copyButton } from '../buttons/kit.js?v=202612031859';
-import { BUTTONS } from '../buttons/catalog.js?v=202612031859';
+import { FakeChain, koinuFromDoge } from './backends-fakechain.js?v=202612032016';
+import { decodeAddress, getNetwork } from '../lib/core.js?v=202612032016';
+import { $, esc, modal, copyButton } from '../buttons/kit.js?v=202612032016';
+import { BUTTONS } from '../buttons/catalog.js?v=202612032016';
 
 const DEMO_ADDRESS = 'nUCAGGgZEPN1QyknmQe1oAku817bQAFKFt';
 const PLACEHOLDER = 'YOUR_DOGE_ADDRESS';

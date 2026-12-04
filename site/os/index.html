@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoomies: a fun launchpad and swap for DogeOS | DogeJS</title>
+<meta name="description" content="Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.">
+<meta name="theme-color" content="#0A0E1C">
+<meta property="og:title" content="Zoomies: a fun launchpad and swap for DogeOS | DogeJS">
+<meta property="og:description" content="Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dogejs.com/os/">
+<meta property="og:site_name" content="DogeJS">
+<meta property="og:image" content="https://dogejs.com/images/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DogeJS: teach your website to speak Doge. Open-source JavaScript for Dogecoin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@_dogejs">
+<meta name="twitter:title" content="Zoomies: a fun launchpad and swap for DogeOS | DogeJS">
+<meta name="twitter:description" content="Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.">
+<meta name="twitter:image" content="https://dogejs.com/images/og.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://dogejs.com/os/">
+<link rel="icon" href="../images/favicon.png?v=202612032016">
+<link rel="apple-touch-icon" href="../images/icon-180.png?v=202612032016">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles.css?v=202612032016">
+<link rel="stylesheet" href="../ui.css?v=202612032016">
+<link rel="stylesheet" href="os.css?v=202612032016">
+</head>
+<body class="os-dark">
+
+<a class="skip" href="#top">Skip to content</a>
+<header class="top" id="site-top">
+  <div class="wrap nav-bar">
+    <a class="nav-logo" href="../" aria-label="DogeJS home"><img src="../images/logo.png?v=202612032016" alt="DogeJS" width="900" height="300"></a>
+    <nav class="mainnav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-solo"><a class="nav-top" href="../shop/">Shop</a></li>
+        <li class="nav-solo nav-xli"><a class="nav-top nav-x" href="../x/"><span>Doge on</span><svg viewBox="0 0 1200 1227" role="img" aria-label="X"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a></li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top is-current">Apps<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel">
+              <ul class="nav-items">
+                <li><a href="../shop/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><span class="nav-txt"><span class="nav-t">Shop</span><span class="nav-d">A till for your counter, on iPad or phone</span></span></a></li>
+                <li><a href="../link/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nav-txt"><span class="nav-t">Payment links</span><span class="nav-d">Send a link or invoice and get paid</span></span></a></li>
+                <li><a href="../tip/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10l1 3v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9z"/><path d="M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8a1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></svg></span><span class="nav-txt"><span class="nav-t">Tip jars</span><span class="nav-d">A page for tips, with preset amounts</span></span></a></li>
+                <li><a href="../watch/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="nav-txt"><span class="nav-t">Watch</span><span class="nav-d">Track any address, no keys needed</span></span></a></li>
+                <li><a href="../wallet/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="nav-txt"><span class="nav-t">Wallet</span><span class="nav-d">Keep, send and receive Dogecoin</span></span></a></li>
+                <li><a href="../donate/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg></span><span class="nav-txt"><span class="nav-t">Donate</span><span class="nav-d">A donation page with a live goal bar</span></span></a></li>
+                <li><a href="../vault/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1.5M12 17v-1.5M8.5 12H7M17 12h-1.5"/></svg></span><span class="nav-txt"><span class="nav-t">Vault</span><span class="nav-d">Savings on paper, made offline</span></span></a></li>
+                <li><a href="../map/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg></span><span class="nav-txt"><span class="nav-t">Where to spend</span><span class="nav-d">Shops and services that take Dogecoin</span></span></a></li>
+                <li><a href="../shopify/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><span class="nav-txt"><span class="nav-t">Shopify</span><span class="nav-d">Take Dogecoin in your Shopify store</span></span></a></li>
+                <li><a href="../swap/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="nav-txt"><span class="nav-t">Everything to Doge</span><span class="nav-d">Swap other coins into Dogecoin</span></span></a></li>
+                <li><a href="../moon/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><span class="nav-txt"><span class="nav-t">Doge Moon</span><span class="nav-d">Live Dogecoin price, chart and study tools</span></span></a></li>
+                <li><a href="../os/" aria-current="page"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9l2.5 2.5L8 14M13 14h3"/></svg></span><span class="nav-txt"><span class="nav-t">Zoomies</span><span class="nav-d">Launch and swap on DogeOS. Coming soon</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li class="nav-dd">
+          <details>
+            <summary class="nav-top">Developers<svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="nav-panel wide">
+              <ul class="nav-items">
+                <li><a href="../pay/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></span><span class="nav-txt"><span class="nav-t">Pay button</span><span class="nav-d">A checkout card from one HTML tag</span></span></a></li>
+                <li><a href="../signin/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></span><span class="nav-txt"><span class="nav-t">Sign in with Doge</span><span class="nav-d">Log in by signing a message</span></span></a></li>
+                <li><a href="../tools/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span><span class="nav-txt"><span class="nav-t">Browser utilities</span><span class="nav-d">Decode, check and build transactions</span></span></a></li>
+                <li><a href="../cli/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12.5 15H17"/></svg></span><span class="nav-txt"><span class="nav-t">Command line</span><span class="nav-d">Payouts, sweeps and offline signing</span></span></a></li>
+                <li><a href="../core/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg></span><span class="nav-txt"><span class="nav-t">Core SDK</span><span class="nav-d">Keys, addresses and transactions</span></span></a></li>
+                <li><a href="../backends/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="nav-txt"><span class="nav-t">Backends</span><span class="nav-d">Read the chain, watch for payments</span></span></a></li>
+                <li><a href="../node/"><span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2l-4.6 8.6M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></span><span class="nav-txt"><span class="nav-t">Light node</span><span class="nav-d">Check block headers yourself</span></span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li><a class="nav-top nav-gh" href="https://github.com/DogeJS-Dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="../start/">Get started</a>
+    <a class="nav-burger" href="#site-map" aria-controls="site-nav" aria-label="Menu"><span class="nav-bars" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<main id="top" class="ui os">
+
+<svg class="os-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="os-i-wow" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FDC606"/><path d="M16 6l2.6 6.6L25 13.5l-5 4.3 1.6 6.7L16 21l-5.6 3.5 1.6-6.7-5-4.3 6.4-.9z" fill="#2F220C"/></symbol>
+  <symbol id="os-i-bork" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FF8A3D"/><path d="M8 10h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="12" cy="16" r="1.6" fill="#2F220C"/><circle cx="16" cy="16" r="1.6" fill="#2F220C"/><circle cx="20" cy="16" r="1.6" fill="#2F220C"/></symbol>
+  <symbol id="os-i-snoot" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FF6FB1"/><path d="M9 13c0-2 3-3 7-3s7 1 7 3c0 4-4 8-7 8s-7-4-7-8z" fill="#2F220C"/><ellipse cx="13" cy="14" rx="1.6" ry="1.2" fill="#FF6FB1"/><ellipse cx="19" cy="14" rx="1.6" ry="1.2" fill="#FF6FB1"/></symbol>
+  <symbol id="os-i-good" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#3EE0A8"/><path d="M11 13.5a2.6 2.6 0 1 1 2.8-3.6l4.3 4.3a2.6 2.6 0 1 1 3.6 2.8a2.6 2.6 0 1 1-2.8 3.6l-4.3-4.3a2.6 2.6 0 1 1-3.6-2.8z" fill="#fff" stroke="#0E3B2C" stroke-width="1.4"/></symbol>
+  <symbol id="os-i-treat" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#9B6BFF"/><circle cx="16" cy="16" r="8.5" fill="#E9B872"/><circle cx="13" cy="13.5" r="1.4" fill="#5C3410"/><circle cx="19" cy="15" r="1.4" fill="#5C3410"/><circle cx="15" cy="19.5" r="1.4" fill="#5C3410"/></symbol>
+  <symbol id="os-i-nap" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#4D7CFF"/><path d="M9 10h7l-7 8h7M18 16h5l-5 6h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="os-i-wag" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FFD84D"/><path d="M8 22c6 0 9-3 10-7s3-6 6-6" fill="none" stroke="#2F220C" stroke-width="3" stroke-linecap="round"/><path d="M6 12h3M7 16h3" stroke="#2F220C" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="os-i-floof" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#7FD8FF"/><path d="M10 21a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6-1A4.5 4.5 0 0 1 22 21z" fill="#fff"/></symbol>
+  <symbol id="os-i-stick" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#B9E769"/><path d="M8 23L24 9M18 14l3 2" stroke="#6B4423" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="os-i-ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FF5A5F"/><circle cx="16" cy="16" r="7.5" fill="#E8FF6A"/><path d="M9 14c3 1 5 4 5 9M23 18c-3-1-5-4-5-9" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
+  <symbol id="os-i-rub" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FFB3D1"/><path d="M16 23s-6.5-3.8-6.5-8.4A3.5 3.5 0 0 1 16 12.4a3.5 3.5 0 0 1 6.5 2.2C22.5 19.2 16 23 16 23z" fill="#E0115F"/></symbol>
+  <symbol id="os-i-doge" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#FDC606"/><path d="M12.5 9.5h3.7a6.5 6.5 0 0 1 0 13h-3.7zM10 16h6.5" fill="none" stroke="#2F220C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="os-i-brand" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#FDC606"/><circle cx="19" cy="16" r="6.5" fill="#2F220C"/><circle cx="21" cy="14" r="2" fill="#FDC606"/><path d="M5 11h6M3.5 16h6M5 21h6" stroke="#2F220C" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- 1. Hero -->
+<section class="os-hero" aria-labelledby="os-h1">
+  <div class="os-hero-fx" aria-hidden="true"></div>
+  <div class="u-wrap os-hero-in">
+    <div class="os-hero-text">
+      <p class="os-chip os-chip--neon">much launch. very swap. wow.</p>
+      <h1 id="os-h1"><span class="os-l1">Make a coin. Swap a coin.</span> <span class="os-hl">One screen.</span></h1>
+      <p class="os-promise"><b data-brand>Zoomies</b> is a tiny, fun launchpad and swap for DogeOS: launch a coin in one click, then swap it with friends for DOGE.</p>
+      <div class="os-btns">
+        <a class="os-pop os-pop--yellow" href="https://x.com/_dogejs" target="_blank" rel="noopener">Tell me when it opens<span class="os-vh"> (opens X in a new tab)</span></a>
+        <a class="os-pop os-pop--ghost" href="#dogeos">What is DogeOS?</a>
+      </div>
+      <p class="os-built"><span class="os-built-tile"><img src="../images/world/dogeos.webp?v=202612032016" alt="" width="542" height="560" decoding="async"></span><span>Built for DogeOS<span class="os-dot" aria-hidden="true"> · </span><span class="os-built-sub">testnet preview, coming soon</span></span></p>
+    </div>
+    <div class="os-hero-deco" aria-hidden="true">
+      <img class="os-coin c1" src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+      <img class="os-coin c2" src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+      <img class="os-coin c3" src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+      <span class="os-wow w1">such launch</span>
+      <span class="os-wow w2">very swap</span>
+      <span class="os-wow w3">wow</span>
+    </div>
+  </div>
+
+  <div class="u-wrap os-stage">
+    <p class="os-vh">Preview picture of the app: a list of made-up coins on the left, a price chart with recent trades in the middle, and a swap box on the right.</p>
+    <div class="os-mock" aria-hidden="true">
+      <div class="os-win">
+        <span class="os-win-dots"><i></i><i></i><i></i></span>
+        <span class="os-win-url">dogejs.com/os · DogeOS testnet</span>
+        <span class="os-win-tag">preview</span>
+      </div>
+      <div class="os-app">
+        <div class="os-bar">
+          <span class="os-brand"><svg viewBox="0 0 32 32"><use href="#os-i-brand"/></svg><b data-brand>Zoomies</b></span>
+          <span class="os-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Search coins</span>
+          <span class="os-launch">+ Launch a coin</span>
+          <span class="os-bal"><svg viewBox="0 0 32 32"><use href="#os-i-doge"/></svg><b class="os-mono">Ð 42.069</b></span>
+        </div>
+        <div class="os-grid">
+          <div class="os-panel os-list">
+            <div class="os-tabs"><span class="on">New</span><span>Trending</span><span>Top</span></div>
+            <div class="os-thead"><span>Coin</span><span>Price</span><span>Age</span></div>
+            <div class="os-rows-clip"><ul class="os-rows" id="os-rows">
+              <li class="os-row" data-i="0"><svg viewBox="0 0 32 32"><use href="#os-i-wow"/></svg><span class="os-nm"><b>Much Wow</b><small>WOW</small></span><span class="os-px"><b class="os-mono">Ð 0.0042</b><small class="up">+4.2%</small></span><span class="os-age os-mono">2m</span></li>
+              <li class="os-row" data-i="1"><svg viewBox="0 0 32 32"><use href="#os-i-bork"/></svg><span class="os-nm"><b>Bork</b><small>BORK</small></span><span class="os-px"><b class="os-mono">Ð 0.0019</b><small class="up">+1.8%</small></span><span class="os-age os-mono">6m</span></li>
+              <li class="os-row" data-i="2"><svg viewBox="0 0 32 32"><use href="#os-i-snoot"/></svg><span class="os-nm"><b>Snoot</b><small>SNOOT</small></span><span class="os-px"><b class="os-mono">Ð 0.0007</b><small class="dn">-0.6%</small></span><span class="os-age os-mono">14m</span></li>
+              <li class="os-row" data-i="3"><svg viewBox="0 0 32 32"><use href="#os-i-wag"/></svg><span class="os-nm"><b>Wag</b><small>WAG</small></span><span class="os-px"><b class="os-mono">Ð 0.0031</b><small class="up">+2.5%</small></span><span class="os-age os-mono">31m</span></li>
+              <li class="os-row" data-i="4"><svg viewBox="0 0 32 32"><use href="#os-i-good"/></svg><span class="os-nm"><b>Good Boy</b><small>GOOD</small></span><span class="os-px"><b class="os-mono">Ð 0.0012</b><small class="up">+0.9%</small></span><span class="os-age os-mono">1h</span></li>
+              <li class="os-row" data-i="5"><svg viewBox="0 0 32 32"><use href="#os-i-treat"/></svg><span class="os-nm"><b>Treato</b><small>TREAT</small></span><span class="os-px"><b class="os-mono">Ð 0.0026</b><small class="dn">-1.1%</small></span><span class="os-age os-mono">3h</span></li>
+              <li class="os-row" data-i="6"><svg viewBox="0 0 32 32"><use href="#os-i-nap"/></svg><span class="os-nm"><b>Nap Time</b><small>NAP</small></span><span class="os-px"><b class="os-mono">Ð 0.0004</b><small class="up">+0.3%</small></span><span class="os-age os-mono">5h</span></li>
+            </ul></div>
+          </div>
+
+          <div class="os-panel os-chart">
+            <div class="os-coinhead">
+              <svg viewBox="0 0 32 32"><use href="#os-i-wow"/></svg>
+              <span class="os-nm"><b>Much Wow</b><small>WOW · made 2 minutes ago</small></span>
+              <span class="os-big"><b class="os-mono" id="os-price">Ð 0.00420</b><small class="up" id="os-chg">+4.2%</small></span>
+            </div>
+            <div class="os-tf"><span>5m</span><span class="on">1h</span><span>1d</span></div>
+            <svg class="os-candles" viewBox="0 0 404 160" preserveAspectRatio="none">
+              <path class="os-gridl" d="M0 40H404M0 80H404M0 120H404"/>
+              <path class="os-pxl" d="M0 20.8H404"/>
+              <g class="os-k d"><line x1="12.0" x2="12.0" y1="70.0" y2="86.8"/><rect x="8.0" y="73.4" width="8" height="5.0" rx="1.5"/></g><g class="os-k d"><line x1="27.2" x2="27.2" y1="71.1" y2="98.9"/><rect x="23.2" y="78.4" width="8" height="14.9" rx="1.5"/></g><g class="os-k d"><line x1="42.4" x2="42.4" y1="86.3" y2="111.1"/><rect x="38.4" y="93.3" width="8" height="15.4" rx="1.5"/></g><g class="os-k d"><line x1="57.6" x2="57.6" y1="106.1" y2="112.3"/><rect x="53.6" y="108.7" width="8" height="1.5" rx="1.5"/></g><g class="os-k d"><line x1="72.8" x2="72.8" y1="99.3" y2="113.6"/><rect x="68.8" y="109.4" width="8" height="1.5" rx="1.5"/></g><g class="os-k d"><line x1="88.0" x2="88.0" y1="102.2" y2="130.7"/><rect x="84.0" y="110.4" width="8" height="8.9" rx="1.5"/></g><g class="os-k u"><line x1="103.2" x2="103.2" y1="108.4" y2="130.9"/><rect x="99.2" y="114.3" width="8" height="5.0" rx="1.5"/></g><g class="os-k d"><line x1="118.4" x2="118.4" y1="103.9" y2="135.1"/><rect x="114.4" y="114.3" width="8" height="15.9" rx="1.5"/></g><g class="os-k d"><line x1="133.6" x2="133.6" y1="127.1" y2="147.3"/><rect x="129.6" y="130.2" width="8" height="12.1" rx="1.5"/></g><g class="os-k u"><line x1="148.8" x2="148.8" y1="124.1" y2="150.0"/><rect x="144.8" y="127.9" width="8" height="14.4" rx="1.5"/></g><g class="os-k u"><line x1="164.0" x2="164.0" y1="114.8" y2="135.2"/><rect x="160.0" y="120.4" width="8" height="7.5" rx="1.5"/></g><g class="os-k d"><line x1="179.2" x2="179.2" y1="117.8" y2="139.7"/><rect x="175.2" y="120.4" width="8" height="15.3" rx="1.5"/></g><g class="os-k u"><line x1="194.4" x2="194.4" y1="120.4" y2="140.7"/><rect x="190.4" y="126.6" width="8" height="9.1" rx="1.5"/></g><g class="os-k u"><line x1="209.6" x2="209.6" y1="114.8" y2="131.5"/><rect x="205.6" y="121.2" width="8" height="5.4" rx="1.5"/></g><g class="os-k u"><line x1="224.8" x2="224.8" y1="98.8" y2="125.6"/><rect x="220.8" y="107.7" width="8" height="13.5" rx="1.5"/></g><g class="os-k u"><line x1="240.0" x2="240.0" y1="95.6" y2="118.3"/><rect x="236.0" y="102.8" width="8" height="4.9" rx="1.5"/></g><g class="os-k u"><line x1="255.2" x2="255.2" y1="86.9" y2="114.4"/><rect x="251.2" y="91.7" width="8" height="11.1" rx="1.5"/></g><g class="os-k d"><line x1="270.4" x2="270.4" y1="85.6" y2="113.1"/><rect x="266.4" y="91.7" width="8" height="11.9" rx="1.5"/></g><g class="os-k d"><line x1="285.6" x2="285.6" y1="96.9" y2="116.6"/><rect x="281.6" y="103.6" width="8" height="10.6" rx="1.5"/></g><g class="os-k u"><line x1="300.8" x2="300.8" y1="94.9" y2="121.8"/><rect x="296.8" y="104.4" width="8" height="9.8" rx="1.5"/></g><g class="os-k u"><line x1="316.0" x2="316.0" y1="81.4" y2="113.3"/><rect x="312.0" y="86.5" width="8" height="17.9" rx="1.5"/></g><g class="os-k u"><line x1="331.2" x2="331.2" y1="71.9" y2="92.9"/><rect x="327.2" y="79.6" width="8" height="6.9" rx="1.5"/></g><g class="os-k u"><line x1="346.4" x2="346.4" y1="51.7" y2="86.2"/><rect x="342.4" y="63.0" width="8" height="16.6" rx="1.5"/></g><g class="os-k u"><line x1="361.6" x2="361.6" y1="50.8" y2="71.9"/><rect x="357.6" y="53.4" width="8" height="9.6" rx="1.5"/></g><g class="os-k u"><line x1="376.8" x2="376.8" y1="32.7" y2="63.5"/><rect x="372.8" y="44.4" width="8" height="9.0" rx="1.5"/></g><g class="os-k u os-last"><line x1="392.0" x2="392.0" y1="15.0" y2="53.0"/><rect x="388.0" y="20.8" width="8" height="23.6" rx="1.5"/></g>
+            </svg>
+            <div class="os-trades">
+              <div class="os-thead"><span>Trade</span><span>Amount</span><span>Ð</span><span>When</span></div>
+              <div class="os-trades-clip"><ul id="os-trades">
+                <li><span class="up">Swap in</span><span class="os-mono">1,200 WOW</span><span class="os-mono">5.04</span><span class="os-mono">2s</span></li>
+                <li><span class="dn">Swap out</span><span class="os-mono">640 WOW</span><span class="os-mono">2.69</span><span class="os-mono">9s</span></li>
+                <li><span class="up">Swap in</span><span class="os-mono">3,000 WOW</span><span class="os-mono">12.60</span><span class="os-mono">21s</span></li>
+                <li><span class="up">Swap in</span><span class="os-mono">420 WOW</span><span class="os-mono">1.76</span><span class="os-mono">40s</span></li>
+              </ul></div>
+            </div>
+          </div>
+
+          <div class="os-panel os-swap">
+            <p class="os-swap-h">Swap</p>
+            <div class="os-field"><small>You pay</small><span class="os-amt os-mono">10</span><span class="os-tok"><svg viewBox="0 0 32 32"><use href="#os-i-doge"/></svg>DOGE</span></div>
+            <span class="os-flip"><svg viewBox="0 0 24 24"><path d="M8 4v14l-3-3M16 20V6l3 3"/></svg></span>
+            <div class="os-field"><small>You get</small><span class="os-amt os-mono" id="os-out">2,380</span><span class="os-tok"><svg viewBox="0 0 32 32"><use href="#os-i-wow"/></svg>WOW</span></div>
+            <p class="os-rate os-mono">1 DOGE = <span id="os-rate">238</span> WOW</p>
+            <span class="os-go">Swap</span>
+            <ul class="os-facts"><li>1,000,000,000 WOW, fixed</li><li>No owner · no minting</li></ul>
+            <div class="os-mini-launch"><span class="os-ml-pic">+</span><span class="os-ml-t"><b>Make your own</b><small>in one click</small></span><span class="os-ml-go">Launch</span></div>
+          </div>
+        </div>
+      </div>
+      <span class="os-sticker">such preview</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. One screen, three things -->
+<section class="os-sec os-three" aria-labelledby="h-three">
+  <div class="os-rays" aria-hidden="true"></div>
+  <div class="u-wrap">
+    <div class="os-head">
+      <p class="os-chip">such simple. very one page.</p>
+      <h2 id="h-three">One screen. Three things.</h2>
+      <p class="os-lead">No menus to get lost in. Everything you need sits side by side.</p>
+    </div>
+    <div class="os-cards">
+      <article class="os-card">
+        <div class="os-ill os-ill--launch" aria-hidden="true">
+          <div class="os-form-mini">
+            <span class="os-fm-pic"><svg viewBox="0 0 32 32"><use href="#os-i-good"/></svg></span>
+            <span class="os-fm-lines"><i>Good Boy</i><i>GOOD</i></span>
+          </div>
+          <span class="os-fm-btn">Launch</span>
+          <span class="os-pop-coin"><svg viewBox="0 0 32 32"><use href="#os-i-good"/></svg></span>
+          <span class="os-spark s1"></span><span class="os-spark s2"></span><span class="os-spark s3"></span>
+        </div>
+        <h3>Launch</h3>
+        <p>Pick a name, a ticker and a picture. Press launch. Your coin is on the list a few seconds later, ready to swap.</p>
+        <p class="os-card-tag">much click. very coin.</p>
+      </article>
+      <article class="os-card">
+        <div class="os-ill os-ill--swap" aria-hidden="true">
+          <span class="os-sw-a"><svg viewBox="0 0 32 32"><use href="#os-i-doge"/></svg></span>
+          <span class="os-sw-arrows"><svg viewBox="0 0 48 48"><path d="M10 18h26l-6-6M38 30H12l6 6"/></svg></span>
+          <span class="os-sw-b"><svg viewBox="0 0 32 32"><use href="#os-i-treat"/></svg></span>
+        </div>
+        <h3>Swap</h3>
+        <p>Type an amount, see what you get, press one button. You pay with DOGE and you can swap back any time.</p>
+        <p class="os-card-tag">so swap. one button.</p>
+      </article>
+      <article class="os-card">
+        <div class="os-ill os-ill--watch" aria-hidden="true">
+          <svg class="os-spark-line" viewBox="0 0 200 90"><path class="bg" d="M6 70 L36 58 L60 64 L86 40 L110 48 L136 28 L160 36 L194 16"/><path class="fg" pathLength="1" d="M6 70 L36 58 L60 64 L86 40 L110 48 L136 28 L160 36 L194 16"/></svg>
+          <span class="os-ping"></span>
+          <span class="os-tr t1">+ Swap in</span><span class="os-tr t2">+ New coin</span>
+        </div>
+        <h3>Watch</h3>
+        <p>See new coins arrive, the chart for the one you picked, and every trade as it happens. New, Trending and Top tabs.</p>
+        <p class="os-card-tag">very watch. wow.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Every coin plays fair -->
+<section class="os-sec os-fair" aria-labelledby="h-fair">
+  <div class="u-wrap os-split">
+    <div>
+      <p class="os-chip">such fair. same rules.</p>
+      <h2 id="h-fair">Every coin plays fair</h2>
+      <p class="os-lead">Every coin comes from the same fixed template. Nobody gets special settings, not even us.</p>
+      <ul class="os-points">
+        <li><span class="os-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span><div><h3>Same supply for every coin</h3><p>1,000,000,000 coins, made once when the coin is launched.</p></div></li>
+        <li><span class="os-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Nobody can make more later</h3><p>There is no button for it. Not for the person who launched it, not for anyone.</p></div></li>
+        <li><span class="os-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg></span><div><h3>No owner, no pause, no hidden fee</h3><p>Nobody can freeze a coin, change its rules or take a secret cut.</p></div></li>
+        <li><span class="os-pt-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h3>The code is open</h3><p>The rules live in a small open contract with no owner and no admin. Anyone can read it.</p></div></li>
+      </ul>
+    </div>
+    <div class="os-passport-wrap" aria-hidden="true">
+      <div class="os-passport">
+        <div class="os-pp-top">
+          <div><p class="os-pp-h">coin template <span>v1</span></p><p class="os-pp-name">Snoot <small>SNOOT</small></p></div>
+          <div class="os-pp-pic"><svg viewBox="0 0 32 32"><use href="#os-i-snoot"/></svg></div>
+        </div>
+        <dl>
+          <div><dt>Supply</dt><dd class="os-mono">1,000,000,000</dd></div>
+          <div><dt>Make more</dt><dd class="no">never</dd></div>
+          <div><dt>Owner</dt><dd class="no">nobody</dd></div>
+          <div><dt>Pause</dt><dd class="no">no</dd></div>
+          <div><dt>Hidden fee</dt><dd class="no">none</dd></div>
+        </dl>
+        <span class="os-stamp">same for all</span>
+      </div>
+      <span class="os-wow os-wow--ink w4">so fair</span>
+      <img class="os-coin c4" src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+    </div>
+  </div>
+</section>
+
+<!-- 4. Built-in wallet -->
+<section class="os-sec os-wallet" aria-labelledby="h-wallet">
+  <div class="u-wrap os-split os-split--rev">
+    <div class="os-phone-wrap" aria-hidden="true">
+      <div class="os-phone">
+        <p class="os-ph-h">Choose a PIN</p>
+        <p class="os-ph-s">It stays on this device.</p>
+        <div class="os-ph-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="os-ph-pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="e"></span><span>0</span><span class="e"></span></div>
+        <span class="os-ph-done">Done! Ð 0.00</span>
+      </div>
+      <span class="os-wow os-wow--white w5">much pin</span>
+      <span class="os-wow os-wow--ink w6">so easy</span>
+      <img class="os-coin c5" src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+    </div>
+    <div>
+      <p class="os-chip">no account. very quick.</p>
+      <h2 id="h-wallet">No wallet? No problem.</h2>
+      <p class="os-lead">A tiny wallet is built in. Open the page, choose a PIN, done.</p>
+      <div class="os-ways">
+        <div class="os-way"><span class="os-way-n" aria-hidden="true">1</span><div><h3>Choose a PIN and go</h3><p>The page makes a wallet for you in your browser. Your PIN locks it on your device. No sign-up, no email.</p></div></div>
+        <div class="os-way"><span class="os-way-n" aria-hidden="true">2</span><div><h3>Or use your own wallet</h3><p>Already have a wallet that works with DogeOS? Connect it instead.</p></div></div>
+      </div>
+      <p class="os-note">DOGE is the coin you pay with. No account, open source, and it all runs as plain static files.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. What is DogeOS -->
+<section class="os-sec os-what" id="dogeos" aria-labelledby="h-dogeos">
+  <div class="u-wrap os-split">
+    <div>
+      <p class="os-chip">much layer. very explain.</p>
+      <h2 id="h-dogeos">What is DogeOS?</h2>
+      <p class="os-lead">DogeOS is a separate network built on top of Dogecoin by the team behind the MyDoge wallet.</p>
+      <div class="os-prose">
+        <p>Dogecoin itself moves coins from one person to another. DogeOS adds programs, called smart contracts, that can hold and move DOGE by rules. That makes apps like swaps, games and coin launches possible.</p>
+        <p>Fees on DogeOS are paid in DOGE. There is no extra network token. It aims for a new block about every three seconds, and it works with the tools people already use for Ethereum.</p>
+        <p>Coins get to DogeOS over a bridge. So coins on DogeOS are not the same as coins sitting on Dogecoin itself.</p>
+        <p>The public DogeOS testnet opened on 30 September 2026. There is no mainnet date yet. DogeJS is independent of DogeOS and MyDoge.</p>
+        <p class="os-status"><b>Where we are:</b> this is a preview. The app will open on the DogeOS testnet first, with free test coins that have no value. Using real coins waits for the DogeOS mainnet.</p>
+      </div>
+      <a class="os-pop os-pop--dark" href="https://dogeos.com/" target="_blank" rel="noopener">Read about DogeOS<span class="os-vh"> (opens in a new tab)</span></a>
+    </div>
+
+    <figure class="os-diagram">
+      <div class="os-dg" aria-hidden="true">
+        <div class="os-dg-top">
+          <p class="os-dg-name">DogeOS <small>programs that follow rules</small></p>
+          <div class="os-dg-apps">
+            <span><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Swaps</span>
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg>Games</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Coin launches</span>
+            <span><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Club points</span>
+          </div>
+          <p class="os-dg-fee"><span>fees in DOGE</span> · <span>blocks about every 3 s</span></p>
+        </div>
+        <div class="os-dg-bridge">
+          <span class="os-dg-side l">DOGE goes up and back</span>
+          <span class="os-dg-lane"><svg viewBox="0 0 70 90" preserveAspectRatio="none"><path class="rail" d="M8 0V90M62 0V90"/><path class="rung" d="M8 12H62M8 30H62M8 48H62M8 66H62M8 84H62"/></svg><span class="os-dg-coin k1"></span><span class="os-dg-coin k2"></span><span class="os-dg-coin k3"></span></span>
+          <span class="os-dg-side r">the bridge</span>
+        </div>
+        <div class="os-dg-base">
+          <img src="../images/coin.png?v=202612032016" alt="" width="96" height="96">
+          <p class="os-dg-name">Dogecoin <small>the base: moves coins</small></p>
+        </div>
+      </div>
+      <figcaption>Dogecoin is the base. A bridge brings coins up to DogeOS, where apps like swaps and games run.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section class="os-sec os-faq" aria-labelledby="h-faq">
+  <div class="u-wrap os-faq-in">
+    <div class="os-head">
+      <p class="os-chip">such questions.</p>
+      <h2 id="h-faq">Good to know</h2>
+    </div>
+    <div class="os-faq-list">
+      <details><summary>Is it live?</summary><div><p>Not yet. It will open on the DogeOS testnet first. Follow us on X to hear when.</p></div></details>
+      <details><summary>Will it cost real money?</summary><div><p>Not on the testnet. There you use free test coins that have no value, so you can play with launching and swapping for nothing.</p></div></details>
+      <details><summary>Is this the same as Dogecoin?</summary><div><p>No. DogeOS is a separate network that sits on top of Dogecoin. Coins get there over a bridge, so coins on DogeOS are not the same as coins sitting on Dogecoin itself. Fees there are paid in DOGE.</p></div></details>
+      <details><summary>Who is behind it?</summary><div><p>DogeJS, the free and open-source set of Dogecoin apps that runs this site. DogeJS is independent of DogeOS and MyDoge. The code will be open for anyone to read.</p></div></details>
+      <details><summary>Can I get rich?</summary><div><p>No. These are fun coins for jokes, club tokens and game points, with no promised value. Once real coins are involved, never put in money you cannot afford to lose.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Call to action -->
+<section class="os-sec os-cta" aria-labelledby="h-cta">
+  <div class="os-hero-fx" aria-hidden="true"></div>
+  <div class="u-wrap os-cta-in">
+    <img class="os-coin c6" src="../images/coin.png?v=202612032016" alt="" width="96" height="96" aria-hidden="true">
+    <img class="os-coin c7" src="../images/coin.png?v=202612032016" alt="" width="96" height="96" aria-hidden="true">
+    <span class="os-wow w7" aria-hidden="true">much soon</span>
+    <span class="os-wow w8" aria-hidden="true">wow</span>
+    <p class="os-chip os-chip--neon">very soon. such wait.</p>
+    <h2 id="h-cta">Be there when it opens</h2>
+    <p class="os-lead">We will post on X the day the testnet preview goes live.</p>
+    <div class="os-btns os-btns--c">
+      <a class="os-pop os-pop--yellow" href="https://x.com/_dogejs" target="_blank" rel="noopener"><svg class="os-x" viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>Follow @_dogejs on X<span class="os-vh"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="artband" role="presentation"></div>
+
+<footer id="join" class="site-foot">
+  <div class="wrap">
+    <div class="foot-hero">
+      <p class="wow" aria-hidden="true">wow.<br>come build.</p>
+      <div class="foot-go"><a class="foot-btn" href="../start/">Get started</a><a class="foot-btn alt" href="https://github.com/DogeJS-Dev">See the code</a></div>
+    </div>
+    <nav class="foot-map" id="site-map" aria-label="Site map">
+      <div class="foot-col foot-about">
+        <a class="foot-brand" href="../"><img src="../images/coin.png?v=202612032016" alt="" width="34" height="34">DogeJS</a>
+        <p>Open-source JavaScript for Dogecoin's base chain. Apps for shops and creators, tools for developers.</p>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Apps</h2>
+        <ul><li><a href="../shop/">Shop</a></li><li><a href="../link/">Payment links</a></li><li><a href="../tip/">Tip jars</a></li><li><a href="../watch/">Watch</a></li><li><a href="../wallet/">Wallet</a></li><li><a href="../donate/">Donate</a></li><li><a href="../vault/">Vault</a></li><li><a href="../map/">Where to spend</a></li><li><a href="../shopify/">Shopify</a></li><li><a href="../swap/">Everything to Doge</a></li><li><a href="../moon/">Doge Moon</a></li><li><a href="../os/" aria-current="page">Zoomies (DogeOS)</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Developers</h2>
+        <ul><li><a href="../start/">Get started</a></li><li><a href="../pay/">Pay button</a></li><li><a href="../signin/">Sign in with Doge</a></li><li><a href="../tools/">Browser utilities</a></li><li><a href="../cli/">Command line</a></li><li><a href="../core/">Core SDK</a></li><li><a href="../backends/">Backends</a></li><li><a href="../node/">Light node</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Doge on X</h2>
+        <ul><li><a href="../x/">All X tools</a></li><li><a href="../x/tip/">X tip jar</a></li><li><a href="../x/proof/">Prove your address</a></li><li><a href="../x/price/">Price it in DOGE</a></li><li><a href="../x/wow/">Doge-speak maker</a></li><li><a href="../x/profile/">Header and avatar</a></li><li><a href="../x/giveaway/">Giveaway picker</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-h">Project</h2>
+        <ul><li><a href="https://github.com/DogeJS-Dev">GitHub</a></li><li><a href="../verified/">Verified list</a></li><li><a href="mailto:hello@dogejs.com">hello@dogejs.com</a></li><li><a href="../#dogecoin">What is Dogecoin?</a></li></ul>
+      </div>
+    </nav>
+    <div class="foot-end">
+      <p class="foot-fine">Do only good everyday &copy; 2026 Much Strategy</p>
+      <div class="foot-follow">
+        <p class="foot-follow-say"><img src="../images/doge-helper.webp?v=202612032016" alt="" width="44" height="44" loading="lazy" decoding="async"><span>much follow. very news.</span><svg class="foot-follow-arrow" viewBox="0 0 64 28" aria-hidden="true"><path d="M3 20C18 4 38 4 56 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M47 5l10 8-12 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        <a class="foot-x" href="https://x.com/_dogejs" target="_blank" rel="noopener" aria-label="Follow DogeJS on X (opens in a new tab)"><svg viewBox="0 0 1200 1227" aria-hidden="true"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+<a class="tipfab" href="../t/#1.WyJtIiwiREpLWllmcXd2RTNkc1ppWVVwWFUxS1N5NDltTmhiUFNQTCIsIlRpcCBEb2dlSlMiLCJEb2dlSlMgaXMgZnJlZSBhbmQgb3BlbiBzb3VyY2UuIFRpcHMga2VlcCBpdCBnb2luZy4gbXVjaCB0aGFua3MhIiwiIiwiMTAiLCI1MCIsIjI1MCIsImdvbGQiLCJEIiwwLCIiXXO4L9E" aria-label="Tip the DogeJS project in Dogecoin">
+  <span class="tipfab-say" aria-hidden="true"><img src="../images/doge-helper.webp?v=202612032016" alt="" width="52" height="52" loading="lazy" decoding="async"><span>such kind. tips keep DogeJS free. much thanks!</span></span>
+  <span class="tipfab-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg><b>Tip</b></span>
+</a>
+</footer>
+
+<script src="../site.js?v=202612032016" defer></script>
+<script src="os.js?v=202612032016" defer></script>
+</body>
+</html>

@@ -51,6 +51,7 @@ Key facts:
 - [CLI: payouts, sweeps, offline signing](https://dogejs.com/cli/): @dogejs/cli is a command-line tool for Dogecoin: batch payouts, sweeps, offline signing and multisig. Testnet by default.
 - [Core SDK: keys, wallets and transactions](https://dogejs.com/core/): @dogejs/core 0.4.0 makes Dogecoin keys, HD wallets and addresses, signs messages, and builds, signs and checks transactions.
 - [Light node: check Dogecoin headers yourself](https://dogejs.com/node/): @dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.
+- [Zoomies: a fun launchpad and swap for DogeOS](https://dogejs.com/os/): Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.
 - [Pay with DOGE button for any website](https://dogejs.com/pay/): Add a Pay with DOGE button to any website with two lines of code. Pick from a dozen styles; your customer pays from their own wallet, straight to yours. No fees, no account.
 - [Sign in with Doge (@dogejs/signin)](https://dogejs.com/signin/): Let visitors prove they control a Dogecoin address by signing a short text. No coins move. Includes the doge-signin component and verify functions.
 
