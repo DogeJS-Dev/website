@@ -113,3 +113,153 @@
   .ui .pf-pop:hover,.ui .pf-pop:active{transform:none}
   .ui .pf-coin,.ui .pf-wow,.ui .pf-hero .pr-phone{animation:none}
 }
+
+/* ===== The same fun hero for the other product pages =====
+   Markup: <section class="pr-hero pf-hero pf-v pf-hero--orange|--pink|--purple|--dark [pf-hl--NAME]"> (wallet and shop
+   above keep their own rules). In .pr-hero-text: p.pf-tagline > span.pf-tag after the crumbs; .pr-cta.pf-btns > a.pf-pop
+   (+ --yellow on purple and dark) and a.pf-pop.pf-pop--ghost. In .pr-hero-vis.pf-vis, before the existing visual and all
+   aria-hidden: span.pf-glow (soft light + slow rays), img.pf-coin c1..c3, span.pf-wow w1..w2. Colours come from the
+   custom properties each colour class sets; pf-hl--NAME only changes --pf-hl (tag chip, rays and shadow tint) on orange. */
+.ui .pf-v{--pf-ink:#2F220C;--pf-head:#2F220C;--pf-soft:#3A2A10;--pf-deep:#2F220C;--pf-ring:#2F220C;--pf-hl:#FFE7C4;--pf-glow:#FFE7C4;--pf-glow2:rgba(255,212,156,.55);--pf-ray:rgba(255,255,255,.16);--pf-tag-bg:#2F220C;--pf-tag-fg:#FFC27E;--pf-w1:#2F220C;--pf-w1-sh:#FFE7C4;--pf-w2:#fff;--pf-w2-sh:#2F220C;--pf-shadow:#2F220C;--pf-frame:#1E180E;--pf-ghost-h:rgba(255,255,255,.3);color:var(--pf-ink)}
+.ui .pf-v h1,.ui .pf-v .pr-h1like{color:var(--pf-head)}
+.ui .pf-v .pr-promise{color:var(--pf-ink)}
+.ui .pf-v .u-crumbs,.ui .pf-v .pr-note{color:var(--pf-soft)}
+.ui .pf-v .u-crumbs a,.ui .pf-v .pr-note a{color:var(--pf-head)}
+.ui .pf-v .pr-note a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ui .pf-v .pr-note a:focus-visible{outline:3px solid var(--pf-ring);outline-offset:3px;border-radius:4px}
+.ui .pf-v .pr-promise code{background:rgba(255,255,255,.55);color:#2F220C}
+.ui .pf-tagline{margin:0 0 18px;line-height:1}
+.ui .pf-v .pf-tag{background:var(--pf-tag-bg);color:var(--pf-tag-fg)}
+.ui .pf-v .pf-pop{--pop-ring:var(--pf-ring)}
+.ui .pf-v .pf-pop--ghost{color:var(--pf-head)}
+.ui .pf-v .pf-pop--ghost:hover,.ui .pf-v .pf-pop--ghost:active{background:var(--pf-ghost-h)}
+.ui .pf-hero.stack .pr-hero-in{grid-template-columns:minmax(0,1fr);gap:40px}
+.ui .pf-hero.stack .pf-tagline{text-align:center}
+.ui .pf-hero.stack .pf-btns{justify-content:center}
+
+/* Soft light behind the visual, with faint rays turning very slowly */
+.ui .pf-glow{position:absolute;z-index:-1;left:50%;top:50%;width:min(96%,640px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--pf-glow) 0%,var(--pf-glow2) 58%,rgba(255,255,255,0) 100%);pointer-events:none}
+.ui .pf-glow::after{content:"";position:absolute;inset:-34%;border-radius:50%;background:repeating-conic-gradient(var(--pf-ray) 0 6deg,rgba(255,255,255,0) 6deg 16deg);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:radial-gradient(closest-side,#000 30%,transparent 100%);animation:pf-spin 140s linear infinite}
+.ui .pf-hero.stack .pf-glow{width:min(70%,760px)}
+@keyframes pf-spin{to{transform:rotate(360deg)}}
+
+/* Coins and words: default spots, then per kind of visual so they sit around it, not on it */
+.ui .pf-v .pf-coin.c1{width:64px;left:-3%;top:40%;rotate:-12deg;animation-delay:-1.2s}
+.ui .pf-v .pf-coin.c2{width:50px;left:46%;top:-4%;rotate:10deg;animation-delay:-3s}
+.ui .pf-v .pf-coin.c3{width:42px;right:-1%;bottom:2%;rotate:-6deg;animation-delay:-2.2s}
+.ui .pf-v .pf-wow{color:var(--pf-w1);text-shadow:2px 2px 0 var(--pf-w1-sh)}
+.ui .pf-v .pf-wow.w1{left:2%;bottom:-1%;rotate:-8deg;animation-delay:-2s}
+.ui .pf-v .pf-wow.w2{right:3%;top:-2%;rotate:6deg;color:var(--pf-w2);text-shadow:2px 2px 0 var(--pf-w2-sh);animation-delay:-4s}
+/* One wide frame (code picture, browser, card stack, logo card): words above and below, coins on the corners */
+.ui .pf-v .pf-vis.pf-one .pf-wow.w1{left:0;top:-38px;bottom:auto}
+.ui .pf-v .pf-vis.pf-one .pf-wow.w2{right:0;top:auto;bottom:-42px}
+.ui .pf-v .pf-vis.pf-one .pf-coin.c1{left:-36px;top:auto;bottom:-32px}
+.ui .pf-v .pf-vis.pf-one .pf-coin.c2{left:auto;right:-20px;top:-26px}
+.ui .pf-v .pf-vis.pf-one .pf-coin.c3{right:auto;left:42%;bottom:-34px}
+.ui .pf-v.stack .pf-vis.pf-one .pf-wow.w2{top:-42px;bottom:auto}
+.ui .pf-v.stack .pf-vis.pf-one .pf-coin.c3{left:auto;right:-18px;bottom:auto;top:46%}
+.ui .pf-v .pf-vis.pf-one:has(.vf-demo) .pf-coin.c1,.ui .pf-v .pf-vis.pf-one:has(.sh-marks) .pf-coin.c1{left:2%}
+.ui .pf-v .pf-vis.pf-one:has(.vf-demo) .pf-coin.c2{right:4%}
+.ui .pf-v .pf-vis.pf-one:has(.vf-demo) .pf-wow.w1{left:8%}
+.ui .pf-v .pf-vis.pf-one:has(.vf-demo) .pf-wow.w2{right:6%}
+/* Vault: the paper sheet with the phone over its right edge */
+.ui .pf-v .pf-vis:has(.vt-hero-vis) .pf-wow.w1{left:4%;top:-40px;bottom:auto}
+.ui .pf-v .pf-vis:has(.vt-hero-vis) .pf-wow.w2{right:2%;top:auto;bottom:-6px}
+.ui .pf-v .pf-vis:has(.vt-hero-vis) .pf-coin.c1{left:-2%;top:auto;bottom:8%}
+.ui .pf-v .pf-vis:has(.vt-hero-vis) .pf-coin.c2{left:auto;right:8%;top:-2%}
+.ui .pf-v .pf-vis:has(.vt-hero-vis) .pf-coin.c3{right:auto;left:46%;bottom:-30px}
+/* Doge on X: one phone in the middle with the spinning Doge gear on its left */
+.ui .pf-v .xk-hv .pf-wow.w1{left:calc(50% - 250px);top:6%;bottom:auto}
+.ui .pf-v .xk-hv .pf-wow.w2{right:auto;left:calc(50% + 164px);top:38%}
+.ui .pf-v .xk-hv .pf-coin.c1{width:50px;left:calc(50% + 156px);top:auto;bottom:14%}
+.ui .pf-v .xk-hv .pf-coin.c2{width:40px;left:calc(50% + 118px);top:-2%}
+
+/* Frames: tilted phones and browsers on a hard offset shadow; code pictures and forms only get the shadow */
+.ui .pf-v .pr-pair,.ui .pf-v .pr-browser,.ui .pf-v .pr-term,.ui .pf-v .xk-hv>.pr-phone,.ui .pf-v .vt-hero-vis,.ui .pf-v .vf-demo,.ui .pf-v .sh-marks{position:relative;z-index:1}
+.ui .pf-v .pr-pair{padding:8px 18px 18px 0}
+.ui .pf-v .pr-phone{border:8px solid var(--pf-frame);border-radius:34px;box-shadow:10px 10px 0 var(--pf-shadow)}
+.ui .pf-v .pr-pair>.pr-phone{rotate:-4deg;animation:pf-bob 7s ease-in-out infinite}
+.ui .pf-v .pr-pair>.pr-phone+.pr-phone{rotate:5deg;animation-delay:-2.5s}
+.ui .pf-v .xk-hv>.pr-phone{rotate:3deg;animation:pf-bob 7s ease-in-out infinite}
+.ui .pf-v .pr-browser{border:3px solid var(--pf-frame);border-radius:16px;box-shadow:12px 12px 0 var(--pf-shadow);rotate:-1.5deg}
+.ui .pf-v .pr-term{border:3px solid var(--pf-frame);box-shadow:12px 12px 0 var(--pf-shadow)}
+.ui .pf-v .vt-sheet{border:3px solid var(--pf-frame);box-shadow:10px 10px 0 var(--pf-shadow);transform:none;rotate:-3deg}
+.ui .pf-v .vt-hero-vis .pr-phone{transform:none;rotate:4deg;animation:pf-bob 7s ease-in-out -2s infinite}
+.ui .pf-v .vf-demo-card{border:3px solid var(--pf-frame);box-shadow:8px 8px 0 var(--pf-shadow);rotate:-2deg;animation:pf-bob 7s ease-in-out infinite}
+.ui .pf-v .vf-demo-card.dim{opacity:1;rotate:1.5deg;box-shadow:6px 6px 0 var(--pf-shadow);animation-delay:-3s}
+/* Shopify: the logo card stays exactly upright and still; only its frame changes */
+.ui .pf-v .sh-marks{border:3px solid var(--pf-frame);box-shadow:12px 12px 0 var(--pf-shadow)}
+
+/* Start: this hero comes after the "What would you like to do?" cards, so it curves in at the top too */
+.ui .pr-paths+.pf-hero{border-radius:50% 50% 50% 50%/56px 56px 56px 56px}
+
+/* Orange (default): the wallet world, with a highlight colour per page */
+.ui .pf-hero--orange{--pf-tag-bg:var(--pf-hl);--pf-tag-fg:#2F220C;--pf-ray:color-mix(in srgb,var(--pf-hl) 24%,transparent);--pf-shadow:#2F220C;--pf-w2:var(--pf-hl);background:radial-gradient(120% 140% at 76% 50%,#FFC27E 0%,#FF9B45 50%,#F07A1C 100%)}
+.ui .pf-hero--orange .pf-tag{box-shadow:2px 2px 0 #2F220C;border:2px solid #2F220C;padding:3px 10px}
+.ui .pf-hero--orange .pr-phone,.ui .pf-hero--orange .pr-browser,.ui .pf-hero--orange .pr-term,.ui .pf-hero--orange .vt-sheet{box-shadow:6px 6px 0 var(--pf-hl),12px 12px 0 #2F220C}
+.ui .pf-hero--orange .vf-demo-card{box-shadow:5px 5px 0 var(--pf-hl),9px 9px 0 #2F220C}
+.ui .pf-hl--sky{--pf-hl:#8FE0FF}
+.ui .pf-hl--mint{--pf-hl:#A8F0C6}
+.ui .pf-hl--green{--pf-hl:#7BE495}
+.ui .pf-hl--yellow{--pf-hl:#FDC606}
+.ui .pf-hl--lilac{--pf-hl:#CDB4FF}
+.ui .pf-hl--teal{--pf-hl:#6FE3D6}
+.ui .pf-hl--lime{--pf-hl:#CFF56E}
+.ui .pf-hl--pink{--pf-hl:#FFB3D9}
+.ui .pf-hl--blue{--pf-hl:#A9C2FF}
+.ui .pf-hl--cream{--pf-hl:#FFFBEF}
+
+/* Pink: the "More ways to get paid" world */
+.ui .pf-hero--pink{--pf-soft:#3A1526;--pf-glow:#FFD3E8;--pf-glow2:rgba(255,190,222,.5);--pf-ray:rgba(255,255,255,.18);--pf-tag-fg:#FF9FCB;--pf-shadow:#5A0F33;--pf-w1:#fff;--pf-w1-sh:#5A0F33;--pf-w2:#FDC606;--pf-w2-sh:#5A0F33;background:radial-gradient(120% 140% at 76% 50%,#FF9FCB 0%,#FF6FB0 50%,#F2559B 100%)}
+.ui .pf-hero--pink .pf-pop{--pop-sh:#5A0F33}
+.ui .pf-hero--pink .pf-pop--ghost:hover{background:rgba(255,255,255,.32)}
+
+/* Purple: the Shop world */
+.ui .pf-hero--purple{--pf-ink:#F3EAFF;--pf-head:#FFFBEF;--pf-soft:#E6DAFF;--pf-deep:#2A0B5E;--pf-ring:#fff;--pf-glow:rgba(176,128,255,.75);--pf-glow2:rgba(141,75,242,.35);--pf-ray:rgba(255,255,255,.09);--pf-tag-bg:#FDC606;--pf-tag-fg:#2F220C;--pf-shadow:#2A0B5E;--pf-frame:#2A0B5E;--pf-w1:#FDC606;--pf-w1-sh:#2A0B5E;--pf-w2:#fff;--pf-w2-sh:#2A0B5E;--pf-ghost-h:rgba(255,255,255,.16);background:radial-gradient(120% 140% at 78% 50%,#8D4BF2 0%,#6A26D6 48%,#4A139E 100%)}
+.ui .pf-hero--purple .pf-pop{--pop-sh:var(--pf-deep)}
+.ui .pf-hero--purple .pf-pop--yellow{--pop-sh:#2A0B5E}
+
+/* Dark: the Doge on X world (dark brown, cream words, yellow accents) */
+.ui .pf-hero--dark{--pf-ink:#E8DCBD;--pf-head:#FFFBEF;--pf-soft:#D3C49E;--pf-deep:#000;--pf-ring:#FDC606;--pf-glow:rgba(253,198,6,.26);--pf-glow2:rgba(253,198,6,.08);--pf-ray:rgba(253,198,6,.07);--pf-tag-bg:#FDC606;--pf-tag-fg:#2F220C;--pf-shadow:#FDC606;--pf-frame:#000;--pf-w1:#FDC606;--pf-w1-sh:#000;--pf-w2:#FFFBEF;--pf-w2-sh:#000;--pf-ghost-h:rgba(253,198,6,.14);background:radial-gradient(120% 140% at 76% 50%,#3A2A10 0%,#22190B 52%,#14100A 100%)}
+.ui .pf-hero--dark::before{background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0))}
+.ui .pf-hero--dark .pf-pop--yellow{--pop-sh:#8A6A08}
+.ui .pf-hero--dark .pf-pop--ghost{box-shadow:inset 0 0 0 2.5px #FDC606}
+.ui .pf-hero--dark .xk-tile{border:3px solid #FDC606;box-shadow:4px 4px 0 #FDC606}
+.ui .pf-hero--dark .xk-hv .u-char.xk-gear{z-index:3}
+.ui .pf-hero--dark .pf-coin{filter:drop-shadow(3px 4px 0 rgba(0,0,0,.5))}
+
+@media (max-width:980px){
+  .ui .pf-v .pr-hero-vis{max-width:640px}
+}
+@media (max-width:760px){
+  .ui .pf-hero--orange{background:radial-gradient(130% 70% at 50% 85%,#FFC27E 0%,#FF9B45 50%,#F07A1C 100%)}
+  .ui .pf-hero--pink{background:radial-gradient(130% 70% at 50% 85%,#FF9FCB 0%,#FF6FB0 50%,#F2559B 100%)}
+  .ui .pf-hero--purple{background:radial-gradient(130% 70% at 50% 85%,#8D4BF2 0%,#6A26D6 48%,#4A139E 100%)}
+  .ui .pf-hero--dark{background:radial-gradient(130% 70% at 50% 85%,#3A2A10 0%,#22190B 52%,#14100A 100%)}
+  .ui .pf-v .pr-pair{padding:6px 10px 10px 0}
+  .ui .pf-v .pr-phone{border-width:6px;border-radius:26px;box-shadow:6px 6px 0 var(--pf-shadow)}
+  .ui .pf-hero--orange .pr-phone,.ui .pf-hero--orange .pr-browser,.ui .pf-hero--orange .pr-term,.ui .pf-hero--orange .vt-sheet{box-shadow:4px 4px 0 var(--pf-hl),8px 8px 0 #2F220C}
+  .ui .pf-v .pr-browser,.ui .pf-v .pr-term,.ui .pf-v .sh-marks{box-shadow:8px 8px 0 var(--pf-shadow)}
+  .ui .pf-v .pr-browser{rotate:-1deg}
+  .ui .pf-v .pf-coin.c1{width:44px}
+  .ui .pf-v .pf-coin.c2{width:36px}
+  .ui .pf-v .pf-wow{font-size:17px}
+  .ui .pf-glow::after{animation:none}
+  .ui .pr-paths+.pf-hero{border-radius:50% 50% 50% 50%/32px 32px 32px 32px}
+  .ui .pf-v .pf-vis.pf-one .pf-coin.c1{left:-10px;bottom:-20px}
+  .ui .pf-v .pf-vis.pf-one .pf-coin.c2{right:-8px;top:-22px}
+  .ui .pf-v .pf-vis.pf-one .pf-wow.w1{top:-34px}
+  .ui .pf-v .pf-vis.pf-one .pf-wow.w2{bottom:-36px}
+  .ui .pf-v.stack .pf-vis.pf-one .pf-wow.w2{top:-34px}
+  .ui .pf-v .pf-vis{margin-top:18px}
+  .ui .pf-v .xk-hv{padding-top:34px}
+  .ui .pf-v .xk-hv .pf-wow.w1{left:2%;top:0}
+  .ui .pf-v .xk-hv .pf-wow.w2{left:auto;right:1%;top:auto;bottom:8%}
+  .ui .pf-v .xk-hv .pf-coin.c1{width:38px;left:0;bottom:32%}
+  .ui .pf-v .xk-hv .pf-coin.c2{width:32px;left:auto;right:1%;top:44%}
+  /* Lighter on phones: only the coins and words bob */
+  .ui .pf-v .pr-phone,.ui .pf-v .vf-demo-card{animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ui .pf-glow::after,.ui .pf-v .pr-phone,.ui .pf-v .vf-demo-card{animation:none}
+}
