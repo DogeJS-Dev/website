@@ -437,3 +437,12 @@ body.os-dark .nav-burger{color:#E9EEF5}
 /* the current page in the Apps menu, on the dark header */
 body.os-dark .nav-panel a[aria-current="page"]{background:#252214}
 @media (max-width:1000px){body.os-dark header.top.is-open .nav-top[aria-current="page"]{background:#252214}}
+
+/* the DogeLaunch wordmark: same style as the DogeJS logo text (DOGE + gold second word), with the pointing-doge icon */
+.os .os-wm{font-family:var(--display);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.os .os-wm i{font-style:normal;color:#FDC606}
+.os .os-promise .os-wm{text-transform:none;letter-spacing:0;font-weight:800}
+.os .os-brand img{width:30px;height:30px;border-radius:50%;flex:none}
+.os .os-logo{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:34px;line-height:1;color:#fff}
+.os .os-logo img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px rgba(253,198,6,.35),4px 4px 0 #0B0E1A;flex:none}
+@media (max-width:720px){.os .os-logo{font-size:26px}.os .os-logo img{width:44px;height:44px}.os .os-brand img{width:26px;height:26px}}

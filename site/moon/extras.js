@@ -1,9 +1,9 @@
 // Doge Moon: small extra helps for someone watching Dogecoin. Pure functions, no DOM, unit-tested by hand
 // (tools/moon-tests/extras.test.js): "Today so far", key levels with their distance, the weekday and hour patterns
 // (what happened, not what will), the multi-time-frame line, "since your last visit", and sparkline points.
-import { rsi } from './indicators.js?v=202612032016';
-import { directionChecks, median } from './study.js?v=202612032016';
-import { roundLevels } from './helpers.js?v=202612032016';
+import { rsi } from './indicators.js?v=202612032038';
+import { directionChecks, median } from './study.js?v=202612032038';
+import { roundLevels } from './helpers.js?v=202612032038';
 
 const DAY = 86400000, HOUR = 3600000;
 const dayOf = (t) => t - (t % DAY);

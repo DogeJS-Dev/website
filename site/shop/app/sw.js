@@ -5,11 +5,11 @@
    - Versioned files (?v=): from the cache when present, else the network. Other files: network first.
    - Fonts: kept for offline use. Exchange-rate and payment-service answers are never cached.
    - A new version waits until the till says "Reload" (or every till tab is closed); old caches are deleted. */
-const VERSION = 'a581ff8067cd.202612032016';
+const VERSION = 'a581ff8067cd.202612032038';
 const PREFIX = 'dogejs-shop-app-';
 const CACHE = PREFIX + VERSION;
 const FONTS = 'dogejs-shop-fonts';
-const SHELL = [ "./", "manifest.webmanifest?v=202612032016", "icons/icon.svg?v=202612032016", "icons/icon-32.png?v=202612032016", "icons/icon-16.png?v=202612032016", "icons/icon-180.png?v=202612032016", "icons/icon-167.png?v=202612032016", "icons/icon-152.png?v=202612032016", "icons/icon-120.png?v=202612032016", "../../ui.css?v=202612032016", "../../apps.css?v=202612032016", "app.css?v=202612032016", "shop.js?v=202612032016", "icons/icon-192.png?v=202612032016", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "../../images/coin.png" ];
+const SHELL = [ "./", "manifest.webmanifest?v=202612032038", "icons/icon.svg?v=202612032038", "icons/icon-32.png?v=202612032038", "icons/icon-16.png?v=202612032038", "icons/icon-180.png?v=202612032038", "icons/icon-167.png?v=202612032038", "icons/icon-152.png?v=202612032038", "icons/icon-120.png?v=202612032038", "../../ui.css?v=202612032038", "../../apps.css?v=202612032038", "app.css?v=202612032038", "shop.js?v=202612032038", "icons/icon-192.png?v=202612032038", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "../../images/coin.png" ];
 const SAME_ORIGIN_PATHS = [/^\/shop\/app\//, /^\/ui\.css$/, /^\/apps\.css$/, /^\/images\//];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

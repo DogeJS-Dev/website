@@ -19,10 +19,10 @@ Key facts:
 - [Dogecoin donation page with a live goal bar and stream overlay](https://dogejs.com/donate/): Make a Dogecoin donation page for a charity, a community project or a stream: a live goal bar, a QR poster and an OBS overlay. No account, no fees, nothing held for you.
 - [Watch: follow any Dogecoin address without keys](https://dogejs.com/watch/): A free, read-only view of any Dogecoin address: balance, history and a CSV export. Paste an address, no keys and no account. Your list stays in your browser.
 - [DogeJS Vault: a paper vault for your Dogecoin savings](https://dogejs.com/vault/): Make a Dogecoin paper vault on your own device, offline, step by step: a deposit address and recovery words on paper. Nothing is sent or stored.
-- [Where to spend Dogecoin: a map of shops that take DOGE](https://dogejs.com/map/): Shops, cafés and online services that accept Dogecoin, on one map and one list. Open data from OpenStreetMap, online shops checked at the source.
 - [Accept Dogecoin on Shopify in five minutes](https://dogejs.com/shopify/): A simple guide and a tiny helper to accept Dogecoin in a Shopify store with a manual payment method. No app to install, no fees, no account. Payments go straight to your wallet.
 - [Everything to Doge: swap your coins into Dogecoin](https://dogejs.com/swap/): Swap the crypto you have into Dogecoin, right on the page: pick a coin, pick an amount, paste your Dogecoin address. The swap is run by ChangeNOW. DogeJS never holds your coins.
 - [Dogecoin price: live chart, order book and study tools | Doge Moon](https://dogejs.com/moon/): Watch the Dogecoin price live: a full chart, order book and trades, with helper lines that explain what it is doing. Free, no sign-up. Not financial advice.
+- [DogeLaunch: a fun launchpad and swap for DogeOS](https://dogejs.com/os/): Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.
 - [Get the green Verified badge](https://dogejs.com/verified/): Show that your Dogecoin tip, donation or payment page is really yours. Add your address to the public DogeJS verified list. Free, optional and open to everyone.
 
 ## Open an app
@@ -51,7 +51,6 @@ Key facts:
 - [CLI: payouts, sweeps, offline signing](https://dogejs.com/cli/): @dogejs/cli is a command-line tool for Dogecoin: batch payouts, sweeps, offline signing and multisig. Testnet by default.
 - [Core SDK: keys, wallets and transactions](https://dogejs.com/core/): @dogejs/core 0.4.0 makes Dogecoin keys, HD wallets and addresses, signs messages, and builds, signs and checks transactions.
 - [Light node: check Dogecoin headers yourself](https://dogejs.com/node/): @dogejs/node 0.2.0 downloads Dogecoin block headers from peers and verifies them on your computer. Syncing needs Node.js.
-- [Zoomies: a fun launchpad and swap for DogeOS](https://dogejs.com/os/): Launch a fun coin in one click and swap it for DOGE, all on one screen. A tiny, open-source launchpad and swap, coming soon to the DogeOS testnet.
 - [Pay with DOGE button for any website](https://dogejs.com/pay/): Add a Pay with DOGE button to any website with two lines of code. Pick from a dozen styles; your customer pays from their own wallet, straight to yours. No fees, no account.
 - [Sign in with Doge (@dogejs/signin)](https://dogejs.com/signin/): Let visitors prove they control a Dogecoin address by signing a short text. No coins move. Includes the doge-signin component and verify functions.
 
